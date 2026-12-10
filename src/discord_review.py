@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT_DIR / "src"))
 from drive_sync import get_backend
 from notifier import post_discord_bot_message
 from renderer import load_brand_config, render_batch
-from vision_extractor import GEMINI_ENDPOINT, _strip_forbidden
+from vision_extractor import _strip_forbidden, call_gemini_json
 from weekly_planner import ARG_TZ, format_plan_documents
 
 STATE_PATH = ROOT_DIR / "state" / "catalog.json"
@@ -144,17 +144,8 @@ def _plan_modifications_with_gemini(
         "REGLAS: Español argentino ('vos'), NUNCA precios ni signos '$', mantener 4 bullets claros y breves."
     )
 
-    resp = requests.post(
-        f"{GEMINI_ENDPOINT}?key={api_key}",
-        json={
-            "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"},
-        },
-        timeout=90,
-    )
-    resp.raise_for_status()
-    raw = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
-    return json.loads(raw).get("updates", [])
+    parsed = call_gemini_json([{"text": prompt}], api_key=api_key)
+    return parsed.get("updates", [])
 
 
 def process_review(check_only: bool = False, drive_mode: str = "api") -> str:

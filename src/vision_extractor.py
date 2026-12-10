@@ -11,10 +11,34 @@ from typing import Any
 
 import requests
 
-GEMINI_ENDPOINT = (
-    "https://generativelanguage.googleapis.com/v1beta/models/"
-    "gemini-2.5-flash:generateContent"
+GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta"
+
+PREFERRED_GEMINI_MODELS = [
+    "gemini-3.8-flash",
+    "gemini-3.6-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-4-hydrogen",
+    "gemini-3.1-flash-lite",
+    "gemini-3-flash-preview",
+    "gemini-2.5-flash-lite",
+    "gemini-2.5-flash",
+]
+
+EXCLUDED_MODEL_TOKENS = (
+    "tts",
+    "embedding",
+    "imagen",
+    "veo",
+    "audio",
+    "transcribe",
+    "live",
+    "aqa",
+    "bisheng",
+    "robotics",
+    "computer-use",
 )
+
+_DISCOVERED_MODELS_CACHE: list[str] | None = None
 
 EXTRACTION_PROMPT = """Sos el director de catálogo y marketing digital de **Ferretería KALU** (Eldorado, Misiones, Argentina).
 Analizá esta foto de mercadería. Puede mostrar UN solo producto o VARIOS productos colgados/exhibidos en góndola o tablero.
@@ -63,46 +87,135 @@ def _strip_forbidden(text: str, forbidden: list[str] | None = None) -> str:
     return re.sub(r"\s{2,}", " ", cleaned).strip()
 
 
+def _normalize_model_id(raw_name: str) -> str:
+    name = raw_name.strip()
+    if name.startswith("models/"):
+        name = name[len("models/") :]
+    return name
+
+
+def list_available_gemini_models(api_key: str) -> list[str]:
+    """Query Google AI Studio models available to this API key and return prioritized candidates."""
+    global _DISCOVERED_MODELS_CACHE
+    if _DISCOVERED_MODELS_CACHE is not None:
+        return _DISCOVERED_MODELS_CACHE
+
+    discovered: list[str] = []
+    try:
+        resp = requests.get(
+            f"{GEMINI_API_BASE}/models",
+            headers={"x-goog-api-key": api_key},
+            params={"pageSize": 100},
+            timeout=20,
+        )
+        if resp.status_code == 200:
+            for item in resp.json().get("models", []):
+                methods = item.get("supportedGenerationMethods", [])
+                if "generateContent" not in methods:
+                    continue
+                mid = _normalize_model_id(str(item.get("name", "")))
+                low = mid.lower()
+                if not mid or any(tok in low for tok in EXCLUDED_MODEL_TOKENS):
+                    continue
+                if "gemini" in low or "gemma-4" in low:
+                    discovered.append(mid)
+    except Exception as exc:
+        print(f"Aviso al listar modelos Gemini: {exc}")
+
+    ordered: list[str] = []
+    seen: set[str] = set()
+    # 1. Preferred models that exist in discovered (or all preferred if discovery returned empty)
+    if discovered:
+        disc_set = set(discovered)
+        for m in PREFERRED_GEMINI_MODELS:
+            if m in disc_set and m not in seen:
+                ordered.append(m)
+                seen.add(m)
+        # 2. Other flash / hydrogen / general models from discovery
+        for m in discovered:
+            low = m.lower()
+            if m not in seen and ("flash" in low or "hydrogen" in low):
+                ordered.append(m)
+                seen.add(m)
+        for m in discovered:
+            if m not in seen:
+                ordered.append(m)
+                seen.add(m)
+    else:
+        ordered = list(PREFERRED_GEMINI_MODELS)
+
+    _DISCOVERED_MODELS_CACHE = ordered
+    return ordered
+
+
+def _parse_json_response(raw_text: str) -> dict[str, Any]:
+    txt = raw_text.strip()
+    if txt.startswith("```"):
+        txt = re.sub(r"^```(?:json)?\s*", "", txt)
+        txt = re.sub(r"\s*```$", "", txt).strip()
+    return json.loads(txt)
+
+
+def call_gemini_json(parts: list[dict[str, Any]], api_key: str | None = None) -> dict[str, Any]:
+    """Call Gemini generateContent across active models with automatic 404/429/503 fallback."""
+    key = (api_key or os.environ.get("GEMINI_API_KEY", "")).strip()
+    if not key:
+        raise RuntimeError(
+            "GEMINI_API_KEY no está configurada. Necesaria para detectar productos y procesar correcciones."
+        )
+
+    candidates = list_available_gemini_models(key)
+    payload = {
+        "contents": [{"parts": parts}],
+        "generationConfig": {
+            "responseMimeType": "application/json",
+        },
+    }
+
+    errors: list[str] = []
+    for model_id in candidates:
+        url = f"{GEMINI_API_BASE}/models/{model_id}:generateContent"
+        resp = requests.post(
+            url,
+            headers={"Content-Type": "application/json", "x-goog-api-key": key},
+            json=payload,
+            timeout=90,
+        )
+        if resp.status_code == 200:
+            print(f"Gemini OK using model: {model_id}")
+            data = resp.json()
+            text = data["candidates"][0]["content"]["parts"][0]["text"]
+            return _parse_json_response(text)
+
+        short_msg = resp.text[:220].replace("\n", " ")
+        errors.append(f"{model_id} -> HTTP {resp.status_code}: {short_msg}")
+        if resp.status_code in (400, 403, 404, 429, 500, 503):
+            print(f"Modelo {model_id} falló (HTTP {resp.status_code}), probando siguiente...")
+            continue
+        resp.raise_for_status()
+
+    raise RuntimeError(
+        "Ningún modelo de Gemini respondió con éxito. Intentados:\n" + "\n".join(errors[-5:])
+    )
+
+
 def extract_products_from_image(
     image_path: Path | str,
     api_key: str | None = None,
 ) -> list[dict[str, Any]]:
-    key = api_key or os.environ.get("GEMINI_API_KEY", "").strip()
-    if not key:
-        raise RuntimeError(
-            "GEMINI_API_KEY no está configurada. Necesaria para detectar productos nuevos en fotos."
-        )
-
     path = Path(image_path)
     mime, _ = mimetypes.guess_type(path.name)
     if not mime:
         mime = "image/jpeg"
     b64 = base64.b64encode(path.read_bytes()).decode("ascii")
 
-    payload = {
-        "contents": [
-            {
-                "parts": [
-                    {"text": EXTRACTION_PROMPT},
-                    {"inline_data": {"mime_type": mime, "data": b64}},
-                ]
-            }
+    parsed = call_gemini_json(
+        [
+            {"text": EXTRACTION_PROMPT},
+            {"inline_data": {"mime_type": mime, "data": b64}},
         ],
-        "generationConfig": {
-            "temperature": 0.2,
-            "responseMimeType": "application/json",
-        },
-    }
-
-    resp = requests.post(
-        f"{GEMINI_ENDPOINT}?key={key}",
-        json=payload,
-        timeout=90,
+        api_key=api_key,
     )
-    resp.raise_for_status()
-    data = resp.json()
-    text = data["candidates"][0]["content"]["parts"][0]["text"]
-    parsed = json.loads(text)
 
     products = parsed.get("products", [])
     sanitized: list[dict[str, Any]] = []
