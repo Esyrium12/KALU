@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
 from sfx_music import mix_reel_audio
 from tts_engine import synthesize_speech
@@ -106,7 +106,7 @@ def _compute_rms_envelope(wav_path: Path, fps: int, total_frames: int) -> np.nda
 
 
 def _fit_cover(img: Image.Image, target_w: int, target_h: int) -> Image.Image:
-    src = img.convert("RGB")
+    src = ImageOps.exif_transpose(img).convert("RGB")
     scale = max(target_w / src.width, target_h / src.height)
     nw, nh = int(round(src.width * scale)), int(round(src.height * scale))
     resized = src.resize((nw, nh), Image.Resampling.LANCZOS)
@@ -127,6 +127,8 @@ def _pick_background(preferred_path: Path | None, seed: int) -> Image.Image:
     if chosen is not None:
         with Image.open(chosen) as bg_im:
             base = _fit_cover(bg_im, VIDEO_W, VIDEO_H)
+            # Gentle cinema depth-of-field bokeh so real store shelves stay crisp behind sharp 3D mascot
+            base = base.filter(ImageFilter.GaussianBlur(radius=2.6))
     else:
         base = Image.new("RGB", (VIDEO_W, VIDEO_H), (30, 34, 44))
 

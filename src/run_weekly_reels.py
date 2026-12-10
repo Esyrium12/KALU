@@ -48,28 +48,36 @@ def sync_store_backgrounds(backend: Any, folders_cfg: dict[str, Any]) -> list[Pa
         return []
 
     BACKGROUNDS_DIR.mkdir(parents=True, exist_ok=True)
-    from PIL import Image
+    from PIL import Image, ImageOps
 
     synced: list[Path] = []
+    active_names: set[str] = set()
     for item in backend.list_files(bg_folder):
         if not is_image_item(item):
             continue
         fid = str(item["id"])
-        dest_jpg = BACKGROUNDS_DIR / f"store_{fid}.jpg"
+        dest_name = f"store_{fid}.jpg"
+        active_names.add(dest_name)
+        dest_jpg = BACKGROUNDS_DIR / dest_name
         if dest_jpg.exists():
             synced.append(dest_jpg)
             continue
         tmp_raw = ROOT_DIR / ".tmp_reels" / f"raw_bg_{fid}"
         backend.download_file(fid, tmp_raw)
         with Image.open(tmp_raw) as im:
-            rgb = im.convert("RGB")
+            rgb = ImageOps.exif_transpose(im).convert("RGB")
             scale = max(1080 / rgb.width, 1920 / rgb.height)
             resized = rgb.resize((int(round(rgb.width * scale)), int(round(rgb.height * scale))), Image.Resampling.LANCZOS)
             left = (resized.width - 1080) // 2
             top = (resized.height - 1920) // 2
-            resized.crop((left, top, left + 1080, top + 1920)).save(dest_jpg, format="JPEG", quality=88, optimize=True)
+            resized.crop((left, top, left + 1080, top + 1920)).save(dest_jpg, format="JPEG", quality=86, optimize=True)
         tmp_raw.unlink(missing_ok=True)
         synced.append(dest_jpg)
+
+    for existing in BACKGROUNDS_DIR.glob("store_*.jpg"):
+        if existing.name not in active_names:
+            existing.unlink(missing_ok=True)
+
     return synced
 
 
@@ -120,12 +128,13 @@ def run_reels_pipeline(
     user_bgs = sorted(p for p in BACKGROUNDS_DIR.glob("store_*.jpg")) if BACKGROUNDS_DIR.exists() else []
     default_bgs = sorted(p for p in BACKGROUNDS_DIR.glob("default_*.jpg")) if BACKGROUNDS_DIR.exists() else []
     bg_pool = user_bgs or default_bgs
+    week_offset = (int(target_monday.strftime("%W")) * 3) % len(bg_pool) if bg_pool else 0
 
     for idx, reel in enumerate(reels_plan["reels"]):
         script = generate_reel_script(reel["theme"], reel["product"])
         out_mp4 = out_root / reel["filename"]
         out_cover = out_root / reel["cover_filename"]
-        bg_choice = bg_pool[idx % len(bg_pool)] if bg_pool else None
+        bg_choice = bg_pool[(week_offset + idx) % len(bg_pool)] if bg_pool else None
 
         render_res = render_reel_with_provider(
             script=script,
@@ -219,6 +228,7 @@ def run_reels_pipeline(
                 "duration_sec": r["duration_sec"],
                 "size_bytes": r["size_bytes"],
                 "filename": r["filename"],
+                "background_used": r.get("background_used"),
                 "tts_providers": r.get("tts_providers"),
             }
             for r in reels_plan["reels"]
