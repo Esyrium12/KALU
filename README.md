@@ -14,7 +14,7 @@ Sistema automatizado para generar **posts (4:5 · 1080×1350)** e **historias (9
   - `renderer.py` — Renderiza las placas PNG en 1080×1350 y 1080×1920 con Playwright Chromium.
   - `weekly_planner.py` — Arma el cronograma Lun–Vie (1 a 3/día) alternando Post 4:5 e Historia 9:16 con el Modelo C, priorizando productos nuevos, luego cola y por último reciclaje de los más antiguos.
   - `drive_sync.py` — Sincroniza con Google Drive (`01_Nuevos_Productos`, `02_Pendientes`, `03_Hechos_y_Publicados`).
-  - `notifier.py` — Avisa por Gmail o Telegram cuando la semana está lista.
+  - `notifier.py` — Avisa por **Discord Webhook** (canal principal) o Telegram / Gmail cuando la semana está lista.
 - `.github/workflows/weekly_instagram.yml` — Ejecución automática todos los domingos **12:00 hs Argentina (`cron: '0 15 * * 0'`)**.
 - `docs/PASO_A_PASO_SETUP.md` — Guía paso a paso para activar los *Secrets* en GitHub y dejarlo corriendo 100% autónomo.
 

@@ -6,3 +6,5 @@ out_dry_run/
 out_weekly/
 .tmp_originals/
 .DS_Store
+client_secret*.json
+gdrive_oauth_token.json

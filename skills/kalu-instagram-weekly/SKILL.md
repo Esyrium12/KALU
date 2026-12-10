@@ -1,6 +1,6 @@
 ---
 name: kalu-instagram-weekly
-description: Automatiza la generación semanal de posts (4:5) e historias (9:16) de Instagram para Ferretería KALU a partir de fotos en Google Drive, quitando el fondo de productos, evitando duplicados, variando estilos y notificando al dueño cada domingo 12:00 ART.
+description: Automatiza la generación semanal de posts (4:5) e historias (9:16) de Instagram para Ferretería KALU con el Modelo C a partir de fotos en Google Drive, quitando el fondo de productos, evitando duplicados y avisando por Discord cada domingo 12:00 ART.
 ---
 
 # Ferretería KALU — Skill Semanal de Instagram

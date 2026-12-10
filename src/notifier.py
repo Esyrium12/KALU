@@ -1,4 +1,4 @@
-"""Notification helper for Ferretería KALU (Gmail SMTP, Antigravity gmail CLI, or Telegram)."""
+"""Notification helper for Ferretería KALU (Discord Webhook, Telegram, Gmail SMTP, or Antigravity CLI)."""
 from __future__ import annotations
 
 import os
@@ -40,11 +40,57 @@ def build_notification_body(plan: dict[str, Any], pending_folder_url: str) -> tu
     return subject, "\n".join(lines)
 
 
+def build_discord_payload(plan: dict[str, Any], pending_folder_url: str) -> dict[str, Any]:
+    fields: list[dict[str, Any]] = []
+    for day in plan["days"]:
+        lines = []
+        for it in day["items"]:
+            fmt_label = "Historia 9:16" if it["format"] == "story" else "Post 4:5"
+            prod = it["product"]
+            lines.append(
+                f"• **{fmt_label}** ({it['suggested_hour']}): {prod['brand']} — {prod['title']}"
+            )
+        value = "\n".join(lines)[:1024] or "Sin piezas"
+        fields.append(
+            {
+                "name": f"📅 {day['day_label']} ({day['date']})",
+                "value": value,
+                "inline": False,
+            }
+        )
+
+    embed = {
+        "title": f"🟠 Ferretería KALU — {plan['total_pieces']} publicaciones listas",
+        "url": pending_folder_url,
+        "color": 0xFF6100,
+        "description": (
+            f"Ya se armó el calendario semanal (**{plan['monday']} al {plan['friday']}**).\n\n"
+            f"[📂 Abrir carpeta en Google Drive (02_Pendientes)]({pending_folder_url})\n\n"
+            "Dentro vas a encontrar cada día ordenado y el archivo `copys_y_plan_semanal.txt` "
+            "listo para copiar y pegar."
+        ),
+        "fields": fields[:25],
+        "footer": {"text": "Ferretería KALU · Modelo C · Domingos 12:00 hs ARG"},
+    }
+    return {
+        "username": "Ferretería KALU · Instagram Bot",
+        "embeds": [embed],
+    }
+
+
 def send_notifications(plan: dict[str, Any], pending_folder_url: str, mode: str = "auto") -> list[str]:
     subject, body = build_notification_body(plan, pending_folder_url)
     sent: list[str] = []
 
-    # 1. Optional Telegram Bot notification
+    # 1. Discord Webhook (primary channel)
+    discord_url = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
+    if discord_url:
+        payload = build_discord_payload(plan, pending_folder_url)
+        resp = requests.post(discord_url, json=payload, timeout=20)
+        resp.raise_for_status()
+        sent.append("discord")
+
+    # 2. Optional Telegram Bot notification
     tg_token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     tg_chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     if tg_token and tg_chat:
@@ -56,7 +102,7 @@ def send_notifications(plan: dict[str, Any], pending_folder_url: str, mode: str 
         resp.raise_for_status()
         sent.append("telegram")
 
-    # 2. Gmail SMTP (GitHub Actions)
+    # 3. Optional Gmail SMTP (GitHub Actions)
     gmail_user = os.environ.get("GMAIL_USER", "").strip()
     gmail_pass = os.environ.get("GMAIL_APP_PASSWORD", "").strip()
     notify_to = os.environ.get("NOTIFY_EMAIL", "").strip() or gmail_user
@@ -70,10 +116,9 @@ def send_notifications(plan: dict[str, Any], pending_folder_url: str, mode: str 
             smtp.login(gmail_user, gmail_pass)
             smtp.send_message(msg)
         sent.append("gmail_smtp")
-        return sent
 
-    # 3. Antigravity gmail CLI fallback (only when explicitly requested via mode='cli' and NOTIFY_EMAIL set)
-    if mode == "cli" and notify_to:
+    # 4. Antigravity gmail CLI fallback (only when explicitly requested via mode='cli' and NOTIFY_EMAIL set)
+    if not sent and mode == "cli" and notify_to:
         subprocess.run(
             ["gmail", "mutate", "send", "--to", notify_to, "--subject", subject, "--body", body],
             check=True,

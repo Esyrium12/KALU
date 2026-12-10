@@ -100,7 +100,7 @@ class DriveApiBackend:
         if oauth_json:
             info = json.loads(oauth_json)
             creds = Credentials.from_authorized_user_info(info, scopes=scopes)
-            if creds.expired and creds.refresh_token:
+            if not creds.valid and creds.refresh_token:
                 creds.refresh(Request())
         elif sa_json:
             info = json.loads(sa_json)
