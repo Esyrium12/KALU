@@ -19,9 +19,9 @@ DAY_LABELS = [
 
 POST_SUGGESTED_HOURS = ["10:30 hs", "15:30 hs", "19:30 hs"]
 
-# Valid variant/format pairings so stories and posts always look tailored
-POST_VARIANTS = ["A", "B", "C"]
-STORY_VARIANTS = ["D", "A", "B", "C"]
+# Unified approved format (Modelo C: Ficha Técnica) for all Posts and Stories
+POST_VARIANTS = ["C"]
+STORY_VARIANTS = ["C"]
 
 
 def next_monday_arg(now: dt.datetime | None = None) -> dt.date:

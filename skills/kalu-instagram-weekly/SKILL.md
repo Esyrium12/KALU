@@ -17,10 +17,10 @@ description: Automatiza la generación semanal de posts (4:5) e historias (9:16)
 2. `02_Pendientes`: Se crea `Semana_YYYY-MM-DD_al_YYYY-MM-DD/` con subcarpetas `01_Lunes` .. `05_Viernes` y `copys_y_plan_semanal.txt` + `.md`.
 3. `03_Hechos_y_Publicados/Originales_Procesados`: Aquí se mueven los originales ya procesados para limpiar `01_Nuevos_Productos`.
 
-## Cadencia y Rotación
+## Cadencia y Formato
 - **Horario objetivo:** Domingos 12:00 hs Argentina (`America/Argentina/Buenos_Aires`, `cron: 0 15 * * 0`).
-- **Días:** Lunes a Viernes, de **1 a 3 piezas por día** alternando Post Feed (1080×1350) e Historia (1080×1920) y las 4 variantes (`A` Diagonal, `B` Dark Taller, `C` Ficha Técnica, `D` Historia Impacto).
-- **Prioridad:** (1) Nuevos productos de `01_Nuevos_Productos`, (2) productos en cola extraídos de fotos anteriores, (3) reciclado de ejemplos base y productos más antiguos cambiando la variante de plantilla.
+- **Días:** Lunes a Viernes, de **1 a 3 piezas por día** alternando Post Feed (1080×1350) e Historia (1080×1920), usando de forma unificada el **Modelo C (`variant_c_ficha_tecnica.html`)** aprobado por el usuario.
+- **Prioridad:** (1) Nuevos productos de `01_Nuevos_Productos`, (2) productos en cola extraídos de fotos anteriores, (3) reciclado de ejemplos base y productos más antiguos.
 
 ## Ejecución manual o desde Antigravity
 - Con el CLI preautenticado de Antigravity: `python3 src/run_weekly.py --drive-mode cli`

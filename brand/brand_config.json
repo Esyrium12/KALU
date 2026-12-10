@@ -16,6 +16,8 @@
     "max_posts_per_day": 3
   },
   "pricing_mode": "no_price_specs_only",
+  "default_variant": "C",
+  "active_variants": ["C"],
   "colors": {
     "orange": "#FF6100",
     "orange_logo": "#FD6303",

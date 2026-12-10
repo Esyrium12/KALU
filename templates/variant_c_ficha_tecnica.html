@@ -54,11 +54,11 @@ body.format-story { height: 1920px; }
 }
 
 body.format-post .top-band {
-  padding: 40px 56px 34px 56px;
+  padding: 32px 52px 26px 52px;
 }
 
 body.format-story .top-band {
-  padding: 165px 58px 38px 58px;
+  padding: 165px 52px 34px 52px;
 }
 
 .top-bar-inner {
@@ -69,11 +69,15 @@ body.format-story .top-band {
 }
 
 .kalu-wordmark {
-  font-size: 26px;
+  font-size: 32px;
   font-weight: 800;
   letter-spacing: -0.01em;
   color: #E5E8EE;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
+}
+
+body.format-story .kalu-wordmark {
+  font-size: 36px;
 }
 
 .kalu-wordmark span {
@@ -87,17 +91,21 @@ body.format-story .top-band {
   gap: 8px;
   background: var(--orange);
   color: var(--white);
-  padding: 7px 18px;
-  border-radius: 6px;
-  font-size: 16px;
+  padding: 8px 22px;
+  border-radius: 8px;
+  font-size: 20px;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
+}
+
+body.format-story .brand-pill {
+  font-size: 22px;
 }
 
 .product-title {
-  font-size: 46px;
+  font-size: 54px;
   font-weight: 900;
   line-height: 1.03;
   letter-spacing: -0.02em;
@@ -107,20 +115,25 @@ body.format-story .top-band {
 }
 
 body.format-story .product-title {
-  font-size: 50px;
+  font-size: 60px;
 }
 
 .product-subtitle {
-  font-size: 19px;
+  font-size: 23px;
   font-weight: 700;
   color: var(--gold);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
+  line-height: 1.2;
+}
+
+body.format-story .product-subtitle {
+  font-size: 26px;
 }
 
 .logo-badge {
-  width: 142px;
-  height: 142px;
+  width: 146px;
+  height: 146px;
   background: var(--white);
   border-radius: 22px;
   padding: 12px;
@@ -129,6 +142,11 @@ body.format-story .product-title {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+}
+
+body.format-story .logo-badge {
+  width: 158px;
+  height: 158px;
 }
 
 .logo-badge img {
@@ -143,16 +161,17 @@ body.format-story .product-title {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 22px;
+  gap: 18px;
   min-height: 0;
 }
 
 body.format-post .body-wrap {
-  padding: 28px 56px 38px 56px;
+  padding: 22px 52px 32px 52px;
 }
 
 body.format-story .body-wrap {
-  padding: 30px 58px 180px 58px;
+  padding: 28px 52px 175px 52px;
+  gap: 24px;
 }
 
 /* Studio white product card */
@@ -166,17 +185,17 @@ body.format-story .body-wrap {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 22px 28px;
+  padding: 20px 28px;
   flex: 1;
   min-height: 0;
 }
 
 body.format-post .product-card {
-  max-height: 455px;
+  max-height: 410px;
 }
 
 body.format-story .product-card {
-  max-height: 580px;
+  max-height: 630px;
 }
 
 .card-corner-tag {
@@ -186,13 +205,17 @@ body.format-story .product-card {
   background: #FFF3EB;
   border: 1.5px solid #FFD1B3;
   color: var(--orange-deep);
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  padding: 6px 14px;
+  padding: 7px 16px;
   border-radius: 999px;
   z-index: 4;
+}
+
+body.format-story .card-corner-tag {
+  font-size: 19px;
 }
 
 .studio-spot {
@@ -229,16 +252,20 @@ body.format-story .product-card {
 .specs-header {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: -10px;
+  gap: 14px;
+  margin-bottom: -6px;
 }
 
 .specs-label {
-  font-size: 16px;
+  font-size: 20px;
   font-weight: 900;
   color: var(--dark);
-  letter-spacing: 0.10em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+body.format-story .specs-label {
+  font-size: 22px;
 }
 
 .specs-line {
@@ -254,7 +281,7 @@ body.format-story .product-card {
 }
 
 body.format-story .bullets-grid {
-  gap: 16px;
+  gap: 18px;
 }
 
 .bullet-card {
@@ -263,10 +290,14 @@ body.format-story .bullets-grid {
   gap: 14px;
   background: var(--white);
   border: 1.5px solid #E2E5EC;
-  border-top: 4px solid var(--orange);
+  border-top: 5px solid var(--orange);
   border-radius: 18px;
   padding: 16px 18px;
   box-shadow: 0 6px 16px rgba(24, 27, 34, 0.05);
+}
+
+body.format-story .bullet-card {
+  padding: 22px 22px;
 }
 
 .bullet-card.full-span {
@@ -274,8 +305,8 @@ body.format-story .bullets-grid {
 }
 
 .bullet-icon {
-  width: 30px;
-  height: 30px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   background: var(--dark);
   display: flex;
@@ -285,9 +316,14 @@ body.format-story .bullets-grid {
   margin-top: 2px;
 }
 
+body.format-story .bullet-icon {
+  width: 40px;
+  height: 40px;
+}
+
 .bullet-icon svg {
-  width: 16px;
-  height: 16px;
+  width: 19px;
+  height: 19px;
   stroke: var(--gold);
   stroke-width: 3.3;
   fill: none;
@@ -296,22 +332,30 @@ body.format-story .bullets-grid {
 .bullet-copy {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
 }
 
 .bullet-head {
-  font-size: 18px;
-  font-weight: 800;
+  font-size: 22px;
+  font-weight: 900;
   color: var(--dark-deep);
   text-transform: uppercase;
-  line-height: 1.15;
+  line-height: 1.12;
+}
+
+body.format-story .bullet-head {
+  font-size: 25px;
 }
 
 .bullet-desc {
-  font-size: 15px;
-  font-weight: 500;
-  color: #4A5160;
+  font-size: 18px;
+  font-weight: 600;
+  color: #2D3340;
   line-height: 1.25;
+}
+
+body.format-story .bullet-desc {
+  font-size: 21px;
 }
 
 /* Footer CTA + WhatsApp */
@@ -328,18 +372,26 @@ body.format-story .bullets-grid {
 }
 
 .cta-text {
-  font-size: 20px;
+  font-size: 23px;
   font-weight: 900;
   letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--white);
 }
 
+body.format-story .cta-text {
+  font-size: 25px;
+}
+
 .cta-slogan {
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 600;
-  color: #C4CAD6;
-  margin-top: 3px;
+  color: #D2D7E2;
+  margin-top: 4px;
+}
+
+body.format-story .cta-slogan {
+  font-size: 19px;
 }
 
 .wa-pill {
@@ -348,16 +400,21 @@ body.format-story .bullets-grid {
   gap: 10px;
   background: var(--orange);
   color: var(--white);
-  padding: 12px 24px;
+  padding: 14px 26px;
   border-radius: 999px;
-  font-size: 24px;
+  font-size: 29px;
   font-weight: 900;
   flex-shrink: 0;
+  white-space: nowrap;
+}
+
+body.format-story .wa-pill {
+  font-size: 31px;
 }
 
 .wa-pill svg {
-  width: 23px;
-  height: 23px;
+  width: 26px;
+  height: 26px;
   fill: var(--white);
 }
 </style>

@@ -5,16 +5,14 @@ Sistema automatizado para generar **posts (4:5 · 1080×1350)** e **historias (9
 ## Estructura del Repositorio
 
 - `brand/` — Logo oficial (`logo_kalu.png`), paleta exacta (`brand_config.json`), fuentes `Montserrat` y los IDs de las 3 carpetas de Google Drive (`drive_folders.json`).
-- `templates/` — 4 variantes de diseño HTML/CSS listas para Post 4:5 e Historia 9:16 con zonas seguras de Instagram:
-  - `variant_a_diagonal.html` — Industrial Diagonal (evolución directa de tu plantilla original)
-  - `variant_b_dark_taller.html` — Dark Pro / Taller
-  - `variant_c_ficha_tecnica.html` — Catálogo / Ficha Técnica
-  - `variant_d_story_impacto.html` — Historia Impacto 9:16
+- `templates/` — Plantillas HTML/CSS listas para Post 4:5 e Historia 9:16 con zonas seguras de Instagram:
+  - `variant_c_ficha_tecnica.html` — **Modelo C (Catálogo / Ficha Técnica): formato oficial activo** para todos los Posts y Historias, con tipografía ampliada de alta legibilidad.
+  - (`variant_a_diagonal.html`, `variant_b_dark_taller.html`, `variant_d_story_impacto.html` quedan archivadas como referencia).
 - `src/` — Pipeline completo en Python:
   - `vision_extractor.py` — Detecta 1 o múltiples productos por foto con Gemini Vision (ignora códigos manuscritos y carteles de terceros).
   - `bg_remover.py` — Recorta cada producto y elimina el fondo con `rembg` (`isnet-general-use`).
   - `renderer.py` — Renderiza las placas PNG en 1080×1350 y 1080×1920 con Playwright Chromium.
-  - `weekly_planner.py` — Arma el cronograma Lun–Vie (1 a 3/día) priorizando productos nuevos, luego cola y por último reciclaje de los más antiguos cambiando plantilla.
+  - `weekly_planner.py` — Arma el cronograma Lun–Vie (1 a 3/día) alternando Post 4:5 e Historia 9:16 con el Modelo C, priorizando productos nuevos, luego cola y por último reciclaje de los más antiguos.
   - `drive_sync.py` — Sincroniza con Google Drive (`01_Nuevos_Productos`, `02_Pendientes`, `03_Hechos_y_Publicados`).
   - `notifier.py` — Avisa por Gmail o Telegram cuando la semana está lista.
 - `.github/workflows/weekly_instagram.yml` — Ejecución automática todos los domingos **12:00 hs Argentina (`cron: '0 15 * * 0'`)**.

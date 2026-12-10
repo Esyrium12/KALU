@@ -191,7 +191,7 @@ def render_batch(jobs: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 # Check vertical overflow and auto-compact slightly if needed
                 overflow = page.evaluate(
                     """() => {
-                        const c = document.querySelector('.content');
+                        const c = document.querySelector('.content') || document.querySelector('.canvas');
                         const b = document.body;
                         return {
                             bodyScroll: b.scrollHeight,
