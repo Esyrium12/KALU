@@ -9,8 +9,6 @@ import shutil
 from pathlib import Path
 from typing import Any
 
-from playwright.sync_api import sync_playwright
-
 ROOT_DIR = Path(__file__).resolve().parent.parent
 BRAND_DIR = ROOT_DIR / "brand"
 TEMPLATES_DIR = ROOT_DIR / "templates"
@@ -168,6 +166,8 @@ def render_batch(jobs: list[dict[str, Any]]) -> list[dict[str, Any]]:
     cfg = load_brand_config()
     exe = _resolve_chrome_executable()
     results: list[dict[str, Any]] = []
+
+    from playwright.sync_api import sync_playwright
 
     with sync_playwright() as p:
         launch_kwargs: dict[str, Any] = {"args": ["--no-sandbox", "--disable-dev-shm-usage"]}

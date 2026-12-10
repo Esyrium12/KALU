@@ -11,14 +11,15 @@ from pathlib import Path
 from typing import Any
 
 import requests
-from PIL import Image, ImageDraw, ImageFont
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 FONT_BOLD = ROOT_DIR / "brand" / "fonts" / "Montserrat-Bold.ttf"
 FONT_EXTRABOLD = ROOT_DIR / "brand" / "fonts" / "Montserrat-ExtraBold.ttf"
 
 
-def _load_font(path: Path, size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+def _load_font(path: Path, size: int) -> Any:
+    from PIL import ImageFont
+
     try:
         if path.exists():
             return ImageFont.truetype(str(path), size=size)
@@ -32,6 +33,8 @@ def build_preview_collage(
     output_path: Path,
 ) -> Path:
     """Compose a crisp numbered contact sheet (preview_semana.png) for quick mobile/Discord review."""
+    from PIL import Image, ImageDraw
+
     if not items_with_paths:
         raise ValueError("No items provided for preview collage.")
 
