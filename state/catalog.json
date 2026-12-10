@@ -1,0 +1,365 @@
+{
+  "processed_drive_files": [],
+  "processed_sha256": [],
+  "products": [
+    {
+      "id": "amoladora_dogo_720w",
+      "brand": "DOGO PROFESSIONAL",
+      "title": "AMOLADORA ANGULAR",
+      "subtitle": "720W • DISCO 115 MM (4½\") • 11.000 RPM",
+      "bullets": [
+        {
+          "head": "MOTOR 720W",
+          "desc": "Ideal para corte y desbaste en metal y mampostería"
+        },
+        {
+          "head": "11.000 RPM",
+          "desc": "Velocidad constante y excelente torque de trabajo"
+        },
+        {
+          "head": "EMPUÑADURA LATERAL",
+          "desc": "Mayor control, precisión y menos fatiga"
+        },
+        {
+          "head": "PROTECTOR + BLOQUEO DE EJE",
+          "desc": "Seguridad y cambio de disco rápido"
+        },
+        {
+          "head": "DISCO VERSÁTIL 115 MM",
+          "desc": "Medida estándar 4½\" para taller y obra"
+        }
+      ],
+      "caption_ig": "⚡ Potencia, precisión y control en cada corte.\nLa Amoladora Angular DOGO Professional 720W (115 mm) llega a 11.000 RPM con empuñadura lateral y bloqueo de eje para cambiar de disco al instante.\n\n📲 Consultanos por WhatsApp al 3751-345909 (Tu consulta no molesta).\n🟠 Conseguilo en Ferretería KALU.",
+      "hashtags": [
+        "#FerreteriaKALU",
+        "#Amoladora",
+        "#DogoProfessional",
+        "#HerramientasElectricas",
+        "#Taller",
+        "#EldoradoMisiones"
+      ],
+      "cutout_path": "assets/cutouts/amoladora_dogo_720w.png",
+      "canva_design_id": "DAHZYrSe6Pc",
+      "canva_page": 1,
+      "added_at": "2026-12-10T10:50:00-03:00",
+      "times_used": 1,
+      "last_used_at": "2026-12-01T12:00:00-03:00",
+      "last_variant": "A"
+    },
+    {
+      "id": "disco_sinpar_180mm",
+      "brand": "SIN PAR",
+      "title": "DISCO DE CORTE 2 EN 1",
+      "subtitle": "180 × 1,80 × 22,2 MM (7\") • ACERO + INOX",
+      "bullets": [
+        {
+          "head": "CORTE 2 EN 1",
+          "desc": "Apto para acero al carbono y acero inoxidable"
+        },
+        {
+          "head": "DIÁMETRO 180 MM (7\")",
+          "desc": "Espesor fino de 1,80 mm para cortes rápidos y limpios"
+        },
+        {
+          "head": "HASTA 8.600 RPM",
+          "desc": "Velocidad máxima 80 m/s bajo norma EN 12413"
+        },
+        {
+          "head": "USO PROFESIONAL",
+          "desc": "Menor desgaste y máxima estabilidad en obra y herrería"
+        }
+      ],
+      "caption_ig": "🔥 Cortes limpios en acero e inoxidable sin cambiar de disco.\nEl disco abrasivo recto SIN PAR 2 en 1 (180 mm · 7\") está pensado para herrería, metalúrgica y uso profesional exigente.\n\n📲 Consultanos por WhatsApp al 3751-345909 (Tu consulta no molesta).\n🟠 Conseguilo en Ferretería KALU.",
+      "hashtags": [
+        "#FerreteriaKALU",
+        "#SinPar",
+        "#DiscoDeCorte",
+        "#Herreria",
+        "#AceroInoxidable",
+        "#EldoradoMisiones"
+      ],
+      "cutout_path": "assets/cutouts/disco_sinpar_180mm.png",
+      "source_filename": "WhatsApp Image 2026-12-10 at 3.49.15 PM (1).jpeg",
+      "added_at": "2026-12-10T10:55:00-03:00",
+      "times_used": 0,
+      "last_used_at": null,
+      "last_variant": null
+    },
+    {
+      "id": "discos_tigerlion_flap",
+      "brand": "TIGERLION",
+      "title": "DISCO FLAP CURVO",
+      "subtitle": "4,5\" (115 MM) • MADERA Y ACERO • GRANOS 40 A 120",
+      "bullets": [
+        {
+          "head": "MADERA Y ACERO",
+          "desc": "Versátil para desbaste, pulido y terminación de soldaduras"
+        },
+        {
+          "head": "CENTRO DEPRIMIDO 4,5\"",
+          "desc": "Compatible con amoladoras chicas de 115 mm"
+        },
+        {
+          "head": "VARIOS GRANOS DISPONIBLES",
+          "desc": "Granos 40, 60, 80 y 120 según tu nivel de terminación"
+        },
+        {
+          "head": "HASTA 13.300 RPM",
+          "desc": "Láminas abrasivas de larga duración (80 m/seg)"
+        }
+      ],
+      "caption_ig": "✨ Desbaste parejo y terminación profesional en cada pasada.\nLos discos Flap Curvos TIGERLION de 4,5\" trabajan sobre madera y acero con granos 40, 60, 80 y 120 para que elijas la terminación justa.\n\n📲 Consultanos por WhatsApp al 3751-345909 (Tu consulta no molesta).\n🟠 Conseguilo en Ferretería KALU.",
+      "hashtags": [
+        "#FerreteriaKALU",
+        "#Tigerlion",
+        "#DiscoFlap",
+        "#Abrasivos",
+        "#Carpinteria",
+        "#Herreria"
+      ],
+      "cutout_path": "assets/cutouts/discos_tigerlion_flap.png",
+      "source_filename": "WhatsApp Image 2026-12-10 at 3.49.19 PM.jpeg",
+      "added_at": "2026-12-10T10:55:00-03:00",
+      "times_used": 0,
+      "last_used_at": null,
+      "last_variant": null
+    },
+    {
+      "id": "espatulas_bremen_madera",
+      "brand": "BREMEN",
+      "title": "ESPÁTULA MANGO MADERA",
+      "subtitle": "ACERO #50 • USO PROFESIONAL • VARIAS MEDIDAS",
+      "bullets": [
+        {
+          "head": "HOJA ACERO #50",
+          "desc": "Flexibilidad justa y alta resistencia al desgaste"
+        },
+        {
+          "head": "MANGO DE MADERA",
+          "desc": "Agarre cómodo y firme con ojal metálico para colgar"
+        },
+        {
+          "head": "VARIAS MEDIDAS EN STOCK",
+          "desc": "Disponibles desde 2\" hasta 4\" para cada superficie"
+        },
+        {
+          "head": "USO PROFESIONAL",
+          "desc": "Ideal para enduido, masilla, pintura y raspado"
+        }
+      ],
+      "caption_ig": "🛠️ Precisión y firmeza en trabajos de pintura, durlock y albañilería.\nLas espátulas BREMEN con hoja de acero #50 y mango de madera te dan el control justo en varias medidas disponibles.\n\n📲 Consultanos por WhatsApp al 3751-345909 (Tu consulta no molesta).\n🟠 Conseguilo en Ferretería KALU.",
+      "hashtags": [
+        "#FerreteriaKALU",
+        "#Bremen",
+        "#Espatulas",
+        "#Pintura",
+        "#Durlock",
+        "#HerramientasManuales"
+      ],
+      "cutout_path": "assets/cutouts/espatulas_bremen_madera.png",
+      "source_filename": "WhatsApp Image 2026-12-10 at 3.49.15 PM.jpeg",
+      "added_at": "2026-12-10T10:55:00-03:00",
+      "times_used": 0,
+      "last_used_at": null,
+      "last_variant": null
+    },
+    {
+      "id": "amoladora_dogo_2250w",
+      "brand": "DOGO PROFESSIONAL",
+      "title": "AMOLADORA ANGULAR 2250W",
+      "subtitle": "2250W • DISCO 180 MM (7\") • 8.000 RPM",
+      "bullets": [
+        {"head": "MOTOR 2250W", "desc": "Corte y desbaste profesional en metal y concreto"},
+        {"head": "ARRANQUE PROGRESIVO", "desc": "Menos golpes al motor y a la red eléctrica"},
+        {"head": "EMPUÑADURA LATERAL", "desc": "Mejor control y menos fatiga"},
+        {"head": "RODAMIENTOS BLINDADOS", "desc": "Mayor vida útil en uso continuo"}
+      ],
+      "caption_ig": "💪 Potencia pesada para obra y taller.\nAmoladora Angular DOGO Professional 2250W (7\" · 180 mm) con arranque progresivo y rodamientos blindados.\n\n📲 Consultanos por WhatsApp al 3751-345909 (Tu consulta no molesta).\n🟠 Conseguilo en Ferretería KALU.",
+      "hashtags": ["#FerreteriaKALU", "#DogoProfessional", "#Amoladora", "#Obra"],
+      "cutout_path": null,
+      "canva_design_id": "DAHZYrSe6Pc",
+      "canva_page": 2,
+      "added_at": "2026-12-01T12:00:00-03:00",
+      "times_used": 1,
+      "last_used_at": "2026-12-01T12:00:00-03:00",
+      "last_variant": "A"
+    },
+    {
+      "id": "serrucho_berta_18",
+      "brand": "BERTA",
+      "title": "SERRUCHO CARPINTERO",
+      "subtitle": "18\" (45 CM) • HOJA DE ACERO TEMPLADO",
+      "bullets": [
+        {"head": "HOJA 18\"", "desc": "Largo ideal para carpintería general"},
+        {"head": "DIENTES TEMPLADOS", "desc": "Filo que dura mucho más"},
+        {"head": "MANGO ERGONÓMICO", "desc": "Agarre cómodo y firme en cada corte"},
+        {"head": "ACERO DE CALIDAD", "desc": "Resistente y preciso"}
+      ],
+      "caption_ig": "🪚 Cortes firmes y precisos en madera.\nSerrucho Carpintero BERTA de 18\" con dientes templados y mango ergonómico.\n\n📲 Consultanos por WhatsApp al 3751-345909 (Tu consulta no molesta).\n🟠 Conseguilo en Ferretería KALU.",
+      "hashtags": ["#FerreteriaKALU", "#Berta", "#Carpinteria", "#Serrucho"],
+      "cutout_path": null,
+      "canva_design_id": "DAHZYrSe6Pc",
+      "canva_page": 3,
+      "added_at": "2026-12-01T12:00:00-03:00",
+      "times_used": 1,
+      "last_used_at": "2026-12-01T12:00:00-03:00",
+      "last_variant": "A"
+    },
+    {
+      "id": "cinta_metrica_emtop",
+      "brand": "EMTOP",
+      "title": "CINTA MÉTRICA EMTOP",
+      "subtitle": "5 M Y 10 M • ACERO CON AUTO-BLOQUEO",
+      "bullets": [
+        {"head": "AUTO-BLOQUEO", "desc": "Queda fija donde la necesitás"},
+        {"head": "DOBLE CARA", "desc": "Lectura en sistema métrico + pulgadas"},
+        {"head": "CUBIERTA DE GOMA", "desc": "Agarre firme y resistente a caídas"},
+        {"head": "DISPONIBLE EN 5 M / 10 M", "desc": "Elegí la medida justa para tu trabajo"}
+      ],
+      "caption_ig": "📏 Medí con precisión sin que se trabe ni se doble.\nCintas métricas EMTOP en 5 m y 10 m con auto-bloqueo y cubierta engomada antigolpes.\n\n📲 Consultanos por WhatsApp al 3751-345909 (Tu consulta no molesta).\n🟠 Conseguilo en Ferretería KALU.",
+      "hashtags": ["#FerreteriaKALU", "#Emtop", "#CintaMetrica", "#Medicion"],
+      "cutout_path": null,
+      "canva_design_id": "DAHZYrSe6Pc",
+      "canva_page": 4,
+      "added_at": "2026-12-01T12:00:00-03:00",
+      "times_used": 1,
+      "last_used_at": "2026-12-01T12:00:00-03:00",
+      "last_variant": "A"
+    },
+    {
+      "id": "cinta_metrica_total_8m",
+      "brand": "TOTAL",
+      "title": "CINTA MÉTRICA TOTAL",
+      "subtitle": "8 M × 25 MM • HOJA RECUBIERTA NYLON",
+      "bullets": [
+        {"head": "8 METROS", "desc": "Alcance real para obra y estructuras"},
+        {"head": "RECUBRIMIENTO NYLON", "desc": "Números protegidos que no se borran"},
+        {"head": "GANCHO REFORZADO", "desc": "Precisión en medición interna y externa"},
+        {"head": "HOJA ANCHA 25 MM", "desc": "Más rígida, se extiende sin doblarse"}
+      ],
+      "caption_ig": "📐 Alcance real para obra con lectura nítida todo el año.\nCinta métrica TOTAL 8 m × 25 mm con recubrimiento de nylon y doble escala.\n\n📲 Consultanos por WhatsApp al 3751-345909 (Tu consulta no molesta).\n🟠 Conseguilo en Ferretería KALU.",
+      "hashtags": ["#FerreteriaKALU", "#TotalTools", "#CintaMetrica", "#Obra"],
+      "cutout_path": null,
+      "canva_design_id": "DAHZYrSe6Pc",
+      "canva_page": 5,
+      "added_at": "2026-12-01T12:00:00-03:00",
+      "times_used": 1,
+      "last_used_at": "2026-12-01T12:00:00-03:00",
+      "last_variant": "A"
+    },
+    {
+      "id": "disco_diamantado_labor_180",
+      "brand": "LABOR",
+      "title": "DISCO DIAMANTADO LABOR",
+      "subtitle": "SEGMENTADO 180 MM • USO PROFESIONAL",
+      "bullets": [
+        {"head": "SEGMENTADO", "desc": "Mejor disipación de calor en corte seco"},
+        {"head": "180 MM (7\")", "desc": "Compatible con amoladoras grandes de 7\""},
+        {"head": "DIAMANTE INDUSTRIAL", "desc": "Larga vida útil y corte constante"},
+        {"head": "MÚLTIPLES USOS", "desc": "Ideal para mezclas, compuestos, piedras y cerámicos"}
+      ],
+      "caption_ig": "🪨 Corte seguro en mampostería, piedras y compuestos.\nDisco Diamantado Segmentado LABOR 180 mm (hasta 13.000 RPM) para trabajo continuo.\n\n📲 Consultanos por WhatsApp al 3751-345909 (Tu consulta no molesta).\n🟠 Conseguilo en Ferretería KALU.",
+      "hashtags": ["#FerreteriaKALU", "#DiscoDiamantado", "#Construccion", "#Albañileria"],
+      "cutout_path": null,
+      "canva_design_id": "DAHZYrSe6Pc",
+      "canva_page": 6,
+      "added_at": "2026-12-01T12:00:00-03:00",
+      "times_used": 1,
+      "last_used_at": "2026-12-01T12:00:00-03:00",
+      "last_variant": "A"
+    },
+    {
+      "id": "pinza_universal_biassoni_8",
+      "brand": "BIASSONI",
+      "title": "PINZA UNIVERSAL 8\"",
+      "subtitle": "ACERO CR-V FORJADO • MANGOS ANTIDESLIZANTES",
+      "bullets": [
+        {"head": "ACERO CR-V FORJADO", "desc": "Alta resistencia y aguante para uso exigente"},
+        {"head": "CORTE + SUJECIÓN", "desc": "Multiuso real para taller, hogar y electricidad"},
+        {"head": "MANGOS ANTIDESLIZANTES", "desc": "Agarre firme y cómodo en jornadas largas"},
+        {"head": "MEDIDA 8\"", "desc": "Tamaño versátil para todo tipo de trabajo"}
+      ],
+      "caption_ig": "🔧 Una pinza para toda la vida en tu caja de herramientas.\nPinza Universal BIASSONI 8\" de acero al cromo-vanadio forjado con mangos antideslizantes.\n\n📲 Consultanos por WhatsApp al 3751-345909 (Tu consulta no molesta).\n🟠 Conseguilo en Ferretería KALU.",
+      "hashtags": ["#FerreteriaKALU", "#Biassoni", "#PinzaUniversal", "#Herramientas"],
+      "cutout_path": null,
+      "canva_design_id": "DAHZYrSe6Pc",
+      "canva_page": 7,
+      "added_at": "2026-12-01T12:00:00-03:00",
+      "times_used": 1,
+      "last_used_at": "2026-12-01T12:00:00-03:00",
+      "last_variant": "A"
+    },
+    {
+      "id": "pinza_corte_oblicuo_biassoni_6",
+      "brand": "BIASSONI",
+      "title": "PINZA CORTE OBLICUO 6\"",
+      "subtitle": "FILO TEMPLADO • ACERO FORJADO",
+      "bullets": [
+        {"head": "CORTE DIAGONAL", "desc": "Ideal para alambres, precintos y cables"},
+        {"head": "FILO TEMPLADO", "desc": "Mantiene el filo y no se embota fácil"},
+        {"head": "MANGOS ERGONÓMICOS", "desc": "Cómoda y segura en el uso diario"},
+        {"head": "MEDIDA 6\"", "desc": "Tamaño práctico para lugares ajustados"}
+      ],
+      "caption_ig": "✂️ Corte limpio y al ras en alambres y cables.\nPinza Corte Oblicuo BIASSONI 6\" forjada con filo templado y mangos ergonómicos.\n\n📲 Consultanos por WhatsApp al 3751-345909 (Tu consulta no molesta).\n🟠 Conseguilo en Ferretería KALU.",
+      "hashtags": ["#FerreteriaKALU", "#Biassoni", "#Alicate", "#Electricidad"],
+      "cutout_path": null,
+      "canva_design_id": "DAHZYrSe6Pc",
+      "canva_page": 8,
+      "added_at": "2026-12-01T12:00:00-03:00",
+      "times_used": 1,
+      "last_used_at": "2026-12-01T12:00:00-03:00",
+      "last_variant": "A"
+    }
+  ],
+  "detected_shelf_backlog": [
+    {
+      "source_photo": "WhatsApp Image 2026-12-10 at 3.49.15 PM.jpeg",
+      "items": [
+        "BREMEN Sierras Copa Bi-Metálicas (Acero M42)",
+        "BREMEN Mechas paleta y mechas para madera",
+        "BREMEN Soporte con fijación para sierra copa bi-metálica"
+      ]
+    },
+    {
+      "source_photo": "WhatsApp Image 2026-12-10 at 3.49.15 PM (1).jpeg",
+      "items": [
+        "CROSSMASTER Disco para Desbaste 180 mm (7\")",
+        "SIN PAR Disco Abrasivo Corte 115 × 1,60 mm",
+        "MOTA Discos Flap Grano 40 / 60"
+      ]
+    },
+    {
+      "source_photo": "WhatsApp Image 2026-12-10 at 3.49.16 PM.jpeg",
+      "items": [
+        "CANDELA Pistola Encoladora 40W + Barras Adhesivas de Silicona",
+        "CANDELA Cintas Doble Faz, Autosoldable y Cinta de Papel",
+        "SILOC Sella Roscas y Acero Líquido",
+        "DURACELL Pilas AA / AAA / C"
+      ]
+    },
+    {
+      "source_photo": "WhatsApp Image 2026-12-10 at 3.49.16 PM (1).jpeg",
+      "items": [
+        "SIN PAR Disco Desbaste Acero 115 × 6,0 mm",
+        "ENERGY Disco Abrasivo de Corte D11510/E",
+        "BERTA Pinceles Serie TOP Virola 2"
+      ]
+    },
+    {
+      "source_photo": "WhatsApp Image 2026-12-10 at 3.49.18 PM.jpeg",
+      "items": [
+        "BREMEN Llaves Combinadas Cr-V (6–25 mm y 1/4\"–1\") [sin cartel externo]",
+        "RAYOVAC Linterna LED 2D",
+        "ENERGIZER Linterna Frontal Vision HD 300 lúmenes",
+        "PEGAMIL Adhesivo Universal"
+      ]
+    },
+    {
+      "source_photo": "WhatsApp Image 2026-12-10 at 3.49.19 PM.jpeg",
+      "items": [
+        "BERTA Disco Plano Segmentado para Madera",
+        "HUNTER Disco Flap Grano 120"
+      ]
+    }
+  ]
+}

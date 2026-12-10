@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+out_dry_run/
+out_weekly/
+.tmp_originals/
+.DS_Store

@@ -1,0 +1,49 @@
+{
+  "brand_name": "Ferretería KALU",
+  "brand_prefix": "Ferretería",
+  "brand_highlight": "KALU",
+  "whatsapp": "3751-345909",
+  "slogan": "Tu consulta no molesta",
+  "cta_text": "CONSEGUILO EN FERRETERÍA KALU",
+  "location": "Eldorado, Misiones, Argentina",
+  "timezone": "America/Argentina/Buenos_Aires",
+  "schedule": {
+    "day_of_week": "sunday",
+    "hour_local": 12,
+    "cron_utc": "0 15 * * 0",
+    "days": ["lunes", "martes", "miercoles", "jueves", "viernes"],
+    "min_posts_per_day": 1,
+    "max_posts_per_day": 3
+  },
+  "pricing_mode": "no_price_specs_only",
+  "colors": {
+    "orange": "#FF6100",
+    "orange_logo": "#FD6303",
+    "dark": "#181B22",
+    "dark_deep": "#101218",
+    "gold": "#F5C518",
+    "gold_muted": "#D5AF22",
+    "white": "#FFFFFF",
+    "offwhite": "#F5F6F8"
+  },
+  "assets": {
+    "logo": "brand/logo_kalu.png",
+    "fonts_dir": "brand/fonts"
+  },
+  "default_hashtags": [
+    "#FerreteriaKALU",
+    "#Ferreteria",
+    "#Herramientas",
+    "#HerramientasProfesionales",
+    "#Construccion",
+    "#Taller",
+    "#Obra",
+    "#Misiones"
+  ],
+  "forbidden_terms": [
+    "fyh.distribuciones",
+    "3743457881",
+    "conciguelo",
+    "compustos"
+  ]
+}

@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<style>
+{{FONT_CSS}}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --orange: #FF6100;
+  --orange-deep: #E45200;
+  --dark: #181B22;
+  --dark-deep: #101218;
+  --gold: #F5C518;
+  --white: #FFFFFF;
+}
+
+html, body {
+  width: 1080px;
+  overflow: hidden;
+  font-family: 'Montserrat', 'DejaVu Sans', 'Liberation Sans', sans-serif;
+  background: var(--white);
+  color: var(--dark);
+  -webkit-font-smoothing: antialiased;
+}
+
+body.format-post { height: 1350px; }
+body.format-story { height: 1920px; }
+
+.canvas {
+  position: relative;
+  width: 1080px;
+  height: 100%;
+  overflow: hidden;
+  background: var(--white);
+}
+
+/* Iconic diagonal geometric layers matching KALU DNA */
+.bg-orange-slash {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(155deg, var(--orange) 0%, #FF6B0F 55%, var(--orange-deep) 100%);
+  clip-path: polygon(0 27%, 100% 45.5%, 100% 100%, 0 100%);
+  z-index: 1;
+}
+
+body.format-post .bg-orange-slash {
+  clip-path: polygon(0 30%, 100% 48%, 100% 100%, 0 100%);
+}
+
+.bg-dark-border-line {
+  position: absolute;
+  inset: 0;
+  background: var(--dark);
+  clip-path: polygon(0 26.1%, 100% 44.6%, 100% 45.8%, 0 27.3%);
+  z-index: 2;
+}
+
+body.format-post .bg-dark-border-line {
+  clip-path: polygon(0 28.9%, 100% 46.9%, 100% 48.3%, 0 30.3%);
+}
+
+.bg-dark-wedge {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #1E222B 0%, var(--dark-deep) 100%);
+  clip-path: polygon(100% 44.8%, 100% 100%, 58% 100%, 81% 41.2%);
+  z-index: 3;
+}
+
+body.format-post .bg-dark-wedge {
+  clip-path: polygon(100% 47%, 100% 100%, 59% 100%, 82% 43.8%);
+}
+
+/* Subtle industrial grid texture over orange/dark zone */
+.bg-grid-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  opacity: 0.06;
+  background-image:
+    linear-gradient(to right, #000000 1px, transparent 1px),
+    linear-gradient(to bottom, #000000 1px, transparent 1px);
+  background-size: 36px 36px;
+  pointer-events: none;
+}
+
+/* Main safe layout container */
+.content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+body.format-post .content {
+  padding: 50px 58px 46px 58px;
+}
+
+body.format-story .content {
+  padding: 170px 60px 185px 60px;
+}
+
+/* Header block on clean white area */
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.header-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.wordmark {
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: var(--dark);
+  margin-bottom: 18px;
+}
+
+.wordmark span {
+  color: var(--orange);
+  font-weight: 900;
+}
+
+.brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--dark);
+  color: var(--gold);
+  padding: 9px 22px;
+  border-radius: 999px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 6px 16px rgba(24, 27, 34, 0.16);
+  margin-bottom: 16px;
+}
+
+.brand-pill::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
+.product-title {
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: var(--dark-deep);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  max-width: 730px;
+}
+
+body.format-post .product-title {
+  font-size: 48px;
+}
+
+.product-subtitle {
+  display: inline-block;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--orange-deep);
+  text-transform: uppercase;
+  line-height: 1.25;
+  max-width: 720px;
+}
+
+body.format-post .product-subtitle {
+  font-size: 20px;
+}
+
+.logo-box {
+  width: 190px;
+  height: 190px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+
+body.format-post .logo-box {
+  width: 168px;
+  height: 168px;
+}
+
+.logo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* WhatsApp Floating Pill positioned cleanly near diagonal */
+.whatsapp-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 6px;
+  margin-bottom: 14px;
+}
+
+body.format-post .whatsapp-row {
+  margin-top: 2px;
+  margin-bottom: 10px;
+}
+
+.whatsapp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--white);
+  border: 3px solid var(--dark);
+  border-radius: 999px;
+  padding: 10px 26px 10px 16px;
+  box-shadow: 0 10px 24px rgba(16, 18, 24, 0.22);
+}
+
+.wa-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #25D366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wa-icon svg {
+  width: 24px;
+  height: 24px;
+  fill: #FFFFFF;
+}
+
+.wa-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.wa-slogan {
+  font-size: 14px;
+  font-weight: 700;
+  color: #4A505E;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.wa-number {
+  font-size: 29px;
+  font-weight: 900;
+  color: var(--dark-deep);
+  letter-spacing: -0.01em;
+}
+
+/* Middle Specs + Product Showcase */
+.middle-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 0;
+}
+
+body.format-post .middle-area {
+  flex-direction: row;
+  align-items: center;
+  gap: 24px;
+  margin-top: 12px;
+}
+
+.bullets-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+body.format-post .bullets-list {
+  width: 50%;
+  gap: 10px;
+}
+
+body.format-story .bullets-list {
+  max-width: 820px;
+  gap: 13px;
+}
+
+.bullet-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(24, 27, 34, 0.92);
+  border-left: 5px solid var(--gold);
+  border-radius: 16px;
+  padding: 13px 20px;
+  box-shadow: 0 8px 20px rgba(16, 18, 24, 0.22);
+}
+
+body.format-post .bullet-card {
+  padding: 11px 16px;
+  border-radius: 14px;
+  gap: 13px;
+}
+
+.bullet-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+body.format-post .bullet-icon {
+  width: 30px;
+  height: 30px;
+}
+
+.bullet-icon svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--white);
+  stroke-width: 3.4;
+  fill: none;
+}
+
+.bullet-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bullet-head {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+
+body.format-post .bullet-head {
+  font-size: 17px;
+}
+
+.bullet-desc {
+  font-size: 16px;
+  font-weight: 500;
+  color: #D2D6DF;
+  line-height: 1.25;
+}
+
+body.format-post .bullet-desc {
+  font-size: 14px;
+}
+
+/* Product Showcase Stage with Studio Glow + Ground Shadow */
+.product-stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 12px;
+}
+
+body.format-post .product-stage {
+  width: 50%;
+  height: 100%;
+  padding: 10px 0;
+}
+
+body.format-story .product-stage {
+  min-height: 460px;
+  max-height: 580px;
+  margin-top: 8px;
+}
+
+.stage-glow {
+  position: absolute;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.08) 45%, rgba(255, 255, 255, 0) 72%);
+  z-index: 1;
+}
+
+body.format-story .stage-glow {
+  width: 580px;
+  height: 580px;
+}
+
+.contact-shadow {
+  position: absolute;
+  bottom: 18px;
+  width: 72%;
+  height: 42px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(10, 12, 16, 0.55) 0%, rgba(10, 12, 16, 0.18) 55%, rgba(10, 12, 16, 0) 76%);
+  z-index: 2;
+}
+
+body.format-post .contact-shadow {
+  display: none;
+}
+
+.product-img {
+  position: relative;
+  z-index: 3;
+  max-width: 98%;
+  max-height: 94%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 32px rgba(10, 12, 16, 0.48));
+}
+
+body.format-story .product-img {
+  max-height: 500px;
+  max-width: 880px;
+}
+
+/* Bottom CTA Pill */
+.footer-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 12px;
+}
+
+.cta-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: var(--white);
+  color: var(--dark-deep);
+  padding: 18px 48px;
+  border-radius: 999px;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 12px 28px rgba(16, 18, 24, 0.30);
+  border: 3px solid rgba(24, 27, 34, 0.08);
+}
+
+body.format-post .cta-pill {
+  padding: 15px 40px;
+  font-size: 22px;
+}
+
+.cta-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--orange);
+  flex-shrink: 0;
+}
+</style>
+</head>
+<body class="format-{{FORMAT}}">
+<div class="canvas">
+  <div class="bg-orange-slash"></div>
+  <div class="bg-dark-border-line"></div>
+  <div class="bg-dark-wedge"></div>
+  <div class="bg-grid-overlay"></div>
+
+  <div class="content">
+    <div class="top-block">
+      <div class="header-row">
+        <div class="header-left">
+          <div class="wordmark">Ferretería <span>KALU</span></div>
+          <div class="brand-pill">{{BRAND}}</div>
+          <h1 class="product-title">{{TITLE}}</h1>
+          <div class="product-subtitle">{{SUBTITLE}}</div>
+        </div>
+        <div class="logo-box">
+          <img src="{{LOGO_DATA_URI}}" alt="Logo Ferretería KALU" />
+        </div>
+      </div>
+
+      <div class="whatsapp-row">
+        <div class="whatsapp-pill">
+          <div class="wa-icon">
+            <svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15s-.77.97-.94 1.16c-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.34zM12.05 21.8h-.01c-1.77 0-3.51-.48-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.84 9.84 0 0 1-1.51-5.26c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.89a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.43 9.88-9.86 9.88z"/></svg>
+          </div>
+          <div class="wa-text">
+            <span class="wa-slogan">{{SLOGAN}}</span>
+            <span class="wa-number">{{WHATSAPP}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="middle-area">
+      <div class="bullets-list">
+        {{BULLETS_HTML}}
+      </div>
+      <div class="product-stage">
+        <div class="stage-glow"></div>
+        <div class="contact-shadow"></div>
+        <img class="product-img" src="{{PRODUCT_DATA_URI}}" alt="{{TITLE}}" />
+      </div>
+    </div>
+
+    <div class="footer-row">
+      <div class="cta-pill">
+        <span class="cta-dot"></span>
+        <span>{{CTA_TEXT}}</span>
+        <span class="cta-dot"></span>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,10 @@
+pillow>=10.4.0
+numpy>=1.26.0
+playwright>=1.49.0
+rembg>=2.0.59
+onnxruntime>=1.19.0
+requests>=2.32.0
+google-api-python-client>=2.150.0
+google-auth>=2.35.0
+google-auth-oauthlib>=1.2.1
+python-dotenv>=1.0.1

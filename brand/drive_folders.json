@@ -1,0 +1,34 @@
+{
+  "root": {
+    "name": "Ferreteria KALU - Instagram",
+    "id": "1nDNFE76EZ_9LjpcaMa4O7evmLRpTN4EF",
+    "url": "https://drive.google.com/drive/folders/1nDNFE76EZ_9LjpcaMa4O7evmLRpTN4EF"
+  },
+  "folders": {
+    "01_Nuevos_Productos": {
+      "name": "01_Nuevos_Productos",
+      "id": "1OoY6entKx2EEW67J6y3XIjRZ8STlxhRn",
+      "url": "https://drive.google.com/drive/folders/1OoY6entKx2EEW67J6y3XIjRZ8STlxhRn"
+    },
+    "02_Pendientes": {
+      "name": "02_Pendientes",
+      "id": "11l6HtdUw1oXOdtvlILGCyBitcgDUJG7f",
+      "url": "https://drive.google.com/drive/folders/11l6HtdUw1oXOdtvlILGCyBitcgDUJG7f"
+    },
+    "02_Pendientes_Muestras": {
+      "name": "Muestras_Plantilla_Mejorada",
+      "id": "1OD5Xr4xSdswxht2aW83e5Tpj2wXX6fjX",
+      "url": "https://drive.google.com/drive/folders/1OD5Xr4xSdswxht2aW83e5Tpj2wXX6fjX"
+    },
+    "03_Hechos_y_Publicados": {
+      "name": "03_Hechos_y_Publicados",
+      "id": "19WsfBG4zhPRWXtvlg-sbFFTU7XBubop4",
+      "url": "https://drive.google.com/drive/folders/19WsfBG4zhPRWXtvlg-sbFFTU7XBubop4"
+    },
+    "03_Hechos_y_Publicados_Originales": {
+      "name": "Originales_Procesados",
+      "id": "1kQqRuIPIJF3CBWg2TvcqRyKBibaVZHTd",
+      "url": "https://drive.google.com/drive/folders/1kQqRuIPIJF3CBWg2TvcqRyKBibaVZHTd"
+    }
+  }
+}

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<style>
+{{FONT_CSS}}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --orange: #FF6100;
+  --orange-deep: #E45200;
+  --dark: #181B22;
+  --dark-deep: #0F1117;
+  --gold: #F5C518;
+  --bg: #F4F5F8;
+  --white: #FFFFFF;
+}
+
+html, body {
+  width: 1080px;
+  overflow: hidden;
+  font-family: 'Montserrat', 'DejaVu Sans', 'Liberation Sans', sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+  -webkit-font-smoothing: antialiased;
+}
+
+body.format-post { height: 1350px; }
+body.format-story { height: 1920px; }
+
+.canvas {
+  position: relative;
+  width: 1080px;
+  height: 100%;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+/* Dark top header band */
+.top-band {
+  background: linear-gradient(135deg, var(--dark-deep) 0%, #202531 100%);
+  color: var(--white);
+  border-bottom: 8px solid var(--orange);
+  position: relative;
+  z-index: 2;
+}
+
+body.format-post .top-band {
+  padding: 40px 56px 34px 56px;
+}
+
+body.format-story .top-band {
+  padding: 165px 58px 38px 58px;
+}
+
+.top-bar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.kalu-wordmark {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #E5E8EE;
+  margin-bottom: 10px;
+}
+
+.kalu-wordmark span {
+  color: var(--orange);
+  font-weight: 900;
+}
+
+.brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--orange);
+  color: var(--white);
+  padding: 7px 18px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.product-title {
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+body.format-story .product-title {
+  font-size: 50px;
+}
+
+.product-subtitle {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.logo-badge {
+  width: 142px;
+  height: 142px;
+  background: var(--white);
+  border-radius: 22px;
+  padding: 12px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logo-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Main workspace body */
+.body-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  min-height: 0;
+}
+
+body.format-post .body-wrap {
+  padding: 28px 56px 38px 56px;
+}
+
+body.format-story .body-wrap {
+  padding: 30px 58px 180px 58px;
+}
+
+/* Studio white product card */
+.product-card {
+  position: relative;
+  background: var(--white);
+  border: 2px solid #E2E5EC;
+  border-radius: 28px;
+  box-shadow: 0 14px 36px rgba(24, 27, 34, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 22px 28px;
+  flex: 1;
+  min-height: 0;
+}
+
+body.format-post .product-card {
+  max-height: 455px;
+}
+
+body.format-story .product-card {
+  max-height: 580px;
+}
+
+.card-corner-tag {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  background: #FFF3EB;
+  border: 1.5px solid #FFD1B3;
+  color: var(--orange-deep);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 999px;
+  z-index: 4;
+}
+
+.studio-spot {
+  position: absolute;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 97, 0, 0.10) 0%, rgba(255, 97, 0, 0) 70%);
+  z-index: 1;
+}
+
+.studio-shadow {
+  position: absolute;
+  bottom: 20px;
+  width: 60%;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(16, 18, 24, 0.25) 0%, rgba(16, 18, 24, 0) 74%);
+  z-index: 2;
+}
+
+.product-img {
+  position: relative;
+  z-index: 3;
+  max-width: 90%;
+  max-height: 92%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 26px rgba(24, 27, 34, 0.24));
+}
+
+/* 2x2 Spec Sheet Grid */
+.specs-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: -10px;
+}
+
+.specs-label {
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--dark);
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+}
+
+.specs-line {
+  flex: 1;
+  height: 2px;
+  background: #D8DCE5;
+}
+
+.bullets-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+body.format-story .bullets-grid {
+  gap: 16px;
+}
+
+.bullet-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--white);
+  border: 1.5px solid #E2E5EC;
+  border-top: 4px solid var(--orange);
+  border-radius: 18px;
+  padding: 16px 18px;
+  box-shadow: 0 6px 16px rgba(24, 27, 34, 0.05);
+}
+
+.bullet-card.full-span {
+  grid-column: 1 / -1;
+}
+
+.bullet-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.bullet-icon svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--gold);
+  stroke-width: 3.3;
+  fill: none;
+}
+
+.bullet-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.bullet-head {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--dark-deep);
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+
+.bullet-desc {
+  font-size: 15px;
+  font-weight: 500;
+  color: #4A5160;
+  line-height: 1.25;
+}
+
+/* Footer CTA + WhatsApp */
+.footer-card {
+  background: var(--dark-deep);
+  color: var(--white);
+  border-radius: 22px;
+  padding: 18px 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 12px 28px rgba(16, 18, 24, 0.20);
+}
+
+.cta-text {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.cta-slogan {
+  font-size: 15px;
+  font-weight: 600;
+  color: #C4CAD6;
+  margin-top: 3px;
+}
+
+.wa-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--orange);
+  color: var(--white);
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-size: 24px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.wa-pill svg {
+  width: 23px;
+  height: 23px;
+  fill: var(--white);
+}
+</style>
+</head>
+<body class="format-{{FORMAT}}">
+<div class="canvas">
+  <div class="top-band">
+    <div class="top-bar-inner">
+      <div>
+        <div class="kalu-wordmark">Ferretería <span>KALU</span></div>
+        <div class="brand-pill">{{BRAND}}</div>
+        <h1 class="product-title">{{TITLE}}</h1>
+        <div class="product-subtitle">{{SUBTITLE}}</div>
+      </div>
+      <div class="logo-badge">
+        <img src="{{LOGO_DATA_URI}}" alt="Logo Ferretería KALU" />
+      </div>
+    </div>
+  </div>
+
+  <div class="body-wrap">
+    <div class="product-card">
+      <div class="card-corner-tag">Ficha Técnica · Stock KALU</div>
+      <div class="studio-spot"></div>
+      <div class="studio-shadow"></div>
+      <img class="product-img" src="{{PRODUCT_DATA_URI}}" alt="{{TITLE}}" />
+    </div>
+
+    <div class="specs-header">
+      <div class="specs-label">Especificaciones Destacadas</div>
+      <div class="specs-line"></div>
+    </div>
+
+    <div class="bullets-grid">
+      {{BULLETS_HTML}}
+    </div>
+
+    <div class="footer-card">
+      <div>
+        <div class="cta-text">{{CTA_TEXT}}</div>
+        <div class="cta-slogan">{{SLOGAN}} · Escribinos por WhatsApp</div>
+      </div>
+      <div class="wa-pill">
+        <svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15s-.77.97-.94 1.16c-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.34zM12.05 21.8h-.01c-1.77 0-3.51-.48-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.84 9.84 0 0 1-1.51-5.26c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.89a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.43 9.88-9.86 9.88z"/></svg>
+        <span>{{WHATSAPP}}</span>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

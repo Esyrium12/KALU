@@ -1,0 +1,75 @@
+name: Generador Semanal Instagram KALU
+
+on:
+  schedule:
+    # Domingos 12:00 hs Argentina (America/Argentina/Buenos_Aires, UTC-3 -> 15:00 UTC)
+    - cron: '0 15 * * 0'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Simular sin subir a Drive ni modificar state/catalog.json'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+
+jobs:
+  build-weekly-instagram:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout KALU repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Cache rembg models
+        uses: actions/cache@v4
+        with:
+          path: ~/.u2net
+          key: ${{ runner.os }}-rembg-isnet-v1
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Install Playwright Chromium
+        run: |
+          python -m playwright install chromium --with-deps
+
+      - name: Run weekly Instagram pipeline
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GDRIVE_OAUTH_JSON: ${{ secrets.GDRIVE_OAUTH_JSON }}
+          GDRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            python src/run_weekly.py --dry-run
+          else
+            python src/run_weekly.py --drive-mode api
+          fi
+
+      - name: Commit updated catalog state and new cutouts
+        if: github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "KALU Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add state/catalog.json assets/cutouts/
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: actualización semanal catálogo KALU ($(date -u +%Y-%m-%d))"
+            git push
+          else
+            echo "Sin cambios en catálogo."
+          fi
