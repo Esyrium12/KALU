@@ -60,8 +60,8 @@ Tu tarea es identificar los productos vendibles claramente visibles (hasta 6 pro
         {"head": "TITULO CORTO 4", "desc": "Descripción corta"}
       ],
       "bbox": [ymin, xmin, ymax, xmax],
-      "caption_ig": "Texto atractivo para Instagram en español argentino (tuteo con 'vos', sin precios, invitando a consultar al WhatsApp 3751-345909).",
-      "hashtags": ["#FerreteriaKALU", "#Herramientas", "#Ferreteria", "#Misiones"]
+      "caption_ig": "Descripción llamativa y amigable para Post de Instagram con jerga argentina/misionera natural (Eldorado, Misiones): tuteo con 'vos', tono cercano de ferretería de barrio (ej: 'laburo', 'una masa', 're práctico', 'no te deja a gamba', 'de primera'), 2 o 3 emojis, características principales sin precios, cerrando con WhatsApp 3751-345909, '¡Tu consulta no molesta!' y 'Conseguilo en Ferretería KALU'.",
+      "hashtags": ["#FerreteriaKALU", "#EldoradoMisiones", "#Misiones", "#Herramientas", "#Ferreteria"]
     }
   ]
 }
@@ -71,7 +71,7 @@ REGLAS OBLIGATORIAS:
 2. IGNORÁ por completo etiquetas manuscritas internas de stock (ej. "6/1077", "6/1395"), carteles de matafuegos/extintores, y stickers o teléfonos de distribuidores externos (ej. "@fyh.distribuciones", "3743457881", "F&H").
 3. Cada "bbox" debe estar en coordenadas normalizadas de 0 a 1000 [ymin, xmin, ymax, xmax] encuadrando lo mejor posible solo ese producto o familia de producto.
 4. No inventes especificaciones técnicas si no se leen en el envase o no son propias del tipo de herramienta.
-5. Español argentino natural: "Conseguilo", "necesitás", "escribinos", "Tu consulta no molesta".
+5. Para "caption_ig" (pensado para Posts de feed): usá jerga argentina y misionera amigable y natural (sin exagerar ni sonar forzado), hablándole de "vos" al vecino/laburante de Eldorado y Misiones ("Si estás metiendo mano en casa o en la obra...", "Una herramienta que se la re banca...", "Te esperamos en Ferretería KALU", "¡Tu consulta no molesta!").
 6. Devolvé entre 4 y 5 bullets por producto. Cada bullet "head" máximo 28 caracteres y "desc" máximo 65 caracteres.
 """
 

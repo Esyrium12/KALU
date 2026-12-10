@@ -16,10 +16,15 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR / "src"))
 
 from drive_sync import get_backend
-from notifier import post_discord_bot_message
+from notifier import build_post_captions_embeds, post_discord_bot_message
 from renderer import load_brand_config, render_batch
 from vision_extractor import _strip_forbidden, call_gemini_json
-from weekly_planner import ARG_TZ, format_plan_documents
+from weekly_planner import (
+    ARG_TZ,
+    _default_caption,
+    format_plan_documents,
+    reschedule_plan_for_confirmation,
+)
 
 STATE_PATH = ROOT_DIR / "state" / "catalog.json"
 PENDING_REVIEW_PATH = ROOT_DIR / "state" / "pending_review.json"
@@ -100,6 +105,17 @@ def _decide_action(review: dict[str, Any], token: str, channel_id: str) -> tuple
     return "NONE", [], newest_id
 
 
+def _parse_discord_approval_time(human_msgs: list[dict[str, Any]]) -> dt.datetime:
+    if human_msgs:
+        raw_ts = str(human_msgs[-1].get("timestamp", "")).strip()
+        if raw_ts:
+            try:
+                return dt.datetime.fromisoformat(raw_ts.replace("Z", "+00:00")).astimezone(ARG_TZ)
+            except ValueError:
+                pass
+    return dt.datetime.now(ARG_TZ)
+
+
 def _plan_modifications_with_gemini(
     plan: dict[str, Any],
     feedback_text: str,
@@ -118,13 +134,14 @@ def _plan_modifications_with_gemini(
                     "title": p.get("title"),
                     "subtitle": p.get("subtitle"),
                     "bullets": p.get("bullets", [])[:4],
-                    "caption_ig": p.get("caption_ig", ""),
+                    "caption_ig": p.get("caption_ig", "") if it["format"] == "post" else "",
+                    "hashtags": p.get("hashtags", []) if it["format"] == "post" else [],
                 }
             )
 
     prompt = (
-        "Sos el diseñador y redactor de Ferretería KALU (Argentina).\n"
-        "El dueño revisó las piezas de la semana y pidió correcciones por Discord.\n\n"
+        "Sos el diseñador y redactor de Ferretería KALU (Eldorado, Misiones, Argentina).\n"
+        "El dueño revisó las piezas y las descripciones de los Posts de la semana y pidió correcciones por Discord.\n\n"
         f"PIEZAS ACTUALES:\n{json.dumps(pieces_summary, ensure_ascii=False, indent=2)}\n\n"
         f"PEDIDO DEL DUEÑO:\n\"\"\"{feedback_text}\"\"\"\n\n"
         "Devolvé un JSON estricto con la lista de piezas a modificar:\n"
@@ -133,19 +150,45 @@ def _plan_modifications_with_gemini(
         "    {\n"
         '      "piece_number": 1,\n'
         '      "format": "post" o "story" (opcional si pidió cambiar formato),\n'
-        '      "brand": "MARCA EN MAYUSCULAS",\n'
-        '      "title": "TITULO EN MAYUSCULAS",\n'
-        '      "subtitle": "SUBTITULO EN MAYUSCULAS",\n'
-        '      "bullets": [{"head": "...", "desc": "..."}, ...],\n'
-        '      "caption_ig": "Texto para Instagram sin precios"\n'
+        '      "brand": "MARCA EN MAYUSCULAS (opcional si no cambia)",\n'
+        '      "title": "TITULO EN MAYUSCULAS (opcional si no cambia)",\n'
+        '      "subtitle": "SUBTITULO EN MAYUSCULAS (opcional si no cambia)",\n'
+        '      "bullets": [{"head": "...", "desc": "..."}, ...] (opcional si no cambian),\n'
+        '      "caption_ig": "Descripción amigable para Instagram con jerga argentina/misionera natural sin precios (solo para Posts)",\n'
+        '      "hashtags": ["#FerreteriaKALU", "..."] (opcional)\n'
         "    }\n"
         "  ]\n"
         "}\n\n"
-        "REGLAS: Español argentino ('vos'), NUNCA precios ni signos '$', mantener 4 bullets claros y breves."
+        "REGLAS:\n"
+        "- Solo incluí en cada update los campos que realmente cambian (si solo pidió cambiar la descripción de un Post, NO cambies título/bullets ni format).\n"
+        "- Usá jerga argentina y misionera natural y amigable (tuteo con 'vos', tono cercano de ferretería de Eldorado, Misiones).\n"
+        "- ÚNICAMENTE los Posts ('format == post') llevan descripción/caption_ig + hashtags; las Historias NO.\n"
+        "- NUNCA precios ni signos '$', mantener 4 bullets claros y breves si se modifican."
     )
 
     parsed = call_gemini_json([{"text": prompt}], api_key=api_key)
     return parsed.get("updates", [])
+
+
+def send_captions_review() -> None:
+    if not PENDING_REVIEW_PATH.exists():
+        print("NO_PENDING_REVIEW")
+        return
+    review = _load_json(PENDING_REVIEW_PATH)
+    if review.get("status") != "PENDING_REVIEW":
+        print(f"SKIP: status={review.get('status')}")
+        return
+    token = os.environ.get("DISCORD_BOT_TOKEN", "").strip()
+    channel_id = (os.environ.get("DISCORD_CHANNEL_ID", "").strip() or str(review.get("discord_channel_id") or "")).strip()
+    caption_embeds = build_post_captions_embeds(review["plan"])
+    if not caption_embeds:
+        print("NO_POST_ITEMS")
+        return
+    resp = post_discord_bot_message(channel_id, embeds=caption_embeds, bot_token=token)
+    if resp.get("id"):
+        review["last_checked_message_id"] = resp["id"]
+        _save_json(PENDING_REVIEW_PATH, review)
+    print("CAPTIONS_REVIEW_SENT")
 
 
 def process_review(check_only: bool = False, drive_mode: str = "api") -> str:
@@ -177,25 +220,42 @@ def process_review(check_only: bool = False, drive_mode: str = "api") -> str:
     now_iso = dt.datetime.now(ARG_TZ).isoformat()
 
     if action == "APPROVE":
+        approval_dt = _parse_discord_approval_time(human_msgs)
+        resched = reschedule_plan_for_confirmation(review["plan"], approval_dt)
+
         review["status"] = "CONFIRMED"
-        review["confirmed_at"] = now_iso
+        review["confirmed_at"] = approval_dt.isoformat()
+        review["publish_not_before"] = resched["publish_not_before"]
+        review["reschedule_summary"] = resched["summary"]
         review["last_checked_message_id"] = newest_id
         _save_json(PENDING_REVIEW_PATH, review)
 
+        # If any pieces were deferred to next week due to late approval, return 1 credit in catalog.json
+        deferred_ids = resched.get("deferred_product_ids", [])
+        if deferred_ids and STATE_PATH.exists():
+            state = _load_json(STATE_PATH)
+            cat_by_id = {p["id"]: p for p in state.get("products", [])}
+            for pid in deferred_ids:
+                if pid in cat_by_id:
+                    cat_by_id[pid]["times_used"] = max(0, int(cat_by_id[pid].get("times_used", 0)) - 1)
+            _save_json(STATE_PATH, state)
+
         # Drop confirmation marker file inside the weekly Drive folder
+        sched_txt = "\n".join(line.replace("**", "") for line in resched["schedule_lines"])
         marker = ROOT_DIR / "out_weekly" / review["week_folder"] / "00_CONFIRMADO_LISTO_PARA_PUBLICAR.txt"
         marker.parent.mkdir(parents=True, exist_ok=True)
         marker.write_text(
-            f"Confirmado por Discord el {now_iso}.\n"
+            f"Confirmado por Discord el {approval_dt.isoformat()}.\n"
             f"Semana: {review['week_folder']}\n"
-            "Todas las piezas aprobadas y listas para publicar en Instagram.\n",
+            f"{resched['summary'].replace('**', '')}\n\n"
+            f"Cronograma definitivo:\n{sched_txt}\n",
             encoding="utf-8",
         )
         backend.upload_file(marker, review["week_folder_id"])
 
         ig_connected = bool(os.environ.get("IG_ACCESS_TOKEN", "").strip())
         extra_msg = (
-            "🚀 **Publicación automática activada:** cada Post e Historia se va a subir solo a tu Instagram en su día y horario (lunes a viernes), "
+            "🚀 **Publicación automática activada:** cada Post e Historia se va a subir solo a tu Instagram según este cronograma, "
             "moviéndose automáticamente a `03_Hechos_y_Publicados` en Drive."
             if ig_connected
             else (
@@ -203,6 +263,7 @@ def process_review(check_only: bool = False, drive_mode: str = "api") -> str:
                 "(ver `docs/CONECTAR_INSTAGRAM.md`). Mientras tanto podés subirlos desde Drive.*"
             )
         )
+        sched_preview = "\n".join(resched["schedule_lines"])[:1100]
 
         post_discord_bot_message(
             channel_id,
@@ -212,10 +273,12 @@ def process_review(check_only: bool = False, drive_mode: str = "api") -> str:
                 "color": 0x22C55E,
                 "description": (
                     f"Perfecto, quedó confirmada la semana **{review['week_folder']}**.\n\n"
+                    f"🗓️ {resched['summary']}\n"
+                    f"{sched_preview}\n\n"
                     f"{extra_msg}\n\n"
                     f"[📂 Abrir carpeta aprobada en Drive]({review['pending_url']})\n"
                     "También dejé el archivo `00_CONFIRMADO_LISTO_PARA_PUBLICAR.txt` dentro de la carpeta."
-                ),
+                )[:4000],
                 "footer": {"text": "Ferretería KALU · Aprobación registrada"},
             },
             bot_token=token,
@@ -255,8 +318,10 @@ def process_review(check_only: bool = False, drive_mode: str = "api") -> str:
             by_num[int(it["piece_number"])] = (day, it)
 
     render_jobs: list[dict[str, Any]] = []
-    updated_items: list[tuple[dict[str, Any], dict[str, Any], Path]] = []
+    rerender_items: list[tuple[dict[str, Any], dict[str, Any], Path]] = []
+    all_modified_items: list[tuple[dict[str, Any], dict[str, Any]]] = []
     out_root = ROOT_DIR / "out_weekly" / plan["week_folder"]
+    brand_cfg = load_brand_config()
 
     state = _load_json(STATE_PATH)
     catalog_by_id = {p["id"]: p for p in state.get("products", [])}
@@ -267,58 +332,103 @@ def process_review(check_only: bool = False, drive_mode: str = "api") -> str:
             continue
         day, it = by_num[num]
         prod = it["product"]
+
+        before_visual = (
+            it.get("format"),
+            prod.get("brand"),
+            prod.get("title"),
+            prod.get("subtitle"),
+            json.dumps(prod.get("bullets", []), sort_keys=True, ensure_ascii=False),
+        )
+
         if upd.get("format") in ("post", "story"):
             it["format"] = upd["format"]
             it["filename"] = f"{it['slot']:02d}_{it['format']}_{prod['id']}_var{it['variant']}.png"
         for field in ("brand", "title", "subtitle"):
             if upd.get(field):
                 prod[field] = _strip_forbidden(str(upd[field])).upper()
-        if upd.get("caption_ig"):
-            prod["caption_ig"] = _strip_forbidden(str(upd["caption_ig"]))
         if upd.get("bullets"):
             prod["bullets"] = [
                 {"head": _strip_forbidden(str(b.get("head", ""))), "desc": _strip_forbidden(str(b.get("desc", "")))}
                 for b in upd["bullets"][:4]
             ]
+        if upd.get("caption_ig"):
+            prod["caption_ig"] = _strip_forbidden(str(upd["caption_ig"]))
+        if isinstance(upd.get("hashtags"), list) and upd["hashtags"]:
+            prod["hashtags"] = [_strip_forbidden(str(h)) for h in upd["hashtags"][:8] if str(h).strip()]
 
         # Sync text updates back into catalog.json too
         if prod["id"] in catalog_by_id:
-            for k in ("brand", "title", "subtitle", "bullets", "caption_ig"):
-                catalog_by_id[prod["id"]][k] = prod[k]
+            for k in ("brand", "title", "subtitle", "bullets", "caption_ig", "hashtags"):
+                if k in prod:
+                    catalog_by_id[prod["id"]][k] = prod[k]
 
-        out_png = out_root / day["day_folder"] / it["filename"]
-        render_jobs.append(
-            {
-                "product": prod,
-                "variant": it["variant"],
-                "format": it["format"],
-                "cutout_path": ROOT_DIR / prod["cutout_path"],
-                "output_path": out_png,
-            }
+        all_modified_items.append((day, it))
+
+        after_visual = (
+            it.get("format"),
+            prod.get("brand"),
+            prod.get("title"),
+            prod.get("subtitle"),
+            json.dumps(prod.get("bullets", []), sort_keys=True, ensure_ascii=False),
         )
-        updated_items.append((day, it, out_png))
+        if before_visual != after_visual:
+            out_png = out_root / day["day_folder"] / it["filename"]
+            render_jobs.append(
+                {
+                    "product": prod,
+                    "variant": it["variant"],
+                    "format": it["format"],
+                    "cutout_path": ROOT_DIR / prod["cutout_path"],
+                    "output_path": out_png,
+                }
+            )
+            rerender_items.append((day, it, out_png))
 
     if render_jobs:
         render_batch(render_jobs)
 
-    brand_cfg = load_brand_config()
     md_doc, txt_doc = format_plan_documents(plan, brand_cfg)
+    out_root.mkdir(parents=True, exist_ok=True)
     (out_root / "copys_y_plan_semanal.md").write_text(md_doc, encoding="utf-8")
     (out_root / "copys_y_plan_semanal.txt").write_text(txt_doc, encoding="utf-8")
 
-    # Upload updated plans + re-rendered PNGs cleanly in-place to Drive
+    # Upload updated plans + any re-rendered PNGs cleanly in-place to Drive
     backend.upload_file(out_root / "copys_y_plan_semanal.md", review["week_folder_id"])
     backend.upload_file(out_root / "copys_y_plan_semanal.txt", review["week_folder_id"])
     attached_pngs: list[Path] = []
-    changed_desc = []
-    for day, it, out_png in updated_items:
+    for day, it, out_png in rerender_items:
         day_fid = review["day_folder_ids"].get(day["day_folder"])
         if day_fid:
             it["drive_file_id"] = backend.upload_file(out_png, day_fid)
         attached_pngs.append(out_png)
-        changed_desc.append(f"• **#{it['piece_number']}** ({day['day_label']}): {it['product']['brand']} — {it['product']['title']}")
 
     _save_json(STATE_PATH, state)
+
+    changed_desc: list[str] = []
+    caption_previews: list[str] = []
+    seen_pieces: set[int] = set()
+    for day, it in all_modified_items:
+        pnum = int(it["piece_number"])
+        if pnum in seen_pieces:
+            continue
+        seen_pieces.add(pnum)
+        fmt_tag = "Historia" if it["format"] == "story" else "Post"
+        changed_desc.append(f"• **#{pnum} ({fmt_tag} · {day['day_label']})**: {it['product']['brand']} — {it['product']['title']}")
+        if it["format"] == "post":
+            cap = _strip_forbidden(_default_caption(it["product"], brand_cfg))
+            caption_previews.append(f"**📝 Post #{pnum} — Nueva descripción:**\n{cap[:700]}")
+
+    body_parts = [
+        "Ya actualicé estas piezas en **Google Drive** (`02_Pendientes`):",
+        "\n".join(changed_desc),
+    ]
+    if caption_previews:
+        body_parts.append("\n\n".join(caption_previews))
+    body_parts.append("Respondé **`APROBAR`** (o reaccioná ✅) para confirmar, o **`CORREGIR #N: ...`** si querés otro ajuste.")
+    full_desc = "\n\n".join(body_parts)
+    if len(full_desc) > 3950:
+        full_desc = full_desc[:3900] + "\n...\nRespondé **`APROBAR`** o **`CORREGIR #N: ...`**."
 
     reply = post_discord_bot_message(
         channel_id,
@@ -326,11 +436,7 @@ def process_review(check_only: bool = False, drive_mode: str = "api") -> str:
             "title": "✏️ Correcciones aplicadas — Revisar antes de confirmar",
             "url": review["pending_url"],
             "color": 0xFF6100,
-            "description": (
-                "Ya actualicé estas piezas en **Google Drive** (`02_Pendientes`) y te las adjunto acá:\n\n"
-                + "\n".join(changed_desc)
-                + "\n\nRespondé **`APROBAR`** (o reaccioná ✅) para confirmar, o **`CORREGIR #N: ...`** si querés otro ajuste."
-            ),
+            "description": full_desc,
             "footer": {"text": "Ferretería KALU · Corrección automática"},
         },
         attachment_paths=attached_pngs,
@@ -348,9 +454,13 @@ def process_review(check_only: bool = False, drive_mode: str = "api") -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Ferretería KALU Discord Approval & Modification Loop")
     parser.add_argument("--check-only", action="store_true", help="Only inspect Discord and output ACTION=...")
+    parser.add_argument("--send-captions-review", action="store_true", help="Post current pending Post captions to Discord")
     parser.add_argument("--drive-mode", choices=["api", "cli"], default="api")
     args = parser.parse_args()
-    process_review(check_only=args.check_only, drive_mode=args.drive_mode)
+    if args.send_captions_review:
+        send_captions_review()
+    else:
+        process_review(check_only=args.check_only, drive_mode=args.drive_mode)
 
 
 if __name__ == "__main__":

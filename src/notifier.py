@@ -151,10 +151,88 @@ def build_notification_body(plan: dict[str, Any], pending_folder_url: str) -> tu
     return subject, "\n".join(lines)
 
 
+def _embed_char_count(embed: dict[str, Any]) -> int:
+    total = len(str(embed.get("title", ""))) + len(str(embed.get("description", ""))) + len(str((embed.get("footer") or {}).get("text", "")))
+    for fld in embed.get("fields", []):
+        total += len(str(fld.get("name", ""))) + len(str(fld.get("value", "")))
+    return total
+
+
+def build_post_captions_embeds(
+    plan: dict[str, Any],
+    brand_cfg: dict[str, Any] | None = None,
+) -> list[dict[str, Any]]:
+    """Build Discord embed(s) showing the Instagram caption ONLY for Feed Posts (never Stories)."""
+    from renderer import load_brand_config
+    from vision_extractor import _strip_forbidden
+    from weekly_planner import _default_caption
+
+    cfg = brand_cfg or load_brand_config()
+    post_fields: list[dict[str, Any]] = []
+
+    for day in plan.get("days", []):
+        for it in day.get("items", []):
+            if it.get("format") != "post":
+                continue
+            prod = it.get("product", {})
+            num = it.get("piece_number", it.get("slot"))
+            eff_hour = str(it.get("scheduled_hour") or it.get("suggested_hour", ""))
+            caption = _strip_forbidden(_default_caption(prod, cfg))
+            if len(caption) > 1000:
+                caption = caption[:997] + "..."
+            name = f"📌 Post #{num} · {day['day_label']} ({eff_hour}) — {prod.get('brand', '')}: {prod.get('title', '')}"
+            post_fields.append(
+                {
+                    "name": name[:256],
+                    "value": caption or "(Sin descripción)",
+                    "inline": False,
+                }
+            )
+
+    if not post_fields:
+        return []
+
+    intro = (
+        "Leé el texto que va a acompañar a cada **Post** en Instagram (estilo misionero/argentino, sin precios).\n"
+        "Si querés cambiar alguno, escribí **`CORREGIR #N: ...`** *(las Historias no llevan descripción)*."
+    )
+    chunks: list[list[dict[str, Any]]] = []
+    cur_fields: list[dict[str, Any]] = []
+    cur_chars = len(intro) + 80
+
+    for fld in post_fields:
+        f_len = len(fld["name"]) + len(fld["value"])
+        if cur_fields and (len(cur_fields) >= 6 or cur_chars + f_len > 3800):
+            chunks.append(cur_fields)
+            cur_fields = [fld]
+            cur_chars = 80 + f_len
+        else:
+            cur_fields.append(fld)
+            cur_chars += f_len
+    if cur_fields:
+        chunks.append(cur_fields)
+
+    embeds: list[dict[str, Any]] = []
+    total_parts = len(chunks)
+    for idx, flds in enumerate(chunks, start=1):
+        suffix = f" (parte {idx}/{total_parts})" if total_parts > 1 else ""
+        emb: dict[str, Any] = {
+            "title": f"📝 Descripciones de los POSTS para revisar (solo Posts){suffix}",
+            "color": 0xF5C518,
+            "fields": flds,
+            "footer": {"text": "Ferretería KALU · Descripciones únicamente para Posts 4:5"},
+        }
+        if idx == 1:
+            emb["description"] = intro
+        embeds.append(emb)
+    return embeds
+
+
 def build_discord_payload(
     plan: dict[str, Any],
     pending_folder_url: str,
     attach_preview_name: str | None = None,
+    extra_embeds: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     fields: list[dict[str, Any]] = []
     for day in plan["days"]:
@@ -180,8 +258,9 @@ def build_discord_payload(
             "name": "👇 Cómo responder",
             "value": (
                 "• **Confirmar todo:** respondé **`APROBAR`** o reaccioná con ✅ en este mensaje.\n"
-                "• **Pedir cambios:** escribí **`CORREGIR #N: qué querés cambiar`** "
-                "(ej: `CORREGIR #2: cambiar el título a DISCO DE CORTE FINO`)."
+                "• **Pedir cambios (imagen o descripción de Post):** escribí **`CORREGIR #N: qué querés cambiar`** "
+                "(ej: `CORREGIR #1: hacé la descripción más corta`).\n"
+                "• **Si aprobás tarde:** Lun–Vie antes de las 12 hs arranca ese mismo día a las 14:30 hs; después de las 12 hs arranca al día hábil siguiente."
             ),
             "inline": False,
         }
@@ -203,9 +282,10 @@ def build_discord_payload(
     if attach_preview_name:
         embed["image"] = {"url": f"attachment://{attach_preview_name}"}
 
+    embeds = [embed, *(extra_embeds or [])][:10]
     return {
         "username": "Ferretería KALU · Instagram Bot",
-        "embeds": [embed],
+        "embeds": embeds,
     }
 
 
@@ -216,18 +296,20 @@ def _webhook_with_wait(url: str) -> str:
 
 def post_discord_bot_message(
     channel_id: str | None,
-    embed: dict[str, Any],
+    embed: dict[str, Any] | None = None,
     attachment_paths: list[Path] | None = None,
     bot_token: str | None = None,
+    embeds: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
-    """Post a rich embed message to Discord using Bot API (preferred) or Webhook fallback."""
+    """Post rich embed message(s) to Discord using Bot API (preferred) or Webhook fallback."""
     token = (bot_token or os.environ.get("DISCORD_BOT_TOKEN", "")).strip()
     attachments = [p for p in (attachment_paths or []) if p.exists()]
+    embed_list = list(embeds) if embeds else ([embed] if embed else [])
 
     if token and channel_id:
         endpoint = f"https://discord.com/api/v10/channels/{channel_id}/messages"
         headers = {"Authorization": f"Bot {token}"}
-        payload = {"embeds": [embed]}
+        payload = {"embeds": embed_list[:10]}
         if attachments:
             files = {
                 f"files[{idx}]": (p.name, p.read_bytes(), "image/png")
@@ -247,7 +329,7 @@ def post_discord_bot_message(
 
     webhook_url = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
     if webhook_url:
-        payload = {"username": "Ferretería KALU · Instagram Bot", "embeds": [embed]}
+        payload = {"username": "Ferretería KALU · Instagram Bot", "embeds": embed_list[:10]}
         wait_url = _webhook_with_wait(webhook_url)
         if attachments:
             files = {
@@ -285,8 +367,19 @@ def send_notifications(
     # 1. Discord Webhook (primary channel)
     discord_url = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
     if discord_url:
+        caption_embeds = build_post_captions_embeds(plan)
         attach_name = preview_image_path.name if (preview_image_path and preview_image_path.exists()) else None
-        payload = build_discord_payload(plan, pending_folder_url, attach_preview_name=attach_name)
+        base_payload = build_discord_payload(plan, pending_folder_url, attach_preview_name=attach_name)
+        main_embed = base_payload["embeds"][0]
+        combined_chars = _embed_char_count(main_embed) + sum(_embed_char_count(e) for e in caption_embeds)
+        can_combine = bool(caption_embeds) and combined_chars <= 5500 and (1 + len(caption_embeds)) <= 10
+
+        payload = build_discord_payload(
+            plan,
+            pending_folder_url,
+            attach_preview_name=attach_name,
+            extra_embeds=caption_embeds if can_combine else None,
+        )
         wait_url = _webhook_with_wait(discord_url)
         if attach_name and preview_image_path is not None:
             resp = requests.post(
@@ -302,6 +395,18 @@ def send_notifications(
         meta["discord_message_id"] = data.get("id")
         if data.get("channel_id"):
             meta["discord_channel_id"] = data["channel_id"]
+
+        if caption_embeds and not can_combine:
+            resp2 = requests.post(
+                wait_url,
+                json={"username": "Ferretería KALU · Instagram Bot", "embeds": caption_embeds[:10]},
+                timeout=20,
+            )
+            resp2.raise_for_status()
+            data2 = resp2.json() if resp2.content else {}
+            if data2.get("id"):
+                meta["discord_message_id"] = data2["id"]
+
         sent.append("discord")
 
     # 2. Optional Telegram Bot notification

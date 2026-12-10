@@ -18,6 +18,19 @@ DAY_LABELS = [
 ]
 
 POST_SUGGESTED_HOURS = ["10:30 hs", "15:30 hs", "19:30 hs"]
+NORMAL_DAY_HOURS = ["10:30 hs", "15:30 hs", "19:30 hs"]
+AFTERNOON_RESCHEDULE_HOURS: dict[int, list[str]] = {
+    1: ["14:30 hs"],
+    2: ["14:30 hs", "19:00 hs"],
+    3: ["14:30 hs", "17:00 hs", "19:30 hs"],
+}
+WEEKDAY_LABELS_ES = {
+    0: "Lunes",
+    1: "Martes",
+    2: "Miércoles",
+    3: "Jueves",
+    4: "Viernes",
+}
 
 # Unified approved format (Modelo C: Ficha Técnica) for all Posts and Stories
 POST_VARIANTS = ["C"]
@@ -152,6 +165,177 @@ def build_weekly_plan(
     }
 
 
+def _build_schedule_lines(plan: dict[str, Any]) -> list[str]:
+    grouped: dict[str, list[dict[str, Any]]] = {}
+    deferred: list[dict[str, Any]] = []
+    for day in plan.get("days", []):
+        for it in day.get("items", []):
+            if it.get("deferred_to_next_week"):
+                deferred.append(it)
+            else:
+                eff_date = str(it.get("scheduled_date") or day["date"])
+                grouped.setdefault(eff_date, []).append(it)
+
+    lines: list[str] = []
+    for date_str in sorted(grouped.keys()):
+        d = dt.date.fromisoformat(date_str)
+        day_name = WEEKDAY_LABELS_ES.get(d.weekday(), d.strftime("%A"))
+        parts = []
+        for it in sorted(
+            grouped[date_str],
+            key=lambda x: (str(x.get("scheduled_hour") or x.get("suggested_hour", "")), int(x.get("piece_number", 0))),
+        ):
+            eff_hour = str(it.get("scheduled_hour") or it.get("suggested_hour", ""))
+            fmt_short = "Historia" if it.get("format") == "story" else "Post"
+            parts.append(f"#{it['piece_number']} {fmt_short} ({eff_hour})")
+        lines.append(f"• **{day_name} ({date_str})**: " + ", ".join(parts))
+
+    if deferred:
+        def_nums = ", ".join(f"#{it['piece_number']}" for it in deferred)
+        lines.append(f"• **Próxima semana (reprogramadas)**: {def_nums}")
+    return lines
+
+
+def reschedule_plan_for_confirmation(plan: dict[str, Any], confirmed_dt: dt.datetime) -> dict[str, Any]:
+    """Apply late-approval scheduling rules based on confirmation time in Argentina (UTC-3)."""
+    conf_arg = confirmed_dt.astimezone(ARG_TZ)
+    conf_date = conf_arg.date()
+    plan_monday = dt.date.fromisoformat(str(plan["monday"]))
+    plan_friday = dt.date.fromisoformat(str(plan["friday"]))
+
+    if conf_date < plan_monday:
+        for day in plan.get("days", []):
+            for item in day.get("items", []):
+                item["scheduled_date"] = day["date"]
+                item["scheduled_hour"] = item.get("suggested_hour", "10:30 hs")
+                item["deferred_to_next_week"] = False
+        publish_not_before = dt.datetime(
+            plan_monday.year, plan_monday.month, plan_monday.day, 10, 30, tzinfo=ARG_TZ
+        ).isoformat()
+        return {
+            "rescheduled": False,
+            "start_date": plan_monday.isoformat(),
+            "start_hour": "10:30 hs",
+            "publish_not_before": publish_not_before,
+            "summary": f"Confirmado a tiempo: arranca el Lunes {plan_monday.isoformat()} a las 10:30 hs (calendario original).",
+            "schedule_lines": _build_schedule_lines(plan),
+            "deferred_product_ids": [],
+        }
+
+    # Late confirmation on/after Monday of target week
+    if conf_date.weekday() <= 4 and conf_arg.hour < 12:
+        start_date = conf_date
+        afternoon_first_day = True
+    else:
+        cand = conf_date + dt.timedelta(days=1)
+        while cand.weekday() > 4:
+            cand += dt.timedelta(days=1)
+        start_date = cand
+        afternoon_first_day = False
+
+    target_weekdays: list[dt.date] = []
+    if start_date <= plan_friday:
+        cursor = start_date
+        while cursor <= plan_friday:
+            if cursor.weekday() <= 4:
+                target_weekdays.append(cursor)
+            cursor += dt.timedelta(days=1)
+    else:
+        cursor = start_date
+        while len(target_weekdays) < 5:
+            if cursor.weekday() <= 4:
+                target_weekdays.append(cursor)
+            cursor += dt.timedelta(days=1)
+
+    deferred_product_ids: list[str] = []
+
+    if start_date == plan_monday and afternoon_first_day:
+        for day_idx, day in enumerate(plan.get("days", [])):
+            day_items = day.get("items", [])
+            if day_idx == 0:
+                cnt = max(1, min(len(day_items), 3))
+                hours = AFTERNOON_RESCHEDULE_HOURS[cnt]
+                for idx, item in enumerate(day_items):
+                    item["scheduled_date"] = day["date"]
+                    item["scheduled_hour"] = hours[min(idx, len(hours) - 1)]
+                    item["deferred_to_next_week"] = False
+            else:
+                for item in day_items:
+                    item["scheduled_date"] = day["date"]
+                    item["scheduled_hour"] = item.get("suggested_hour", "10:30 hs")
+                    item["deferred_to_next_week"] = False
+    else:
+        all_items: list[dict[str, Any]] = []
+        for day in plan.get("days", []):
+            for item in day.get("items", []):
+                all_items.append(item)
+        all_items.sort(key=lambda it: int(it.get("piece_number", it.get("slot", 0))))
+
+        max_capacity = len(target_weekdays) * 3
+        active_items = all_items[:max_capacity]
+        deferred_items = all_items[max_capacity:]
+
+        for item in deferred_items:
+            item["deferred_to_next_week"] = True
+            item["scheduled_date"] = None
+            item["scheduled_hour"] = None
+            pid = str(item.get("product_id") or "")
+            if pid:
+                deferred_product_ids.append(pid)
+
+        num_days = len(target_weekdays)
+        base, rem = divmod(len(active_items), num_days)
+        bucket_sizes = [base + (1 if i < rem else 0) for i in range(num_days)]
+
+        offset = 0
+        for idx, (target_d, cnt) in enumerate(zip(target_weekdays, bucket_sizes)):
+            slice_items = active_items[offset : offset + cnt]
+            offset += cnt
+            if not slice_items:
+                continue
+            if idx == 0 and afternoon_first_day:
+                hours = AFTERNOON_RESCHEDULE_HOURS[min(cnt, 3)]
+            else:
+                hours = NORMAL_DAY_HOURS[:cnt]
+            for slot_j, item in enumerate(slice_items):
+                item["scheduled_date"] = target_d.isoformat()
+                item["scheduled_hour"] = hours[min(slot_j, len(hours) - 1)]
+                item["deferred_to_next_week"] = False
+
+    start_h, start_m = (14, 30) if afternoon_first_day else (10, 30)
+    start_hour = f"{start_h:02d}:{start_m:02d} hs"
+    publish_not_before = dt.datetime(
+        start_date.year, start_date.month, start_date.day, start_h, start_m, tzinfo=ARG_TZ
+    ).isoformat()
+
+    conf_day_name = WEEKDAY_LABELS_ES.get(conf_date.weekday(), conf_date.strftime("%A"))
+    start_day_name = WEEKDAY_LABELS_ES.get(start_date.weekday(), start_date.strftime("%A"))
+    conf_hm = conf_arg.strftime("%H:%M hs")
+
+    if afternoon_first_day:
+        reason = (
+            f"Confirmaste el {conf_day_name} a las {conf_hm} (antes de las 12:00 hs) "
+            f"→ arranca hoy **{start_day_name} {start_date.isoformat()}** desde las **14:30 hs**."
+        )
+    else:
+        reason = (
+            f"Confirmaste el {conf_day_name} a las {conf_hm} (después de las 12:00 hs) "
+            f"→ arranca el **{start_day_name} {start_date.isoformat()}** desde las **10:30 hs**."
+        )
+    if deferred_product_ids:
+        reason += f" ({len(deferred_product_ids)} pieza(s) pasaron a la próxima semana para no pasar de 3/día)."
+
+    return {
+        "rescheduled": True,
+        "start_date": start_date.isoformat(),
+        "start_hour": start_hour,
+        "publish_not_before": publish_not_before,
+        "summary": reason,
+        "schedule_lines": _build_schedule_lines(plan),
+        "deferred_product_ids": deferred_product_ids,
+    }
+
+
 def _default_caption(prod: dict[str, Any], brand_cfg: dict[str, Any]) -> str:
     if prod.get("caption_ig"):
         base = prod["caption_ig"].strip()
@@ -160,11 +344,11 @@ def _default_caption(prod: dict[str, Any], brand_cfg: dict[str, Any]) -> str:
             f"✅ {b['head']}: {b['desc']}" for b in prod.get("bullets", [])[:4]
         )
         base = (
-            f"🔧 {prod.get('title', '').title()} — {prod.get('brand', '')}\n"
+            f"🔧 ¿Metiendo mano en casa o en la obra? Mirá este {prod.get('title', '').title()} ({prod.get('brand', '')}), una masa para laburar tranquilo.\n"
             f"{prod.get('subtitle', '')}\n\n"
             f"{bullets_txt}\n\n"
-            f"📲 Consultanos por WhatsApp al {brand_cfg['whatsapp']} ({brand_cfg['slogan']}).\n"
-            f"🟠 Conseguilo en Ferretería KALU."
+            f"📲 Escribinos al WhatsApp {brand_cfg['whatsapp']} ({brand_cfg['slogan']}).\n"
+            f"🟠 Conseguilo acá en Ferretería KALU (Eldorado, Misiones)."
         )
     hashtags = prod.get("hashtags") or brand_cfg.get("default_hashtags", [])
     tags_line = " ".join(hashtags[:8])
@@ -172,7 +356,7 @@ def _default_caption(prod: dict[str, Any], brand_cfg: dict[str, Any]) -> str:
 
 
 def format_plan_documents(plan: dict[str, Any], brand_cfg: dict[str, Any]) -> tuple[str, str]:
-    """Return (markdown_text, plain_text) for copys_y_plan_semanal."""
+    """Return (markdown_text, plain_text) for copys_y_plan_semanal (captions generated only for Posts)."""
     md_lines = [
         f"# Plan Semanal Instagram — Ferretería KALU",
         f"**Semana:** {plan['monday']} al {plan['friday']}  ",
@@ -194,31 +378,49 @@ def format_plan_documents(plan: dict[str, Any], brand_cfg: dict[str, Any]) -> tu
 
         for item in day["items"]:
             prod = item["product"]
-            fmt_label = "Historia (9:16 · 1080×1920)" if item["format"] == "story" else "Post Feed (4:5 · 1080×1350)"
-            caption = _default_caption(prod, brand_cfg)
+            is_story = item["format"] == "story"
+            fmt_label = "Historia (9:16 · 1080×1920)" if is_story else "Post Feed (4:5 · 1080×1350)"
+            eff_hour = str(item.get("scheduled_hour") or item["suggested_hour"])
+            eff_date = str(item.get("scheduled_date") or day["date"])
+            sched_note = f"{eff_date} · {eff_hour}" if eff_date != day["date"] else eff_hour
 
             md_lines.extend(
                 [
-                    f"### {item['slot']}. {prod['brand']} — {prod['title']}",
+                    f"### #{item.get('piece_number', item['slot'])} · {prod['brand']} — {prod['title']}",
                     f"- **Archivo:** `{day['day_folder']}/{item['filename']}`",
                     f"- **Formato:** {fmt_label} · **Plantilla:** Variante {item['variant']} · **Origen:** {item['origin']}",
-                    f"- **Horario sugerido (ARG):** {item['suggested_hour']}\n",
-                    "**Copy listo para copiar y pegar:**",
-                    "```text",
-                    caption,
-                    "```\n",
+                    f"- **Horario programado (ARG):** {sched_note}\n",
                 ]
             )
             txt_lines.extend(
                 [
-                    f"  [{item['slot']}] {prod['brand']} - {prod['title']}",
+                    f"  [#{item.get('piece_number', item['slot'])}] {prod['brand']} - {prod['title']}",
                     f"      Archivo : {day['day_folder']}/{item['filename']}",
                     f"      Formato : {fmt_label} | Variante {item['variant']} | {item['origin']}",
-                    f"      Horario : {item['suggested_hour']}",
-                    "      Copy:",
-                    *[f"        {line}" for line in caption.splitlines()],
-                    "",
+                    f"      Horario : {sched_note}",
                 ]
             )
+
+            if is_story:
+                md_lines.append("*Historia 9:16 — sin descripción de feed (se publica solo la imagen).*\n")
+                txt_lines.append("      Copy: (Historia 9:16 - se publica solo la imagen)")
+                txt_lines.append("")
+            else:
+                caption = _default_caption(prod, brand_cfg)
+                md_lines.extend(
+                    [
+                        "**Descripción lista para Instagram (Post):**",
+                        "```text",
+                        caption,
+                        "```\n",
+                    ]
+                )
+                txt_lines.extend(
+                    [
+                        "      Descripción Post:",
+                        *[f"        {line}" for line in caption.splitlines()],
+                        "",
+                    ]
+                )
 
     return "\n".join(md_lines), "\n".join(txt_lines)

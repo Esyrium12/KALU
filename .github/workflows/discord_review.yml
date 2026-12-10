@@ -5,6 +5,12 @@ on:
     # Revisa cada 20 minutos si hay confirmación (APROBAR/✅) o pedido de cambio en Discord
     - cron: '*/20 * * * *'
   workflow_dispatch:
+    inputs:
+      send_captions_preview:
+        description: 'Enviar a Discord las descripciones de los Posts pendientes para leer y revisar'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -25,6 +31,7 @@ jobs:
           cache: 'pip'
 
       - name: Fast gate check (Discord API)
+        if: github.event.inputs.send_captions_preview != 'true'
         id: gate
         env:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
@@ -35,6 +42,16 @@ jobs:
           echo "$OUT"
           ACTION=$(echo "$OUT" | grep '^ACTION=' | cut -d= -f2 || true)
           echo "action=${ACTION:-NONE}" >> "$GITHUB_OUTPUT"
+
+      - name: Send current Post descriptions to Discord
+        if: github.event.inputs.send_captions_preview == 'true'
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_CHANNEL_ID: ${{ secrets.DISCORD_CHANNEL_ID }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          pip install --quiet requests pillow
+          python src/discord_review.py --send-captions-review
 
       - name: Install Drive deps for APPROVE
         if: steps.gate.outputs.action == 'APPROVE'
@@ -61,13 +78,13 @@ jobs:
           python src/discord_review.py
 
       - name: Commit updated review state
-        if: steps.gate.outputs.action == 'APPROVE' || steps.gate.outputs.action == 'MODIFY'
+        if: steps.gate.outputs.action == 'APPROVE' || steps.gate.outputs.action == 'MODIFY' || github.event.inputs.send_captions_preview == 'true'
         run: |
           git config user.name "KALU Bot"
           git config user.email "actions@users.noreply.github.com"
           git add state/
           if ! git diff --staged --quiet; then
-            git commit -m "chore: revisión Discord KALU (${{ steps.gate.outputs.action }})"
+            git commit -m "chore: revisión Discord KALU (${{ steps.gate.outputs.action || 'captions_preview' }})"
             git push
           else
             echo "Sin cambios en estado."

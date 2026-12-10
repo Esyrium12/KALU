@@ -242,17 +242,28 @@ def find_due_items(
         return []
 
     now_arg = (now or dt.datetime.now(ARG_TZ)).astimezone(ARG_TZ)
+    not_before_raw = review.get("publish_not_before")
+    if not_before_raw:
+        try:
+            not_before_dt = dt.datetime.fromisoformat(str(not_before_raw)).astimezone(ARG_TZ)
+            if now_arg < not_before_dt:
+                return []
+        except ValueError:
+            pass
+
     cutoff = now_arg - dt.timedelta(days=7)
     due: list[tuple[dict[str, Any], dict[str, Any], dt.datetime]] = []
 
     for day in review.get("plan", {}).get("days", []):
-        day_date = str(day.get("date", ""))
-        if not day_date:
-            continue
+        fallback_date = str(day.get("date", ""))
         for item in day.get("items", []):
-            if item.get("published_at") or item.get("publish_failed"):
+            if item.get("published_at") or item.get("publish_failed") or item.get("deferred_to_next_week"):
                 continue
-            sched = parse_scheduled_datetime(day_date, str(item.get("suggested_hour", "10:30 hs")))
+            eff_date = str(item.get("scheduled_date") or fallback_date)
+            if not eff_date:
+                continue
+            eff_hour = str(item.get("scheduled_hour") or item.get("suggested_hour", "10:30 hs"))
+            sched = parse_scheduled_datetime(eff_date, eff_hour)
             if cutoff <= sched <= now_arg:
                 due.append((day, item, sched))
 
@@ -417,13 +428,11 @@ class TempPublicImageStage:
 
 def build_post_caption(product: dict[str, Any]) -> str:
     sys.path.insert(0, str(ROOT_DIR / "src"))
+    from renderer import load_brand_config
     from vision_extractor import _strip_forbidden
+    from weekly_planner import _default_caption
 
-    body = _strip_forbidden(str(product.get("caption_ig", "")).strip())
-    tags = [str(t).strip() for t in product.get("hashtags", []) if str(t).strip()]
-    tags_str = " ".join(tags)
-    full = f"{body}\n\n{tags_str}".strip() if (body and tags_str) else (body or tags_str)
-    full = _strip_forbidden(full)
+    full = _strip_forbidden(_default_caption(product, load_brand_config()))
     return full[:2200]
 
 
@@ -585,6 +594,8 @@ def _count_progress(review: dict[str, Any]) -> tuple[int, int]:
     done = 0
     for d in review.get("plan", {}).get("days", []):
         for it in d.get("items", []):
+            if it.get("deferred_to_next_week"):
+                continue
             total += 1
             if it.get("published_at"):
                 done += 1
@@ -594,6 +605,8 @@ def _count_progress(review: dict[str, Any]) -> tuple[int, int]:
 def _all_items_settled(review: dict[str, Any]) -> bool:
     for d in review.get("plan", {}).get("days", []):
         for it in d.get("items", []):
+            if it.get("deferred_to_next_week"):
+                continue
             if not it.get("published_at") and not it.get("publish_failed"):
                 return False
     return True
@@ -770,6 +783,8 @@ def publish_items(
             published_count += 1
 
             done, total = _count_progress(review)
+            eff_date = str(item.get("scheduled_date") or day["date"])
+            eff_hour = str(item.get("scheduled_hour") or item.get("suggested_hour", ""))
             link_line = f"\n[🔗 Ver publicación en Instagram]({res['permalink']})" if res.get("permalink") else ""
             _notify_discord(
                 {
@@ -778,7 +793,7 @@ def publish_items(
                     "url": res.get("permalink") or review.get("pending_url"),
                     "description": (
                         f"**{prod.get('brand', '')} — {prod.get('title', '')}**\n"
-                        f"📅 {day['day_label']} ({day['date']}) · ⏰ {item.get('suggested_hour', '')}\n"
+                        f"📅 {eff_date} · ⏰ {eff_hour}\n"
                         f"📁 Archivo movido en Drive a `03_Hechos_y_Publicados`.\n"
                         f"📊 Progreso semanal: **{done}/{total}** piezas.{link_line}"
                     ),
