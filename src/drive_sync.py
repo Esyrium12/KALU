@@ -177,7 +177,15 @@ class DriveApiBackend:
         mime = (
             "image/png"
             if ext == ".png"
-            else ("image/jpeg" if ext in (".jpg", ".jpeg") else ("text/markdown" if ext == ".md" else "text/plain"))
+            else (
+                "image/jpeg"
+                if ext in (".jpg", ".jpeg")
+                else (
+                    "video/mp4"
+                    if ext == ".mp4"
+                    else ("text/markdown" if ext == ".md" else "text/plain")
+                )
+            )
         )
         safe_name = local_path.name.replace("'", "\\'")
         query = (
@@ -211,7 +219,7 @@ class DriveApiBackend:
         from googleapiclient.http import MediaFileUpload
 
         ext = local_path.suffix.lower()
-        mime = "image/jpeg" if ext in (".jpg", ".jpeg") else "image/png"
+        mime = "video/mp4" if ext == ".mp4" else ("image/jpeg" if ext in (".jpg", ".jpeg") else "image/png")
         media = MediaFileUpload(str(local_path), mimetype=mime, resumable=True)
         meta = {"name": local_path.name, "parents": [parent_id]}
         created = self.service.files().create(body=meta, media_body=media, fields="id").execute()
@@ -221,6 +229,8 @@ class DriveApiBackend:
             body={"type": "anyone", "role": "reader"},
             fields="id",
         ).execute()
+        if ext == ".mp4":
+            return file_id, f"https://drive.usercontent.google.com/download?id={file_id}&export=download&confirm=t"
         return file_id, f"https://lh3.googleusercontent.com/d/{file_id}=s2048"
 
     def delete_file(self, file_id: str) -> None:

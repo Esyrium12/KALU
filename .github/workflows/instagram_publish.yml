@@ -15,8 +15,9 @@ on:
           - test_connection
           - scheduled
           - publish_piece
+          - publish_reel
       piece_number:
-        description: 'Solo para publish_piece: número de pieza (#1, #2...)'
+        description: 'Solo para publish_piece o publish_reel: número de pieza (#1, #2...)'
         required: false
         default: ''
 
@@ -91,6 +92,13 @@ jobs:
               exit 1
             fi
             python src/instagram_publisher.py --publish-piece "$PIECE" --drive-mode api
+          elif [ "$MODE" = "publish_reel" ]; then
+            PIECE="${{ github.event.inputs.piece_number }}"
+            if [ -z "$PIECE" ]; then
+              echo "Tenés que indicar piece_number (ej. 1) para publish_reel."
+              exit 1
+            fi
+            python src/instagram_publisher.py --publish-reel "$PIECE" --drive-mode api
           else
             python src/instagram_publisher.py --publish-due --drive-mode api
           fi
@@ -100,11 +108,11 @@ jobs:
         run: |
           git config user.name "KALU Bot"
           git config user.email "actions@users.noreply.github.com"
-          git add state/pending_review.json
+          git add state/
           if ! git diff --staged --quiet; then
             git pull --rebase origin main || true
             git commit -m "chore: registro publicación Instagram KALU"
             git push
           else
-            echo "Sin cambios en pending_review.json."
+            echo "Sin cambios en estado de publicación."
           fi

@@ -5,6 +5,12 @@ __pycache__/
 out_dry_run/
 out_weekly/
 .tmp_originals/
+out_reels/
+.tmp_reels/
+.tmp_ig_upload/
+*.mp4
+*.wav
+*.mp3
 .DS_Store
 client_secret*.json
 gdrive_oauth_token.json

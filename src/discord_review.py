@@ -16,8 +16,14 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR / "src"))
 
 from drive_sync import get_backend
-from notifier import build_post_captions_embeds, post_discord_bot_message
+from notifier import (
+    build_post_captions_embeds,
+    build_reels_preview_collage,
+    post_discord_bot_message,
+)
+from reel_planner import _normalize_script, format_reels_plan_documents
 from renderer import load_brand_config, render_batch
+from video_providers import render_reel_with_provider
 from vision_extractor import _strip_forbidden, call_gemini_json
 from weekly_planner import (
     ARG_TZ,
@@ -28,6 +34,7 @@ from weekly_planner import (
 
 STATE_PATH = ROOT_DIR / "state" / "catalog.json"
 PENDING_REVIEW_PATH = ROOT_DIR / "state" / "pending_review.json"
+PENDING_REELS_PATH = ROOT_DIR / "state" / "pending_reels.json"
 DISCORD_API = "https://discord.com/api/v10"
 
 APPROVE_RE = re.compile(
@@ -116,6 +123,45 @@ def _parse_discord_approval_time(human_msgs: list[dict[str, Any]]) -> dt.datetim
     return dt.datetime.now(ARG_TZ)
 
 
+def _is_reels_message(text: str, has_posts_pending: bool, has_reels_pending: bool) -> bool:
+    low = text.lower()
+    if "reel" in low or "video" in low:
+        return True
+    if not has_posts_pending and has_reels_pending:
+        return True
+    return False
+
+
+def _decide_reels_action(
+    reels_rev: dict[str, Any],
+    token: str,
+    channel_id: str,
+    has_posts_pending: bool,
+) -> tuple[str, list[dict[str, Any]], str | None]:
+    after_id = reels_rev.get("last_checked_message_id") or reels_rev.get("review_message_id")
+    humans = _fetch_human_messages(channel_id, after_id, token)
+    newest_id = humans[-1]["id"] if humans else after_id
+
+    relevant = [m for m in humans if _is_reels_message(str(m.get("content", "")), has_posts_pending, True)]
+    if relevant:
+        combined = "\n".join(str(m["content"]).strip() for m in relevant)
+        low = combined.lower()
+        if (
+            APPROVE_RE.search(combined)
+            and "corregir" not in low
+            and "cambiar" not in low
+        ):
+            return "APPROVE_REEL", relevant, newest_id
+        if "corregir" in low or "cambiar" in low or "reel" in low or not has_posts_pending:
+            return "MODIFY_REEL", relevant, newest_id
+
+    rev_msg_id = reels_rev.get("review_message_id")
+    if rev_msg_id and _has_approve_reaction(channel_id, rev_msg_id, token):
+        return "APPROVE_REEL", [], newest_id
+
+    return "NONE", [], newest_id
+
+
 def _plan_modifications_with_gemini(
     plan: dict[str, Any],
     feedback_text: str,
@@ -170,6 +216,51 @@ def _plan_modifications_with_gemini(
     return parsed.get("updates", [])
 
 
+def _plan_reel_modifications_with_gemini(
+    reels_plan: dict[str, Any],
+    feedback_text: str,
+    api_key: str,
+) -> list[dict[str, Any]]:
+    reels_summary = []
+    for r in reels_plan.get("reels", []):
+        reels_summary.append(
+            {
+                "piece_number": r["piece_number"],
+                "day": r["day_label"],
+                "theme": r["theme_label"],
+                "product": f"{r['product'].get('brand')} - {r['product'].get('title')}",
+                "script": r.get("script", {}),
+            }
+        )
+
+    prompt = (
+        "Sos el guionista y humorista de Ferretería KALU (Eldorado, Misiones, Argentina).\n"
+        "El dueño revisó los Reels animados de la semana (cada uno >= 30 seg con personaje masculino cómico) "
+        "y pidió modificaciones por Discord.\n\n"
+        f"REELS ACTUALES:\n{json.dumps(reels_summary, ensure_ascii=False, indent=2)}\n\n"
+        f"PEDIDO DEL DUEÑO:\n\"\"\"{feedback_text}\"\"\"\n\n"
+        "Devolvé un JSON estricto con la lista de Reels a actualizar:\n"
+        "{\n"
+        '  "reel_updates": [\n'
+        "    {\n"
+        '      "piece_number": 1,\n'
+        '      "script": {\n'
+        '        "title": "...",\n'
+        '        "hook_badge": "...",\n'
+        '        "mood": "upbeat|comedy|curious",\n'
+        '        "caption_ig": "...",\n'
+        '        "hashtags": ["#FerreteriaKALU", "..."],\n'
+        '        "scenes": [{"pose": "saludo|explicando|sorprendido|risa|mostrando|cta", "narration": "...", "headline": "...", "sub_badge": "...", "show_product": true, "sfx": "whoosh|pop|ding|rimshot|none"}]\n'
+        "      }\n"
+        "    }\n"
+        "  ]\n"
+        "}\n\n"
+        "REGLAS: Español argentino/misionero natural, NUNCA precios ni '$', mantener 6 escenas con 95-120 palabras totales para superar los 30 segundos."
+    )
+    parsed = call_gemini_json([{"text": prompt}], api_key=api_key)
+    return parsed.get("reel_updates", [])
+
+
 def send_captions_review() -> None:
     if not PENDING_REVIEW_PATH.exists():
         print("NO_PENDING_REVIEW")
@@ -191,23 +282,213 @@ def send_captions_review() -> None:
     print("CAPTIONS_REVIEW_SENT")
 
 
-def process_review(check_only: bool = False, drive_mode: str = "api") -> str:
-    if not PENDING_REVIEW_PATH.exists():
-        print("NO_PENDING_REVIEW")
-        return "NONE"
+def _process_reels_review(
+    reels_rev: dict[str, Any],
+    action: str,
+    human_msgs: list[dict[str, Any]],
+    newest_id: str | None,
+    token: str,
+    channel_id: str,
+    drive_mode: str,
+) -> str:
+    backend = get_backend(drive_mode)
+    if action == "APPROVE_REEL":
+        approval_dt = _parse_discord_approval_time(human_msgs)
+        conf_arg = approval_dt.astimezone(ARG_TZ)
+        reels = reels_rev.get("plan", {}).get("reels", [])
 
-    review = _load_json(PENDING_REVIEW_PATH)
-    if review.get("status") != "PENDING_REVIEW":
+        # Wrap reels into weekly_planner-compatible buckets to reuse the exact 12:00 hs ARG rule
+        compat_plan = {
+            "monday": reels_rev["plan"]["monday"],
+            "friday": reels_rev["plan"]["friday"],
+            "days": [{"date": r["date"], "items": [r]} for r in reels],
+        }
+        resched = reschedule_plan_for_confirmation(compat_plan, conf_arg)
+
+        reels_rev["status"] = "CONFIRMED"
+        reels_rev["confirmed_at"] = conf_arg.isoformat()
+        reels_rev["publish_not_before"] = resched["publish_not_before"]
+        reels_rev["reschedule_summary"] = resched["summary"]
+        reels_rev["last_checked_message_id"] = newest_id
+        _save_json(PENDING_REELS_PATH, reels_rev)
+
+        marker = ROOT_DIR / "out_reels" / reels_rev["week_folder"] / "00_REELS_CONFIRMADOS.txt"
+        marker.parent.mkdir(parents=True, exist_ok=True)
+        sched_lines = [
+            f"• Reel #{r['piece_number']} ({r.get('scheduled_date') or r['date']} · {r.get('scheduled_hour') or r['suggested_hour']}): {r['theme_label']}"
+            for r in reels
+            if not r.get("deferred_to_next_week")
+        ]
+        marker.write_text(
+            f"Reels confirmados por Discord el {conf_arg.isoformat()}.\n"
+            f"Semana: {reels_rev['week_folder']}\n\n" + "\n".join(sched_lines) + "\n",
+            encoding="utf-8",
+        )
+        backend.upload_file(marker, reels_rev["reels_folder_id"])
+
+        post_discord_bot_message(
+            channel_id,
+            {
+                "title": "✅ Reels animados confirmados — Listos para Instagram",
+                "url": reels_rev["pending_url"],
+                "color": 0x22C55E,
+                "description": (
+                    f"Confirmados los **{len(reels)} Reels** de la semana **{reels_rev['week_folder']}**.\n\n"
+                    f"🗓️ {resched['summary']}\n"
+                    + "\n".join(sched_lines)
+                    + f"\n\n[📂 Abrir Reels en Drive]({reels_rev['pending_url']})"
+                )[:4000],
+                "footer": {"text": "Ferretería KALU · Reels aprobados"},
+            },
+            bot_token=token,
+        )
+        print("ACTION=APPROVE_REEL_DONE")
+        return "APPROVE_REEL"
+
+    # action == "MODIFY_REEL"
+    gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not gemini_key:
+        raise RuntimeError("Falta GEMINI_API_KEY para corregir Reels desde Discord.")
+
+    feedback_text = "\n".join(str(m["content"]).strip() for m in human_msgs)
+    updates = _plan_reel_modifications_with_gemini(reels_rev["plan"], feedback_text, gemini_key)
+    if not updates:
+        reply = post_discord_bot_message(
+            channel_id,
+            {
+                "title": "🤔 No identifiqué qué Reel corregir",
+                "color": 0xF5C518,
+                "description": "Indicame el número de Reel, por ejemplo: `CORREGIR REEL #2: ...` o `APROBAR REELS`.",
+            },
+            bot_token=token,
+        )
+        reels_rev["last_checked_message_id"] = reply.get("id") or newest_id
+        _save_json(PENDING_REELS_PATH, reels_rev)
+        print("ACTION=CLARIFY_REEL")
+        return "MODIFY_REEL"
+
+    reels_plan = reels_rev["plan"]
+    by_num = {int(r["piece_number"]): r for r in reels_plan.get("reels", [])}
+    out_root = ROOT_DIR / "out_reels" / reels_plan["week_folder"]
+    out_root.mkdir(parents=True, exist_ok=True)
+    bg_dir = ROOT_DIR / "assets" / "backgrounds"
+    user_bgs = sorted(p for p in bg_dir.glob("store_*.jpg")) if bg_dir.exists() else []
+    default_bgs = sorted(p for p in bg_dir.glob("default_*.jpg")) if bg_dir.exists() else []
+    bg_pool = user_bgs or default_bgs
+
+    updated_desc = []
+    for idx, upd in enumerate(updates):
+        num = int(upd.get("piece_number", 0))
+        if num not in by_num:
+            continue
+        reel = by_num[num]
+        new_script = _normalize_script(upd.get("script") or {}, reel["theme"], reel["product"])
+        out_mp4 = out_root / reel["filename"]
+        out_cover = out_root / reel["cover_filename"]
+        bg_choice = bg_pool[(num - 1) % len(bg_pool)] if bg_pool else None
+
+        res = render_reel_with_provider(
+            script=new_script,
+            product=reel["product"],
+            output_mp4=out_mp4,
+            cover_jpg=out_cover,
+            background_path=bg_choice,
+            seed=num + idx,
+        )
+        fid = backend.upload_file(out_mp4, reels_rev["reels_folder_id"])
+        backend.upload_file(out_cover, reels_rev["reels_folder_id"])
+        reel["script"] = new_script
+        reel["duration_sec"] = res["duration_sec"]
+        reel["size_bytes"] = res["size_bytes"]
+        reel["tts_providers"] = res.get("tts_providers", [])
+        reel["drive_file_id"] = fid
+        reel["drive_file_url"] = f"https://drive.google.com/file/d/{fid}/view"
+        reel["cover_path"] = str(out_cover)
+        updated_desc.append(
+            f"• **Reel #{num} ({reel['theme_label']} · {res['duration_sec']:.1f}s)**: [▶️ Ver MP4 en Drive]({reel['drive_file_url']})"
+        )
+
+    brand_cfg = load_brand_config()
+    md_doc, txt_doc = format_reels_plan_documents(reels_plan, brand_cfg)
+    (out_root / "reels_guiones_semana.md").write_text(md_doc, encoding="utf-8")
+    (out_root / "reels_guiones_semana.txt").write_text(txt_doc, encoding="utf-8")
+    backend.upload_file(out_root / "reels_guiones_semana.md", reels_rev["reels_folder_id"])
+    backend.upload_file(out_root / "reels_guiones_semana.txt", reels_rev["reels_folder_id"])
+
+    # Clean local cover paths after building preview if needed
+    covers_ready = [r for r in reels_plan["reels"] if r.get("cover_path") and Path(r["cover_path"]).exists()]
+    attached = []
+    if covers_ready:
+        preview_p = build_reels_preview_collage(covers_ready, out_root / "preview_reels_semana.png")
+        backend.upload_file(preview_p, reels_rev["reels_folder_id"])
+        attached.append(preview_p)
+
+    for r in reels_plan["reels"]:
+        r.pop("cover_path", None)
+
+    reply = post_discord_bot_message(
+        channel_id,
+        {
+            "title": "✏️ Reels actualizados — Revisar antes de confirmar",
+            "url": reels_rev["pending_url"],
+            "color": 0xFF6100,
+            "description": (
+                "Ya re-rendericé los Reels modificados y los subí a **Google Drive**:\n\n"
+                + "\n".join(updated_desc)
+                + "\n\nRespondé **`APROBAR REELS`** (o reaccioná ✅) para confirmar."
+            ),
+            "footer": {"text": "Ferretería KALU · Corrección automática de Reels"},
+        },
+        attachment_paths=attached,
+        bot_token=token,
+    )
+    new_msg_id = reply.get("id") or newest_id
+    reels_rev["review_message_id"] = new_msg_id
+    reels_rev["last_checked_message_id"] = new_msg_id
+    _save_json(PENDING_REELS_PATH, reels_rev)
+    print("ACTION=MODIFY_REEL_DONE")
+    return "MODIFY_REEL"
+
+
+def process_review(check_only: bool = False, drive_mode: str = "api") -> str:
+    has_posts = False
+    posts_rev: dict[str, Any] = {}
+    if PENDING_REVIEW_PATH.exists():
+        posts_rev = _load_json(PENDING_REVIEW_PATH)
+        has_posts = posts_rev.get("status") == "PENDING_REVIEW"
+
+    has_reels = False
+    reels_rev: dict[str, Any] = {}
+    if PENDING_REELS_PATH.exists():
+        reels_rev = _load_json(PENDING_REELS_PATH)
+        has_reels = reels_rev.get("status") == "PENDING_REVIEW"
+
+    if not has_posts and not has_reels:
         print("NO_PENDING_REVIEW")
         return "NONE"
 
     token = os.environ.get("DISCORD_BOT_TOKEN", "").strip()
-    channel_id = (os.environ.get("DISCORD_CHANNEL_ID", "").strip() or str(review.get("discord_channel_id") or "")).strip()
+    channel_id = (
+        os.environ.get("DISCORD_CHANNEL_ID", "").strip()
+        or str((posts_rev if has_posts else reels_rev).get("discord_channel_id") or "")
+    ).strip()
     if not token or not channel_id:
         print("BOT_TOKEN_NOT_CONFIGURED")
         return "NONE"
 
-    action, human_msgs, newest_id = _decide_action(review, token, channel_id)
+    if has_reels:
+        r_action, r_msgs, r_newest = _decide_reels_action(reels_rev, token, channel_id, has_posts_pending=has_posts)
+        if r_action in ("APPROVE_REEL", "MODIFY_REEL"):
+            if check_only:
+                print(f"ACTION={r_action}")
+                return r_action
+            return _process_reels_review(reels_rev, r_action, r_msgs, r_newest, token, channel_id, drive_mode)
+
+    if not has_posts:
+        print("ACTION=NONE")
+        return "NONE"
+
+    action, human_msgs, newest_id = _decide_action(posts_rev, token, channel_id)
     if check_only:
         print(f"ACTION={action}")
         return action
@@ -215,6 +496,8 @@ def process_review(check_only: bool = False, drive_mode: str = "api") -> str:
     if action == "NONE":
         print("ACTION=NONE")
         return "NONE"
+
+    review = posts_rev
 
     backend = get_backend(drive_mode)
     now_iso = dt.datetime.now(ARG_TZ).isoformat()

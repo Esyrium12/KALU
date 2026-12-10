@@ -26,6 +26,7 @@ import requests
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 PENDING_REVIEW_PATH = ROOT_DIR / "state" / "pending_review.json"
+PENDING_REELS_PATH = ROOT_DIR / "state" / "pending_reels.json"
 ARG_TZ = ZoneInfo("America/Argentina/Buenos_Aires")
 IG_GRAPH_VERSION = os.environ.get("IG_GRAPH_VERSION", "v25.0")
 MAX_PUBLISH_ATTEMPTS = 3
@@ -334,7 +335,8 @@ class TempPublicImageStage:
             return None
 
         auth_url = f"https://x-access-token:{gh_token}@github.com/{repo_slug}.git"
-        staged_name = f"kalu_{uuid.uuid4().hex[:12]}.jpg"
+        ext = self.jpeg_path.suffix.lower() or ".jpg"
+        staged_name = f"kalu_{uuid.uuid4().hex[:12]}{ext}"
 
         try:
             with tempfile.TemporaryDirectory(prefix="kalu_ig_stage_") as tmp:
@@ -524,6 +526,92 @@ def publish_image_to_instagram(
     }
 
 
+TempPublicMediaStage = TempPublicImageStage
+
+
+def publish_reel_to_instagram(
+    api_base: str,
+    ig_user_id: str,
+    token: str,
+    video_url: str,
+    caption: str = "",
+    thumb_offset: int = 2000,
+) -> dict[str, Any]:
+    """Two-step Meta Graph API container publish for Instagram Reels (MP4 H.264 + AAC)."""
+    payload: dict[str, Any] = {
+        "media_type": "REELS",
+        "video_url": video_url,
+        "caption": caption[:2200],
+        "share_to_feed": True,
+        "thumb_offset": int(thumb_offset),
+    }
+
+    created = _meta_post(f"{api_base}/{ig_user_id}/media", token, payload, timeout=60)
+    container_id = str(created.get("id", "")).strip()
+    if not container_id:
+        raise InstagramPublishError(f"Meta /media (REELS) no devolvió container ID: {created}")
+
+    # Video containers take 30s-3m on Meta servers; poll every 10s up to 24 times
+    for _ in range(24):
+        time.sleep(10)
+        st = _meta_get(f"{api_base}/{container_id}", token, {"fields": "status_code,status"})
+        status_code = str(st.get("status_code", "")).upper()
+        if status_code == "FINISHED" or status_code == "":
+            break
+        if status_code == "PUBLISHED":
+            return {"media_id": container_id, "container_id": container_id, "permalink": None}
+        if status_code in ("ERROR", "EXPIRED"):
+            raise InstagramPublishError(
+                f"Contenedor Reel {container_id} terminó en estado {status_code}: {st.get('status', '')}"
+            )
+    else:
+        raise InstagramPublishError(f"Contenedor Reel {container_id} no finalizó a tiempo tras 4 min.")
+
+    pub_resp: dict[str, Any] | None = None
+    try:
+        pub_resp = _meta_post(
+            f"{api_base}/{ig_user_id}/media_publish",
+            token,
+            {"creation_id": container_id},
+            timeout=60,
+        )
+    except InstagramAuthError:
+        raise
+    except (requests.RequestException, InstagramPublishError) as first_exc:
+        try:
+            st = _meta_get(f"{api_base}/{container_id}", token, {"fields": "status_code"})
+            if str(st.get("status_code", "")).upper() == "PUBLISHED":
+                return {"media_id": container_id, "container_id": container_id, "permalink": None}
+        except InstagramAuthError:
+            raise
+        except Exception:
+            pass
+        time.sleep(5)
+        try:
+            pub_resp = _meta_post(
+                f"{api_base}/{ig_user_id}/media_publish",
+                token,
+                {"creation_id": container_id},
+                timeout=60,
+            )
+        except Exception:
+            raise first_exc
+
+    media_id = str((pub_resp or {}).get("id", "")).strip() or container_id
+    permalink = None
+    try:
+        info = _meta_get(f"{api_base}/{media_id}", token, {"fields": "permalink"})
+        permalink = info.get("permalink")
+    except Exception:
+        pass
+
+    return {
+        "media_id": media_id,
+        "container_id": container_id,
+        "permalink": permalink,
+    }
+
+
 def _notify_discord(embed: dict[str, Any], channel_id: str | None = None) -> None:
     sys.path.insert(0, str(ROOT_DIR / "src"))
     from notifier import post_discord_bot_message
@@ -612,20 +700,56 @@ def _all_items_settled(review: dict[str, Any]) -> bool:
     return True
 
 
+def find_due_reels(
+    reels_rev: dict[str, Any],
+    now: dt.datetime | None = None,
+) -> list[tuple[dict[str, Any], dt.datetime]]:
+    if reels_rev.get("status") != "CONFIRMED":
+        return []
+    now_arg = (now or dt.datetime.now(ARG_TZ)).astimezone(ARG_TZ)
+    not_before_raw = reels_rev.get("publish_not_before")
+    if not_before_raw:
+        try:
+            not_before_dt = dt.datetime.fromisoformat(str(not_before_raw)).astimezone(ARG_TZ)
+            if now_arg < not_before_dt:
+                return []
+        except ValueError:
+            pass
+    cutoff = now_arg - dt.timedelta(days=7)
+    due: list[tuple[dict[str, Any], dt.datetime]] = []
+    for reel in reels_rev.get("plan", {}).get("reels", []):
+        if reel.get("published_at") or reel.get("publish_failed") or reel.get("deferred_to_next_week"):
+            continue
+        eff_date = str(reel.get("scheduled_date") or reel.get("date", ""))
+        if not eff_date:
+            continue
+        eff_hour = str(reel.get("scheduled_hour") or reel.get("suggested_hour", "18:30 hs"))
+        sched = parse_scheduled_datetime(eff_date, eff_hour)
+        if cutoff <= sched <= now_arg:
+            due.append((reel, sched))
+    due.sort(key=lambda t: (t[1], int(t[0].get("piece_number", 0))))
+    return due
+
+
 def run_check_only() -> str:
     token = os.environ.get("IG_ACCESS_TOKEN", "").strip()
     if not token:
         print("ACTION=NOT_CONFIGURED")
         return "NOT_CONFIGURED"
-    if not PENDING_REVIEW_PATH.exists():
-        print("ACTION=NONE")
-        return "NONE"
-    review = _load_json(PENDING_REVIEW_PATH)
-    if review.get("status") != "CONFIRMED":
-        print("ACTION=NONE")
-        return "NONE"
-    due = find_due_items(review)
-    action = "DUE" if due else "NONE"
+
+    posts_due = False
+    if PENDING_REVIEW_PATH.exists():
+        review = _load_json(PENDING_REVIEW_PATH)
+        if review.get("status") == "CONFIRMED" and find_due_items(review):
+            posts_due = True
+
+    reels_due = False
+    if PENDING_REELS_PATH.exists():
+        reels_rev = _load_json(PENDING_REELS_PATH)
+        if reels_rev.get("status") == "CONFIRMED" and find_due_reels(reels_rev):
+            reels_due = True
+
+    action = "DUE" if (posts_due or reels_due) else "NONE"
     print(f"ACTION={action}")
     return action
 
@@ -863,13 +987,147 @@ def publish_items(
     return published_count
 
 
+def publish_reels(
+    drive_mode: str = "api",
+    reel_number: int | None = None,
+    force_unapproved: bool = False,
+) -> int:
+    token = os.environ.get("IG_ACCESS_TOKEN", "").strip()
+    if not token:
+        print("ACTION=NOT_CONFIGURED (falta IG_ACCESS_TOKEN)")
+        return 0
+    if not PENDING_REELS_PATH.exists():
+        print("No hay Reels activos en state/pending_reels.json.")
+        return 0
+
+    reels_rev = _load_json(PENDING_REELS_PATH)
+    status = reels_rev.get("status")
+    channel_id = reels_rev.get("discord_channel_id")
+
+    if reel_number is not None:
+        if status != "CONFIRMED" and not force_unapproved:
+            raise SystemExit(
+                f"Los Reels están en estado '{status}'. Por seguridad no se publican sin APROBAR REELS en Discord."
+            )
+        targets = [
+            (r, parse_scheduled_datetime(r.get("scheduled_date") or r["date"], r.get("scheduled_hour") or r["suggested_hour"]))
+            for r in reels_rev.get("plan", {}).get("reels", [])
+            if int(r.get("piece_number", 0)) == int(reel_number)
+        ]
+        if not targets:
+            raise SystemExit(f"No se encontró el Reel #{reel_number} en state/pending_reels.json.")
+        if targets[0][0].get("published_at"):
+            print(f"El Reel #{reel_number} ya fue publicado.")
+            return 0
+    else:
+        if status != "CONFIRMED":
+            print(f"Reels en estado '{status}' (requiere CONFIRMED). Sin publicaciones.")
+            return 0
+        targets = find_due_reels(reels_rev)[:1]
+        if not targets:
+            print("No hay Reels vencidos para publicar en este horario.")
+            return 0
+
+    sys.path.insert(0, str(ROOT_DIR / "src"))
+    from drive_sync import get_backend
+    from vision_extractor import _strip_forbidden
+
+    backend = get_backend(drive_mode)
+    acct = resolve_instagram_account(token)
+    week_folder = str(reels_rev["week_folder"])
+    published = 0
+
+    for reel, _ in targets:
+        num = int(reel["piece_number"])
+        script = reel.get("script", {})
+        try:
+            local_mp4 = ROOT_DIR / "out_reels" / week_folder / reel["filename"]
+            if not local_mp4.exists():
+                fid = reel.get("drive_file_id")
+                if not fid:
+                    raise InstagramPublishError(f"Falta drive_file_id para el Reel #{num}.")
+                backend.download_file(str(fid), local_mp4)
+
+            caption = _strip_forbidden(
+                f"{script.get('caption_ig', '')}\n\n{' '.join(script.get('hashtags', []))}".strip()
+            )[:2200]
+
+            with TempPublicMediaStage(
+                local_mp4,
+                backend=backend,
+                fallback_drive_parent_id=str(reels_rev.get("reels_folder_id") or reels_rev.get("week_folder_id") or ""),
+            ) as video_url:
+                res = publish_reel_to_instagram(
+                    acct["api_base"],
+                    acct["ig_user_id"],
+                    token,
+                    video_url,
+                    caption=caption,
+                )
+
+            now_iso = dt.datetime.now(ARG_TZ).isoformat()
+            reel["published_at"] = now_iso
+            reel["ig_media_id"] = res["media_id"]
+            if res.get("permalink"):
+                reel["ig_permalink"] = res["permalink"]
+            reel.pop("last_publish_error", None)
+
+            try:
+                _archive_published_in_drive(
+                    backend,
+                    week_folder,
+                    "Reels_Animados",
+                    reel.get("drive_file_id"),
+                )
+            except Exception as mv_exc:
+                print(f"Aviso al mover Reel #{num} a 03_Hechos_y_Publicados: {mv_exc}")
+
+            _save_json(PENDING_REELS_PATH, reels_rev)
+            published += 1
+
+            link_line = f"\n[🔗 Ver Reel en Instagram]({res['permalink']})" if res.get("permalink") else ""
+            _notify_discord(
+                {
+                    "title": f"🎬 Reel publicado en Instagram — #{num}",
+                    "color": 0x22C55E,
+                    "url": res.get("permalink") or reels_rev.get("pending_url"),
+                    "description": (
+                        f"**{reel['theme_label']}** · {reel['product'].get('brand', '')} — {reel['product'].get('title', '')}\n"
+                        f"📅 {reel.get('scheduled_date') or reel['date']} · ⏰ {reel.get('scheduled_hour') or reel['suggested_hour']}\n"
+                        f"📁 Archivo movido en Drive a `03_Hechos_y_Publicados`.{link_line}"
+                    ),
+                    "footer": {"text": "Ferretería KALU · Publicación automática Reels"},
+                },
+                channel_id=channel_id,
+            )
+        except InstagramAuthError:
+            raise
+        except Exception as exc:
+            attempts = int(reel.get("publish_attempts", 0)) + 1
+            reel["publish_attempts"] = attempts
+            reel["last_publish_error"] = _sanitize_error_text(str(exc), token)[:400]
+            if attempts >= MAX_PUBLISH_ATTEMPTS:
+                reel["publish_failed"] = True
+            _save_json(PENDING_REELS_PATH, reels_rev)
+            print(f"Error publicando Reel #{num}: {reel['last_publish_error']}")
+
+    all_reels = [r for r in reels_rev.get("plan", {}).get("reels", []) if not r.get("deferred_to_next_week")]
+    if published > 0 and all(r.get("published_at") or r.get("publish_failed") for r in all_reels):
+        reels_rev["status"] = "PUBLISHED"
+        reels_rev["published_completed_at"] = dt.datetime.now(ARG_TZ).isoformat()
+        _save_json(PENDING_REELS_PATH, reels_rev)
+
+    return published
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Ferretería KALU Instagram Auto-Publisher")
     parser.add_argument("--check-only", action="store_true", help="Fast gate outputting ACTION=...")
     parser.add_argument("--test-connection", action="store_true", help="Validate IG token without posting")
-    parser.add_argument("--publish-due", action="store_true", help="Publish up to 2 due approved items")
-    parser.add_argument("--publish-piece", type=int, default=None, help="Publish one specific piece #N")
-    parser.add_argument("--force-unapproved", action="store_true", help="Allow --publish-piece even if not CONFIRMED")
+    parser.add_argument("--publish-due", action="store_true", help="Publish up to 2 due approved items & due Reels")
+    parser.add_argument("--publish-piece", type=int, default=None, help="Publish one specific Post/Story piece #N")
+    parser.add_argument("--publish-reel", type=int, default=None, help="Publish one specific Reel #N")
+    parser.add_argument("--force-unapproved", action="store_true", help="Allow manual publish even if not CONFIRMED")
     parser.add_argument("--drive-mode", choices=["api", "cli"], default="api")
     args = parser.parse_args()
 
@@ -883,8 +1141,15 @@ def main() -> None:
             piece_number=args.publish_piece,
             force_unapproved=args.force_unapproved,
         )
+    elif args.publish_reel is not None:
+        publish_reels(
+            drive_mode=args.drive_mode,
+            reel_number=args.publish_reel,
+            force_unapproved=args.force_unapproved,
+        )
     elif args.publish_due:
         publish_items(drive_mode=args.drive_mode)
+        publish_reels(drive_mode=args.drive_mode)
     else:
         parser.print_help()
 

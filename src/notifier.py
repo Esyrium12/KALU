@@ -448,3 +448,176 @@ def send_notifications(
         sent.append("gmail_cli")
 
     return meta
+
+
+def build_reels_preview_collage(
+    reels: list[dict[str, Any]],
+    output_path: Path,
+) -> Path:
+    """Compose a crisp 1-row contact sheet (preview_reels_semana.png) of the weekly Reel covers."""
+    from PIL import Image, ImageDraw
+
+    if not reels:
+        raise ValueError("No reels provided for preview collage.")
+
+    cols = min(3, max(1, len(reels)))
+    cell_w = 420
+    pad = 28
+    header_h = 96
+    pill_h = 46
+    thumb_max_h = 740
+
+    grid_w = cols * cell_w + (cols - 1) * pad
+    canvas_w = max(860, grid_w + 2 * pad)
+    grid_x0 = (canvas_w - grid_w) // 2
+    thumbs: list[tuple[dict[str, Any], Image.Image]] = []
+    for entry in reels:
+        im = Image.open(entry["cover_path"]).convert("RGB")
+        scale = min(cell_w / im.width, thumb_max_h / im.height)
+        tw, th = int(round(im.width * scale)), int(round(im.height * scale))
+        thumbs.append((entry, im.resize((tw, th), Image.Resampling.LANCZOS)))
+
+    max_h = max(t[1].height for t in thumbs)
+    canvas_h = header_h + pad + pill_h + 12 + max_h + pad
+    canvas = Image.new("RGB", (canvas_w, canvas_h), (24, 27, 34))
+    draw = ImageDraw.Draw(canvas)
+
+    font_title = _load_font(FONT_EXTRABOLD, 30)
+    font_sub = _load_font(FONT_BOLD, 18)
+    font_pill = _load_font(FONT_EXTRABOLD, 19)
+
+    draw.rectangle([0, 0, canvas_w, 8], fill=(255, 97, 0))
+    draw.text((pad, 20), "FERRETERÍA KALU — REELS ANIMADOS", font=font_title, fill=(255, 255, 255))
+    draw.text(
+        (pad, 58),
+        "Respondé: APROBAR REELS (o reaccioná con check)  |  CORREGIR REEL #N: detalle",
+        font=font_sub,
+        fill=(245, 197, 24),
+    )
+
+    y_cursor = header_h + pad
+    for c, (entry, thumb) in enumerate(thumbs):
+        x = grid_x0 + c * (cell_w + pad)
+        num = entry["piece_number"]
+        day_short = str(entry.get("day_label", "LUN"))[:3].upper()
+        dur = entry.get("duration_sec", 32)
+        label = f"REEL #{num} · {day_short} · {dur:.0f}s"
+
+        draw.rounded_rectangle([x, y_cursor, x + cell_w, y_cursor + pill_h], radius=10, fill=(255, 97, 0))
+        bbox = draw.textbbox((0, 0), label, font=font_pill)
+        tw_txt, th_txt = bbox[2] - bbox[0], bbox[3] - bbox[1]
+        draw.text(
+            (x + (cell_w - tw_txt) // 2, y_cursor + (pill_h - th_txt) // 2 - 2),
+            label,
+            font=font_pill,
+            fill=(255, 255, 255),
+        )
+
+        tx = x + (cell_w - thumb.width) // 2
+        ty = y_cursor + pill_h + 12
+        canvas.paste(thumb, (tx, ty))
+        draw.rectangle([tx, ty, tx + thumb.width - 1, ty + thumb.height - 1], outline=(55, 62, 78), width=2)
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    canvas.save(output_path, format="PNG", optimize=True)
+    return output_path
+
+
+def send_reels_notifications(
+    reels_plan: dict[str, Any],
+    reels_folder_url: str,
+    preview_image_path: Path | None = None,
+) -> dict[str, Any]:
+    """Send Discord weekly Reels review card with cover collage, Drive MP4 watch links, and captions."""
+    from vision_extractor import _strip_forbidden
+
+    discord_url = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
+    bot_token = os.environ.get("DISCORD_BOT_TOKEN", "").strip()
+    channel_id = os.environ.get("DISCORD_CHANNEL_ID", "").strip() or None
+
+    fields: list[dict[str, Any]] = []
+    for reel in reels_plan.get("reels", []):
+        num = reel["piece_number"]
+        script = reel.get("script", {})
+        dur = reel.get("duration_sec", 0)
+        cap = _strip_forbidden(
+            f"{script.get('caption_ig', '')}\n{' '.join(script.get('hashtags', [])[:6])}".strip()
+        )
+        if len(cap) > 460:
+            cap = cap[:457] + "..."
+        video_url = reel.get("drive_file_url") or reels_folder_url
+        val = (
+            f"• **Tema:** {reel['theme_label']} (`{dur:.1f}s` · `{','.join(reel.get('tts_providers', []))}`)\n"
+            f"• **Producto:** {reel['product']['brand']} — {reel['product']['title']}\n"
+            f"• [▶️ **Ver y escuchar MP4 completo en Drive**]({video_url})\n"
+            f"• **Descripción IG:** {cap}"
+        )
+        fields.append(
+            {
+                "name": f"🎬 Reel #{num} · {reel['day_label']} ({reel['date']} · {reel['suggested_hour']})"[:256],
+                "value": val[:1024],
+                "inline": False,
+            }
+        )
+
+    fields.append(
+        {
+            "name": "👇 Cómo aprobar o corregir los Reels",
+            "value": (
+                "• **Confirmar los 3 Reels:** respondé **`APROBAR REELS`** o reaccioná con ✅ en este mensaje.\n"
+                "• **Pedir cambios:** escribí **`CORREGIR REEL #N: qué querés cambiar`** "
+                "(ej: `CORREGIR REEL #2: hacé el chiste más corto y mencioná el cepillo`).\n"
+                "• **Regla si aprobás tarde:** Lun–Vie antes de las 12 hs arranca ese día a las 14:30 hs; después de las 12 hs pasa al día hábil siguiente."
+            ),
+            "inline": False,
+        }
+    )
+
+    embed: dict[str, Any] = {
+        "title": f"🎬 REELS ANIMADOS — Revisión Semanal ({reels_plan['total_pieces']} videos · +30s)",
+        "url": reels_folder_url,
+        "color": 0xFF6100,
+        "description": (
+            f"**Nada se publica en Instagram hasta que confirmes por acá.**\n"
+            f"Semana: **{reels_plan['monday']} al {reels_plan['friday']}**\n\n"
+            f"[📂 Abrir carpeta de Reels en Google Drive]({reels_folder_url})"
+        ),
+        "fields": fields[:25],
+        "footer": {"text": "Ferretería KALU · Mascota KALU + Voz masculina · Sábados 03:00 hs ARG"},
+    }
+
+    attach_name = preview_image_path.name if (preview_image_path and preview_image_path.exists()) else None
+    if attach_name:
+        embed["image"] = {"url": f"attachment://{attach_name}"}
+
+    meta: dict[str, Any] = {"sent": [], "discord_message_id": None, "discord_channel_id": channel_id}
+
+    if discord_url:
+        payload = {"username": "Ferretería KALU · Reels Bot", "embeds": [embed]}
+        wait_url = _webhook_with_wait(discord_url)
+        if attach_name and preview_image_path is not None:
+            resp = requests.post(
+                wait_url,
+                data={"payload_json": json.dumps(payload)},
+                files={"files[0]": (attach_name, preview_image_path.read_bytes(), "image/png")},
+                timeout=35,
+            )
+        else:
+            resp = requests.post(wait_url, json=payload, timeout=20)
+        resp.raise_for_status()
+        data = resp.json() if resp.content else {}
+        meta["discord_message_id"] = data.get("id")
+        if data.get("channel_id"):
+            meta["discord_channel_id"] = data["channel_id"]
+        meta["sent"].append("discord")
+    elif bot_token and channel_id:
+        resp_data = post_discord_bot_message(
+            channel_id,
+            embed,
+            attachment_paths=[preview_image_path] if preview_image_path else None,
+            bot_token=bot_token,
+        )
+        meta["discord_message_id"] = resp_data.get("id")
+        meta["sent"].append("discord_bot")
+
+    return meta
