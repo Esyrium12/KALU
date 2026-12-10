@@ -175,12 +175,18 @@ def call_gemini_json(parts: list[dict[str, Any]], api_key: str | None = None) ->
     errors: list[str] = []
     for model_id in candidates:
         url = f"{GEMINI_API_BASE}/models/{model_id}:generateContent"
-        resp = requests.post(
-            url,
-            headers={"Content-Type": "application/json", "x-goog-api-key": key},
-            json=payload,
-            timeout=90,
-        )
+        try:
+            resp = requests.post(
+                url,
+                headers={"Content-Type": "application/json", "x-goog-api-key": key},
+                json=payload,
+                timeout=180,
+            )
+        except requests.exceptions.RequestException as exc:
+            errors.append(f"{model_id} -> {type(exc).__name__}: {exc}")
+            print(f"Modelo {model_id} dio error/timeout ({type(exc).__name__}), probando siguiente...")
+            continue
+
         if resp.status_code == 200:
             print(f"Gemini OK using model: {model_id}")
             data = resp.json()

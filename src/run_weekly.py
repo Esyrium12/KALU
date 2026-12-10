@@ -66,15 +66,14 @@ def ingest_new_drive_photos(
     backend: Any,
     folders_cfg: dict[str, Any],
     state: dict[str, Any],
-) -> tuple[set[str], list[str]]:
+) -> tuple[set[str], list[tuple[str, str]]]:
     new_folder_id = folders_cfg["folders"]["01_Nuevos_Productos"]["id"]
-    archive_folder_id = folders_cfg["folders"]["03_Hechos_y_Publicados_Originales"]["id"]
 
     seen_ids = set(state.get("processed_drive_files", []))
     seen_hashes = set(state.get("processed_sha256", []))
     existing_prod_ids = {p["id"] for p in state.get("products", [])}
     newly_added_prod_ids: set[str] = set()
-    moved_files: list[str] = []
+    files_to_archive: list[tuple[str, str]] = []
 
     items = backend.list_files(new_folder_id)
     for item in items:
@@ -84,8 +83,7 @@ def ingest_new_drive_photos(
         fname = item["name"]
 
         if fid in seen_ids:
-            backend.move_file(fid, archive_folder_id)
-            moved_files.append(fname)
+            files_to_archive.append((fid, fname))
             continue
 
         local_orig = ORIGINALS_TMP_DIR / f"{fid}_{fname}"
@@ -94,8 +92,7 @@ def ingest_new_drive_photos(
 
         if digest in seen_hashes:
             seen_ids.add(fid)
-            backend.move_file(fid, archive_folder_id)
-            moved_files.append(fname)
+            files_to_archive.append((fid, fname))
             continue
 
         extracted = extract_products_from_image(local_orig)
@@ -128,12 +125,11 @@ def ingest_new_drive_photos(
 
         seen_ids.add(fid)
         seen_hashes.add(digest)
-        backend.move_file(fid, archive_folder_id)
-        moved_files.append(fname)
+        files_to_archive.append((fid, fname))
 
     state["processed_drive_files"] = sorted(seen_ids)
     state["processed_sha256"] = sorted(seen_hashes)
-    return newly_added_prod_ids, moved_files
+    return newly_added_prod_ids, files_to_archive
 
 
 def run_pipeline(drive_mode: str, dry_run: bool, skip_notify: bool) -> dict[str, Any]:
@@ -142,12 +138,13 @@ def run_pipeline(drive_mode: str, dry_run: bool, skip_notify: bool) -> dict[str,
     state = load_state()
 
     newly_added: set[str] = set()
+    files_to_archive: list[tuple[str, str]] = []
     moved_files: list[str] = []
     backend = None
 
     if not dry_run:
         backend = get_backend(drive_mode)
-        newly_added, moved_files = ingest_new_drive_photos(backend, folders_cfg, state)
+        newly_added, files_to_archive = ingest_new_drive_photos(backend, folders_cfg, state)
 
     plan = build_weekly_plan(state["products"], new_product_ids=newly_added)
     md_doc, txt_doc = format_plan_documents(plan, brand_cfg)
@@ -216,6 +213,12 @@ def run_pipeline(drive_mode: str, dry_run: bool, skip_notify: bool) -> dict[str,
                     p["last_used_at"] = now_iso
                     p["last_variant"] = item["variant"]
         save_state(state)
+
+        # Archive processed originals ONLY after renders, uploads, and state save succeeded
+        archive_folder_id = folders_cfg["folders"]["03_Hechos_y_Publicados_Originales"]["id"]
+        for fid, fname in files_to_archive:
+            backend.move_file(fid, archive_folder_id)
+            moved_files.append(fname)
 
         if not skip_notify:
             notify_meta = send_notifications(

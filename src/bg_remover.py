@@ -61,6 +61,17 @@ def polish_product_cutout(image: Image.Image) -> Image.Image:
     return Image.merge("RGBA", (nr, ng, nb, Image.fromarray(arr_a, "L")))
 
 
+_REMBG_SESSIONS: dict[str, object] = {}
+
+
+def _get_rembg_session(model_name: str):
+    import rembg
+
+    if model_name not in _REMBG_SESSIONS:
+        _REMBG_SESSIONS[model_name] = rembg.new_session(model_name)
+    return _REMBG_SESSIONS[model_name]
+
+
 def remove_background_from_file(
     source_path: Path | str,
     output_path: Path | str,
@@ -73,7 +84,7 @@ def remove_background_from_file(
     src_img = Image.open(source_path).convert("RGB")
     cropped = crop_normalized_bbox(src_img, bbox)
     try:
-        session = rembg.new_session(model_name)
+        session = _get_rembg_session(model_name)
         cut = rembg.remove(cropped, session=session, post_process_mask=True)
     except Exception:
         cut = rembg.remove(cropped, post_process_mask=True)
