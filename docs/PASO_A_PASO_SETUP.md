@@ -62,10 +62,30 @@ python scripts/generar_token_drive.py client_secret.json
 
 ---
 
+## Paso opcional — Activar confirmación y correcciones bidireccionales en Discord (`APROBAR` / `CORREGIR #N`)
+
+El Webhook del Punto 3 sirve para que el sistema **te avise y te mande la grilla visual (`preview_semana.png`)**. Nada se publica solo en Instagram sin tu confirmación.
+
+Si querés poder responder directamente en el mismo canal de Discord **`APROBAR`** (o reaccionar ✅) para dejar la semana confirmada, o escribir **`CORREGIR #2: cambiar el título a ...`** para que el bot regenere esa placa, la actualice en Drive y te la reenvíe a Discord (100% gratis en GitHub Actions), agregá estos 2 Secrets extra:
+
+1. Entrá a [Discord Developer Portal](https://discord.com/developers/applications) → **New Application** (ej. `KALU Bot`) → **Create**.
+2. En el menú izquierdo tocá **Bot**:
+   - Activá **Message Content Intent** (en *Privileged Gateway Intents*) → **Save Changes**.
+   - Tocá **Reset Token** → **Copy** → guardalo en GitHub Secrets como **`DISCORD_BOT_TOKEN`**.
+3. En el menú izquierdo tocá **OAuth2 → URL Generator**:
+   - En *Scopes* marcá **`bot`**.
+   - En *Bot Permissions* marcá **`View Channels`**, **`Send Messages`**, **`Embed Links`**, **`Attach Files`**, **`Read Message History`** y **`Add Reactions`**.
+   - Copiá la URL generada abajo, abrila en el navegador e invitá el bot a tu servidor de Discord.
+4. En Discord, activá **Modo Desarrollador** (Ajustes de usuario → Avanzado → Modo Desarrollador), hacé clic derecho en el canal donde llegan los avisos → **Copiar ID del canal** y guardalo en GitHub Secrets como **`DISCORD_CHANNEL_ID`**.
+
+Listo: cada 20 minutos GitHub revisa si confirmaste o pediste algún cambio en ese canal y actúa automáticamente.
+
+---
+
 ## Probar todo con 1 clic antes del próximo domingo
 
-1. Subí 1 o 2 fotos de prueba a **`01_Nuevos_Productos`** en Google Drive.
+1. *(Opcional)* Subí 1 o 2 fotos de prueba a **`01_Nuevos_Productos`** en Google Drive.
 2. En GitHub `Esyrium12/KALU` → pestaña **Actions** → **Generador Semanal Instagram KALU** → **Run workflow** (con `dry_run = false`).
-3. En ~1 minuto te llega el mensaje a Discord con el link directo a la carpeta de la semana en **`02_Pendientes`** y el resumen día por día.
+3. En ~1–2 minutos te llega a Discord la tarjeta de **Revisión Pendiente** con la grilla numerada (`#1`, `#2`, ...) y el link directo a **`02_Pendientes`**.
 
 A partir de ahí, **todos los domingos a las 12:00 hs de Argentina** se ejecuta solo.

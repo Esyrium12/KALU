@@ -83,6 +83,7 @@ def build_weekly_plan(
     used_this_week: set[str] = set()
     used_variants_recently: list[str] = []
     days_plan: list[dict[str, Any]] = []
+    piece_counter = 1
 
     for day_idx, (folder_name, label_es) in enumerate(DAY_LABELS):
         day_date = target_monday + dt.timedelta(days=day_idx)
@@ -118,6 +119,7 @@ def build_weekly_plan(
 
             day_items.append(
                 {
+                    "piece_number": piece_counter,
                     "slot": slot_idx + 1,
                     "product_id": prod["id"],
                     "product": prod,
@@ -128,6 +130,7 @@ def build_weekly_plan(
                     "filename": filename,
                 }
             )
+            piece_counter += 1
 
         days_plan.append(
             {

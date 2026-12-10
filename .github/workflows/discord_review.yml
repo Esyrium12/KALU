@@ -1,0 +1,73 @@
+name: Revisión y Correcciones por Discord KALU
+
+on:
+  schedule:
+    # Revisa cada 20 minutos si hay confirmación (APROBAR/✅) o pedido de cambio en Discord
+    - cron: '*/20 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check-discord-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout KALU repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Fast gate check (Discord API)
+        id: gate
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_CHANNEL_ID: ${{ secrets.DISCORD_CHANNEL_ID }}
+        run: |
+          pip install --quiet requests
+          OUT=$(python src/discord_review.py --check-only)
+          echo "$OUT"
+          ACTION=$(echo "$OUT" | grep '^ACTION=' | cut -d= -f2 || true)
+          echo "action=${ACTION:-NONE}" >> "$GITHUB_OUTPUT"
+
+      - name: Install Drive deps for APPROVE
+        if: steps.gate.outputs.action == 'APPROVE'
+        run: |
+          pip install --quiet google-api-python-client google-auth requests
+
+      - name: Install full deps and Chromium for MODIFY
+        if: steps.gate.outputs.action == 'MODIFY'
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install chromium --with-deps
+
+      - name: Apply Discord review action
+        if: steps.gate.outputs.action == 'APPROVE' || steps.gate.outputs.action == 'MODIFY'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GDRIVE_OAUTH_JSON: ${{ secrets.GDRIVE_OAUTH_JSON }}
+          GDRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_CHANNEL_ID: ${{ secrets.DISCORD_CHANNEL_ID }}
+        run: |
+          python src/discord_review.py
+
+      - name: Commit updated review state
+        if: steps.gate.outputs.action == 'APPROVE' || steps.gate.outputs.action == 'MODIFY'
+        run: |
+          git config user.name "KALU Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add state/
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: revisión Discord KALU (${{ steps.gate.outputs.action }})"
+            git push
+          else
+            echo "Sin cambios en estado."
+          fi

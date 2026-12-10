@@ -5,23 +5,22 @@ import argparse
 import datetime as dt
 import hashlib
 import json
-import os
 import sys
 from pathlib import Path
 from typing import Any
-from zoneinfo import ZoneInfo
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR / "src"))
 
 from bg_remover import remove_background_from_file
 from drive_sync import get_backend, is_image_item, load_drive_folders
-from notifier import send_notifications
+from notifier import build_preview_collage, send_notifications
 from renderer import load_brand_config, render_batch
 from vision_extractor import extract_products_from_image
 from weekly_planner import ARG_TZ, build_weekly_plan, format_plan_documents
 
 STATE_PATH = ROOT_DIR / "state" / "catalog.json"
+PENDING_REVIEW_PATH = ROOT_DIR / "state" / "pending_review.json"
 CUTOUTS_DIR = ROOT_DIR / "assets" / "cutouts"
 ORIGINALS_TMP_DIR = ROOT_DIR / ".tmp_originals"
 
@@ -37,6 +36,12 @@ def save_state(state: dict[str, Any]) -> None:
     STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
     with open(STATE_PATH, "w", encoding="utf-8") as f:
         json.dump(state, f, indent=2, ensure_ascii=False)
+
+
+def save_pending_review(review_data: dict[str, Any]) -> None:
+    PENDING_REVIEW_PATH.parent.mkdir(parents=True, exist_ok=True)
+    with open(PENDING_REVIEW_PATH, "w", encoding="utf-8") as f:
+        json.dump(review_data, f, indent=2, ensure_ascii=False)
 
 
 def file_sha256(path: Path) -> str:
@@ -79,7 +84,6 @@ def ingest_new_drive_photos(
         fname = item["name"]
 
         if fid in seen_ids:
-            # Already processed earlier; ensure it is moved out of 01_Nuevos_Productos
             backend.move_file(fid, archive_folder_id)
             moved_files.append(fname)
             continue
@@ -154,22 +158,35 @@ def run_pipeline(drive_mode: str, dry_run: bool, skip_notify: bool) -> dict[str,
     (output_root / "copys_y_plan_semanal.txt").write_text(txt_doc, encoding="utf-8")
 
     render_jobs: list[dict[str, Any]] = []
+    collage_items: list[dict[str, Any]] = []
     for day in plan["days"]:
         for item in day["items"]:
             prod = item["product"]
+            out_png = output_root / day["day_folder"] / item["filename"]
             render_jobs.append(
                 {
                     "product": prod,
                     "variant": item["variant"],
                     "format": item["format"],
                     "cutout_path": ROOT_DIR / prod["cutout_path"],
-                    "output_path": output_root / day["day_folder"] / item["filename"],
+                    "output_path": out_png,
+                }
+            )
+            collage_items.append(
+                {
+                    "piece_number": item["piece_number"],
+                    "day_label": day["day_label"],
+                    "format": item["format"],
+                    "path": out_png,
                 }
             )
 
     rendered = render_batch(render_jobs)
+    preview_path = build_preview_collage(collage_items, output_root / "preview_semana.png")
 
     pending_url = folders_cfg["folders"]["02_Pendientes"]["url"]
+    notify_meta: dict[str, Any] = {"sent": [], "discord_message_id": None, "discord_channel_id": None}
+
     if not dry_run and backend is not None:
         pending_parent_id = folders_cfg["folders"]["02_Pendientes"]["id"]
         week_folder_id = backend.ensure_subfolder(pending_parent_id, plan["week_folder"])
@@ -177,12 +194,16 @@ def run_pipeline(drive_mode: str, dry_run: bool, skip_notify: bool) -> dict[str,
 
         backend.upload_file(output_root / "copys_y_plan_semanal.md", week_folder_id)
         backend.upload_file(output_root / "copys_y_plan_semanal.txt", week_folder_id)
+        backend.upload_file(preview_path, week_folder_id)
 
+        day_folder_ids: dict[str, str] = {}
         for day in plan["days"]:
             day_folder_id = backend.ensure_subfolder(week_folder_id, day["day_folder"])
+            day_folder_ids[day["day_folder"]] = day_folder_id
             for item in day["items"]:
                 local_png = output_root / day["day_folder"] / item["filename"]
-                backend.upload_file(local_png, day_folder_id)
+                fid = backend.upload_file(local_png, day_folder_id)
+                item["drive_file_id"] = fid
 
         # Update catalog usage stats ONLY on non-dry runs
         now_iso = dt.datetime.now(ARG_TZ).isoformat()
@@ -197,16 +218,39 @@ def run_pipeline(drive_mode: str, dry_run: bool, skip_notify: bool) -> dict[str,
         save_state(state)
 
         if not skip_notify:
-            send_notifications(plan, pending_url, mode=drive_mode)
+            notify_meta = send_notifications(
+                plan,
+                pending_url,
+                mode=drive_mode,
+                preview_image_path=preview_path,
+            )
+
+        save_pending_review(
+            {
+                "status": "PENDING_REVIEW",
+                "created_at": now_iso,
+                "confirmed_at": None,
+                "week_folder": plan["week_folder"],
+                "week_folder_id": week_folder_id,
+                "pending_url": pending_url,
+                "day_folder_ids": day_folder_ids,
+                "review_message_id": notify_meta.get("discord_message_id"),
+                "last_checked_message_id": notify_meta.get("discord_message_id"),
+                "discord_channel_id": notify_meta.get("discord_channel_id"),
+                "plan": plan,
+            }
+        )
 
     return {
         "week_folder": plan["week_folder"],
         "total_pieces": plan["total_pieces"],
         "rendered_count": len(rendered),
+        "preview_collage": str(preview_path),
         "new_products_ingested": sorted(newly_added),
         "originals_moved": moved_files,
         "output_root": str(output_root),
         "pending_url": pending_url,
+        "notifications": notify_meta,
     }
 
 
@@ -214,7 +258,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Ferretería KALU Weekly Instagram Generator")
     parser.add_argument("--drive-mode", choices=["api", "cli"], default="api")
     parser.add_argument("--dry-run", action="store_true", help="Plan and render locally without Drive or state changes.")
-    parser.add_argument("--skip-notify", action="store_true", help="Do not send email/Telegram notifications.")
+    parser.add_argument("--skip-notify", action="store_true", help="Do not send notifications.")
     args = parser.parse_args()
 
     summary = run_pipeline(drive_mode=args.drive_mode, dry_run=args.dry_run, skip_notify=args.skip_notify)

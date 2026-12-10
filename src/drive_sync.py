@@ -168,8 +168,22 @@ class DriveApiBackend:
         from googleapiclient.http import MediaFileUpload
 
         ext = local_path.suffix.lower()
-        mime = "image/png" if ext == ".png" else ("text/markdown" if ext == ".md" else "text/plain")
+        mime = (
+            "image/png"
+            if ext == ".png"
+            else ("image/jpeg" if ext in (".jpg", ".jpeg") else ("text/markdown" if ext == ".md" else "text/plain"))
+        )
+        safe_name = local_path.name.replace("'", "\\'")
+        query = (
+            f"'{parent_id}' in parents and trashed = false "
+            f"and name = '{safe_name}'"
+        )
+        existing = self.service.files().list(q=query, fields="files(id)").execute().get("files", [])
         media = MediaFileUpload(str(local_path), mimetype=mime, resumable=True)
+        if existing:
+            file_id = existing[0]["id"]
+            updated = self.service.files().update(fileId=file_id, media_body=media, fields="id").execute()
+            return updated["id"]
         meta = {"name": local_path.name, "parents": [parent_id]}
         created = self.service.files().create(body=meta, media_body=media, fields="id").execute()
         return created["id"]
