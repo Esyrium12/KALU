@@ -10,6 +10,10 @@ on:
         description: 'Simular sin subir a Drive ni modificar state/'
         required: false
         default: 'false'
+      force:
+        description: 'Forzar regeneración aunque la semana ya exista'
+        required: false
+        default: 'false'
 
 permissions:
   contents: write
@@ -60,10 +64,14 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
+          EXTRA_ARGS=""
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then
+            EXTRA_ARGS="--force"
+          fi
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
-            python src/run_weekly.py --dry-run
+            python src/run_weekly.py --dry-run $EXTRA_ARGS
           else
-            python src/run_weekly.py --drive-mode api
+            python src/run_weekly.py --drive-mode api $EXTRA_ARGS
           fi
 
       - name: Commit updated state and new cutouts

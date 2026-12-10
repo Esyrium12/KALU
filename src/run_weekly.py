@@ -17,7 +17,7 @@ from drive_sync import get_backend, is_image_item, load_drive_folders
 from notifier import build_preview_collage, send_notifications
 from renderer import load_brand_config, render_batch
 from vision_extractor import extract_products_from_image
-from weekly_planner import ARG_TZ, build_weekly_plan, format_plan_documents
+from weekly_planner import ARG_TZ, build_weekly_plan, format_plan_documents, next_monday_arg
 
 STATE_PATH = ROOT_DIR / "state" / "catalog.json"
 PENDING_REVIEW_PATH = ROOT_DIR / "state" / "pending_review.json"
@@ -132,7 +132,27 @@ def ingest_new_drive_photos(
     return newly_added_prod_ids, files_to_archive
 
 
-def run_pipeline(drive_mode: str, dry_run: bool, skip_notify: bool) -> dict[str, Any]:
+def run_pipeline(drive_mode: str, dry_run: bool, skip_notify: bool, force: bool = False) -> dict[str, Any]:
+    if not dry_run and not force and PENDING_REVIEW_PATH.exists():
+        target_monday = next_monday_arg()
+        target_week = f"Semana_{target_monday.isoformat()}_al_{(target_monday + dt.timedelta(days=4)).isoformat()}"
+        with open(PENDING_REVIEW_PATH, "r", encoding="utf-8") as f:
+            existing = json.load(f)
+        if existing.get("week_folder") == target_week and existing.get("status") in (
+            "PENDING_REVIEW",
+            "CONFIRMED",
+            "PUBLISHED",
+        ):
+            return {
+                "skipped": True,
+                "week_folder": target_week,
+                "existing_status": existing.get("status"),
+                "reason": (
+                    f"La semana {target_week} ya existe en estado {existing.get('status')}. "
+                    "Usá --force para regenerarla."
+                ),
+            }
+
     brand_cfg = load_brand_config()
     folders_cfg = load_drive_folders()
     state = load_state()
@@ -262,9 +282,15 @@ def main() -> None:
     parser.add_argument("--drive-mode", choices=["api", "cli"], default="api")
     parser.add_argument("--dry-run", action="store_true", help="Plan and render locally without Drive or state changes.")
     parser.add_argument("--skip-notify", action="store_true", help="Do not send notifications.")
+    parser.add_argument("--force", action="store_true", help="Regenerate even if the target week already exists.")
     args = parser.parse_args()
 
-    summary = run_pipeline(drive_mode=args.drive_mode, dry_run=args.dry_run, skip_notify=args.skip_notify)
+    summary = run_pipeline(
+        drive_mode=args.drive_mode,
+        dry_run=args.dry_run,
+        skip_notify=args.skip_notify,
+        force=args.force,
+    )
     print(json.dumps(summary, indent=2, ensure_ascii=False))
 
 
