@@ -193,6 +193,17 @@ def process_review(check_only: bool = False, drive_mode: str = "api") -> str:
         )
         backend.upload_file(marker, review["week_folder_id"])
 
+        ig_connected = bool(os.environ.get("IG_ACCESS_TOKEN", "").strip())
+        extra_msg = (
+            "🚀 **Publicación automática activada:** cada Post e Historia se va a subir solo a tu Instagram en su día y horario (lunes a viernes), "
+            "moviéndose automáticamente a `03_Hechos_y_Publicados` en Drive."
+            if ig_connected
+            else (
+                "📌 *Todavía falta conectar tu token de Instagram (`IG_ACCESS_TOKEN`) para que se publiquen solos "
+                "(ver `docs/CONECTAR_INSTAGRAM.md`). Mientras tanto podés subirlos desde Drive.*"
+            )
+        )
+
         post_discord_bot_message(
             channel_id,
             {
@@ -201,6 +212,7 @@ def process_review(check_only: bool = False, drive_mode: str = "api") -> str:
                 "color": 0x22C55E,
                 "description": (
                     f"Perfecto, quedó confirmada la semana **{review['week_folder']}**.\n\n"
+                    f"{extra_msg}\n\n"
                     f"[📂 Abrir carpeta aprobada en Drive]({review['pending_url']})\n"
                     "También dejé el archivo `00_CONFIRMADO_LISTO_PARA_PUBLICAR.txt` dentro de la carpeta."
                 ),

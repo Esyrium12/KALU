@@ -83,6 +83,12 @@ class DriveCliBackend:
     def get_web_url(self, item_id: str) -> str:
         return self._run(["readonly", "url", item_id]).strip()
 
+    def create_temp_public_file(self, local_path: Path, parent_id: str) -> tuple[str, str]:
+        raise NotImplementedError("La publicación temporal por URL pública requiere --drive-mode api.")
+
+    def delete_file(self, file_id: str) -> None:
+        return None
+
 
 class DriveApiBackend:
     """Uses official Google Drive API v3 with OAuth token JSON or Service Account JSON (ideal for GitHub Actions)."""
@@ -200,6 +206,26 @@ class DriveApiBackend:
 
     def get_web_url(self, item_id: str) -> str:
         return f"https://drive.google.com/drive/folders/{item_id}"
+
+    def create_temp_public_file(self, local_path: Path, parent_id: str) -> tuple[str, str]:
+        from googleapiclient.http import MediaFileUpload
+
+        ext = local_path.suffix.lower()
+        mime = "image/jpeg" if ext in (".jpg", ".jpeg") else "image/png"
+        media = MediaFileUpload(str(local_path), mimetype=mime, resumable=True)
+        meta = {"name": local_path.name, "parents": [parent_id]}
+        created = self.service.files().create(body=meta, media_body=media, fields="id").execute()
+        file_id = created["id"]
+        self.service.permissions().create(
+            fileId=file_id,
+            body={"type": "anyone", "role": "reader"},
+            fields="id",
+        ).execute()
+        return file_id, f"https://lh3.googleusercontent.com/d/{file_id}=s2048"
+
+    def delete_file(self, file_id: str) -> None:
+        if file_id:
+            self.service.files().delete(fileId=file_id).execute()
 
 
 def get_backend(mode: str = "api") -> DriveCliBackend | DriveApiBackend:

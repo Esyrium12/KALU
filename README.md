@@ -14,9 +14,14 @@ Sistema automatizado para generar **posts (4:5 · 1080×1350)** e **historias (9
   - `renderer.py` — Renderiza las placas PNG en 1080×1350 y 1080×1920 con Playwright Chromium.
   - `weekly_planner.py` — Arma el cronograma Lun–Vie (1 a 3/día) alternando Post 4:5 e Historia 9:16 con el Modelo C, priorizando productos nuevos, luego cola y por último reciclaje de los más antiguos.
   - `drive_sync.py` — Sincroniza con Google Drive (`01_Nuevos_Productos`, `02_Pendientes`, `03_Hechos_y_Publicados`).
-  - `notifier.py` — Avisa por **Discord Webhook** (canal principal) o Telegram / Gmail cuando la semana está lista.
+  - `notifier.py` — Avisa por **Discord** (canal principal) con grilla visual numerada cuando la semana está lista.
+  - `discord_review.py` — Loop bidireccional en Discord para confirmar (`APROBAR` / ✅) o pedir cambios (`CORREGIR #N: ...`).
+  - `instagram_publisher.py` — Publicador automático oficial en Instagram (Posts 4:5 e Historias 9:16), habilitado **solo tras aprobar en Discord**.
 - `.github/workflows/weekly_instagram.yml` — Ejecución automática todos los domingos **12:00 hs Argentina (`cron: '0 15 * * 0'`)**.
-- `docs/PASO_A_PASO_SETUP.md` — Guía paso a paso para activar los *Secrets* en GitHub y dejarlo corriendo 100% autónomo.
+- `.github/workflows/discord_review.yml` — Revisa confirmaciones y pedidos de corrección en Discord cada 20 minutos.
+- `.github/workflows/instagram_publish.yml` — Publica automáticamente en Instagram de lunes a viernes lo ya confirmado y archiva en `03_Hechos_y_Publicados`.
+- `docs/PASO_A_PASO_SETUP.md` — Guía paso a paso para activar Drive, Gemini y Discord en GitHub Secrets.
+- `docs/CONECTAR_INSTAGRAM.md` — Guía paso a paso para conectar tu cuenta profesional de Instagram (`IG_ACCESS_TOKEN`) y probar sin publicar.
 
 ## Prueba rápida local
 

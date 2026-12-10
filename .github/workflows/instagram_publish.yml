@@ -1,0 +1,110 @@
+name: Publicador Automático Instagram KALU
+
+on:
+  schedule:
+    # Lunes a Viernes cada 30 min entre 10:00 y 20:30 hs Argentina (13:00-23:30 UTC)
+    - cron: '0,30 13-23 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Modo de ejecución'
+        required: true
+        type: choice
+        default: 'test_connection'
+        options:
+          - test_connection
+          - scheduled
+          - publish_piece
+      piece_number:
+        description: 'Solo para publish_piece: número de pieza (#1, #2...)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kalu-ig-publish
+  cancel-in-progress: false
+
+jobs:
+  publish-instagram:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout KALU repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Fast gate (solo publica si está CONFIRMED en Discord y llegó la hora)
+        id: gate
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          pip install --quiet requests
+          OUT=$(python src/instagram_publisher.py --check-only)
+          echo "$OUT"
+          if echo "$OUT" | grep -q '^ACTION=DUE$'; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install lightweight runtime dependencies
+        if: steps.gate.outputs.should_run == 'true'
+        run: |
+          pip install --quiet requests pillow google-api-python-client google-auth
+
+      - name: Run Instagram publisher
+        if: steps.gate.outputs.should_run == 'true'
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          GDRIVE_OAUTH_JSON: ${{ secrets.GDRIVE_OAUTH_JSON }}
+          GDRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_CHANNEL_ID: ${{ secrets.DISCORD_CHANNEL_ID }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          MODE="${{ github.event.inputs.mode }}"
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ] || [ -z "$MODE" ]; then
+            MODE="scheduled"
+          fi
+
+          if [ "$MODE" = "test_connection" ]; then
+            python src/instagram_publisher.py --test-connection
+          elif [ "$MODE" = "publish_piece" ]; then
+            PIECE="${{ github.event.inputs.piece_number }}"
+            if [ -z "$PIECE" ]; then
+              echo "Tenés que indicar piece_number (ej. 1) para publish_piece."
+              exit 1
+            fi
+            python src/instagram_publisher.py --publish-piece "$PIECE" --drive-mode api
+          else
+            python src/instagram_publisher.py --publish-due --drive-mode api
+          fi
+
+      - name: Commit updated publication state
+        if: steps.gate.outputs.should_run == 'true' && github.event.inputs.mode != 'test_connection'
+        run: |
+          git config user.name "KALU Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add state/pending_review.json
+          if ! git diff --staged --quiet; then
+            git pull --rebase origin main || true
+            git commit -m "chore: registro publicación Instagram KALU"
+            git push
+          else
+            echo "Sin cambios en pending_review.json."
+          fi

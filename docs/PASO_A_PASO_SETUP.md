@@ -89,3 +89,12 @@ Listo: cada 20 minutos GitHub revisa si confirmaste o pediste algún cambio en e
 3. En ~1–2 minutos te llega a Discord la tarjeta de **Revisión Pendiente** con la grilla numerada (`#1`, `#2`, ...) y el link directo a **`02_Pendientes`**.
 
 A partir de ahí, **todos los domingos a las 12:00 hs de Argentina** se ejecuta solo.
+
+---
+
+## Siguiente paso: Conectar publicación automática en Instagram
+
+Una vez que recibas la grilla en Discord y quieras que tras responder **`APROBAR`** / ✅ el sistema publique solo en tu cuenta de Instagram (lunes a viernes, Posts e Historias) y mueva los archivos a **`03_Hechos_y_Publicados`**, seguí la guía dedicada:
+
+👉 [**`docs/CONECTAR_INSTAGRAM.md`**](CONECTAR_INSTAGRAM.md)
+
