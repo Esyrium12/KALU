@@ -1,0 +1,661 @@
+{
+  "status": "PENDING_REVIEW",
+  "created_at": "2026-12-10T17:45:17.155719-03:00",
+  "confirmed_at": null,
+  "week_folder": "Semana_2026-12-14_al_2026-12-18",
+  "week_folder_id": "161CdeEmm2EIAYGzuE1hVQS1ZbHwKQqgy",
+  "pending_url": "https://drive.google.com/drive/folders/161CdeEmm2EIAYGzuE1hVQS1ZbHwKQqgy",
+  "day_folder_ids": {
+    "01_Lunes": "1-WfE9cYPZeuOAzbfSVZwCWNSH9Hj_USV",
+    "02_Martes": "1LN0euKAAWk1Fp3ZnzlaqKYLumzBMj6xw",
+    "03_Miercoles": "1iB3v_Be7fwQgAVBV73Ndf9iUZeb_0wYn",
+    "04_Jueves": "1Wl1IoZBS9rypd-6tkDhfg8X6cqd-5VdD",
+    "05_Viernes": "1SIgog1mLXwck_9isoPyh3BkoArWVQA6s"
+  },
+  "review_message_id": "1580686875448836158",
+  "last_checked_message_id": "1580686875448836158",
+  "discord_channel_id": "1580676254846156830",
+  "plan": {
+    "week_folder": "Semana_2026-12-14_al_2026-12-18",
+    "monday": "2026-12-14",
+    "friday": "2026-12-18",
+    "total_pieces": 12,
+    "days": [
+      {
+        "day_folder": "01_Lunes",
+        "day_label": "Lunes",
+        "date": "2026-12-14",
+        "items": [
+          {
+            "piece_number": 1,
+            "slot": 1,
+            "product_id": "pinza_universal_biassoni_8_2",
+            "product": {
+              "id": "pinza_universal_biassoni_8_2",
+              "brand": "BIASSONI",
+              "title": "PINZA UNIVERSAL 8 PULGADAS",
+              "subtitle": "ACERO CR-V • USO PROFESIONAL",
+              "bullets": [
+                {
+                  "head": "ACERO CROMO VANADIO",
+                  "desc": "Material Cr-V de alta durabilidad y resistencia al desgaste"
+                },
+                {
+                  "head": "MANGO ERGONOMICO",
+                  "desc": "Grip bimaterial antideslizante para mayor confort y palanca"
+                },
+                {
+                  "head": "FILO TEMPLADO",
+                  "desc": "Zona de corte reforzada para alambres y cables diversos"
+                },
+                {
+                  "head": "MEDIDA 8 PULGADAS",
+                  "desc": "Largo de 200 mm, tamaño estándar versátil para todo trabajo"
+                }
+              ],
+              "caption_ig": "¿Buscás una herramienta confiable para tu día a día? La pinza universal Biassoni de 8\" te garantiza fuerza y precisión en cada trabajo. Fabricada en acero Cr-V con mango ergonómico antideslizante. Escribinos al WhatsApp 3751-345909 y llevate la tuya. ¡Tu consulta no molesta!",
+              "hashtags": [
+                "#FerreteriaKALU",
+                "#Biassoni",
+                "#Herramientas",
+                "#EldoradoMisiones",
+                "#Ferreteria"
+              ],
+              "cutout_path": "assets/cutouts/pinza_universal_biassoni_8_2.png",
+              "source_drive_file_id": "1XJx9XmIpJBW-CRUdU63GBQe7hgQYSOtb",
+              "source_filename": "WhatsApp Image 2026-12-10 at 5.05.16 PM (1).jpeg",
+              "added_at": "2026-12-10T17:41:46.358274-03:00",
+              "times_used": 1,
+              "last_used_at": "2026-12-10T17:45:17.155719-03:00",
+              "last_variant": "C"
+            },
+            "format": "post",
+            "variant": "C",
+            "origin": "NUEVO",
+            "suggested_hour": "10:30 hs",
+            "filename": "01_post_pinza_universal_biassoni_8_2_varC.png",
+            "drive_file_id": "1E1wPigdDoGLX6rjOPnJ_Xa0jSjmKEwYe"
+          },
+          {
+            "piece_number": 2,
+            "slot": 2,
+            "product_id": "alicate_corte_diagonal_biassoni_6",
+            "product": {
+              "id": "alicate_corte_diagonal_biassoni_6",
+              "brand": "BIASSONI",
+              "title": "ALICATE CORTE DIAGONAL 6 PULGADAS",
+              "subtitle": "ACERO CR-V • CORTE PRECISO",
+              "bullets": [
+                {
+                  "head": "CORTE LIMPIO",
+                  "desc": "Cuchillas alineadas con tratamiento térmico para cortes netos"
+                },
+                {
+                  "head": "ACERO CR-V",
+                  "desc": "Forjado en aleación resistente para máxima vida útil"
+                },
+                {
+                  "head": "MANGO CONFORTABLE",
+                  "desc": "Cubierta bimaterial ergonómica que reduce la fatiga"
+                },
+                {
+                  "head": "TAMANO COMPACTO",
+                  "desc": "Largo de 6 pulgadas (150 mm), ideal para espacios reducidos"
+                }
+              ],
+              "caption_ig": "Cortes precisos sin forzar la mano. El alicate de corte diagonal Biassoni de 6\" es la herramienta clave para electricistas, técnicos y amantes del bricolaje. Consultanos disponibilidad por WhatsApp al 3751-345909 o pasá por Ferretería KALU. ¡Tu consulta no molesta!",
+              "hashtags": [
+                "#FerreteriaKALU",
+                "#Biassoni",
+                "#Electricidad",
+                "#HerramientasDeMano",
+                "#Misiones"
+              ],
+              "cutout_path": "assets/cutouts/alicate_corte_diagonal_biassoni_6.png",
+              "source_drive_file_id": "1XJx9XmIpJBW-CRUdU63GBQe7hgQYSOtb",
+              "source_filename": "WhatsApp Image 2026-12-10 at 5.05.16 PM (1).jpeg",
+              "added_at": "2026-12-10T17:41:46.358274-03:00",
+              "times_used": 1,
+              "last_used_at": "2026-12-10T17:45:17.155719-03:00",
+              "last_variant": "C"
+            },
+            "format": "story",
+            "variant": "C",
+            "origin": "NUEVO",
+            "suggested_hour": "15:30 hs",
+            "filename": "02_story_alicate_corte_diagonal_biassoni_6_varC.png",
+            "drive_file_id": "1zI_pS_UDi3HxoMYZ4jfZdIqwEgE0WFWv"
+          }
+        ]
+      },
+      {
+        "day_folder": "02_Martes",
+        "day_label": "Martes",
+        "date": "2026-12-15",
+        "items": [
+          {
+            "piece_number": 3,
+            "slot": 1,
+            "product_id": "llave_ajustable_con_grip_biassoni_8",
+            "product": {
+              "id": "llave_ajustable_con_grip_biassoni_8",
+              "brand": "BIASSONI",
+              "title": "LLAVE AJUSTABLE CON GRIP 8 PULGADAS",
+              "subtitle": "ACERO CR-V • APERTURA REGULABLE",
+              "bullets": [
+                {
+                  "head": "MANGO CON GRIP",
+                  "desc": "Aislación suave al tacto para un agarre firme y seguro"
+                },
+                {
+                  "head": "REGULACION PRECISA",
+                  "desc": "Mecanismo sin fin suave que asegura un calce perfecto"
+                },
+                {
+                  "head": "MAXIMA RESISTENCIA",
+                  "desc": "Cuerpo forjado en acero cromo vanadio de alta calidad"
+                },
+                {
+                  "head": "MEDIDA 8 PULGADAS",
+                  "desc": "Apertura amplia ideal para plomería, mecánica y hogar"
+                }
+              ],
+              "caption_ig": "Olvidate de resbalones incómodos al ajustar tuercas o cañerías. La llave ajustable Biassoni de 8\" con mango engomado te brinda comodidad y excelente torque en cualquier tarea. Escribinos al WhatsApp 3751-345909. ¡Tu consulta no molesta en Ferretería KALU!",
+              "hashtags": [
+                "#FerreteriaKALU",
+                "#Biassoni",
+                "#LlaveAjustable",
+                "#Plomeria",
+                "#Herramientas"
+              ],
+              "cutout_path": "assets/cutouts/llave_ajustable_con_grip_biassoni_8.png",
+              "source_drive_file_id": "1XJx9XmIpJBW-CRUdU63GBQe7hgQYSOtb",
+              "source_filename": "WhatsApp Image 2026-12-10 at 5.05.16 PM (1).jpeg",
+              "added_at": "2026-12-10T17:41:46.358274-03:00",
+              "times_used": 1,
+              "last_used_at": "2026-12-10T17:45:17.155719-03:00",
+              "last_variant": "C"
+            },
+            "format": "story",
+            "variant": "C",
+            "origin": "NUEVO",
+            "suggested_hour": "10:30 hs",
+            "filename": "01_story_llave_ajustable_con_grip_biassoni_8_varC.png",
+            "drive_file_id": "1Q_0sISHrBFCLXHmoHfkUFS9QUkd8hggo"
+          },
+          {
+            "piece_number": 4,
+            "slot": 2,
+            "product_id": "detector_movimiento_sica_orientable",
+            "product": {
+              "id": "detector_movimiento_sica_orientable",
+              "brand": "SICA",
+              "title": "DETECTOR DE MOVIMIENTO ORIENTABLE",
+              "subtitle": "POTENCIA 1200W • MONTAJE EN PARED",
+              "bullets": [
+                {
+                  "head": "CABEZAL AJUSTABLE",
+                  "desc": "Permite orientar el ángulo de detección según el espacio."
+                },
+                {
+                  "head": "USO EXTERIOR",
+                  "desc": "Protección IP44 apta para intemperie y zonas semicubiertas."
+                },
+                {
+                  "head": "POTENCIA MÁXIMA",
+                  "desc": "Soporta cargas de hasta 1200W en sistemas de iluminación."
+                },
+                {
+                  "head": "AHORRO ENERGÉTICO",
+                  "desc": "Enciende las luces solo al detectar presencia física."
+                }
+              ],
+              "caption_ig": "¡Automatizá la iluminación de tu casa o patio con SICA! Este detector de movimiento orientable es ideal para mayor seguridad y comodidad exterior. Escribinos por WhatsApp al 3751-345909 o pasá por Ferretería KALU. ¡Tu consulta no molesta!",
+              "hashtags": [
+                "#FerreteriaKALU",
+                "#Electricidad",
+                "#SICA",
+                "#SeguridadHogar",
+                "#EldoradoMisiones"
+              ],
+              "cutout_path": "assets/cutouts/detector_movimiento_sica_orientable.png",
+              "source_drive_file_id": "1qCmIcvY8bIW1yB7HEN-m3uXrsGge3Imt",
+              "source_filename": "WhatsApp Image 2026-12-10 at 5.05.16 PM.jpeg",
+              "added_at": "2026-12-10T17:43:54.891871-03:00",
+              "times_used": 1,
+              "last_used_at": "2026-12-10T17:45:17.155719-03:00",
+              "last_variant": "C"
+            },
+            "format": "story",
+            "variant": "C",
+            "origin": "NUEVO",
+            "suggested_hour": "15:30 hs",
+            "filename": "02_story_detector_movimiento_sica_orientable_varC.png",
+            "drive_file_id": "1EJ4nl0Xk4dvDnfy31BnbEkYx8oppRDCq"
+          },
+          {
+            "piece_number": 5,
+            "slot": 3,
+            "product_id": "disyuntor_diferencial_bipolar_sica",
+            "product": {
+              "id": "disyuntor_diferencial_bipolar_sica",
+              "brand": "SICA",
+              "title": "INTERRUPTOR DIFERENCIAL BIPOLAR",
+              "subtitle": "LÍNEA LIMIT • SEGURIDAD ELÉCTRICA",
+              "bullets": [
+                {
+                  "head": "PROTECCIÓN TOTAL",
+                  "desc": "Protege a las personas ante fugas de corriente y contactos."
+                },
+                {
+                  "head": "MONTAJE DIN",
+                  "desc": "Instalación estándar y rápida en riel DIN de tablero."
+                },
+                {
+                  "head": "CORTE INSTANTÁNEO",
+                  "desc": "Interrumpe la energía de inmediato frente a anomalías."
+                },
+                {
+                  "head": "CALIDAD CERTIFICADA",
+                  "desc": "Fabricado bajo estrictas normas de seguridad vigentes."
+                }
+              ],
+              "caption_ig": "La seguridad eléctrica de tu hogar o taller es fundamental. Protegé a tu familia e instalaciones con los disyuntores bipolares SICA. Conseguilos en Ferretería KALU. Consultanos directo al WhatsApp 3751-345909.",
+              "hashtags": [
+                "#FerreteriaKALU",
+                "#ElectricidadSegura",
+                "#SICA",
+                "#Instalaciones",
+                "#Misiones"
+              ],
+              "cutout_path": "assets/cutouts/disyuntor_diferencial_bipolar_sica.png",
+              "source_drive_file_id": "1qCmIcvY8bIW1yB7HEN-m3uXrsGge3Imt",
+              "source_filename": "WhatsApp Image 2026-12-10 at 5.05.16 PM.jpeg",
+              "added_at": "2026-12-10T17:43:54.891871-03:00",
+              "times_used": 1,
+              "last_used_at": "2026-12-10T17:45:17.155719-03:00",
+              "last_variant": "C"
+            },
+            "format": "post",
+            "variant": "C",
+            "origin": "NUEVO",
+            "suggested_hour": "19:30 hs",
+            "filename": "03_post_disyuntor_diferencial_bipolar_sica_varC.png",
+            "drive_file_id": "1rW_oUJBW7ibo-Z34EyLN5DyufBpxhpeK"
+          }
+        ]
+      },
+      {
+        "day_folder": "03_Miercoles",
+        "day_label": "Miércoles",
+        "date": "2026-12-16",
+        "items": [
+          {
+            "piece_number": 6,
+            "slot": 1,
+            "product_id": "detector_movimiento_sica_techo_360",
+            "product": {
+              "id": "detector_movimiento_sica_techo_360",
+              "brand": "SICA",
+              "title": "DETECTOR DE MOVIMIENTO 360°",
+              "subtitle": "MONTAJE EN TECHO • POTENCIA 1200W",
+              "bullets": [
+                {
+                  "head": "COBERTURA 360°",
+                  "desc": "Sensado omnidireccional ideal para pasillos y oficinas."
+                },
+                {
+                  "head": "USO INTERIOR",
+                  "desc": "Protección IP20 pensada para cielorrasos y techos."
+                },
+                {
+                  "head": "ENCENDIDO AUTOMÁTICO",
+                  "desc": "Activa luminarias al paso evitando consumos innecesarios."
+                },
+                {
+                  "head": "FÁCIL APLICACIÓN",
+                  "desc": "Diseñado para una instalación ágil y prolija."
+                }
+              ],
+              "caption_ig": "¿Buscás optimizar la luz en pasillos o locales comerciales? El sensor de techo 360° SICA es la respuesta práctica que necesitás. Escribinos al WhatsApp 3751-345909 y te asesoramos al instante en Ferretería KALU.",
+              "hashtags": [
+                "#FerreteriaKALU",
+                "#Iluminacion",
+                "#AhorroDeEnergia",
+                "#SICA",
+                "#Eldorado"
+              ],
+              "cutout_path": "assets/cutouts/detector_movimiento_sica_techo_360.png",
+              "source_drive_file_id": "1qCmIcvY8bIW1yB7HEN-m3uXrsGge3Imt",
+              "source_filename": "WhatsApp Image 2026-12-10 at 5.05.16 PM.jpeg",
+              "added_at": "2026-12-10T17:43:54.891871-03:00",
+              "times_used": 1,
+              "last_used_at": "2026-12-10T17:45:17.155719-03:00",
+              "last_variant": "C"
+            },
+            "format": "post",
+            "variant": "C",
+            "origin": "NUEVO",
+            "suggested_hour": "10:30 hs",
+            "filename": "01_post_detector_movimiento_sica_techo_360_varC.png",
+            "drive_file_id": "1aAYFRl75TsCYmsn3DCRQUvcvowPPLvsZ"
+          },
+          {
+            "piece_number": 7,
+            "slot": 2,
+            "product_id": "lampara_led_candela_a60_sensor_movimiento",
+            "product": {
+              "id": "lampara_led_candela_a60_sensor_movimiento",
+              "brand": "CANDELA",
+              "title": "LÁMPARA LED A60 CON SENSOR",
+              "subtitle": "12W • ROSCA E27 • LUZ FRÍA",
+              "bullets": [
+                {
+                  "head": "SENSOR INCORPORADO",
+                  "desc": "Detecta movimiento en su área sin requerir cables extras."
+                },
+                {
+                  "head": "FOTOCÉLULA DÍA/NOCHE",
+                  "desc": "No se enciende si hay luz natural suficiente."
+                },
+                {
+                  "head": "ROSCA UNIVERSAL",
+                  "desc": "Conector E27 compatible con portalámparas tradicionales."
+                },
+                {
+                  "head": "ALTA EFICIENCIA",
+                  "desc": "12W de potencia LED con excelente flujo lumínico."
+                }
+              ],
+              "caption_ig": "Cambiar un foco común por uno inteligente nunca fue tan fácil. Esta lámpara Candela con sensor y fotocélula se enciende sola cuando detecta presencia. ¡Hacé tu pedido al WhatsApp 3751-345909! Te esperamos en Ferretería KALU.",
+              "hashtags": [
+                "#FerreteriaKALU",
+                "#CandelaLED",
+                "#IluminacionLED",
+                "#HogarInteligente",
+                "#Misiones"
+              ],
+              "cutout_path": "assets/cutouts/lampara_led_candela_a60_sensor_movimiento.png",
+              "source_drive_file_id": "1qCmIcvY8bIW1yB7HEN-m3uXrsGge3Imt",
+              "source_filename": "WhatsApp Image 2026-12-10 at 5.05.16 PM.jpeg",
+              "added_at": "2026-12-10T17:43:54.891871-03:00",
+              "times_used": 1,
+              "last_used_at": "2026-12-10T17:45:17.155719-03:00",
+              "last_variant": "C"
+            },
+            "format": "story",
+            "variant": "C",
+            "origin": "NUEVO",
+            "suggested_hour": "15:30 hs",
+            "filename": "02_story_lampara_led_candela_a60_sensor_movimiento_varC.png",
+            "drive_file_id": "1dSC2lopJZJdALA-l4s3LbVVZQiQ1hsEB"
+          }
+        ]
+      },
+      {
+        "day_folder": "04_Jueves",
+        "day_label": "Jueves",
+        "date": "2026-12-17",
+        "items": [
+          {
+            "piece_number": 8,
+            "slot": 1,
+            "product_id": "lampara_led_candela_a60_15w",
+            "product": {
+              "id": "lampara_led_candela_a60_15w",
+              "brand": "CANDELA",
+              "title": "LÁMPARA LED CLÁSICA A60 15W",
+              "subtitle": "LUZ FRÍA 6500K • ROSCA E27",
+              "bullets": [
+                {
+                  "head": "ALTA POTENCIA",
+                  "desc": "15W de potencia ideal para iluminar ambientes amplios."
+                },
+                {
+                  "head": "AHORRO DE ENERGÍA",
+                  "desc": "Reduce hasta un 90% el consumo respecto a lámparas clásicas."
+                },
+                {
+                  "head": "ENCENDIDO INSTANTÁNEO",
+                  "desc": "Brillo total al instante sin parpadeos molestos."
+                },
+                {
+                  "head": "FORMATO ESTÁNDAR",
+                  "desc": "Rosca E27 lista para instalar en cualquier ambiente."
+                }
+              ],
+              "caption_ig": "Iluminá cada rincón de tu casa o trabajo con la potencia y claridad de la lámpara Candela LED de 15W. Mayor luminosidad con mínimo consumo. ¡Escribinos al WhatsApp 3751-345909 y llevate las tuyas de Ferretería KALU!",
+              "hashtags": [
+                "#FerreteriaKALU",
+                "#IluminacionLED",
+                "#Candela",
+                "#Ferreteria",
+                "#EldoradoMisiones"
+              ],
+              "cutout_path": "assets/cutouts/lampara_led_candela_a60_15w.png",
+              "source_drive_file_id": "1qCmIcvY8bIW1yB7HEN-m3uXrsGge3Imt",
+              "source_filename": "WhatsApp Image 2026-12-10 at 5.05.16 PM.jpeg",
+              "added_at": "2026-12-10T17:43:54.891871-03:00",
+              "times_used": 1,
+              "last_used_at": "2026-12-10T17:45:17.155719-03:00",
+              "last_variant": "C"
+            },
+            "format": "story",
+            "variant": "C",
+            "origin": "NUEVO",
+            "suggested_hour": "10:30 hs",
+            "filename": "01_story_lampara_led_candela_a60_15w_varC.png",
+            "drive_file_id": "12vAa3uZsfsSjb8rbPi7SvLilqeRNkSRV"
+          },
+          {
+            "piece_number": 9,
+            "slot": 2,
+            "product_id": "lampara_led_candela_gota_5w",
+            "product": {
+              "id": "lampara_led_candela_gota_5w",
+              "brand": "CANDELA",
+              "title": "LÁMPARA LED TIPO GOTA 5W",
+              "subtitle": "FORMATO COMPACTO • ROSCA E27",
+              "bullets": [
+                {
+                  "head": "TAMAÑO COMPACTO",
+                  "desc": "Perfecta para veladores, apliques pequeños y guirnaldas."
+                },
+                {
+                  "head": "EQUIVALENCIA 40W",
+                  "desc": "Gran rendimiento lumínico con solo 5W de consumo real."
+                },
+                {
+                  "head": "DURABILIDAD EXTENDIDA",
+                  "desc": "Larga vida útil para evitar recambios constantes."
+                },
+                {
+                  "head": "BAJA TEMPERATURA",
+                  "desc": "No calienta y es sumamente segura para todo artefacto."
+                }
+              ],
+              "caption_ig": "¿Buscás lámparas chicas para tus apliques o veladores? Las lámparas LED tipo gota de Candela te brindan excelente luz ocupando el menor espacio. Consultanos al WhatsApp 3751-345909. Ferretería KALU en Eldorado.",
+              "hashtags": [
+                "#FerreteriaKALU",
+                "#CandelaLED",
+                "#IluminacionGota",
+                "#DecoHogar",
+                "#Eldorado"
+              ],
+              "cutout_path": "assets/cutouts/lampara_led_candela_gota_5w.png",
+              "source_drive_file_id": "1qCmIcvY8bIW1yB7HEN-m3uXrsGge3Imt",
+              "source_filename": "WhatsApp Image 2026-12-10 at 5.05.16 PM.jpeg",
+              "added_at": "2026-12-10T17:43:54.891871-03:00",
+              "times_used": 1,
+              "last_used_at": "2026-12-10T17:45:17.155719-03:00",
+              "last_variant": "C"
+            },
+            "format": "post",
+            "variant": "C",
+            "origin": "NUEVO",
+            "suggested_hour": "15:30 hs",
+            "filename": "02_post_lampara_led_candela_gota_5w_varC.png",
+            "drive_file_id": "1VghvuyWU9oCLFOdsvLHr2nPN8QsL4YZ1"
+          }
+        ]
+      },
+      {
+        "day_folder": "05_Viernes",
+        "day_label": "Viernes",
+        "date": "2026-12-18",
+        "items": [
+          {
+            "piece_number": 10,
+            "slot": 1,
+            "product_id": "disco_sinpar_180mm",
+            "product": {
+              "id": "disco_sinpar_180mm",
+              "brand": "SIN PAR",
+              "title": "DISCO DE CORTE 2 EN 1",
+              "subtitle": "180 × 1,80 × 22,2 MM (7\") • ACERO + INOX",
+              "bullets": [
+                {
+                  "head": "CORTE 2 EN 1",
+                  "desc": "Apto para acero al carbono y acero inoxidable"
+                },
+                {
+                  "head": "DIÁMETRO 180 MM (7\")",
+                  "desc": "Espesor fino de 1,80 mm para cortes rápidos y limpios"
+                },
+                {
+                  "head": "HASTA 8.600 RPM",
+                  "desc": "Velocidad máxima 80 m/s bajo norma EN 12413"
+                },
+                {
+                  "head": "USO PROFESIONAL",
+                  "desc": "Menor desgaste y máxima estabilidad en obra y herrería"
+                }
+              ],
+              "caption_ig": "🔥 Cortes limpios en acero e inoxidable sin cambiar de disco.\nEl disco abrasivo recto SIN PAR 2 en 1 (180 mm · 7\") está pensado para herrería, metalúrgica y uso profesional exigente.\n\n📲 Consultanos por WhatsApp al 3751-345909 (Tu consulta no molesta).\n🟠 Conseguilo en Ferretería KALU.",
+              "hashtags": [
+                "#FerreteriaKALU",
+                "#SinPar",
+                "#DiscoDeCorte",
+                "#Herreria",
+                "#AceroInoxidable",
+                "#EldoradoMisiones"
+              ],
+              "cutout_path": "assets/cutouts/disco_sinpar_180mm.png",
+              "source_filename": "WhatsApp Image 2026-12-10 at 3.49.15 PM (1).jpeg",
+              "added_at": "2026-12-10T10:55:00-03:00",
+              "times_used": 1,
+              "last_used_at": "2026-12-10T17:45:17.155719-03:00",
+              "last_variant": "C"
+            },
+            "format": "post",
+            "variant": "C",
+            "origin": "EN COLA",
+            "suggested_hour": "10:30 hs",
+            "filename": "01_post_disco_sinpar_180mm_varC.png",
+            "drive_file_id": "1WNs5amcGWImFuF0t2L5EDmT4mHKmp-yK"
+          },
+          {
+            "piece_number": 11,
+            "slot": 2,
+            "product_id": "discos_tigerlion_flap",
+            "product": {
+              "id": "discos_tigerlion_flap",
+              "brand": "TIGERLION",
+              "title": "DISCO FLAP CURVO",
+              "subtitle": "4,5\" (115 MM) • MADERA Y ACERO • GRANOS 40 A 120",
+              "bullets": [
+                {
+                  "head": "MADERA Y ACERO",
+                  "desc": "Versátil para desbaste, pulido y terminación de soldaduras"
+                },
+                {
+                  "head": "CENTRO DEPRIMIDO 4,5\"",
+                  "desc": "Compatible con amoladoras chicas de 115 mm"
+                },
+                {
+                  "head": "VARIOS GRANOS DISPONIBLES",
+                  "desc": "Granos 40, 60, 80 y 120 según tu nivel de terminación"
+                },
+                {
+                  "head": "HASTA 13.300 RPM",
+                  "desc": "Láminas abrasivas de larga duración (80 m/seg)"
+                }
+              ],
+              "caption_ig": "✨ Desbaste parejo y terminación profesional en cada pasada.\nLos discos Flap Curvos TIGERLION de 4,5\" trabajan sobre madera y acero con granos 40, 60, 80 y 120 para que elijas la terminación justa.\n\n📲 Consultanos por WhatsApp al 3751-345909 (Tu consulta no molesta).\n🟠 Conseguilo en Ferretería KALU.",
+              "hashtags": [
+                "#FerreteriaKALU",
+                "#Tigerlion",
+                "#DiscoFlap",
+                "#Abrasivos",
+                "#Carpinteria",
+                "#Herreria"
+              ],
+              "cutout_path": "assets/cutouts/discos_tigerlion_flap.png",
+              "source_filename": "WhatsApp Image 2026-12-10 at 3.49.19 PM.jpeg",
+              "added_at": "2026-12-10T10:55:00-03:00",
+              "times_used": 1,
+              "last_used_at": "2026-12-10T17:45:17.155719-03:00",
+              "last_variant": "C"
+            },
+            "format": "post",
+            "variant": "C",
+            "origin": "EN COLA",
+            "suggested_hour": "15:30 hs",
+            "filename": "02_post_discos_tigerlion_flap_varC.png",
+            "drive_file_id": "1NK_rJKk9_KOn-hWkdY3odo85CSx_k6k2"
+          },
+          {
+            "piece_number": 12,
+            "slot": 3,
+            "product_id": "espatulas_bremen_madera",
+            "product": {
+              "id": "espatulas_bremen_madera",
+              "brand": "BREMEN",
+              "title": "ESPÁTULA MANGO MADERA",
+              "subtitle": "ACERO #50 • USO PROFESIONAL • VARIAS MEDIDAS",
+              "bullets": [
+                {
+                  "head": "HOJA ACERO #50",
+                  "desc": "Flexibilidad justa y alta resistencia al desgaste"
+                },
+                {
+                  "head": "MANGO DE MADERA",
+                  "desc": "Agarre cómodo y firme con ojal metálico para colgar"
+                },
+                {
+                  "head": "VARIAS MEDIDAS EN STOCK",
+                  "desc": "Disponibles desde 2\" hasta 4\" para cada superficie"
+                },
+                {
+                  "head": "USO PROFESIONAL",
+                  "desc": "Ideal para enduido, masilla, pintura y raspado"
+                }
+              ],
+              "caption_ig": "🛠️ Precisión y firmeza en trabajos de pintura, durlock y albañilería.\nLas espátulas BREMEN con hoja de acero #50 y mango de madera te dan el control justo en varias medidas disponibles.\n\n📲 Consultanos por WhatsApp al 3751-345909 (Tu consulta no molesta).\n🟠 Conseguilo en Ferretería KALU.",
+              "hashtags": [
+                "#FerreteriaKALU",
+                "#Bremen",
+                "#Espatulas",
+                "#Pintura",
+                "#Durlock",
+                "#HerramientasManuales"
+              ],
+              "cutout_path": "assets/cutouts/espatulas_bremen_madera.png",
+              "source_filename": "WhatsApp Image 2026-12-10 at 3.49.15 PM.jpeg",
+              "added_at": "2026-12-10T10:55:00-03:00",
+              "times_used": 1,
+              "last_used_at": "2026-12-10T17:45:17.155719-03:00",
+              "last_variant": "C"
+            },
+            "format": "story",
+            "variant": "C",
+            "origin": "EN COLA",
+            "suggested_hour": "19:30 hs",
+            "filename": "03_story_espatulas_bremen_madera_varC.png",
+            "drive_file_id": "1xVOOdDduwsfoHIT69SxMVjzuYSyRVA5x"
+          }
+        ]
+      }
+    ]
+  }
+}
