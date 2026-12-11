@@ -13,9 +13,11 @@ Sistema **híbrido Opción C** para generar y publicar automáticamente **3 Inst
     1. `blueprint_curioso` *(Dato curioso)*: plano técnico animado con ondas 60Hz, carrera de milisegundos, circuito con fuga y corte de disyuntor.
     2. `tutorial_cards` *(Paso a paso)*: editorial claro con barra de pasos, transportador de ángulo animado, pasada sobre pared y checklist.
     3. `sketch_chat` *(Situación graciosa · doble voz)*: conversación animada estilo chat de mostrador con foto borrosa, ecualizador *clac-clac* y tarjeta de producto.
-    4. `comic_strip` *(Chiste ferretero · doble voz)*: historieta Pop-Art con rayos rotativos, viñetas, líneas de velocidad y explosión `¡JAJA!`.
+    4. `comic_strip` *(Chiste ferretero)*: historieta Pop-Art con rayos rotativos, viñetas, líneas de velocidad y explosión `¡JAJA!` con voz KALU.
     5. `mito_realidad` *(Mito vs Realidad)*: pantalla dividida, sello animado **`MITO FALSO`**, radar de sensor de movimiento y barras comparativas de consumo.
   - **Taller 3D de acción (`REEL_BG_MODE=studio`):** empleado rubio de ojos celestes estilo Pixar 3D con escenas cacheadas en `assets/scenes/<producto_id>/scene_01..06.jpg`, cámara animada, chispas 24fps y SFX reales (`grinder`, `clank`, `zap`, `stamp`, `msg`, `boing`, `rimshot`).
+- **Cierre automático de cada Reel:** luego del CTA final con WhatsApp `3751-345909`, el video hace una **pausa exacta de `1` segundo** en la tarjeta final y remata con **"¡¡Te esperamos!!"** en audio y pantalla.
+- **Modo muestras (`showcase_model`):** desde GitHub Actions o `python src/run_weekly_reels.py --dry-run --showcase-model all` podés regenerar los 5 modelos de muestra juntos o uno específico (`blueprint_curioso`, `tutorial_cards`, `sketch_chat`, `comic_strip`, `mito_realidad`).
 - **Rotación automática de 7 temáticas:**
   1. Muestra de funcionamiento del producto (`action_3d`)
   2. Dato curioso de ferretería (`blueprint_curioso`)
@@ -46,12 +48,12 @@ https://drive.google.com/drive/folders/1ry-pDFYz9xRMF7hExIQpIlXGByaNu2iH
 En `src/tts_engine.py`:
 - **Modo gratuito por defecto (`$0/mes`):** usa **Edge TTS** con perfiles por personaje:
   - Empleado KALU / Narrador: **`es-AR-TomasNeural`** (español argentino masculino).
-  - Cliente en sketches y chistes (`speaker="cliente"`): **`es-UY-MateoNeural`** (segunda voz masculina rioplatense bien diferenciada, con respaldo automático a `es-AR-TomasNeural` grave).
+  - Cliente en sketches (`speaker="cliente"`): **`es-UY-MateoNeural`** (segunda voz masculina rioplatense bien diferenciada, con respaldo automático a `es-AR-TomasNeural` grave).
 - **Activar ElevenLabs (cuando quieras):**
   1. Entrá a GitHub → tu repo `KALU` → **Settings → Secrets and variables → Actions**.
   2. Creá el secret **`ELEVENLABS_API_KEY`** con tu API key de ElevenLabs.
   3. El ID de voz masculino de Ferretería KALU (**`kIyh6OkdYnM02DNUILKo`**) ya viene configurado por defecto en `src/tts_engine.py` *(podés sobrescribirlo opcionalmente con el secret `ELEVENLABS_VOICE_ID`)*.
-  4. Si más adelante pasás a un plan pago de ElevenLabs, **no tenés que tocar el código**: el sistema ya toma `eleven_multilingual_v2` con *timestamps* palabra por palabra automáticamente para la voz principal.
+  4. Si más adelante pasás a un plan pago de ElevenLabs, **no tenés que tocar el código**: el sistema ya toma `eleven_multilingual_v2` con *timestamps* palabra por palabra automáticamente para la voz principal y el remate **"¡Te esperamos!"**.
 - **Pronunciación del WhatsApp (`3751-345909`):** el motor de voz pronuncia automáticamente la característica por dígitos sueltos (`3-7-5-1`) y el número en pares (`34 59 09`), manteniendo los subtítulos compactos (`3-7-5-1 34 59 09`).
 
 ---

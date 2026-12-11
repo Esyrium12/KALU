@@ -18,6 +18,28 @@ def _strip_pillow_emojis(text: str) -> str:
     return re.sub(r"\s{2,}", " ", _PILLOW_EMOJI_RE.sub("", text)).strip()
 
 
+_REEL_CONSULTA_BANNED_RE = re.compile(
+    r"¡*\s*tu\s+consulta\s+no\s+molesta\s*[!¡]*",
+    re.IGNORECASE,
+)
+_REEL_TRAILING_ESPERAMOS_RE = re.compile(
+    r"(?:[\s.,;·\-!¡]*¡+\s*te\s+esperamos(?:\s+en\s+ferreter[ií]a\s+kalu)?\s*!+|[\s.,;·\-]*te\s+esperamos(?:\s+en\s+ferreter[ií]a\s+kalu)?\s*[!.]*)\s*$",
+    re.IGNORECASE,
+)
+
+
+def _strip_reel_banned_phrases(text: str, strip_trailing_esperamos: bool = False) -> str:
+    out = _REEL_CONSULTA_BANNED_RE.sub("", str(text or ""))
+    if strip_trailing_esperamos:
+        out = _REEL_TRAILING_ESPERAMOS_RE.sub("", out)
+    out = re.sub(r"[ \t]*[·,;:]+\s*(?=[.!?\n]|$)", "", out)
+    out = re.sub(r"\.\s*\.", ".", out)
+    out = re.sub(r"[ \t]{2,}", " ", out)
+    out = re.sub(r"[ \t]+([.,!?])", r"\1", out)
+    lines = [re.sub(r"^[·,;\s]+|[·,;\s]+$", "", ln) for ln in out.splitlines()]
+    return "\n".join(lines).strip()
+
+
 REEL_THEMES: list[dict[str, Any]] = [
     {
         "id": "funcionamiento",
@@ -259,9 +281,9 @@ def _fallback_reel_script(theme: dict[str, Any], product: dict[str, Any]) -> dic
             },
             {
                 "pose": "cta",
-                "narration": "Mandanos foto de tu cosito al WhatsApp 3751-345909. En Ferretería KALU, ¡tu consulta no molesta!",
+                "narration": "Mandanos foto de tu cosito al WhatsApp 3751-345909. En Ferretería KALU te ayudamos al toque.",
                 "headline": "ESCRIBINOS AL WHATSAPP",
-                "sub_badge": "3751-345909 · TU CONSULTA NO MOLESTA",
+                "sub_badge": "WHATSAPP 3751-345909",
                 "show_product": True,
                 "sfx": "whoosh",
                 "reaction_emoji": "",
@@ -270,7 +292,7 @@ def _fallback_reel_script(theme: dict[str, Any], product: dict[str, Any]) -> dic
         caption = (
             "😂 ¡Decime si no te pasó alguna vez venir a pedir 'el cosito del coso'!\n"
             "Acá en Ferretería KALU nos reímos un rato y te ayudamos igual a encontrar justo lo que necesitás.\n\n"
-            "📲 Mandanos foto por WhatsApp al 3751-345909, ¡tu consulta no molesta!"
+            "📲 Mandanos foto por WhatsApp al 3751-345909 (Eldorado, Misiones). ¡¡Te esperamos!!"
         )
     elif tid in ("funcionamiento", "como_se_usa"):
         scenes = [
@@ -331,7 +353,7 @@ def _fallback_reel_script(theme: dict[str, Any], product: dict[str, Any]) -> dic
             },
             {
                 "pose": "cta",
-                "narration": f"Conseguí tu {brand} en Ferretería KALU, Eldorado. WhatsApp 3751-345909, ¡tu consulta no molesta!",
+                "narration": f"Conseguí tu {brand} en Ferretería KALU, Eldorado. Escribinos al WhatsApp 3751-345909.",
                 "headline": "CONSEGUILO EN KALU",
                 "sub_badge": "WHATSAPP 3751-345909",
                 "show_product": True,
@@ -344,7 +366,7 @@ def _fallback_reel_script(theme: dict[str, Any], product: dict[str, Any]) -> dic
         caption = (
             f"🔧 ¿Querés aprovechar al máximo tu {title.lower()} {brand}?\n"
             "Mirá estos pasos rápidos desde el mostrador de Ferretería KALU para laburar más cómodo, seguro y prolijo.\n\n"
-            "📲 Escribinos por WhatsApp al 3751-345909, ¡tu consulta no molesta!"
+            "📲 Escribinos por WhatsApp al 3751-345909 (Eldorado, Misiones). ¡¡Te esperamos!!"
         )
     else:
         scenes = [
@@ -395,9 +417,9 @@ def _fallback_reel_script(theme: dict[str, Any], product: dict[str, Any]) -> dic
             },
             {
                 "pose": "cta",
-                "narration": "Agendate el WhatsApp 3751-345909. Acordate: en Ferretería KALU, ¡tu consulta no molesta!",
+                "narration": "Agendate el WhatsApp 3751-345909. Conseguilo acá en Ferretería KALU, Eldorado.",
                 "headline": "WHATSAPP 3751-345909",
-                "sub_badge": "TU CONSULTA NO MOLESTA",
+                "sub_badge": "FERRETERÍA KALU · ELDORADO",
                 "show_product": True,
                 "sfx": "whoosh",
                 "reaction_emoji": "",
@@ -406,7 +428,7 @@ def _fallback_reel_script(theme: dict[str, Any], product: dict[str, Any]) -> dic
         caption = (
             f"💡 Mirá esta posta ferretera sobre {title.lower()} ({brand}) que te ahorra tiempo y dolores de cabeza.\n"
             "Guardate el Reel y compartíselo a ese amigo que siempre arregla todo a las apuradas.\n\n"
-            "📲 Consultanos por WhatsApp al 3751-345909 (Eldorado, Misiones). ¡Tu consulta no molesta!"
+            "📲 Consultanos por WhatsApp al 3751-345909 (Eldorado, Misiones). ¡¡Te esperamos!!"
         )
 
     vmodel = THEME_TO_VISUAL_MODEL.get(tid, "action_3d")
@@ -475,16 +497,18 @@ def _normalize_script(raw: dict[str, Any], theme: dict[str, Any], product: dict[
         vfx = str(sc.get("vfx", default_vfx)).strip().lower()
         if vfx not in VALID_VFX:
             vfx = default_vfx
-        narration = _strip_forbidden(str(sc.get("narration", "")).strip())
+        narration = _strip_reel_banned_phrases(_strip_forbidden(str(sc.get("narration", "")).strip()))
         if not narration:
             continue
-        raw_hl = _strip_pillow_emojis(_strip_forbidden(str(sc.get("headline", product.get("title", "FERRETERÍA KALU")))))
+        raw_hl = _strip_pillow_emojis(
+            _strip_reel_banned_phrases(_strip_forbidden(str(sc.get("headline", product.get("title", "FERRETERÍA KALU")))))
+        )
         hl_text = raw_hl if vmodel == "sketch_chat" else raw_hl.upper()
         sc_norm: dict[str, Any] = {
             "pose": pose,
             "narration": narration,
             "headline": hl_text[:max_hl],
-            "sub_badge": _strip_pillow_emojis(_strip_forbidden(str(sc.get("sub_badge", "")))).upper()[:42],
+            "sub_badge": _strip_pillow_emojis(_strip_reel_banned_phrases(_strip_forbidden(str(sc.get("sub_badge", ""))))).upper()[:42],
             "show_product": bool(sc.get("show_product", idx >= 1)),
             "sfx": sfx,
             "camera": camera,
@@ -515,7 +539,7 @@ def _normalize_script(raw: dict[str, Any], theme: dict[str, Any], product: dict[
             "narration": (
                 f"Si querés más detalles de {product.get('title', 'este producto').lower()} "
                 "para tu proyecto en casa o la obra, escribinos al WhatsApp 3751-345909 "
-                "que te asesoramos al toque en Eldorado, Misiones. ¡Tu consulta no molesta!"
+                "que te asesoramos al toque en Eldorado, Misiones."
             ),
             "headline": "CONSEGUILO EN KALU",
             "sub_badge": "WHATSAPP 3751-345909",
@@ -528,12 +552,17 @@ def _normalize_script(raw: dict[str, Any], theme: dict[str, Any], product: dict[
             cta_sc["visual_cue"] = cta_cue
         scenes_out.append(cta_sc)
 
+    if scenes_out:
+        cleaned_last = _strip_reel_banned_phrases(scenes_out[-1]["narration"], strip_trailing_esperamos=True)
+        if cleaned_last:
+            scenes_out[-1]["narration"] = cleaned_last
+
     return {
         "title": _strip_pillow_emojis(_strip_forbidden(str(raw.get("title") or theme["label"]))).upper()[:38],
         "hook_badge": _strip_pillow_emojis(_strip_forbidden(str(raw.get("hook_badge") or theme["hook_badge"]))).upper()[:28],
         "mood": str(raw.get("mood") or theme["mood"]) if raw.get("mood") in ("upbeat", "comedy", "curious") else theme["mood"],
         "visual_model": vmodel,
-        "caption_ig": _strip_forbidden(str(raw.get("caption_ig") or "")),
+        "caption_ig": _strip_reel_banned_phrases(_strip_forbidden(str(raw.get("caption_ig") or ""))),
         "hashtags": [str(h).strip() for h in (raw.get("hashtags") or ["#FerreteriaKALU", "#EldoradoMisiones", "#Misiones"])[:8]],
         "scenes": scenes_out,
     }
@@ -569,7 +598,7 @@ Devolvé un JSON estricto con este esquema exacto:
   "title": "TITULO CORTO DEL REEL (MAX 36 CHARS, SIN EMOJIS)",
   "hook_badge": "{theme['hook_badge']}",
   "mood": "{theme['mood']}",
-  "caption_ig": "Descripción amigable misionera para publicar el Reel en Instagram (tuteo con vos, sin precios, WhatsApp 3751-345909, ¡Tu consulta no molesta!).",
+  "caption_ig": "Descripción amigable misionera para publicar el Reel en Instagram (tuteo con vos, sin precios, WhatsApp 3751-345909, ¡¡Te esperamos!!).",
   "hashtags": ["#FerreteriaKALU", "#EldoradoMisiones", "#Misiones", "#ReelsFerreteria", "#Herramientas"],
   "scenes": [
     {{
@@ -588,8 +617,8 @@ Devolvé un JSON estricto con este esquema exacto:
 REGLAS OBLIGATORIAS:
 1. Generá exactamente **6 escenas**, sumando entre **85 y 108 palabras** entre las 6 narraciones (clave para que el video dure **entre 32 y 42 segundos**).
 2. Español argentino / misionero natural y simpático ("che", "vos", "laburo", "una masa", "re práctico", "Eldorado", "Misiones"), apto para todo público.
-3. NUNCA menciones precios, plata ni signos "$". Solo características, uso, humor o curiosidad. No pongas emojis en `headline`, `sub_badge`, `title` ni `hook_badge` (solo en `caption_ig`).
-4. La escena 1 tiene que enganchar en los primeros 3 segundos; en la escena 3 mostrá la herramienta trabajando en el taller (usando `"sfx": "grinder"`, `"camera": "action_shake"` y `"vfx": "sparks"` cuando corta/desbasta); y la escena 6 siempre cierra con `"pose": "cta"` invitando al WhatsApp **3751-345909** (*"¡Tu consulta no molesta!"*) en **Ferretería KALU**.
+3. NUNCA menciones precios, plata ni signos "$". Tampoco uses el antiguo slogan del mostrador sobre consultas que no molestan. Solo características, uso, humor o curiosidad. No pongas emojis en `headline`, `sub_badge`, `title` ni `hook_badge` (solo en `caption_ig`).
+4. La escena 1 tiene que enganchar en los primeros 3 segundos; en la escena 3 mostrá la herramienta trabajando en el taller (usando `"sfx": "grinder"`, `"camera": "action_shake"` y `"vfx": "sparks"` cuando corta/desbasta); y la escena 6 siempre cierra con `"pose": "cta"` invitando al WhatsApp **3751-345909** en **Ferretería KALU** **sin** añadir slogans de consulta ni decir *"te esperamos"* (porque el sistema agrega automáticamente el remate **"¡¡Te esperamos!!"** tras 1 segundo de pausa).
 5. Si usás un chiste o remate gracioso en una escena, poné `"pose": "risa"` y `"sfx": "rimshot"`.
 6. Los números escritos hablados mejor con letras en `"narration"` (ej. "ocho pulgadas", "ciento ochenta milímetros") salvo el teléfono `3751-345909`, para que el locutor los pronuncie natural."""
 
@@ -682,7 +711,7 @@ def build_five_model_showcase_specs(catalog: list[dict[str, Any]]) -> list[dict[
                 "caption_ig": (
                     "⚡ ¿Sabías que este aparatito de tu tablero es diez veces más rápido que un parpadeo humano?\n"
                     "El disyuntor diferencial bipolar SICA detecta fugas en milisegundos y corta antes de que lo sientas.\n\n"
-                    "📲 Consultanos por WhatsApp al 3751-345909 (Eldorado, Misiones). ¡Tu consulta no molesta!"
+                    "📲 Consultanos por WhatsApp al 3751-345909 (Eldorado, Misiones). ¡¡Te esperamos!!"
                 ),
                 "hashtags": ["#FerreteriaKALU", "#EldoradoMisiones", "#DatoCurioso", "#Electricidad", "#SICA"],
                 "scenes": [
@@ -744,7 +773,7 @@ def build_five_model_showcase_specs(catalog: list[dict[str, Any]]) -> list[dict[
                         "headline": "CONSEGUILO EN KALU",
                         "sub_badge": "WHATSAPP 3751-345909",
                         "show_product": True,
-                        "narration": "Conseguilo en Ferretería KALU, Eldorado. WhatsApp 3751-345909, ¡tu consulta no molesta!",
+                        "narration": "Conseguilo en Ferretería KALU, Eldorado. Escribinos al WhatsApp 3751-345909.",
                     },
                 ],
             },
@@ -762,7 +791,7 @@ def build_five_model_showcase_specs(catalog: list[dict[str, Any]]) -> list[dict[
                 "caption_ig": (
                     "🎨 ¿Querés dejar la pared liso espejo sin rayar todo con el enduido?\n"
                     "Guardate estos 3 pasos rápidos con la espátula BREMEN de acero templado y mango madera.\n\n"
-                    "📲 Escribinos al WhatsApp 3751-345909 (Eldorado, Misiones). ¡Tu consulta no molesta!"
+                    "📲 Escribinos al WhatsApp 3751-345909 (Eldorado, Misiones). ¡¡Te esperamos!!"
                 ),
                 "hashtags": ["#FerreteriaKALU", "#EldoradoMisiones", "#PasoAPaso", "#Pintura", "#BREMEN"],
                 "scenes": [
@@ -824,7 +853,7 @@ def build_five_model_showcase_specs(catalog: list[dict[str, Any]]) -> list[dict[
                         "headline": "PEDILA EN KALU ELDORADO",
                         "sub_badge": "WHATSAPP 3751-345909",
                         "show_product": True,
-                        "narration": "Pasate por Ferretería KALU o escribinos al 3751-345909, ¡tu consulta no molesta!",
+                        "narration": "Pasate por Ferretería KALU en Eldorado o escribinos al WhatsApp 3751-345909.",
                     },
                 ],
             },
@@ -842,7 +871,7 @@ def build_five_model_showcase_specs(catalog: list[dict[str, Any]]) -> list[dict[
                 "caption_ig": (
                     "😂 ¿Cuántas veces vinieron o mandaron foto pidiendo 'el cosito metálico que hace clac clac'?\n"
                     "En Ferretería KALU nos reímos un rato y te desciframos al toque la herramienta justa.\n\n"
-                    "📲 Mandanos tu foto real al WhatsApp 3751-345909 (Eldorado, Misiones). ¡Tu consulta no molesta!"
+                    "📲 Mandanos tu foto real al WhatsApp 3751-345909 (Eldorado, Misiones). ¡¡Te esperamos!!"
                 ),
                 "hashtags": ["#FerreteriaKALU", "#EldoradoMisiones", "#HumorFerretero", "#CosasDelMostrador", "#BIASSONI"],
                 "scenes": [
@@ -912,7 +941,7 @@ def build_five_model_showcase_specs(catalog: list[dict[str, Any]]) -> list[dict[
         {
             "filename": "modelo_04_chiste_comic_pinza_biassoni.mp4",
             "cover_filename": "modelo_04_chiste_comic_portada.jpg",
-            "label": "Modelo 4 · Chiste Ferretero (Historieta Cómic Doble Voz)",
+            "label": "Modelo 4 · Chiste Ferretero (Historieta Cómic)",
             "product": _pick("pinza_universal_biassoni_8_2"),
             "script": {
                 "title": "CHISTE · LA PINZA Y LA SUEGRA",
@@ -922,7 +951,7 @@ def build_five_model_showcase_specs(catalog: list[dict[str, Any]]) -> list[dict[
                 "caption_ig": (
                     "😂 ¡Decime si no te sacó una sonrisa este chiste del mostrador de KALU!\n"
                     "Para alambre, cables y tornillos, la Pinza Universal BIASSONI de 8\" se la re banca.\n\n"
-                    "📲 Etiquetá a tu amigo y escribinos al 3751-345909 (Eldorado, Misiones). ¡Tu consulta no molesta!"
+                    "📲 Etiquetá a tu amigo y escribinos al 3751-345909 (Eldorado, Misiones). ¡¡Te esperamos!!"
                 ),
                 "hashtags": ["#FerreteriaKALU", "#EldoradoMisiones", "#ChisteFerretero", "#Humor", "#BIASSONI"],
                 "scenes": [
@@ -938,7 +967,7 @@ def build_five_model_showcase_specs(catalog: list[dict[str, Any]]) -> list[dict[
                     },
                     {
                         "pose": "sorprendido",
-                        "speaker": "cliente",
+                        "speaker": "kalu",
                         "visual_cue": "panel_cliente",
                         "sfx": "pop",
                         "headline": "¡MAESTRO! ESTA PINZA NO ME SIRVE PARA NADA",
@@ -958,7 +987,7 @@ def build_five_model_showcase_specs(catalog: list[dict[str, Any]]) -> list[dict[
                     },
                     {
                         "pose": "sorprendido",
-                        "speaker": "cliente",
+                        "speaker": "kalu",
                         "visual_cue": "panel_tension",
                         "sfx": "boing",
                         "headline": "ES QUE QUERÍA CORTAR LA LENGUA DE MI SUEGRA",
@@ -984,7 +1013,7 @@ def build_five_model_showcase_specs(catalog: list[dict[str, Any]]) -> list[dict[
                         "headline": "COMPARTILO CON ESE AMIGO",
                         "sub_badge": "WHATSAPP 3751-345909",
                         "show_product": True,
-                        "narration": "Etiquetá a tu amigo ferretero y pasate por KALU Eldorado. WhatsApp 3751-345909, ¡tu consulta no molesta!",
+                        "narration": "Etiquetá a tu amigo ferretero y pasate por Ferretería KALU, Eldorado. WhatsApp 3751-345909.",
                     },
                 ],
             },
@@ -1002,7 +1031,7 @@ def build_five_model_showcase_specs(catalog: list[dict[str, Any]]) -> list[dict[
                 "caption_ig": (
                     "💡 ¿Mito o realidad que las lámparas con sensor de movimiento gastan todo el día?\n"
                     "La LED A60 con sensor CANDELA solo se activa cuando pasás y se enrosca en portalámpara común E27.\n\n"
-                    "📲 Consultanos al WhatsApp 3751-345909 (Eldorado, Misiones). ¡Tu consulta no molesta!"
+                    "📲 Consultanos al WhatsApp 3751-345909 (Eldorado, Misiones). ¡¡Te esperamos!!"
                 ),
                 "hashtags": ["#FerreteriaKALU", "#EldoradoMisiones", "#MitoVsRealidad", "#CANDELA", "#AhorroEnergia"],
                 "scenes": [
@@ -1064,7 +1093,7 @@ def build_five_model_showcase_specs(catalog: list[dict[str, Any]]) -> list[dict[
                         "headline": "PEDILA EN FERRETERÍA KALU",
                         "sub_badge": "WHATSAPP 3751-345909",
                         "show_product": True,
-                        "narration": "Buscala en Ferretería KALU, Eldorado. Escribinos al WhatsApp 3751-345909, ¡tu consulta no molesta!",
+                        "narration": "Buscala en Ferretería KALU, Eldorado. Escribinos al WhatsApp 3751-345909.",
                     },
                 ],
             },

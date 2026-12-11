@@ -35,6 +35,9 @@ VIDEO_W = 1080
 VIDEO_H = 1920
 FPS = 24
 MIN_DURATION_SEC = 31.0
+CLOSING_PAUSE_SEC = 1.0
+CLOSING_OUTRO_SPOKEN = "¡Te esperamos!"
+CLOSING_OUTRO_DISPLAY = "¡¡TE ESPERAMOS!!"
 SCENE_OVERSCAN = 1.16
 DEFAULT_SPARK_ORIGIN = (424.0, 1261.0)
 
@@ -324,7 +327,12 @@ def _draw_karaoke_subtitles(
             x += tw + gap
 
 
-def _draw_outro_card(mascot_cta: Image.Image | None, logo_large: Image.Image | None, progress_t: float) -> Image.Image:
+def _draw_outro_card(
+    mascot_cta: Image.Image | None,
+    logo_large: Image.Image | None,
+    progress_t: float,
+    show_closing: bool = True,
+) -> Image.Image:
     card = Image.new("RGB", (VIDEO_W, VIDEO_H), (24, 27, 34))
     draw = ImageDraw.Draw(card)
     # Orange accent stripes matching Ferretería KALU brand
@@ -332,7 +340,7 @@ def _draw_outro_card(mascot_cta: Image.Image | None, logo_large: Image.Image | N
     draw.rectangle([0, VIDEO_H - 18, VIDEO_W, VIDEO_H], fill=(255, 97, 0))
 
     f_big = _font(FONT_BLACK, 62)
-    f_med = _font(FONT_EXTRABOLD, 42)
+    f_closing = _font(FONT_BLACK, 50)
     f_wa = _font(FONT_BLACK, 50)
     f_sm = _font(FONT_BOLD, 30)
 
@@ -384,9 +392,10 @@ def _draw_outro_card(mascot_cta: Image.Image | None, logo_large: Image.Image | N
     wb = draw.textbbox((0, 0), wa_txt, font=f_wa)
     draw.text(((VIDEO_W - (wb[2] - wb[0])) // 2, 1372), wa_txt, font=f_wa, fill=(255, 255, 255))
 
-    sub_txt = "¡Tu consulta no molesta!"
-    sb = draw.textbbox((0, 0), sub_txt, font=f_med)
-    draw.text(((VIDEO_W - (sb[2] - sb[0])) // 2, 1500), sub_txt, font=f_med, fill=(245, 197, 24))
+    if show_closing:
+        sub_txt = CLOSING_OUTRO_DISPLAY
+        sb = draw.textbbox((0, 0), sub_txt, font=f_closing)
+        draw.text(((VIDEO_W - (sb[2] - sb[0])) // 2, 1496), sub_txt, font=f_closing, fill=(245, 197, 24))
 
     loc_txt = "Eldorado, Misiones · Seguinos para más tips y humor"
     lb = draw.textbbox((0, 0), loc_txt, font=f_sm)
@@ -586,7 +595,7 @@ def render_animated_reel(
     with tempfile.TemporaryDirectory(prefix="kalu_reel_build_") as tmp:
         tmp_dir = Path(tmp)
 
-        # 1. Synthesize each scene's voiceover + exact word timings
+        # 1. Synthesize each scene's voiceover + exact word timings + final closing CTA after 1s pause
         scene_wavs: list[Path] = []
         scene_synth: list[dict[str, Any]] = []
         tts_providers: set[str] = set()
@@ -597,23 +606,33 @@ def render_animated_reel(
             scene_synth.append(res)
             tts_providers.add(str(res.get("provider", "edge_tts")))
 
+        closing_res = synthesize_speech(CLOSING_OUTRO_SPOKEN, tmp_dir / "closing_outro.wav", speaker="kalu")
+        tts_providers.add(str(closing_res.get("provider", "edge_tts")))
+
         intro_silence = 0.45
         base_inter = [0.22 for _ in range(max(0, len(scenes) - 1))]
-        outro_dur = 2.6
+        closing_pause = CLOSING_PAUSE_SEC
+        closing_tail = 1.1
 
-        spoken_sum = sum(r["duration"] for r in scene_synth)
-        raw_total = intro_silence + spoken_sum + sum(base_inter) + outro_dur
-        # Guarantee strictly >= 31.0 seconds (safe buffer over user's >=30s minimum)
+        spoken_sum = sum(r["duration"] for r in scene_synth) + float(closing_res["duration"])
+        raw_total = intro_silence + spoken_sum + sum(base_inter) + closing_pause + closing_tail
+        # Guarantee strictly >= 31.0 seconds (safe buffer over user's >=30s minimum) without altering closing_pause
         if raw_total < MIN_DURATION_SEC:
             deficit = MIN_DURATION_SEC - raw_total
-            outro_dur += min(1.4, deficit * 0.4)
-            rem = MIN_DURATION_SEC - (intro_silence + spoken_sum + sum(base_inter) + outro_dur)
+            closing_tail += min(1.2, deficit * 0.4)
+            rem = MIN_DURATION_SEC - (intro_silence + spoken_sum + sum(base_inter) + closing_pause + closing_tail)
             if rem > 0 and base_inter:
                 add_per_gap = rem / float(len(base_inter))
                 base_inter = [g + add_per_gap for g in base_inter]
 
         voice_merged = tmp_dir / "voice_merged.wav"
-        total_dur = _concat_voice_segments(scene_wavs, intro_silence, base_inter, outro_dur, voice_merged)
+        total_dur = _concat_voice_segments(
+            [*scene_wavs, closing_res["wav_path"]],
+            intro_silence,
+            [*base_inter, closing_pause],
+            closing_tail,
+            voice_merged,
+        )
 
         # Map exact scene start/end times and shifted global word timestamps
         timeline_scenes: list[dict[str, Any]] = []
@@ -648,6 +667,7 @@ def render_animated_reel(
             )
             cursor = sc_end + gap_after
         outro_start = cursor
+        closing_start = outro_start + closing_pause
 
         # 2. Mix voice + royalty-free music bed + comic SFX
         final_audio = tmp_dir / "final_audio.wav"
@@ -809,7 +829,12 @@ def render_animated_reel(
 
                 if t >= outro_start:
                     outro_p = min(1.0, (t - outro_start) / max(0.4, total_dur - outro_start))
-                    frame = _draw_outro_card(mascot_poses.get("cta"), logo_large, outro_p)
+                    frame = _draw_outro_card(
+                        mascot_poses.get("cta"),
+                        logo_large,
+                        outro_p,
+                        show_closing=(t >= closing_start),
+                    )
                     proc.stdin.write(frame.tobytes())
                     continue
 
@@ -918,4 +943,6 @@ def render_animated_reel(
             "duration_sec": round(final_dur, 2),
             "size_bytes": output_mp4.stat().st_size,
             "tts_providers": sorted(tts_providers),
+            "closing_pause_sec": closing_pause,
+            "closing_start_sec": round(closing_start, 2),
         }

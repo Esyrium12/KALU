@@ -19,7 +19,7 @@ on:
         required: false
         default: '3'
       showcase_model:
-        description: 'Opcional: renderizar 1 muestra de un modelo específico (ej. blueprint_curioso)'
+        description: 'Opcional: renderizar muestras (ej. all o blueprint_curioso)'
         required: false
         default: ''
 

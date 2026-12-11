@@ -21,6 +21,7 @@ from typing import Any, Callable
 import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
+from reel_renderer import CLOSING_OUTRO_DISPLAY, CLOSING_OUTRO_SPOKEN, CLOSING_PAUSE_SEC
 from sfx_music import mix_reel_audio
 from tts_engine import synthesize_speech
 
@@ -524,7 +525,7 @@ def _draw_cta_banner_box(
 
     _draw_centered_wrapped(
         draw,
-        "¡TU CONSULTA NO MOLESTA! · ELDORADO, MISIONES",
+        "FERRETERÍA KALU · ELDORADO, MISIONES",
         _font(FONT_SEMIBOLD, 24),
         520,
         1212 + cy_shift,
@@ -870,7 +871,7 @@ def _render_tutorial_frame(ctx: dict[str, Any], active_sc: dict[str, Any], activ
 
     if cue == "cta_editorial":
         _draw_scene_title_block(draw, active_sc["headline"], active_sc.get("sub_badge", ""), sc_elapsed, y_top=322, title_col=charcoal, stroke_w=0, pill_bg=orange, pill_fg=(255, 255, 255))
-        _draw_cta_banner_box(frame, draw, cutout, mascot_cta, sc_elapsed, "ESPÁTULAS BREMEN MANGO MADERA", "TE ESPERAMOS EN FERRETERÍA KALU", dark_mode=False, accent=orange, t=t)
+        _draw_cta_banner_box(frame, draw, cutout, mascot_cta, sc_elapsed, "ESPÁTULAS BREMEN MANGO MADERA", "CALIDAD Y PRECISIÓN PARA TU OBRA", dark_mode=False, accent=orange, t=t)
         return frame
 
     y_after = _draw_scene_title_block(draw, active_sc["headline"], active_sc.get("sub_badge", ""), sc_elapsed, y_top=322, title_col=charcoal, stroke_w=0, pill_bg=orange, pill_fg=(255, 255, 255))
@@ -1499,6 +1500,7 @@ def _draw_styled_outro(
     model_key: str,
     mascot_cta: Image.Image | None,
     logo_large: Image.Image | None,
+    show_closing: bool = True,
 ) -> Image.Image:
     is_light = model_key == "tutorial_cards"
     bg_c = (245, 239, 230) if is_light else (20, 24, 34)
@@ -1522,8 +1524,9 @@ def _draw_styled_outro(
     wa_txt = "WHATSAPP  3751-345909"
     wb = draw.textbbox((0, 0), wa_txt, font=f_wa)
     draw.text(((VIDEO_W - (wb[2] - wb[0])) // 2, 1364), wa_txt, font=f_wa, fill=(255, 255, 255))
-    _draw_centered_wrapped(draw, "¡TU CONSULTA NO MOLESTA!", _font(FONT_EXTRABOLD, 38), VIDEO_W // 2, 1495, 860, fill=(210, 74, 0) if is_light else (250, 204, 21))
-    _draw_centered_wrapped(draw, "Eldorado, Misiones · Seguinos para más tips", _font(FONT_BOLD, 28), VIDEO_W // 2, 1565, 860, fill=(95, 102, 118) if is_light else (200, 210, 224))
+    if show_closing:
+        _draw_centered_wrapped(draw, CLOSING_OUTRO_DISPLAY, _font(FONT_BLACK, 50), VIDEO_W // 2, 1492, 860, fill=(210, 74, 0) if is_light else (250, 204, 21))
+    _draw_centered_wrapped(draw, "Eldorado, Misiones · Seguinos para más tips", _font(FONT_BOLD, 28), VIDEO_W // 2, 1572, 860, fill=(95, 102, 118) if is_light else (200, 210, 224))
     return card
 
 
@@ -1549,7 +1552,7 @@ def render_styled_reel(
     with tempfile.TemporaryDirectory(prefix=f"kalu_{model_key}_") as tmp:
         tmp_dir = Path(tmp)
 
-        # 1. Synthesize voiceover per scene with speaker awareness
+        # 1. Synthesize voiceover per scene with speaker awareness + final closing CTA after 1s pause
         scene_wavs: list[Path] = []
         scene_synth: list[dict[str, Any]] = []
         tts_providers: set[str] = set()
@@ -1560,22 +1563,32 @@ def render_styled_reel(
             scene_synth.append(res)
             tts_providers.add(str(res.get("provider", "edge_tts")))
 
+        closing_res = synthesize_speech(CLOSING_OUTRO_SPOKEN, tmp_dir / "closing_outro.wav", speaker="kalu")
+        tts_providers.add(str(closing_res.get("provider", "edge_tts")))
+
         intro_silence = 0.25
         base_inter = [0.16 for _ in range(max(0, len(scenes) - 1))]
-        outro_dur = 2.6
+        closing_pause = CLOSING_PAUSE_SEC
+        closing_tail = 1.1
 
-        spoken_sum = sum(r["duration"] for r in scene_synth)
-        raw_total = intro_silence + spoken_sum + sum(base_inter) + outro_dur
+        spoken_sum = sum(r["duration"] for r in scene_synth) + float(closing_res["duration"])
+        raw_total = intro_silence + spoken_sum + sum(base_inter) + closing_pause + closing_tail
         if raw_total < MIN_DURATION_SEC:
             deficit = MIN_DURATION_SEC - raw_total
-            outro_dur += min(1.0, deficit * 0.4)
-            rem = MIN_DURATION_SEC - (intro_silence + spoken_sum + sum(base_inter) + outro_dur)
+            closing_tail += min(1.0, deficit * 0.4)
+            rem = MIN_DURATION_SEC - (intro_silence + spoken_sum + sum(base_inter) + closing_pause + closing_tail)
             if rem > 0 and base_inter:
                 add_g = rem / float(len(base_inter))
                 base_inter = [g + add_g for g in base_inter]
 
         voice_merged = tmp_dir / "voice_merged.wav"
-        total_dur = _concat_voice_segments(scene_wavs, intro_silence, base_inter, outro_dur, voice_merged)
+        total_dur = _concat_voice_segments(
+            [*scene_wavs, closing_res["wav_path"]],
+            intro_silence,
+            [*base_inter, closing_pause],
+            closing_tail,
+            voice_merged,
+        )
 
         # 2. Build timeline & SFX events
         timeline_scenes: list[dict[str, Any]] = []
@@ -1603,6 +1616,7 @@ def render_styled_reel(
             timeline_scenes.append({**sc, "start": sc_start, "end": sc_end + gap_after, "chunks": chunks})
             cursor = sc_end + gap_after
         outro_start = cursor
+        closing_start = outro_start + closing_pause
 
         # 3. Mix audio bed + voice + SFX
         final_audio = tmp_dir / "final_audio.wav"
@@ -1625,7 +1639,8 @@ def render_styled_reel(
         mascots = _load_mascot_dict()
         logo_small = _load_logo(60)
         logo_large = _load_logo(152)
-        outro_card = _draw_styled_outro(model_key, mascots.get("cta"), logo_large)
+        outro_card_wait = _draw_styled_outro(model_key, mascots.get("cta"), logo_large, show_closing=False)
+        outro_card_final = _draw_styled_outro(model_key, mascots.get("cta"), logo_large, show_closing=True)
 
         ctx = {
             "bg": bg,
@@ -1695,7 +1710,8 @@ def render_styled_reel(
             for fi in range(total_frames):
                 t = fi / float(FPS)
                 if t >= outro_start:
-                    proc.stdin.write(outro_card.tobytes())
+                    card_out = outro_card_final if t >= closing_start else outro_card_wait
+                    proc.stdin.write(card_out.tobytes())
                     continue
 
                 active_idx = 0
@@ -1753,7 +1769,7 @@ def render_styled_reel(
                 raise RuntimeError(f"FFmpeg falló renderizando {output_mp4} (exit={ret})")
 
         if not cover_saved:
-            outro_card.save(cover_jpg, format="JPEG", quality=90)
+            outro_card_final.save(cover_jpg, format="JPEG", quality=90)
 
         final_dur = _probe_media_duration(output_mp4)
         return {
@@ -1763,4 +1779,6 @@ def render_styled_reel(
             "size_bytes": output_mp4.stat().st_size,
             "tts_providers": sorted(tts_providers),
             "visual_model": model_key,
+            "closing_pause_sec": closing_pause,
+            "closing_start_sec": round(closing_start, 2),
         }

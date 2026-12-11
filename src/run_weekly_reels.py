@@ -116,52 +116,83 @@ def run_reels_pipeline(
 
     if showcase_key:
         specs = build_five_model_showcase_specs(catalog_state.get("products", []))
-        match = next(
-            (s for s in specs if str(s.get("script", {}).get("visual_model", "")).strip().lower() == showcase_key),
-            None,
-        )
-        if match is None:
-            valid = [s.get("script", {}).get("visual_model") for s in specs]
-            raise ValueError(f"Modelo showcase desconocido '{showcase_key}'. Opciones: {valid}")
+        spec_by_model = {
+            str(s.get("script", {}).get("visual_model", "")).strip().lower(): s
+            for s in specs
+        }
+        if showcase_key == "all":
+            selected_specs = specs
+            folder_tag = "Showcase_all"
+        else:
+            req_keys = [k.strip().lower() for k in showcase_key.split(",") if k.strip()]
+            unknown = [k for k in req_keys if k not in spec_by_model]
+            if not req_keys or unknown:
+                raise ValueError(
+                    f"Modelo showcase desconocido '{showcase_key}'. Opciones: ['all', {', '.join(spec_by_model.keys())}]"
+                )
+            selected_specs = [spec_by_model[k] for k in req_keys]
+            folder_tag = f"Showcase_{req_keys[0]}" if len(req_keys) == 1 else "Showcase_custom"
 
-        out_root = ROOT_DIR / ("out_dry_run" if dry_run else "out_reels") / f"Showcase_{showcase_key}"
+        out_root = ROOT_DIR / ("out_dry_run" if dry_run else "out_reels") / folder_tag
         out_root.mkdir(parents=True, exist_ok=True)
-        out_mp4 = out_root / match["filename"]
-        out_cover = out_root / match["cover_filename"]
 
-        render_res = render_reel_with_provider(
-            script=match["script"],
-            product=match["product"],
-            output_mp4=out_mp4,
-            cover_jpg=out_cover,
-            seed=0,
-        )
-        if float(render_res["duration_sec"]) < 30.0:
-            raise RuntimeError(f"Showcase '{showcase_key}' quedó debajo de 30s ({render_res['duration_sec']}s)")
-
-        return {
-            "showcase_model": showcase_key,
-            "label": match.get("label"),
-            "visual_model": match["script"].get("visual_model"),
-            "filename": match["filename"],
-            "cover_filename": match["cover_filename"],
-            "mp4_path": str(out_mp4),
-            "cover_path": str(out_cover),
-            "duration_sec": render_res["duration_sec"],
-            "size_bytes": render_res["size_bytes"],
-            "tts_providers": render_res.get("tts_providers", []),
-            "output_root": str(out_root),
-            "reels": [
+        rendered_items: list[dict[str, Any]] = []
+        last_mp4 = ""
+        last_cover = ""
+        for idx_s, match in enumerate(selected_specs):
+            out_mp4 = out_root / match["filename"]
+            out_cover = out_root / match["cover_filename"]
+            render_res = render_reel_with_provider(
+                script=match["script"],
+                product=match["product"],
+                output_mp4=out_mp4,
+                cover_jpg=out_cover,
+                seed=idx_s,
+            )
+            if float(render_res["duration_sec"]) < 30.0:
+                raise RuntimeError(
+                    f"Showcase '{match['script'].get('visual_model')}' quedó debajo de 30s ({render_res['duration_sec']}s)"
+                )
+            last_mp4 = str(out_mp4)
+            last_cover = str(out_cover)
+            rendered_items.append(
                 {
                     "visual_model": match["script"].get("visual_model"),
                     "label": match.get("label"),
                     "filename": match["filename"],
+                    "cover_filename": match["cover_filename"],
                     "duration_sec": render_res["duration_sec"],
                     "size_bytes": render_res["size_bytes"],
                     "tts_providers": render_res.get("tts_providers", []),
+                    "closing_pause_sec": render_res.get("closing_pause_sec"),
+                    "closing_start_sec": render_res.get("closing_start_sec"),
                 }
-            ],
+            )
+
+        summary: dict[str, Any] = {
+            "showcase_model": showcase_key,
+            "total_pieces": len(rendered_items),
+            "output_root": str(out_root),
+            "reels": rendered_items,
         }
+        if len(rendered_items) == 1:
+            one = rendered_items[0]
+            summary.update(
+                {
+                    "label": one["label"],
+                    "visual_model": one["visual_model"],
+                    "filename": one["filename"],
+                    "cover_filename": one["cover_filename"],
+                    "mp4_path": last_mp4,
+                    "cover_path": last_cover,
+                    "duration_sec": one["duration_sec"],
+                    "size_bytes": one["size_bytes"],
+                    "tts_providers": one["tts_providers"],
+                    "closing_pause_sec": one["closing_pause_sec"],
+                    "closing_start_sec": one["closing_start_sec"],
+                }
+            )
+        return summary
 
     backend = None
     if not dry_run:
