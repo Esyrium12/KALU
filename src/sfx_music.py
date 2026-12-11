@@ -106,7 +106,7 @@ def generate_upbeat_bed(output_wav: Path, duration: float, mood: str = "upbeat")
 
 
 def generate_sfx(kind: str, output_wav: Path) -> Path:
-    """Synthesize clean comic/UI/workshop sound effects ('whoosh', 'pop', 'ding', 'rimshot', 'grinder', 'clank')."""
+    """Synthesize clean comic/UI/workshop sound effects ('whoosh', 'pop', 'ding', 'rimshot', 'grinder', 'clank', 'zap', 'stamp', 'msg', 'boing')."""
     sr = SAMPLE_RATE
     rng = np.random.default_rng(7)
     k = (kind or "pop").lower().strip()
@@ -176,6 +176,46 @@ def generate_sfx(kind: str, output_wav: Path) -> Path:
             env = np.exp((-18.0 if hit_t < 0.3 else -9.0) * t)
             snare = np.sin(2 * np.pi * freq * np.exp(-4.0 * t) * t) * 0.45 + rng.normal(0.0, 0.45, hl)
             sig[i0 : i0 + hl] += snare.astype(np.float32) * env * amp
+    elif k == "zap":
+        # 0.24s sharp high-voltage crackle + descending electric buzz
+        n = int(0.24 * sr)
+        t = np.arange(n, dtype=np.float32) / sr
+        freq = 950.0 * np.exp(-8.5 * t) + 120.0
+        phase = 2.0 * np.pi * np.cumsum(freq) / sr
+        buzz = 0.55 * np.sign(np.sin(phase)) + 0.35 * np.sin(2.0 * phase)
+        crackle = rng.normal(0.0, 1.0, n).astype(np.float32) * (rng.random(n) > 0.72)
+        env = np.exp(-12.0 * t) * np.minimum(1.0, t / 0.002)
+        sig = (buzz * 0.45 + crackle * 0.55) * env * 0.55
+    elif k == "stamp":
+        # 0.26s heavy rubber stamp slam (90->38Hz sub-bass thump + crisp slap transient)
+        n = int(0.26 * sr)
+        t = np.arange(n, dtype=np.float32) / sr
+        sub_f = 38.0 + 52.0 * np.exp(-26.0 * t)
+        phase = 2.0 * np.pi * np.cumsum(sub_f) / sr
+        thump = np.sin(phase) * np.exp(-11.0 * t)
+        slap = rng.normal(0.0, 1.0, n).astype(np.float32) * np.exp(-42.0 * t)
+        click = np.sin(2.0 * np.pi * 420.0 * t) * np.exp(-32.0 * t)
+        env = np.minimum(1.0, t / 0.0015)
+        sig = (thump * 0.72 + slap * 0.48 + click * 0.28) * env * 0.78
+    elif k == "msg":
+        # 0.16s crisp ascending dual-tone chat notification pop (660Hz -> 990Hz)
+        n = int(0.16 * sr)
+        t = np.arange(n, dtype=np.float32) / sr
+        mid = n // 2
+        sig = np.zeros(n, dtype=np.float32)
+        t1 = t[:mid]
+        sig[:mid] = np.sin(2.0 * np.pi * 660.0 * t1) * np.exp(-22.0 * t1) * np.minimum(1.0, t1 / 0.002)
+        t2 = np.arange(n - mid, dtype=np.float32) / sr
+        sig[mid:] = np.sin(2.0 * np.pi * 990.0 * t2) * np.exp(-20.0 * t2) * np.minimum(1.0, t2 / 0.002)
+        sig *= 0.58
+    elif k == "boing":
+        # 0.34s playful rubbery pitch-bent spring twang
+        n = int(0.34 * sr)
+        t = np.arange(n, dtype=np.float32) / sr
+        base_f = 190.0 + 185.0 * (1.0 - np.exp(-9.0 * t)) + 48.0 * np.sin(2.0 * np.pi * 16.0 * t) * np.exp(-3.5 * t)
+        phase = 2.0 * np.pi * np.cumsum(base_f) / sr
+        env = np.exp(-7.5 * t) * np.minimum(1.0, t / 0.003)
+        sig = (0.72 * np.sin(phase) + 0.22 * np.sin(2.0 * phase)) * env * 0.58
     else:  # "pop"
         n = int(0.14 * sr)
         t = np.arange(n, dtype=np.float32) / sr

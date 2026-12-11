@@ -563,6 +563,17 @@ def render_animated_reel(
     seed: int = 0,
 ) -> dict[str, Any]:
     """Render a >=30s 1080x1920 H.264 animated Reel MP4 with ElevenLabs/EdgeTTS voice, music, SFX & subtitles."""
+    from reel_models import MODEL_RENDERERS, render_styled_reel
+
+    vmodel = str(script.get("visual_model") or "").strip().lower()
+    if vmodel in MODEL_RENDERERS:
+        return render_styled_reel(
+            script=script,
+            product=product,
+            output_mp4=output_mp4,
+            cover_jpg=cover_jpg,
+        )
+
     scenes = list(script.get("scenes") or [])
     if not scenes:
         raise ValueError("El guion no tiene escenas.")

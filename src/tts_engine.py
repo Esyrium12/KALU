@@ -16,6 +16,13 @@ ELEVENLABS_BASE = "https://api.elevenlabs.io/v1"
 DEFAULT_ELEVEN_VOICE_ID = "pNInz6obpgDQGcFmaJgB"  # Adam (clear, expressive multilingual male)
 DEFAULT_EDGE_VOICE = "es-AR-TomasNeural"
 
+SPEAKER_EDGE_PROFILES: dict[str, dict[str, str]] = {
+    "kalu": {"voice": "es-AR-TomasNeural", "rate": "+12%", "pitch": "+2Hz"},
+    "narrador": {"voice": "es-AR-TomasNeural", "rate": "+13%", "pitch": "+0Hz"},
+    "cliente": {"voice": "es-UY-MateoNeural", "rate": "+10%", "pitch": "-3Hz"},
+    "clienta": {"voice": "es-AR-ElenaNeural", "rate": "+10%", "pitch": "+1Hz"},
+}
+
 
 def _probe_wav_duration(wav_path: Path) -> float:
     import wave
@@ -238,18 +245,45 @@ def synthesize_speech(
     text: str,
     out_wav: Path | str,
     voice_id: str | None = None,
+    speaker: str = "kalu",
 ) -> dict[str, Any]:
-    """Synthesize Argentine male speech with ElevenLabs (if configured) or free Edge TTS fallback."""
+    """Synthesize Argentine/Rioplatense speech with ElevenLabs (if configured) or Edge TTS speaker profiles."""
     clean_text = re.sub(r"\s+", " ", text).strip()
     out_path = Path(out_wav)
+    speaker_key = (speaker or "kalu").strip().lower()
+    prof = SPEAKER_EDGE_PROFILES.get(speaker_key, SPEAKER_EDGE_PROFILES["kalu"])
 
     eleven_key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
     eleven_voice = (voice_id or os.environ.get("ELEVENLABS_VOICE_ID", "").strip() or DEFAULT_ELEVEN_VOICE_ID)
 
-    if eleven_key:
+    if eleven_key and speaker_key in ("kalu", "narrador"):
         try:
             return _synthesize_elevenlabs(clean_text, out_path, eleven_key, eleven_voice)
         except Exception as exc:
             print(f"Aviso ElevenLabs ({exc}); usando fallback gratuito es-AR-TomasNeural...")
 
-    return _synthesize_edge_tts(clean_text, out_path)
+    try:
+        res = _synthesize_edge_tts(
+            clean_text,
+            out_path,
+            voice=prof["voice"],
+            rate=prof["rate"],
+            pitch=prof["pitch"],
+        )
+        res["speaker"] = speaker_key
+        res["voice_name"] = prof["voice"]
+        return res
+    except Exception as exc:
+        if prof["voice"] != DEFAULT_EDGE_VOICE:
+            print(f"Aviso voz {prof['voice']} ({exc}); usando fallback {DEFAULT_EDGE_VOICE} grave...")
+            res = _synthesize_edge_tts(
+                clean_text,
+                out_path,
+                voice=DEFAULT_EDGE_VOICE,
+                rate="+7%",
+                pitch="-7Hz",
+            )
+            res["speaker"] = speaker_key
+            res["voice_name"] = DEFAULT_EDGE_VOICE
+            return res
+        raise

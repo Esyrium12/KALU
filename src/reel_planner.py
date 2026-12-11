@@ -80,9 +80,19 @@ REEL_THEMES: list[dict[str, Any]] = [
 REEL_WEEKDAYS = [0, 2, 4]  # Lunes, Miércoles, Viernes -> 3 Reels/semana
 REEL_SUGGESTED_HOUR = "18:30 hs"
 VALID_POSES = {"saludo", "explicando", "sorprendido", "risa", "mostrando", "cta"}
-VALID_SFX = {"none", "whoosh", "pop", "ding", "rimshot", "grinder", "clank"}
+VALID_SFX = {"none", "whoosh", "pop", "ding", "rimshot", "grinder", "clank", "zap", "stamp", "msg", "boing"}
 VALID_CAMERAS = {"push_in", "pan_right", "pan_left", "action_shake", "pull_back"}
 VALID_VFX = {"none", "motes", "sparks", "impact_glow"}
+
+THEME_TO_VISUAL_MODEL: dict[str, str] = {
+    "dato_curioso": "blueprint_curioso",
+    "como_se_usa": "tutorial_cards",
+    "gracioso": "sketch_chat",
+    "chiste": "comic_strip",
+    "mito_o_tip": "mito_realidad",
+    "funcionamiento": "action_3d",
+    "local_kalu": "action_3d",
+}
 
 
 def pick_weekly_reel_slots(
@@ -399,10 +409,25 @@ def _fallback_reel_script(theme: dict[str, Any], product: dict[str, Any]) -> dic
             "📲 Consultanos por WhatsApp al 3751-345909 (Eldorado, Misiones). ¡Tu consulta no molesta!"
         )
 
+    vmodel = THEME_TO_VISUAL_MODEL.get(tid, "action_3d")
+    default_cues_map: dict[str, list[str]] = {
+        "blueprint_curioso": ["wave_hook", "race_bars", "circuit_leak", "callout_pin", "spec_cards", "cta_badge"],
+        "tutorial_cards": ["intro_product", "angle_gauge", "wall_pass", "checklist_3", "product_chips", "cta_editorial"],
+        "sketch_chat": ["clock_intro", "blur_photo", "kalu_reply", "clac_shake", "solved_product", "cta_chat"],
+        "comic_strip": ["comic_cover", "panel_cliente", "panel_kalu_tool", "panel_tension", "panel_jaja", "panel_cta"],
+        "mito_realidad": ["split_hook", "myth_stamp", "radar_wipe", "savings_bars", "bulb_spotlight", "cta_myth"],
+    }
+    if vmodel in default_cues_map:
+        cues = default_cues_map[vmodel]
+        for i_sc, sc_d in enumerate(scenes):
+            sc_d.setdefault("visual_cue", cues[min(i_sc, len(cues) - 1)])
+            sc_d.setdefault("speaker", "kalu")
+
     return {
         "title": _strip_pillow_emojis(f"{theme['hook_badge']} · {brand}")[:38],
         "hook_badge": _strip_pillow_emojis(theme["hook_badge"]),
         "mood": theme["mood"],
+        "visual_model": vmodel,
         "caption_ig": caption,
         "hashtags": [
             "#FerreteriaKALU",
@@ -425,6 +450,15 @@ def _normalize_script(raw: dict[str, Any], theme: dict[str, Any], product: dict[
     scenes_out: list[dict[str, Any]] = []
     default_poses = ["saludo", "mostrando", "explicando", "sorprendido", "risa", "cta"]
     default_cameras = ["push_in", "pan_right", "action_shake", "pull_back", "push_in", "push_in"]
+    vmodel = str(raw.get("visual_model") or THEME_TO_VISUAL_MODEL.get(theme["id"], "action_3d")).strip().lower()
+    default_cues_map: dict[str, list[str]] = {
+        "blueprint_curioso": ["wave_hook", "race_bars", "circuit_leak", "callout_pin", "spec_cards", "cta_badge"],
+        "tutorial_cards": ["intro_product", "angle_gauge", "wall_pass", "checklist_3", "product_chips", "cta_editorial"],
+        "sketch_chat": ["clock_intro", "blur_photo", "kalu_reply", "clac_shake", "solved_product", "cta_chat"],
+        "comic_strip": ["comic_cover", "panel_cliente", "panel_kalu_tool", "panel_tension", "panel_jaja", "panel_cta"],
+        "mito_realidad": ["split_hook", "myth_stamp", "radar_wipe", "savings_bars", "bulb_spotlight", "cta_myth"],
+    }
+    max_hl = 64 if vmodel in ("sketch_chat", "comic_strip") else 38
 
     for idx, sc in enumerate(scenes_in[:7]):
         pose = str(sc.get("pose", default_poses[min(idx, len(default_poses) - 1)])).strip().lower()
@@ -444,18 +478,27 @@ def _normalize_script(raw: dict[str, Any], theme: dict[str, Any], product: dict[
         narration = _strip_forbidden(str(sc.get("narration", "")).strip())
         if not narration:
             continue
+        raw_hl = _strip_pillow_emojis(_strip_forbidden(str(sc.get("headline", product.get("title", "FERRETERÍA KALU")))))
+        hl_text = raw_hl if vmodel == "sketch_chat" else raw_hl.upper()
         sc_norm: dict[str, Any] = {
             "pose": pose,
             "narration": narration,
-            "headline": _strip_pillow_emojis(
-                _strip_forbidden(str(sc.get("headline", product.get("title", "FERRETERÍA KALU"))))
-            ).upper()[:34],
+            "headline": hl_text[:max_hl],
             "sub_badge": _strip_pillow_emojis(_strip_forbidden(str(sc.get("sub_badge", "")))).upper()[:42],
             "show_product": bool(sc.get("show_product", idx >= 1)),
             "sfx": sfx,
             "camera": camera,
             "vfx": vfx,
         }
+        speaker = str(sc.get("speaker") or "").strip().lower()
+        if speaker in ("kalu", "narrador", "cliente", "clienta"):
+            sc_norm["speaker"] = speaker
+        vcue = str(sc.get("visual_cue") or "").strip()
+        if not vcue and vmodel in default_cues_map:
+            cues = default_cues_map[vmodel]
+            vcue = cues[min(idx, len(cues) - 1)]
+        if vcue:
+            sc_norm["visual_cue"] = vcue
         scene_img = str(sc.get("scene_image") or "").strip()
         if scene_img:
             sc_norm["scene_image"] = scene_img
@@ -466,27 +509,30 @@ def _normalize_script(raw: dict[str, Any], theme: dict[str, Any], product: dict[
 
     # Guarantee total word count >= 82 so spoken audio + pauses comfortably exceeds 30 seconds
     if _word_count(scenes_out) < 82:
-        scenes_out.append(
-            {
-                "pose": "cta",
-                "narration": (
-                    f"Si querés más detalles de {product.get('title', 'este producto').lower()} "
-                    "para tu proyecto en casa o la obra, escribinos al WhatsApp 3751-345909 "
-                    "que te asesoramos al toque en Eldorado, Misiones. ¡Tu consulta no molesta!"
-                ),
-                "headline": "CONSEGUILO EN KALU",
-                "sub_badge": "WHATSAPP 3751-345909",
-                "show_product": True,
-                "sfx": "whoosh",
-                "camera": "push_in",
-                "vfx": "motes",
-            }
-        )
+        cta_cue = default_cues_map[vmodel][-1] if vmodel in default_cues_map else ""
+        cta_sc: dict[str, Any] = {
+            "pose": "cta",
+            "narration": (
+                f"Si querés más detalles de {product.get('title', 'este producto').lower()} "
+                "para tu proyecto en casa o la obra, escribinos al WhatsApp 3751-345909 "
+                "que te asesoramos al toque en Eldorado, Misiones. ¡Tu consulta no molesta!"
+            ),
+            "headline": "CONSEGUILO EN KALU",
+            "sub_badge": "WHATSAPP 3751-345909",
+            "show_product": True,
+            "sfx": "whoosh",
+            "camera": "push_in",
+            "vfx": "motes",
+        }
+        if cta_cue:
+            cta_sc["visual_cue"] = cta_cue
+        scenes_out.append(cta_sc)
 
     return {
         "title": _strip_pillow_emojis(_strip_forbidden(str(raw.get("title") or theme["label"]))).upper()[:38],
         "hook_badge": _strip_pillow_emojis(_strip_forbidden(str(raw.get("hook_badge") or theme["hook_badge"]))).upper()[:28],
         "mood": str(raw.get("mood") or theme["mood"]) if raw.get("mood") in ("upbeat", "comedy", "curious") else theme["mood"],
+        "visual_model": vmodel,
         "caption_ig": _strip_forbidden(str(raw.get("caption_ig") or "")),
         "hashtags": [str(h).strip() for h in (raw.get("hashtags") or ["#FerreteriaKALU", "#EldoradoMisiones", "#Misiones"])[:8]],
         "scenes": scenes_out,
@@ -612,3 +658,417 @@ def format_reels_plan_documents(reels_plan: dict[str, Any], brand_cfg: dict[str,
             ]
         )
     return "\n".join(md_lines), "\n".join(txt_lines)
+
+
+def build_five_model_showcase_specs(catalog: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Build 5 distinct ~32-36s showcase Reel specs (Dato Curioso, Paso a Paso, Gracioso, Chiste, Mito vs Realidad)."""
+    by_id = {str(p.get("id")): p for p in catalog}
+    fallback_prod = next((p for p in catalog if p.get("cutout_path")), catalog[0] if catalog else {})
+
+    def _pick(pid: str) -> dict[str, Any]:
+        return by_id.get(pid) or fallback_prod
+
+    specs = [
+        {
+            "filename": "modelo_01_dato_curioso_disyuntor_sica.mp4",
+            "cover_filename": "modelo_01_dato_curioso_portada.jpg",
+            "label": "Modelo 1 · Dato Curioso (Blueprint Técnico)",
+            "product": _pick("disyuntor_diferencial_bipolar_sica"),
+            "script": {
+                "title": "DATO CURIOSO DISYUNTOR SICA",
+                "hook_badge": "DATO CURIOSO",
+                "mood": "curious",
+                "visual_model": "blueprint_curioso",
+                "caption_ig": (
+                    "⚡ ¿Sabías que este aparatito de tu tablero es diez veces más rápido que un parpadeo humano?\n"
+                    "El disyuntor diferencial bipolar SICA detecta fugas en milisegundos y corta antes de que lo sientas.\n\n"
+                    "📲 Consultanos por WhatsApp al 3751-345909 (Eldorado, Misiones). ¡Tu consulta no molesta!"
+                ),
+                "hashtags": ["#FerreteriaKALU", "#EldoradoMisiones", "#DatoCurioso", "#Electricidad", "#SICA"],
+                "scenes": [
+                    {
+                        "pose": "sorprendido",
+                        "speaker": "narrador",
+                        "visual_cue": "wave_hook",
+                        "sfx": "zap",
+                        "headline": "¿10 VECES MÁS RÁPIDO QUE UN PARPADEO?",
+                        "sub_badge": "DATO ELÉCTRICO EN KALU",
+                        "show_product": False,
+                        "narration": "¿Sabías que este aparato de tu tablero es diez veces más rápido que un parpadeo humano?",
+                    },
+                    {
+                        "pose": "explicando",
+                        "speaker": "narrador",
+                        "visual_cue": "race_bars",
+                        "sfx": "ding",
+                        "headline": "TREINTA MILISEGUNDOS REALES",
+                        "sub_badge": "CARRERA CONTRA EL TIEMPO",
+                        "show_product": True,
+                        "narration": "Un parpadeo tarda trescientos milisegundos, pero el disyuntor SICA corta en menos de treinta milisegundos.",
+                    },
+                    {
+                        "pose": "explicando",
+                        "speaker": "narrador",
+                        "visual_cue": "circuit_leak",
+                        "sfx": "zap",
+                        "headline": "MIDE FASE Y NEUTRO",
+                        "sub_badge": "DETECCIÓN DE FUGA EN VIVO",
+                        "show_product": False,
+                        "narration": "Mide todo el tiempo lo que entra y vuelve; si algo se fuga, corta antes de la descarga.",
+                    },
+                    {
+                        "pose": "mostrando",
+                        "speaker": "kalu",
+                        "visual_cue": "callout_pin",
+                        "sfx": "pop",
+                        "headline": "APRETÁ EL BOTÓN TEST",
+                        "sub_badge": "UNA VEZ AL MES EN TU TABLERO",
+                        "show_product": True,
+                        "narration": "Dato clave de taller: apretá el botón test una vez al mes para probar el mecanismo.",
+                    },
+                    {
+                        "pose": "mostrando",
+                        "speaker": "kalu",
+                        "visual_cue": "spec_cards",
+                        "sfx": "ding",
+                        "headline": "DISYUNTOR BIPOLAR SICA",
+                        "sub_badge": "HOGAR · OBRA · TALLER",
+                        "show_product": True,
+                        "narration": "El disyuntor bipolar SICA cuida a tu familia y tus herramientas sin fallar en Misiones.",
+                    },
+                    {
+                        "pose": "cta",
+                        "speaker": "kalu",
+                        "visual_cue": "cta_badge",
+                        "sfx": "whoosh",
+                        "headline": "CONSEGUILO EN KALU",
+                        "sub_badge": "WHATSAPP 3751-345909",
+                        "show_product": True,
+                        "narration": "Conseguilo en Ferretería KALU, Eldorado. WhatsApp 3751-345909, ¡tu consulta no molesta!",
+                    },
+                ],
+            },
+        },
+        {
+            "filename": "modelo_02_paso_a_paso_espatula_bremen.mp4",
+            "cover_filename": "modelo_02_paso_a_paso_portada.jpg",
+            "label": "Modelo 2 · Paso a Paso (Tarjetas Limpias)",
+            "product": _pick("espatulas_bremen_madera"),
+            "script": {
+                "title": "PASO A PASO ESPÁTULA BREMEN",
+                "hook_badge": "PASO A PASO",
+                "mood": "upbeat",
+                "visual_model": "tutorial_cards",
+                "caption_ig": (
+                    "🎨 ¿Querés dejar la pared liso espejo sin rayar todo con el enduido?\n"
+                    "Guardate estos 3 pasos rápidos con la espátula BREMEN de acero templado y mango madera.\n\n"
+                    "📲 Escribinos al WhatsApp 3751-345909 (Eldorado, Misiones). ¡Tu consulta no molesta!"
+                ),
+                "hashtags": ["#FerreteriaKALU", "#EldoradoMisiones", "#PasoAPaso", "#Pintura", "#BREMEN"],
+                "scenes": [
+                    {
+                        "pose": "saludo",
+                        "speaker": "kalu",
+                        "visual_cue": "intro_product",
+                        "sfx": "whoosh",
+                        "headline": "ENDUÍ PROLIJO SIN RAYAS",
+                        "sub_badge": "CON ESPÁTULA BREMEN",
+                        "show_product": True,
+                        "narration": "¿Querés dejar la pared liso espejo sin renegar con el enduido? Mirá estos tres pasos con Bremen.",
+                    },
+                    {
+                        "pose": "explicando",
+                        "speaker": "kalu",
+                        "visual_cue": "angle_gauge",
+                        "sfx": "ding",
+                        "headline": "PASO 1 · ÁNGULO IDEAL",
+                        "sub_badge": "INCLINACIÓN DE CUARENTA GRADOS",
+                        "show_product": True,
+                        "narration": "Paso uno: apoyá la hoja a cuarenta grados, nunca muy parada ni muy acostada sobre la pared.",
+                    },
+                    {
+                        "pose": "mostrando",
+                        "speaker": "kalu",
+                        "visual_cue": "wall_pass",
+                        "sfx": "pop",
+                        "headline": "PASO 2 · PASADA CONTINUA",
+                        "sub_badge": "CAPA FINA SIN APRETAR",
+                        "show_product": False,
+                        "narration": "Paso dos: deslizá de un tirón largo y parejo sin apretar fuerte, dejando que el acero acompañe.",
+                    },
+                    {
+                        "pose": "explicando",
+                        "speaker": "kalu",
+                        "visual_cue": "checklist_3",
+                        "sfx": "ding",
+                        "headline": "PASO 3 · LIMPIÁ Y REPASÁ",
+                        "sub_badge": "MENOS LIJA DESPUÉS",
+                        "show_product": False,
+                        "narration": "Paso tres: limpiá el filo en cada pasada y aplicá capas finas para lijar casi nada después.",
+                    },
+                    {
+                        "pose": "mostrando",
+                        "speaker": "kalu",
+                        "visual_cue": "product_chips",
+                        "sfx": "pop",
+                        "headline": "ESPÁTULA BREMEN EN KALU",
+                        "sub_badge": "ACERO TEMPLADO · MANGO MADERA",
+                        "show_product": True,
+                        "narration": "La espátula Bremen de acero templado y mango madera te da flexibilidad justa desde la primera mano.",
+                    },
+                    {
+                        "pose": "cta",
+                        "speaker": "kalu",
+                        "visual_cue": "cta_editorial",
+                        "sfx": "whoosh",
+                        "headline": "PEDILA EN KALU ELDORADO",
+                        "sub_badge": "WHATSAPP 3751-345909",
+                        "show_product": True,
+                        "narration": "Pasate por Ferretería KALU o escribinos al 3751-345909, ¡tu consulta no molesta!",
+                    },
+                ],
+            },
+        },
+        {
+            "filename": "modelo_03_situacion_graciosa_chat_kalu.mp4",
+            "cover_filename": "modelo_03_situacion_graciosa_portada.jpg",
+            "label": "Modelo 3 · Situación Graciosa (Sketch Chat Doble Voz)",
+            "product": _pick("llave_ajustable_con_grip_biassoni_8"),
+            "script": {
+                "title": "COSAS DEL MOSTRADOR · EL COSITO",
+                "hook_badge": "COSAS DEL MOSTRADOR",
+                "mood": "comedy",
+                "visual_model": "sketch_chat",
+                "caption_ig": (
+                    "😂 ¿Cuántas veces vinieron o mandaron foto pidiendo 'el cosito metálico que hace clac clac'?\n"
+                    "En Ferretería KALU nos reímos un rato y te desciframos al toque la herramienta justa.\n\n"
+                    "📲 Mandanos tu foto real al WhatsApp 3751-345909 (Eldorado, Misiones). ¡Tu consulta no molesta!"
+                ),
+                "hashtags": ["#FerreteriaKALU", "#EldoradoMisiones", "#HumorFerretero", "#CosasDelMostrador", "#BIASSONI"],
+                "scenes": [
+                    {
+                        "pose": "saludo",
+                        "speaker": "cliente",
+                        "visual_cue": "clock_intro",
+                        "sfx": "msg",
+                        "headline": "Che maestro, necesito el cosito metálico que aprieta caños",
+                        "sub_badge": "SIN MEDIDA PERO CON FE",
+                        "show_product": False,
+                        "narration": "Che maestro, buen día, necesito el cosito metálico que aprieta los caños abajo del lavadero.",
+                    },
+                    {
+                        "pose": "sorprendido",
+                        "speaker": "cliente",
+                        "visual_cue": "blur_photo",
+                        "sfx": "boing",
+                        "headline": "Te mandé esta foto borrosa... pero era más grande creo",
+                        "sub_badge": "ZOOM EXTREMO A LA NADA",
+                        "show_product": False,
+                        "narration": "Acá te muestro esta foto re borrosa de ayer, igual creo que era un poquito más grande.",
+                    },
+                    {
+                        "pose": "explicando",
+                        "speaker": "kalu",
+                        "visual_cue": "kalu_reply",
+                        "sfx": "msg",
+                        "headline": "¿Tiene ruedita para regular o es fija? Decime la medida",
+                        "sub_badge": "MODO DETECTIVE ACTIVADO",
+                        "show_product": False,
+                        "narration": "A ver amigo, decime si tiene ruedita para regular o qué medida de tuerca querés agarrar.",
+                    },
+                    {
+                        "pose": "risa",
+                        "speaker": "cliente",
+                        "visual_cue": "clac_shake",
+                        "sfx": "clank",
+                        "headline": "Y hace así clac clac cuando movés el pulgar viste",
+                        "sub_badge": "EFECTO DE SONIDO INCLUIDO",
+                        "show_product": False,
+                        "narration": "No sé la medida, pero hace clac clac cuando girás la ruedita con el dedo gordo, ¿viste?",
+                    },
+                    {
+                        "pose": "mostrando",
+                        "speaker": "kalu",
+                        "visual_cue": "solved_product",
+                        "sfx": "rimshot",
+                        "headline": "¡Listo! Llave Ajustable Biassoni de ocho pulgadas",
+                        "sub_badge": "TE ENTENDEMOS IGUAL",
+                        "show_product": True,
+                        "narration": "¡Ya te saqué la ficha! Buscabas una llave ajustable Biassoni de ocho pulgadas con grip antideslizante.",
+                    },
+                    {
+                        "pose": "cta",
+                        "speaker": "kalu",
+                        "visual_cue": "cta_chat",
+                        "sfx": "msg",
+                        "headline": "MANDANOS FOTO POR WHATSAPP",
+                        "sub_badge": "3751-345909 · KALU ELDORADO",
+                        "show_product": True,
+                        "narration": "No adivines más: mandanos tu foto al WhatsApp 3751-345909 que en KALU te ayudamos al toque.",
+                    },
+                ],
+            },
+        },
+        {
+            "filename": "modelo_04_chiste_comic_pinza_biassoni.mp4",
+            "cover_filename": "modelo_04_chiste_comic_portada.jpg",
+            "label": "Modelo 4 · Chiste Ferretero (Historieta Cómic Doble Voz)",
+            "product": _pick("pinza_universal_biassoni_8_2"),
+            "script": {
+                "title": "CHISTE · LA PINZA Y LA SUEGRA",
+                "hook_badge": "CHISTE FERRETERO",
+                "mood": "comedy",
+                "visual_model": "comic_strip",
+                "caption_ig": (
+                    "😂 ¡Decime si no te sacó una sonrisa este chiste del mostrador de KALU!\n"
+                    "Para alambre, cables y tornillos, la Pinza Universal BIASSONI de 8\" se la re banca.\n\n"
+                    "📲 Etiquetá a tu amigo y escribinos al 3751-345909 (Eldorado, Misiones). ¡Tu consulta no molesta!"
+                ),
+                "hashtags": ["#FerreteriaKALU", "#EldoradoMisiones", "#ChisteFerretero", "#Humor", "#BIASSONI"],
+                "scenes": [
+                    {
+                        "pose": "saludo",
+                        "speaker": "kalu",
+                        "visual_cue": "comic_cover",
+                        "sfx": "whoosh",
+                        "headline": "CHISTE DEL MOSTRADOR",
+                        "sub_badge": "EDICIÓN ELDORADO · KALU",
+                        "show_product": True,
+                        "narration": "¡Buenas Misiones! Escuchate este chiste clásico que nos contaron hoy temprano acá en Ferretería KALU.",
+                    },
+                    {
+                        "pose": "sorprendido",
+                        "speaker": "cliente",
+                        "visual_cue": "panel_cliente",
+                        "sfx": "pop",
+                        "headline": "¡MAESTRO! ESTA PINZA NO ME SIRVE PARA NADA",
+                        "sub_badge": "EL CLIENTE MUY DECIDIDO",
+                        "show_product": True,
+                        "narration": "Llega un vecino medio apurado y me dice: maestro, vengo a devolver esta pinza, no corta nada.",
+                    },
+                    {
+                        "pose": "explicando",
+                        "speaker": "kalu",
+                        "visual_cue": "panel_kalu_tool",
+                        "sfx": "ding",
+                        "headline": "PERO SI LA BIASSONI CORTA ALAMBRE ACERADO AL TOQUE",
+                        "sub_badge": "ACERO FORJADO REAL",
+                        "show_product": True,
+                        "narration": "Lo miro sorprendido y le digo: imposible che, si esta Biassoni corta alambre acerado de una.",
+                    },
+                    {
+                        "pose": "sorprendido",
+                        "speaker": "cliente",
+                        "visual_cue": "panel_tension",
+                        "sfx": "boing",
+                        "headline": "ES QUE QUERÍA CORTAR LA LENGUA DE MI SUEGRA",
+                        "sub_badge": "ALERTA EN CASA",
+                        "show_product": False,
+                        "narration": "Y el tipo me mira serio y contesta: es que la probé con la lengua de mi suegra.",
+                    },
+                    {
+                        "pose": "risa",
+                        "speaker": "kalu",
+                        "visual_cue": "panel_jaja",
+                        "sfx": "rimshot",
+                        "headline": "¡PARA ESO NO HAY GARANTÍA AMIGO!",
+                        "sub_badge": "¡CLÁSICO EN KALU!",
+                        "show_product": True,
+                        "narration": "¡Ja ja! Para alambre, cables y tornillos va como piña; para suegras ya no damos garantía.",
+                    },
+                    {
+                        "pose": "cta",
+                        "speaker": "kalu",
+                        "visual_cue": "panel_cta",
+                        "sfx": "whoosh",
+                        "headline": "COMPARTILO CON ESE AMIGO",
+                        "sub_badge": "WHATSAPP 3751-345909",
+                        "show_product": True,
+                        "narration": "Etiquetá a tu amigo ferretero y pasate por KALU Eldorado. WhatsApp 3751-345909, ¡tu consulta no molesta!",
+                    },
+                ],
+            },
+        },
+        {
+            "filename": "modelo_05_mito_vs_realidad_led_candela.mp4",
+            "cover_filename": "modelo_05_mito_vs_realidad_portada.jpg",
+            "label": "Modelo 5 · Mito vs Realidad (Sello + Radar en Vivo)",
+            "product": _pick("lampara_led_candela_a60_sensor_movimiento"),
+            "script": {
+                "title": "MITO VS REALIDAD · LED SENSOR",
+                "hook_badge": "MITO VS REALIDAD",
+                "mood": "curious",
+                "visual_model": "mito_realidad",
+                "caption_ig": (
+                    "💡 ¿Mito o realidad que las lámparas con sensor de movimiento gastan todo el día?\n"
+                    "La LED A60 con sensor CANDELA solo se activa cuando pasás y se enrosca en portalámpara común E27.\n\n"
+                    "📲 Consultanos al WhatsApp 3751-345909 (Eldorado, Misiones). ¡Tu consulta no molesta!"
+                ),
+                "hashtags": ["#FerreteriaKALU", "#EldoradoMisiones", "#MitoVsRealidad", "#CANDELA", "#AhorroEnergia"],
+                "scenes": [
+                    {
+                        "pose": "sorprendido",
+                        "speaker": "narrador",
+                        "visual_cue": "split_hook",
+                        "sfx": "whoosh",
+                        "headline": "¿EL FOCO CON SENSOR GASTA TODO EL DÍA?",
+                        "sub_badge": "MITO VS REALIDAD EN KALU",
+                        "show_product": True,
+                        "narration": "Mucha gente piensa que la lámpara LED con sensor gasta luz todo el día. ¿Mito o realidad?",
+                    },
+                    {
+                        "pose": "explicando",
+                        "speaker": "narrador",
+                        "visual_cue": "myth_stamp",
+                        "sfx": "stamp",
+                        "headline": "DICEN QUE NO PARA DE CONSUMIR",
+                        "sub_badge": "VEREDICTO DEL TALLER",
+                        "show_product": False,
+                        "narration": "Muchos creen que el sensor queda gastando como un foco común prendido toda la noche. Mito falso.",
+                    },
+                    {
+                        "pose": "mostrando",
+                        "speaker": "narrador",
+                        "visual_cue": "radar_wipe",
+                        "sfx": "ding",
+                        "headline": "SOLO SE ENCIENDE AL PASAR",
+                        "sub_badge": "SENSOR INTELIGENTE CANDELA",
+                        "show_product": True,
+                        "narration": "La realidad es que de día ni prende y de noche solo enciende segundos cuando alguien pasa.",
+                    },
+                    {
+                        "pose": "explicando",
+                        "speaker": "kalu",
+                        "visual_cue": "savings_bars",
+                        "sfx": "pop",
+                        "headline": "AHORRO REAL EN PASILLOS",
+                        "sub_badge": "HASTA OCHENTA POR CIENTO MENOS",
+                        "show_product": True,
+                        "narration": "En pasillos, cocheras o entradas terminás ahorrando muchísimo en consumo frente a una luz fija.",
+                    },
+                    {
+                        "pose": "mostrando",
+                        "speaker": "kalu",
+                        "visual_cue": "bulb_spotlight",
+                        "sfx": "ding",
+                        "headline": "LED SENSOR CANDELA A60",
+                        "sub_badge": "ROSCA COMÚN · CERO CABLES",
+                        "show_product": True,
+                        "narration": "Esta lámpara Candela se enrosca en cualquier portalámpara común y no necesita cables extra ni electricista.",
+                    },
+                    {
+                        "pose": "cta",
+                        "speaker": "kalu",
+                        "visual_cue": "cta_myth",
+                        "sfx": "whoosh",
+                        "headline": "PEDILA EN FERRETERÍA KALU",
+                        "sub_badge": "WHATSAPP 3751-345909",
+                        "show_product": True,
+                        "narration": "Buscala en Ferretería KALU, Eldorado. Escribinos al WhatsApp 3751-345909, ¡tu consulta no molesta!",
+                    },
+                ],
+            },
+        },
+    ]
+    return specs
+
