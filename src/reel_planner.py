@@ -74,14 +74,6 @@ REEL_THEMES: list[dict[str, Any]] = [
         "prompt_focus": "Explicá en 3 pasos claros y seguros cómo usar este producto sin mandarse macanas, con tono amigable y consejo de ferretero.",
     },
     {
-        "id": "gracioso",
-        "label": "Situación graciosa de ferretería",
-        "hook_badge": "COSAS DEL MOSTRADOR",
-        "mood": "comedy",
-        "needs_product": True,
-        "prompt_focus": "Armá un sketch cómico típico de ferretería argentina (ej: el cliente que pide 'el cosito del coso', la cinta que desaparece, o el arreglo atado con alambre) cerrando con humor y solución en KALU.",
-    },
-    {
         "id": "chiste",
         "label": "Chiste ferretero",
         "hook_badge": "CHISTE FERRETERO",
@@ -99,7 +91,7 @@ REEL_THEMES: list[dict[str, Any]] = [
     },
 ]
 
-REEL_WEEKDAYS = [0, 2, 4]  # Lunes, Miércoles, Viernes -> 3 Reels/semana
+REEL_WEEKDAYS = [0, 3]  # Lunes y Jueves -> 2 Reels/semana
 REEL_SUGGESTED_HOUR = "18:30 hs"
 VALID_POSES = {"saludo", "explicando", "sorprendido", "risa", "mostrando", "cta"}
 VALID_SFX = {"none", "whoosh", "pop", "ding", "rimshot", "grinder", "clank", "zap", "stamp", "msg", "boing"}
@@ -109,7 +101,6 @@ VALID_VFX = {"none", "motes", "sparks", "impact_glow"}
 THEME_TO_VISUAL_MODEL: dict[str, str] = {
     "dato_curioso": "blueprint_curioso",
     "como_se_usa": "tutorial_cards",
-    "gracioso": "sketch_chat",
     "chiste": "comic_strip",
     "mito_o_tip": "mito_realidad",
     "funcionamiento": "action_3d",
@@ -121,47 +112,26 @@ def pick_weekly_reel_slots(
     catalog: list[dict[str, Any]],
     history_themes: list[str] | None = None,
     monday: dt.date | None = None,
-    count: int = 3,
+    count: int = 2,
 ) -> dict[str, Any]:
-    """Select 3 distinct rotating Reel themes (Mon/Wed/Fri at 18:30 hs ARG)."""
+    """Select 2 Reels for the week (Lunes y Jueves at 18:30 hs ARG) sharing one rotating weekly theme."""
     target_monday = monday or next_monday_arg()
     recent = list(history_themes or [])
     eligible = [p for p in catalog if p.get("cutout_path")]
     if not eligible:
         raise RuntimeError("No hay productos con recorte en catalog.json para armar Reels.")
 
-    # Score themes by least recently used
+    # Score themes by least recently used so each week features 1 theme across Mon & Thu
     def theme_recency_key(th: dict[str, Any]) -> tuple[int, int]:
         tid = th["id"]
         if tid not in recent:
             return (0, 0)
-        # More recent -> larger index -> picked later
         last_idx = len(recent) - 1 - recent[::-1].index(tid)
         return (1, last_idx)
 
     ordered_themes = sorted(REEL_THEMES, key=theme_recency_key)
-    chosen_themes: list[dict[str, Any]] = []
-    # Ensure at least one product demo/how-to and one comedy/curiosity mix
-    fun_ids = {"gracioso", "chiste", "dato_curioso"}
-    demo_ids = {"funcionamiento", "como_se_usa", "local_kalu", "mito_o_tip"}
-
-    for th in ordered_themes:
-        if len(chosen_themes) >= count:
-            break
-        if len(chosen_themes) == 0:
-            if th["id"] in demo_ids:
-                chosen_themes.append(th)
-        elif len(chosen_themes) == 1:
-            if th["id"] in fun_ids:
-                chosen_themes.append(th)
-        else:
-            chosen_themes.append(th)
-
-    for th in ordered_themes:
-        if len(chosen_themes) >= count:
-            break
-        if th["id"] not in {c["id"] for c in chosen_themes}:
-            chosen_themes.append(th)
+    weekly_theme = ordered_themes[0]
+    chosen_themes = [weekly_theme for _ in range(max(1, count))]
 
     # Rotate products evenly
     seed = int(target_monday.strftime("%Y%W")) + 99
@@ -170,11 +140,18 @@ def pick_weekly_reel_slots(
         eligible,
         key=lambda p: (int(p.get("reel_times_used", 0)), str(p.get("added_at", ""))),
     )
-    rng.shuffle(prod_pool[: min(6, len(prod_pool))])
+    head = prod_pool[: min(6, len(prod_pool))]
+    rng.shuffle(head)
+    prod_pool = head + prod_pool[min(6, len(prod_pool)) :]
 
     friday = target_monday + dt.timedelta(days=4)
     week_folder = f"Semana_{target_monday.isoformat()}_al_{friday.isoformat()}"
-    weekday_indices = REEL_WEEKDAYS[:count] if count <= 3 else list(range(count))
+    if count <= 2:
+        weekday_indices = REEL_WEEKDAYS[:count]
+    elif count == 3:
+        weekday_indices = [0, 2, 4]
+    else:
+        weekday_indices = list(range(count))
 
     slots: list[dict[str, Any]] = []
     for idx, (wd, th) in enumerate(zip(weekday_indices, chosen_themes), start=1):
@@ -631,10 +608,11 @@ REGLAS OBLIGATORIAS:
 
 
 def format_reels_plan_documents(reels_plan: dict[str, Any], brand_cfg: dict[str, Any]) -> tuple[str, str]:
+    days_str = " y ".join(r.get("day_label", "") for r in reels_plan.get("reels", []) if r.get("day_label")) or "Lunes y Jueves"
     md_lines = [
         "# Plan Semanal Reels Animados — Ferretería KALU",
         f"**Semana:** {reels_plan['monday']} al {reels_plan['friday']}  ",
-        f"**Total de Reels:** {reels_plan['total_pieces']} (Lunes, Miércoles y Viernes · 30+ seg cada uno)  ",
+        f"**Total de Reels:** {reels_plan['total_pieces']} ({days_str} · 30+ seg cada uno)  ",
         "**Modalidad:** Solo producto + características + entretenimiento (sin precios)\n",
         "---\n",
     ]

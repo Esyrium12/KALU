@@ -6,26 +6,24 @@ Sistema **híbrido Opción C** para generar y publicar automáticamente **3 Inst
 
 ## 1. Qué produce todas las semanas
 
-- **Frecuencia:** 3 Reels por semana programados para **Lunes, Miércoles y Viernes a las 18:30 hs (ARG)**.
+- **Frecuencia:** 2 Reels por semana programados para **Lunes y Jueves a las 18:30 hs (ARG)** (ambos días de la semana con la misma temática rotativa y 2 productos distintos; ej.: Lunes y Jueves de *Dato curioso*, la semana siguiente *Mito vs Realidad*, etc.).
 - **Generación anticipada (cuida tu cuota):** corre todos los **sábados a las 03:00 AM Argentina** (`cron: '0 6 * * 6'` en [`.github/workflows/weekly_reels.yml`](../.github/workflows/weekly_reels.yml)).
 - **Personaje, modelos visuales y escenario (`src/reel_models.py` + `src/reel_renderer.py`):**
-  - **5 modelos motion-graphics 24fps diferenciados por temática:**
+  - **4 modelos motion-graphics 24fps activos por temática** *(se quitó `Situación graciosa / sketch_chat` de la rotación semanal)*:
     1. `blueprint_curioso` *(Dato curioso)*: plano técnico animado con ondas 60Hz, carrera de milisegundos, circuito con fuga y corte de disyuntor.
     2. `tutorial_cards` *(Paso a paso)*: editorial claro con barra de pasos, transportador de ángulo animado, pasada sobre pared y checklist.
-    3. `sketch_chat` *(Situación graciosa · doble voz)*: conversación animada estilo chat de mostrador con foto borrosa, ecualizador *clac-clac* y tarjeta de producto.
-    4. `comic_strip` *(Chiste ferretero)*: historieta Pop-Art con rayos rotativos, viñetas, líneas de velocidad y explosión `¡JAJA!` con voz KALU.
-    5. `mito_realidad` *(Mito vs Realidad)*: pantalla dividida, sello animado **`MITO FALSO`**, radar de sensor de movimiento y barras comparativas de consumo.
+    3. `comic_strip` *(Chiste ferretero)*: historieta Pop-Art con rayos rotativos, viñetas, líneas de velocidad y explosión `¡JAJA!` con voz KALU.
+    4. `mito_realidad` *(Mito vs Realidad)*: pantalla dividida, sello animado **`MITO FALSO`**, radar de sensor de movimiento y barras comparativas de consumo.
   - **Taller 3D de acción (`REEL_BG_MODE=studio`):** empleado rubio de ojos celestes estilo Pixar 3D con escenas cacheadas en `assets/scenes/<producto_id>/scene_01..06.jpg`, cámara animada, chispas 24fps y SFX reales (`grinder`, `clank`, `zap`, `stamp`, `msg`, `boing`, `rimshot`).
 - **Cierre automático de cada Reel:** luego del CTA final con WhatsApp `3751-345909`, el video hace una **pausa exacta de `1` segundo** en la tarjeta final y remata con **"¡¡Te esperamos!!"** en audio y pantalla.
-- **Modo muestras (`showcase_model`):** desde GitHub Actions o `python src/run_weekly_reels.py --dry-run --showcase-model all` podés regenerar los 5 modelos de muestra juntos o uno específico (`blueprint_curioso`, `tutorial_cards`, `sketch_chat`, `comic_strip`, `mito_realidad`).
-- **Rotación automática de 7 temáticas:**
+- **Modo muestras (`showcase_model`):** desde GitHub Actions o `python src/run_weekly_reels.py --dry-run --showcase-model all` podés regenerar muestras o una específica (`blueprint_curioso`, `tutorial_cards`, `comic_strip`, `mito_realidad`).
+- **Rotación automática de 6 temáticas activas:**
   1. Muestra de funcionamiento del producto (`action_3d`)
   2. Dato curioso de ferretería (`blueprint_curioso`)
   3. Personaje en el taller/local de Ferretería KALU (`action_3d`)
   4. Cómo se usa paso a paso (`tutorial_cards`)
-  5. Situación graciosa del mostrador (`sketch_chat`)
-  6. Chiste ferretero (`comic_strip`)
-  7. Mito vs Realidad / Tip profesional (`mito_realidad`)
+  5. Chiste ferretero (`comic_strip`)
+  6. Mito vs Realidad / Tip profesional (`mito_realidad`)
 
 ---
 

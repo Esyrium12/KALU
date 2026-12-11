@@ -88,7 +88,7 @@ def run_reels_pipeline(
     dry_run: bool = False,
     skip_notify: bool = False,
     force: bool = False,
-    count: int = 3,
+    count: int = 2,
     showcase_model: str = "",
 ) -> dict[str, Any]:
     showcase_key = (showcase_model or "").strip().lower()
@@ -340,7 +340,7 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--skip-notify", action="store_true")
     parser.add_argument("--force", action="store_true")
-    parser.add_argument("--count", type=int, default=3)
+    parser.add_argument("--count", type=int, default=2)
     parser.add_argument("--showcase-model", default="")
     args = parser.parse_args()
 
