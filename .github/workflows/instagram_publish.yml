@@ -20,6 +20,11 @@ on:
         description: 'Solo para publish_piece o publish_reel: número de pieza (#1, #2...)'
         required: false
         default: ''
+      force_unapproved:
+        description: 'Solo prueba manual: publicar aunque la semana esté en PENDING_REVIEW'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
