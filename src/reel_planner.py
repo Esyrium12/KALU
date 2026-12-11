@@ -42,28 +42,12 @@ def _strip_reel_banned_phrases(text: str, strip_trailing_esperamos: bool = False
 
 REEL_THEMES: list[dict[str, Any]] = [
     {
-        "id": "funcionamiento",
-        "label": "Muestra de funcionamiento",
-        "hook_badge": "¿CÓMO TRABAJA?",
-        "mood": "upbeat",
-        "needs_product": True,
-        "prompt_focus": "Mostrá cómo trabaja y rinde este producto en la práctica, con animaciones mentales claras de potencia, precisión y resultado en obra o casa.",
-    },
-    {
         "id": "dato_curioso",
         "label": "Dato curioso de ferretería",
         "hook_badge": "DATO CURIOSO",
         "mood": "curious",
         "needs_product": True,
         "prompt_focus": "Contá un dato curioso real y sorprendente sobre el origen, diseño o truco escondido de herramientas/materiales de este rubro y conectalo con el producto de KALU.",
-    },
-    {
-        "id": "local_kalu",
-        "label": "Personaje en Ferretería KALU",
-        "hook_badge": "DESDE EL MOSTRADOR",
-        "mood": "upbeat",
-        "needs_product": True,
-        "prompt_focus": "El personaje cómico atiende en el mostrador de Ferretería KALU en Eldorado, Misiones, y le muestra a un cliente este producto resolviéndole un problema común.",
     },
     {
         "id": "como_se_usa",
@@ -74,24 +58,16 @@ REEL_THEMES: list[dict[str, Any]] = [
         "prompt_focus": "Explicá en 3 pasos claros y seguros cómo usar este producto sin mandarse macanas, con tono amigable y consejo de ferretero.",
     },
     {
-        "id": "chiste",
-        "label": "Chiste ferretero",
-        "hook_badge": "CHISTE FERRETERO",
-        "mood": "comedy",
-        "needs_product": False,
-        "prompt_focus": "Contá un chiste limpio, picante/sano y muy gracioso de ferretería, albañiles, carpinteros o electricistas bien argentino, con remate y saludo amigable de Ferretería KALU.",
-    },
-    {
         "id": "mito_o_tip",
-        "label": "Mito vs Realidad / Tip Pro",
-        "hook_badge": "TIP FERRETERO",
+        "label": "Mito vs Realidad",
+        "hook_badge": "MITO VS REALIDAD",
         "mood": "curious",
         "needs_product": True,
         "prompt_focus": "Derribá un mito clásico de taller o dá un consejo profesional que ahorra plata y dolores de cabeza, recomendando hacerlo bien con herramientas de calidad en KALU.",
     },
 ]
 
-REEL_WEEKDAYS = [0, 3]  # Lunes y Jueves -> 2 Reels/semana
+REEL_WEEKDAYS = [0, 2, 4]  # Lunes, Miércoles y Viernes -> 3 Reels/semana
 REEL_SUGGESTED_HOUR = "18:30 hs"
 VALID_POSES = {"saludo", "explicando", "sorprendido", "risa", "mostrando", "cta"}
 VALID_SFX = {"none", "whoosh", "pop", "ding", "rimshot", "grinder", "clank", "zap", "stamp", "msg", "boing"}
@@ -101,8 +77,8 @@ VALID_VFX = {"none", "motes", "sparks", "impact_glow"}
 THEME_TO_VISUAL_MODEL: dict[str, str] = {
     "dato_curioso": "blueprint_curioso",
     "como_se_usa": "tutorial_cards",
-    "chiste": "comic_strip",
     "mito_o_tip": "mito_realidad",
+    "chiste": "comic_strip",
     "funcionamiento": "action_3d",
     "local_kalu": "action_3d",
 }
@@ -112,26 +88,16 @@ def pick_weekly_reel_slots(
     catalog: list[dict[str, Any]],
     history_themes: list[str] | None = None,
     monday: dt.date | None = None,
-    count: int = 2,
+    count: int = 3,
 ) -> dict[str, Any]:
-    """Select 2 Reels for the week (Lunes y Jueves at 18:30 hs ARG) sharing one rotating weekly theme."""
+    """Select the fixed weekly Reels: Lunes=Dato curioso, Miércoles=Paso a paso, Viernes=Mito vs Realidad (18:30 hs ARG)."""
     target_monday = monday or next_monday_arg()
-    recent = list(history_themes or [])
+    _ = history_themes  # kept for signature compatibility
     eligible = [p for p in catalog if p.get("cutout_path")]
     if not eligible:
         raise RuntimeError("No hay productos con recorte en catalog.json para armar Reels.")
 
-    # Score themes by least recently used so each week features 1 theme across Mon & Thu
-    def theme_recency_key(th: dict[str, Any]) -> tuple[int, int]:
-        tid = th["id"]
-        if tid not in recent:
-            return (0, 0)
-        last_idx = len(recent) - 1 - recent[::-1].index(tid)
-        return (1, last_idx)
-
-    ordered_themes = sorted(REEL_THEMES, key=theme_recency_key)
-    weekly_theme = ordered_themes[0]
-    chosen_themes = [weekly_theme for _ in range(max(1, count))]
+    chosen_themes = [REEL_THEMES[i % len(REEL_THEMES)] for i in range(max(1, count))]
 
     # Rotate products evenly
     seed = int(target_monday.strftime("%Y%W")) + 99
@@ -146,12 +112,7 @@ def pick_weekly_reel_slots(
 
     friday = target_monday + dt.timedelta(days=4)
     week_folder = f"Semana_{target_monday.isoformat()}_al_{friday.isoformat()}"
-    if count <= 2:
-        weekday_indices = REEL_WEEKDAYS[:count]
-    elif count == 3:
-        weekday_indices = [0, 2, 4]
-    else:
-        weekday_indices = list(range(count))
+    weekday_indices = REEL_WEEKDAYS[:count] if count <= len(REEL_WEEKDAYS) else list(range(count))
 
     slots: list[dict[str, Any]] = []
     for idx, (wd, th) in enumerate(zip(weekday_indices, chosen_themes), start=1):
@@ -608,7 +569,13 @@ REGLAS OBLIGATORIAS:
 
 
 def format_reels_plan_documents(reels_plan: dict[str, Any], brand_cfg: dict[str, Any]) -> tuple[str, str]:
-    days_str = " y ".join(r.get("day_label", "") for r in reels_plan.get("reels", []) if r.get("day_label")) or "Lunes y Jueves"
+    days = [str(r.get("day_label") or "") for r in reels_plan.get("reels", []) if r.get("day_label")]
+    if len(days) >= 2:
+        days_str = f"{', '.join(days[:-1])} y {days[-1]}"
+    elif days:
+        days_str = days[0]
+    else:
+        days_str = "Lunes, Miércoles y Viernes"
     md_lines = [
         "# Plan Semanal Reels Animados — Ferretería KALU",
         f"**Semana:** {reels_plan['monday']} al {reels_plan['friday']}  ",

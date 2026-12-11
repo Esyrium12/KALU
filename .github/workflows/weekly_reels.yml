@@ -15,9 +15,9 @@ on:
         required: false
         default: 'false'
       count:
-        description: 'Cantidad de Reels a generar (por defecto 2: Lunes y Jueves)'
+        description: 'Cantidad de Reels a generar (por defecto 3: Lunes, Miércoles y Viernes)'
         required: false
-        default: '2'
+        default: '3'
       showcase_model:
         description: 'Opcional: renderizar muestras (ej. all o blueprint_curioso)'
         required: false
@@ -62,7 +62,7 @@ jobs:
           VEO_API_KEY: ${{ secrets.VEO_API_KEY }}
           SHOWCASE_MODEL: ${{ github.event.inputs.showcase_model }}
         run: |
-          EXTRA_ARGS=(--count "${{ github.event.inputs.count || '2' }}")
+          EXTRA_ARGS=(--count "${{ github.event.inputs.count || '3' }}")
           if [ "${{ github.event.inputs.force }}" = "true" ]; then
             EXTRA_ARGS+=(--force)
           fi
