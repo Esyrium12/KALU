@@ -18,6 +18,10 @@ on:
         description: 'Cantidad de Reels a generar (por defecto 3)'
         required: false
         default: '3'
+      showcase_model:
+        description: 'Opcional: renderizar 1 muestra de un modelo específico (ej. blueprint_curioso)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -56,16 +60,28 @@ jobs:
           DISCORD_CHANNEL_ID: ${{ secrets.DISCORD_CHANNEL_ID }}
           VIDEO_PROVIDER: ${{ secrets.VIDEO_PROVIDER }}
           VEO_API_KEY: ${{ secrets.VEO_API_KEY }}
+          SHOWCASE_MODEL: ${{ github.event.inputs.showcase_model }}
         run: |
-          EXTRA_ARGS="--count ${{ github.event.inputs.count || '3' }}"
+          EXTRA_ARGS=(--count "${{ github.event.inputs.count || '3' }}")
           if [ "${{ github.event.inputs.force }}" = "true" ]; then
-            EXTRA_ARGS="$EXTRA_ARGS --force"
+            EXTRA_ARGS+=(--force)
+          fi
+          if [ -n "$SHOWCASE_MODEL" ]; then
+            EXTRA_ARGS+=(--showcase-model "$SHOWCASE_MODEL")
           fi
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
-            python src/run_weekly_reels.py --dry-run $EXTRA_ARGS
+            python src/run_weekly_reels.py --dry-run "${EXTRA_ARGS[@]}"
           else
-            python src/run_weekly_reels.py --drive-mode api $EXTRA_ARGS
+            python src/run_weekly_reels.py --drive-mode api "${EXTRA_ARGS[@]}"
           fi
+
+      - name: Upload dry-run Reel artifact
+        if: github.event.inputs.dry_run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: dry-run-reels
+          path: out_dry_run/
+          retention-days: 3
 
       - name: Commit updated Reels state and synced store backgrounds
         if: github.event.inputs.dry_run != 'true'

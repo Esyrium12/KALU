@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT_DIR / "src"))
 from drive_sync import get_backend, is_image_item, load_drive_folders
 from notifier import build_reels_preview_collage, send_reels_notifications
 from reel_planner import (
+    build_five_model_showcase_specs,
     format_reels_plan_documents,
     generate_reel_script,
     pick_weekly_reel_slots,
@@ -88,11 +89,13 @@ def run_reels_pipeline(
     skip_notify: bool = False,
     force: bool = False,
     count: int = 3,
+    showcase_model: str = "",
 ) -> dict[str, Any]:
+    showcase_key = (showcase_model or "").strip().lower()
     target_monday = next_monday_arg()
     target_week = f"Semana_{target_monday.isoformat()}_al_{(target_monday + dt.timedelta(days=4)).isoformat()}"
 
-    if not dry_run and not force and PENDING_REELS_PATH.exists():
+    if not showcase_key and not dry_run and not force and PENDING_REELS_PATH.exists():
         existing = _load_json(PENDING_REELS_PATH, {})
         if existing.get("week_folder") == target_week and existing.get("status") in (
             "PENDING_REVIEW",
@@ -110,6 +113,55 @@ def run_reels_pipeline(
     folders_cfg = load_drive_folders()
     catalog_state = _load_json(STATE_PATH, {"products": []})
     history = _load_json(REELS_HISTORY_PATH, {"recent_themes": [], "generated_weeks": []})
+
+    if showcase_key:
+        specs = build_five_model_showcase_specs(catalog_state.get("products", []))
+        match = next(
+            (s for s in specs if str(s.get("script", {}).get("visual_model", "")).strip().lower() == showcase_key),
+            None,
+        )
+        if match is None:
+            valid = [s.get("script", {}).get("visual_model") for s in specs]
+            raise ValueError(f"Modelo showcase desconocido '{showcase_key}'. Opciones: {valid}")
+
+        out_root = ROOT_DIR / ("out_dry_run" if dry_run else "out_reels") / f"Showcase_{showcase_key}"
+        out_root.mkdir(parents=True, exist_ok=True)
+        out_mp4 = out_root / match["filename"]
+        out_cover = out_root / match["cover_filename"]
+
+        render_res = render_reel_with_provider(
+            script=match["script"],
+            product=match["product"],
+            output_mp4=out_mp4,
+            cover_jpg=out_cover,
+            seed=0,
+        )
+        if float(render_res["duration_sec"]) < 30.0:
+            raise RuntimeError(f"Showcase '{showcase_key}' quedó debajo de 30s ({render_res['duration_sec']}s)")
+
+        return {
+            "showcase_model": showcase_key,
+            "label": match.get("label"),
+            "visual_model": match["script"].get("visual_model"),
+            "filename": match["filename"],
+            "cover_filename": match["cover_filename"],
+            "mp4_path": str(out_mp4),
+            "cover_path": str(out_cover),
+            "duration_sec": render_res["duration_sec"],
+            "size_bytes": render_res["size_bytes"],
+            "tts_providers": render_res.get("tts_providers", []),
+            "output_root": str(out_root),
+            "reels": [
+                {
+                    "visual_model": match["script"].get("visual_model"),
+                    "label": match.get("label"),
+                    "filename": match["filename"],
+                    "duration_sec": render_res["duration_sec"],
+                    "size_bytes": render_res["size_bytes"],
+                    "tts_providers": render_res.get("tts_providers", []),
+                }
+            ],
+        }
 
     backend = None
     if not dry_run:
@@ -258,6 +310,7 @@ def main() -> None:
     parser.add_argument("--skip-notify", action="store_true")
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--count", type=int, default=3)
+    parser.add_argument("--showcase-model", default="")
     args = parser.parse_args()
 
     res = run_reels_pipeline(
@@ -266,6 +319,7 @@ def main() -> None:
         skip_notify=args.skip_notify,
         force=args.force,
         count=args.count,
+        showcase_model=args.showcase_model,
     )
     print(json.dumps(res, indent=2, ensure_ascii=False))
 
