@@ -106,7 +106,7 @@ def generate_upbeat_bed(output_wav: Path, duration: float, mood: str = "upbeat")
 
 
 def generate_sfx(kind: str, output_wav: Path) -> Path:
-    """Synthesize clean comic/UI sound effects ('whoosh', 'pop', 'ding', 'rimshot')."""
+    """Synthesize clean comic/UI/workshop sound effects ('whoosh', 'pop', 'ding', 'rimshot', 'grinder', 'clank')."""
     sr = SAMPLE_RATE
     rng = np.random.default_rng(7)
     k = (kind or "pop").lower().strip()
@@ -116,9 +116,43 @@ def generate_sfx(kind: str, output_wav: Path) -> Path:
         t = np.arange(n, dtype=np.float32) / sr
         env = np.sin(np.pi * (t / 0.28)) ** 1.6
         noise = rng.normal(0.0, 1.0, n).astype(np.float32)
-        # Moving bandpass via modulated low-frequency carrier + filtered noise
         sweep = np.sin(2 * np.pi * (180.0 + 950.0 * t) * t) * 0.16 + noise * 0.24
         sig = sweep * env * 0.55
+    elif k == "grinder":
+        # 2.4s electric angle grinder motor spin-up + metallic steel cutting friction + spark crackles
+        n = int(2.4 * sr)
+        t = np.arange(n, dtype=np.float32) / sr
+        spin = 1.0 - np.exp(-3.2 * t)
+        motor_f = 160.0 + 360.0 * spin
+        phase = 2.0 * np.pi * np.cumsum(motor_f) / sr
+        motor = (
+            0.48 * np.sin(phase)
+            + 0.28 * np.sin(2.0 * phase)
+            + 0.16 * np.sin(3.0 * phase)
+            + 0.08 * np.sin(5.0 * phase)
+        )
+        # Metallic bite ramps up after 0.35s when disc touches steel bar
+        bite = np.clip((t - 0.30) / 0.25, 0.0, 1.0)
+        white = rng.normal(0.0, 1.0, n).astype(np.float32)
+        hiss = np.diff(white, prepend=0.0) * 0.35 + white * 0.14
+        ring = np.sin(2.0 * np.pi * 2450.0 * t) * 0.10 + np.sin(2.0 * np.pi * 3680.0 * t) * 0.07
+        # Tiny bright spark crackle pops during cutting
+        pops = np.zeros(n, dtype=np.float32)
+        for p_idx in rng.integers(int(0.35 * sr), n - 200, size=28):
+            pt = np.arange(160, dtype=np.float32) / sr
+            pops[p_idx : p_idx + 160] += (rng.normal(0.0, 0.45, 160).astype(np.float32)) * np.exp(-55.0 * pt)
+        env = np.minimum(1.0, t / 0.08) * np.minimum(1.0, (2.4 - t) / 0.22)
+        sig = (motor * 0.42 + (hiss + ring + pops) * bite) * env * 0.24
+    elif k == "clank":
+        n = int(0.22 * sr)
+        t = np.arange(n, dtype=np.float32) / sr
+        env = np.exp(-18.0 * t) * np.minimum(1.0, t / 0.002)
+        sig = (
+            0.55 * np.sin(2.0 * np.pi * 620.0 * t)
+            + 0.35 * np.sin(2.0 * np.pi * 1490.0 * t)
+            + 0.22 * np.sin(2.0 * np.pi * 2840.0 * t)
+            + rng.normal(0.0, 0.25, n).astype(np.float32) * np.exp(-45.0 * t)
+        ) * env * 0.48
     elif k == "ding":
         n = int(0.55 * sr)
         t = np.arange(n, dtype=np.float32) / sr

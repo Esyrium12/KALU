@@ -7,6 +7,7 @@ subtitles synced to ElevenLabs / Edge TTS audio, SFX, music bed, and a KALU CTA 
 from __future__ import annotations
 
 import math
+import os
 import subprocess
 import tempfile
 import wave
@@ -22,6 +23,7 @@ from tts_engine import synthesize_speech
 ROOT_DIR = Path(__file__).resolve().parent.parent
 MASCOT_DIR = ROOT_DIR / "assets" / "mascot"
 BACKGROUNDS_DIR = ROOT_DIR / "assets" / "backgrounds"
+SCENES_DIR = ROOT_DIR / "assets" / "scenes"
 LOGO_PATH = ROOT_DIR / "brand" / "logo_kalu.png"
 
 FONT_EXTRABOLD = ROOT_DIR / "brand" / "fonts" / "Montserrat-ExtraBold.ttf"
@@ -33,6 +35,8 @@ VIDEO_W = 1080
 VIDEO_H = 1920
 FPS = 24
 MIN_DURATION_SEC = 31.0
+SCENE_OVERSCAN = 1.16
+DEFAULT_SPARK_ORIGIN = (424.0, 1261.0)
 
 
 def _font(path: Path, size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
@@ -115,35 +119,41 @@ def _fit_cover(img: Image.Image, target_w: int, target_h: int) -> Image.Image:
     return resized.crop((left, top, left + target_w, top + target_h))
 
 
-def _pick_background(preferred_path: Path | None, seed: int) -> Image.Image:
-    candidates: list[Path] = []
+def _pick_background(preferred_path: Path | None, seed: int, bg_mode: str | None = None) -> Image.Image:
+    mode = (bg_mode or os.environ.get("REEL_BG_MODE", "studio")).strip().lower()
+    studio_bgs: list[Path] = []
+    store_bgs: list[Path] = []
     if BACKGROUNDS_DIR.exists():
-        # Prefer user-uploaded local photos (non-default_*) first, then defaults
-        user_bgs = sorted(p for p in BACKGROUNDS_DIR.glob("*") if p.suffix.lower() in (".jpg", ".jpeg", ".png") and not p.name.startswith("default_"))
-        def_bgs = sorted(p for p in BACKGROUNDS_DIR.glob("default_*") if p.suffix.lower() in (".jpg", ".jpeg", ".png"))
-        candidates = user_bgs or def_bgs
+        imgs = sorted(p for p in BACKGROUNDS_DIR.glob("*") if p.suffix.lower() in (".jpg", ".jpeg", ".png"))
+        studio_bgs = [p for p in imgs if p.name.startswith("studio_")] + [p for p in imgs if p.name.startswith("default_")]
+        store_bgs = [p for p in imgs if not p.name.startswith(("studio_", "default_"))]
+
+    if mode == "store_photos":
+        candidates = store_bgs or studio_bgs
+    else:
+        candidates = studio_bgs or store_bgs
 
     chosen = preferred_path if (preferred_path and preferred_path.exists()) else (candidates[seed % len(candidates)] if candidates else None)
     if chosen is not None:
         with Image.open(chosen) as bg_im:
             base = _fit_cover(bg_im, VIDEO_W, VIDEO_H)
-            # Gentle cinema depth-of-field bokeh so real store shelves stay crisp behind sharp 3D mascot
-            base = base.filter(ImageFilter.GaussianBlur(radius=2.6))
+            is_raw_store = mode == "store_photos" or chosen.name.startswith("store_")
+            base = base.filter(ImageFilter.GaussianBlur(radius=2.6 if is_raw_store else 1.2))
     else:
         base = Image.new("RGB", (VIDEO_W, VIDEO_H), (30, 34, 44))
 
-    # Gentle atmospheric contrast + bottom vignette so subtitles and mascot read effortlessly
-    base = ImageEnhance.Brightness(base).enhance(0.84)
+    # Gentle atmospheric contrast + bottom vignette so subtitles and character read effortlessly
+    base = ImageEnhance.Brightness(base).enhance(0.90 if mode != "store_photos" else 0.84)
     overlay = Image.new("RGBA", (VIDEO_W, VIDEO_H), (0, 0, 0, 0))
     odraw = ImageDraw.Draw(overlay)
     # Top shadow for IG safe header
-    for y in range(440):
-        alpha = int(175 * (1.0 - y / 440.0))
+    for y in range(430):
+        alpha = int(165 * (1.0 - y / 430.0))
         odraw.line([(0, y), (VIDEO_W, y)], fill=(14, 16, 22, alpha))
-    # Bottom shadow behind subtitles & mascot legs
-    for y in range(1180, VIDEO_H):
-        t = (y - 1180) / float(VIDEO_H - 1180)
-        alpha = int(220 * (t ** 0.85))
+    # Subtle bottom shadow starting at y=1260 so lower stage reads cleanly without masking workshop action
+    for y in range(1260, VIDEO_H):
+        t = (y - 1260) / float(VIDEO_H - 1260)
+        alpha = int(210 * (t ** 0.85))
         odraw.line([(0, y), (VIDEO_W, y)], fill=(12, 14, 20, alpha))
 
     combined = Image.alpha_composite(base.convert("RGBA"), overlay)
@@ -185,15 +195,15 @@ def _load_product_cutout(path: Path | None) -> tuple[Image.Image | None, Image.I
 
 
 def _build_lower_stage_overlay() -> Image.Image:
-    """Precompute grounded KALU dark lower-third stage + orange divider at y=1340."""
-    stage = Image.new("RGBA", (VIDEO_W, 700), (0, 0, 0, 0))
+    """Precompute grounded KALU dark lower-third stage + orange divider at y=1352 (pasted at y=1280)."""
+    stage = Image.new("RGBA", (VIDEO_W, 640), (0, 0, 0, 0))
     sdraw = ImageDraw.Draw(stage)
-    # y=1220..1920 maps to local y=0..700 (divider at y=1340 -> local y=120, solid stage starts local y=130)
-    for ly in range(0, 130):
-        alpha = int(220 * (ly / 130.0))
+    # y=1280..1920 maps to local y=0..640 (gradient 1280..1365, orange divider y=1352, solid 1365..1920)
+    for ly in range(0, 85):
+        alpha = int(224 * (ly / 85.0))
         sdraw.line([(0, ly), (VIDEO_W, ly)], fill=(20, 23, 30, alpha))
-    sdraw.rectangle([0, 130, VIDEO_W, 700], fill=(20, 23, 30, 230))
-    sdraw.rounded_rectangle([70, 118, VIDEO_W - 70, 123], radius=2, fill=(255, 97, 0, 255))
+    sdraw.rectangle([0, 85, VIDEO_W, 640], fill=(20, 23, 30, 232))
+    sdraw.rounded_rectangle([70, 72, VIDEO_W - 70, 77], radius=2, fill=(255, 97, 0, 255))
     return stage
 
 
@@ -286,7 +296,7 @@ def _draw_karaoke_subtitles(
     else:
         lines = [boxes]
 
-    base_y = 1372
+    base_y = 1380
     line_step = max_h + 26
     for row_idx, row in enumerate(lines):
         row_w = sum(item[2] for item in row) + gap * max(0, len(row) - 1)
@@ -384,6 +394,166 @@ def _draw_outro_card(mascot_cta: Image.Image | None, logo_large: Image.Image | N
     return card
 
 
+def _resolve_scene_image(sc: dict[str, Any], idx: int, product: dict[str, Any] | None) -> Path | None:
+    raw_scene = str(sc.get("scene_image") or "").strip()
+    if raw_scene:
+        cand = Path(raw_scene)
+        if not cand.is_absolute():
+            cand = ROOT_DIR / cand
+        if cand.exists():
+            return cand
+    if product and product.get("id"):
+        prod_id = str(product["id"]).strip()
+        cand = SCENES_DIR / prod_id / f"scene_{idx + 1:02d}.jpg"
+        if cand.exists():
+            return cand
+    return None
+
+
+def _load_overscan_scene(path: Path) -> Image.Image:
+    ow = int(round(VIDEO_W * SCENE_OVERSCAN))
+    oh = int(round(VIDEO_H * SCENE_OVERSCAN))
+    with Image.open(path) as im:
+        overscan = _fit_cover(im, ow, oh)
+    # Gentle top-edge darkening gradient so brand header & headlines pop without dimming workshop center
+    grad_h = int(round(410 * SCENE_OVERSCAN))
+    overlay = Image.new("RGBA", (ow, oh), (0, 0, 0, 0))
+    odraw = ImageDraw.Draw(overlay)
+    for y in range(grad_h):
+        alpha = int(140 * (1.0 - y / float(grad_h)))
+        odraw.line([(0, y), (ow, y)], fill=(14, 16, 22, alpha))
+    return Image.alpha_composite(overscan.convert("RGBA"), overlay).convert("RGB")
+
+
+def _render_scene_camera_frame(
+    overscan_im: Image.Image,
+    camera: str,
+    sc_prog: float,
+    t: float,
+) -> tuple[Image.Image, tuple[int, int, int, int]]:
+    ow, oh = overscan_im.size
+    p = min(1.0, max(0.0, sc_prog))
+    ease = 0.5 - 0.5 * math.cos(math.pi * p)
+
+    cam = (camera or "push_in").strip().lower()
+    if cam == "push_in":
+        z = 1.03 + 0.11 * ease
+        dx, dy = 0, int(round(-14 * ease))
+    elif cam == "pull_back":
+        z = 1.14 - 0.10 * ease
+        dx, dy = 0, 0
+    elif cam == "pan_right":
+        z = 1.10
+        dx, dy = int(round(-44 + 88 * ease)), -8
+    elif cam == "pan_left":
+        z = 1.10
+        dx, dy = int(round(44 - 88 * ease)), -8
+    elif cam == "action_shake":
+        z = 1.08 + 0.05 * p
+        dx = int(round(math.sin(t * 47.0) * 6.0 + math.cos(t * 73.0) * 3.0))
+        dy = int(round(math.cos(t * 53.0) * 5.0)) + 74
+    else:
+        z = 1.05 + 0.07 * ease
+        dx, dy = 0, 0
+
+    cw = int(round(ow / z))
+    ch = int(round(oh / z))
+    x0 = max(0, min(ow - cw, (ow - cw) // 2 + dx))
+    y0 = max(0, min(oh - ch, (oh - ch) // 2 + dy))
+    cropped = overscan_im.crop((x0, y0, x0 + cw, y0 + ch)).resize((VIDEO_W, VIDEO_H), Image.Resampling.BILINEAR)
+    return cropped, (x0, y0, cw, ch)
+
+
+def _map_scene_point(pt_xy: tuple[float, float], crop_box: tuple[int, int, int, int]) -> tuple[float, float]:
+    sx, sy = pt_xy
+    x0, y0, cw, ch = crop_box
+    mx = (sx * SCENE_OVERSCAN - x0) * (VIDEO_W / float(cw))
+    my = (sy * SCENE_OVERSCAN - y0) * (VIDEO_H / float(ch))
+    return mx, my
+
+
+def _draw_motes(od: ImageDraw.ImageDraw, t: float, count: int = 18) -> None:
+    for i in range(count):
+        bx = 90 + ((i * 197 + 43) % (VIDEO_W - 180))
+        phase = (t * (0.28 + (i % 5) * 0.06) + i * 0.17) % 1.0
+        px = bx + math.sin(t * 1.4 + i) * 24.0
+        py = 1230.0 - phase * 920.0
+        r = 2.0 + (i % 3) * 1.1
+        alpha = int(85 * math.sin(phase * math.pi))
+        if alpha > 6:
+            od.ellipse([px - r, py - r, px + r, py + r], fill=(255, 232, 185, alpha))
+
+
+def _apply_live_vfx(
+    frame: Image.Image,
+    vfx_kind: str,
+    t: float,
+    sc_elapsed: float,
+    origin_xy: tuple[float, float],
+) -> Image.Image:
+    kind = (vfx_kind or "none").strip().lower()
+    if kind == "none":
+        return frame
+
+    overlay = Image.new("RGBA", (VIDEO_W, VIDEO_H), (0, 0, 0, 0))
+    od = ImageDraw.Draw(overlay)
+
+    if kind == "sparks":
+        ox, oy = origin_xy
+        pulse = 0.74 + 0.26 * math.sin(t * 38.0)
+        r_out = int(round(88 * pulse))
+        r_mid = int(round(48 * pulse))
+        r_core = int(round(20 * pulse))
+        od.ellipse([ox - r_out, oy - r_out, ox + r_out, oy + r_out], fill=(255, 112, 18, 46))
+        od.ellipse([ox - r_mid, oy - r_mid, ox + r_mid, oy + r_mid], fill=(255, 188, 48, 92))
+        od.ellipse([ox - r_core, oy - r_core, ox + r_core, oy + r_core], fill=(255, 250, 215, 175))
+
+        grav = 760.0
+        for i in range(55):
+            life = 0.44 + (i % 7) * 0.08
+            age = (sc_elapsed + i * 0.031) % life
+            u = age / life
+            age_prev = max(0.0, age - 0.034)
+            if i % 6 == 0:
+                angle = math.radians(128.0 + ((i * 29) % 34))
+            else:
+                angle = math.radians(160.0 + ((i * 137.508) % 58.0))
+            speed = 420.0 + ((i * 97) % 540)
+            px = ox + math.cos(angle) * speed * age
+            py = oy + math.sin(angle) * speed * age + 0.5 * grav * age * age
+            tx = ox + math.cos(angle) * speed * age_prev
+            ty = oy + math.sin(angle) * speed * age_prev + 0.5 * grav * age_prev * age_prev
+            fade = max(0.0, 1.0 - (u ** 1.35))
+            if fade <= 0.04:
+                continue
+            if u < 0.28:
+                col = (255, 252, 228, int(240 * fade))
+            elif u < 0.65:
+                col = (255, 192, 62, int(225 * fade))
+            else:
+                col = (255, 108, 18, int(185 * fade))
+            od.line([(tx, ty), (px, py)], fill=col, width=3 if u < 0.5 else 2)
+            if u < 0.45:
+                rh = 2.0
+                od.ellipse([px - rh, py - rh, px + rh, py + rh], fill=(255, 252, 228, int(215 * fade)))
+        _draw_motes(od, t, count=12)
+    elif kind == "impact_glow":
+        if sc_elapsed < 0.90:
+            fade = max(0.0, 1.0 - sc_elapsed / 0.90)
+            cx, cy = int(VIDEO_W * 0.52), int(VIDEO_H * 0.54)
+            r1 = int(round(120 + sc_elapsed * 220))
+            r2 = int(round(65 + sc_elapsed * 120))
+            od.ellipse([cx - r1, cy - r1, cx + r1, cy + r1], fill=(255, 210, 90, int(68 * fade)))
+            od.ellipse([cx - r2, cy - r2, cx + r2, cy + r2], fill=(255, 246, 195, int(105 * fade)))
+        _draw_motes(od, t, count=16)
+    elif kind == "motes":
+        _draw_motes(od, t, count=18)
+
+    out = frame.copy()
+    out.paste(overlay, (0, 0), overlay)
+    return out
+
+
 def render_animated_reel(
     script: dict[str, Any],
     product: dict[str, Any] | None,
@@ -454,12 +624,15 @@ def render_animated_reel(
             ]
             chunks = _build_subtitle_chunks(shifted_words, max_words=4)
             gap_after = base_inter[idx] if idx < len(base_inter) else 0.0
+            scene_img_path = _resolve_scene_image(sc, idx, product)
             timeline_scenes.append(
                 {
                     **sc,
                     "start": sc_start,
                     "end": sc_end + gap_after,
                     "chunks": chunks,
+                    "scene_img_path": scene_img_path,
+                    "overscan_im": None,
                 }
             )
             cursor = sc_end + gap_after
@@ -476,11 +649,21 @@ def render_animated_reel(
         )
 
         # 3. Preload visual assets once in RAM
+        needs_fallback_bg = any(sc_item["scene_img_path"] is None for sc_item in timeline_scenes)
         bg_base = _pick_background(background_path, seed=seed)
         bg_zoomed = bg_base.resize((int(VIDEO_W * 1.07), int(VIDEO_H * 1.07)), Image.Resampling.LANCZOS)
+
+        overscan_cache: dict[Path, Image.Image] = {}
+        for sc_item in timeline_scenes:
+            spath = sc_item["scene_img_path"]
+            if spath is not None:
+                if spath not in overscan_cache:
+                    overscan_cache[spath] = _load_overscan_scene(spath)
+                sc_item["overscan_im"] = overscan_cache[spath]
+
         mascot_poses = _load_mascot_poses()
-        cutout_path = ROOT_DIR / product["cutout_path"] if (product and product.get("cutout_path")) else None
-        prod_rgba, prod_glow = _load_product_cutout(cutout_path)
+        cutout_path = ROOT_DIR / product["cutout_path"] if (needs_fallback_bg and product and product.get("cutout_path")) else None
+        prod_rgba, prod_glow = _load_product_cutout(cutout_path) if needs_fallback_bg else (None, None)
 
         logo_small = None
         logo_large = None
@@ -498,11 +681,76 @@ def render_animated_reel(
         f_sub_badge = _font(FONT_BOLD, 28)
         f_subtitle = _font(FONT_BLACK, 58)
         f_brand_top = _font(FONT_EXTRABOLD, 26)
+        f_brand_sub = _font(FONT_SEMIBOLD, 20)
 
         total_frames = int(math.ceil(total_dur * FPS))
         rms_env = _compute_rms_envelope(voice_merged, FPS, total_frames)
         hook_badge = str(script.get("hook_badge", "FERRETERÍA KALU")).upper()
         cover_saved = False
+
+        def _compose_scene_visual(sc_data: dict[str, Any], t_val: float, fi_idx: int) -> Image.Image:
+            sc_el = max(0.0, t_val - sc_data["start"])
+            sc_dur = max(0.5, sc_data["end"] - sc_data["start"])
+            sc_p = min(1.0, sc_el / sc_dur)
+            sp = min(1.0, sc_el / 0.28)
+            eo = 1.0 - (1.0 - sp) ** 3
+
+            overscan_im = sc_data.get("overscan_im")
+            if overscan_im is not None:
+                vis, crop_box = _render_scene_camera_frame(
+                    overscan_im,
+                    str(sc_data.get("camera", "push_in")),
+                    sc_p,
+                    t_val,
+                )
+                raw_origin = sc_data.get("spark_origin") or DEFAULT_SPARK_ORIGIN
+                mapped_origin = _map_scene_point((float(raw_origin[0]), float(raw_origin[1])), crop_box)
+                return _apply_live_vfx(vis, str(sc_data.get("vfx", "motes")), t_val, sc_el, mapped_origin)
+
+            # Fallback composition (stylized studio background + KALU mascot + floating product cutout)
+            prog = min(1.0, t_val / max(1.0, outro_start))
+            z_w = int(round(VIDEO_W * (1.0 + 0.07 * (1.0 - prog))))
+            z_h = int(round(VIDEO_H * (1.0 + 0.07 * (1.0 - prog))))
+            crop_bg = ((bg_zoomed.width - z_w) // 2, (bg_zoomed.height - z_h) // 2)
+            vis = bg_zoomed.crop((crop_bg[0], crop_bg[1], crop_bg[0] + z_w, crop_bg[1] + z_h)).resize(
+                (VIDEO_W, VIDEO_H),
+                Image.Resampling.BILINEAR,
+            )
+
+            show_prod = bool(sc_data.get("show_product")) and prod_rgba is not None
+            if show_prod and prod_rgba is not None:
+                p_scale = 0.78 + 0.22 * eo
+                float_dy = int(round(math.sin(t_val * 2.8) * 14))
+                if prod_glow is not None:
+                    gx = 515 + (500 - prod_glow.width) // 2
+                    gy = 495 + (510 - prod_glow.height) // 2 + float_dy
+                    vis.paste(prod_glow, (gx, gy), prod_glow)
+
+                pw = max(20, int(round(prod_rgba.width * p_scale)))
+                ph = max(20, int(round(prod_rgba.height * p_scale)))
+                p_res = prod_rgba.resize((pw, ph), Image.Resampling.BILINEAR)
+                px = 515 + (500 - pw) // 2
+                py = 505 + (510 - ph) // 2 + float_dy
+                vis.paste(p_res, (px, py), p_res)
+
+            pose_key = str(sc_data.get("pose", "saludo"))
+            mascot_im = mascot_poses.get(pose_key) or mascot_poses.get("saludo")
+            if mascot_im is not None:
+                voice_amp = float(rms_env[min(fi_idx, len(rms_env) - 1)])
+                pop_scale = 0.90 + 0.10 * eo + 0.03 * voice_amp
+                mw = max(40, int(round(mascot_im.width * pop_scale)))
+                mh = max(40, int(round(mascot_im.height * pop_scale)))
+                m_cur = mascot_im.resize((mw, mh), Image.Resampling.BILINEAR)
+                if voice_amp > 0.08:
+                    tilt = math.sin(t_val * 14.0) * (1.8 * voice_amp)
+                    m_cur = m_cur.rotate(tilt, resample=Image.Resampling.BILINEAR, expand=True)
+
+                bounce_y = int(round(voice_amp * 20.0 + abs(math.sin(t_val * 3.0)) * 5.0))
+                mx = 10 if show_prod else (VIDEO_W - m_cur.width) // 2
+                my = (1395 - m_cur.height) - bounce_y + int((1.0 - eo) * 50)
+                vis.paste(m_cur, (mx, my), m_cur)
+
+            return _apply_live_vfx(vis, str(sc_data.get("vfx", "motes")), t_val, sc_el, (VIDEO_W * 0.5, VIDEO_H * 0.62))
 
         # 4. Stream RGB24 frames directly into FFmpeg H.264 encoder
         ff_cmd = [
@@ -554,28 +802,28 @@ def render_animated_reel(
                     proc.stdin.write(frame.tobytes())
                     continue
 
-                # Pick active scene
-                active_sc = timeline_scenes[0]
-                for sc in timeline_scenes:
+                # Pick active scene index
+                active_idx = 0
+                for s_idx, sc in enumerate(timeline_scenes):
                     if sc["start"] <= t <= sc["end"]:
-                        active_sc = sc
+                        active_idx = s_idx
                         break
                     if t < sc["start"]:
                         break
+                    active_idx = s_idx
+                active_sc = timeline_scenes[active_idx]
 
                 sc_elapsed = max(0.0, t - active_sc["start"])
                 spring = min(1.0, sc_elapsed / 0.28)
                 ease_out = 1.0 - (1.0 - spring) ** 3
 
-                # Smooth slow Ken Burns zoom on KALU interior background
-                prog = min(1.0, t / max(1.0, outro_start))
-                z_w = int(round(VIDEO_W * (1.0 + 0.07 * (1.0 - prog))))
-                z_h = int(round(VIDEO_H * (1.0 + 0.07 * (1.0 - prog))))
-                crop_box = ((bg_zoomed.width - z_w) // 2, (bg_zoomed.height - z_h) // 2)
-                frame = bg_zoomed.crop((crop_box[0], crop_box[1], crop_box[0] + z_w, crop_box[1] + z_h)).resize(
-                    (VIDEO_W, VIDEO_H),
-                    Image.Resampling.BILINEAR,
-                )
+                frame = _compose_scene_visual(active_sc, t, fi)
+                fade_dur = 0.35
+                if active_idx > 0 and sc_elapsed < fade_dur:
+                    prev_sc = timeline_scenes[active_idx - 1]
+                    prev_frame = _compose_scene_visual(prev_sc, min(t, prev_sc["end"]), fi)
+                    frame = Image.blend(prev_frame, frame, sc_elapsed / fade_dur)
+
                 draw = ImageDraw.Draw(frame)
 
                 # Progress bar at top
@@ -592,7 +840,7 @@ def render_animated_reel(
                         logo_small,
                     )
                 draw.text((164, 155), "FERRETERÍA", font=f_brand_top, fill=(255, 255, 255))
-                draw.text((164, 186), "KALU · ELDORADO", font=_font(FONT_SEMIBOLD, 20), fill=(245, 197, 24))
+                draw.text((164, 186), "KALU · ELDORADO", font=f_brand_sub, fill=(245, 197, 24))
 
                 # Hook Badge Pill on top-right (inside x <= 970 safe margin)
                 hb = draw.textbbox((0, 0), hook_badge, font=f_badge)
@@ -621,45 +869,10 @@ def render_animated_reel(
                     draw.rounded_rectangle([sx0, end_y + 4, sx0 + sbw, end_y + 52], radius=16, fill=(245, 197, 24))
                     draw.text((sx0 + 22, end_y + 11), sb_txt, font=f_sub_badge, fill=(24, 27, 34))
 
-                # Showcase Product Cutout (strictly right column x=515..1015 to prevent mascot overlap)
-                show_prod = bool(active_sc.get("show_product")) and prod_rgba is not None
-                if show_prod and prod_rgba is not None:
-                    p_scale = 0.78 + 0.22 * ease_out
-                    float_dy = int(round(math.sin(t * 2.8) * 14))
-                    if prod_glow is not None:
-                        gx = 515 + (500 - prod_glow.width) // 2
-                        gy = 495 + (510 - prod_glow.height) // 2 + float_dy
-                        frame.paste(prod_glow, (gx, gy), prod_glow)
+                # Grounded KALU lower-third stage behind subtitles (y=1280..1920, divider at y=1352)
+                frame.paste(stage_overlay, (0, 1280), stage_overlay)
 
-                    pw = max(20, int(round(prod_rgba.width * p_scale)))
-                    ph = max(20, int(round(prod_rgba.height * p_scale)))
-                    p_res = prod_rgba.resize((pw, ph), Image.Resampling.BILINEAR)
-                    px = 515 + (500 - pw) // 2
-                    py = 505 + (510 - ph) // 2 + float_dy
-                    frame.paste(p_res, (px, py), p_res)
-
-                # Comic KALU Mascot (left-anchored when product visible; lower thighs tuck behind KALU stage)
-                pose_key = str(active_sc.get("pose", "saludo"))
-                mascot_im = mascot_poses.get(pose_key) or mascot_poses.get("saludo")
-                if mascot_im is not None:
-                    voice_amp = float(rms_env[fi])
-                    pop_scale = 0.90 + 0.10 * ease_out + 0.03 * voice_amp
-                    mw = max(40, int(round(mascot_im.width * pop_scale)))
-                    mh = max(40, int(round(mascot_im.height * pop_scale)))
-                    m_cur = mascot_im.resize((mw, mh), Image.Resampling.BILINEAR)
-                    if voice_amp > 0.08:
-                        tilt = math.sin(t * 14.0) * (1.8 * voice_amp)
-                        m_cur = m_cur.rotate(tilt, resample=Image.Resampling.BILINEAR, expand=True)
-
-                    bounce_y = int(round(voice_amp * 20.0 + abs(math.sin(t * 3.0)) * 5.0))
-                    mx = 10 if show_prod else (VIDEO_W - m_cur.width) // 2
-                    my = (1395 - m_cur.height) - bounce_y + int((1.0 - ease_out) * 50)
-                    frame.paste(m_cur, (mx, my), m_cur)
-
-                # Grounded KALU lower-third stage behind subtitles & covering mascot bottom cut
-                frame.paste(stage_overlay, (0, 1220), stage_overlay)
-
-                # Kinetic Karaoke Subtitles (y=1372..1555, continuously holding last chunk across micro-pauses)
+                # Kinetic Karaoke Subtitles (y=1380+, continuously holding last chunk across micro-pauses)
                 active_chunk = None
                 for ch in active_sc["chunks"]:
                     if ch["start"] - 0.05 <= t <= ch["end"] + 0.22:
@@ -671,7 +884,7 @@ def render_animated_reel(
                 if active_chunk:
                     _draw_karaoke_subtitles(frame, active_chunk, t, f_subtitle)
 
-                if not cover_saved and ((show_prod and sc_elapsed >= 0.4) or t >= 2.2):
+                if not cover_saved and ((sc_elapsed >= 0.55 and t >= 1.2) or t >= 2.2):
                     cover_jpg.parent.mkdir(parents=True, exist_ok=True)
                     frame.save(cover_jpg, format="JPEG", quality=92, optimize=True)
                     cover_saved = True

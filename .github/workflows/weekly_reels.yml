@@ -45,6 +45,8 @@ jobs:
       - name: Generate weekly animated Reels
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          REEL_BG_MODE: ${{ vars.REEL_BG_MODE || 'studio' }}
+          ENABLE_GEMINI_SCENE_GEN: ${{ vars.ENABLE_GEMINI_SCENE_GEN || 'false' }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
           GDRIVE_OAUTH_JSON: ${{ secrets.GDRIVE_OAUTH_JSON }}

@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -125,13 +126,24 @@ def run_reels_pipeline(
     out_root = ROOT_DIR / ("out_dry_run" if dry_run else "out_reels") / reels_plan["week_folder"]
     out_root.mkdir(parents=True, exist_ok=True)
 
+    from scene_generator import ensure_product_action_scenes
+
+    bg_mode = os.environ.get("REEL_BG_MODE", "studio").strip().lower()
+    studio_bgs = (
+        sorted(list(BACKGROUNDS_DIR.glob("studio_*.jpg")) + list(BACKGROUNDS_DIR.glob("default_*.jpg")))
+        if BACKGROUNDS_DIR.exists()
+        else []
+    )
     user_bgs = sorted(p for p in BACKGROUNDS_DIR.glob("store_*.jpg")) if BACKGROUNDS_DIR.exists() else []
-    default_bgs = sorted(p for p in BACKGROUNDS_DIR.glob("default_*.jpg")) if BACKGROUNDS_DIR.exists() else []
-    bg_pool = user_bgs or default_bgs
+    bg_pool = (user_bgs or studio_bgs) if bg_mode == "store_photos" else (studio_bgs or user_bgs)
     week_offset = (int(target_monday.strftime("%W")) * 3) % len(bg_pool) if bg_pool else 0
 
     for idx, reel in enumerate(reels_plan["reels"]):
         script = generate_reel_script(reel["theme"], reel["product"])
+        scene_paths = ensure_product_action_scenes(reel["product"], script)
+        for sc, spath in zip(script.get("scenes", []), scene_paths):
+            if spath is not None and not sc.get("scene_image"):
+                sc["scene_image"] = str(spath)
         out_mp4 = out_root / reel["filename"]
         out_cover = out_root / reel["cover_filename"]
         bg_choice = bg_pool[(week_offset + idx) % len(bg_pool)] if bg_pool else None

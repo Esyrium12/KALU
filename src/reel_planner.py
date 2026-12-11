@@ -80,7 +80,9 @@ REEL_THEMES: list[dict[str, Any]] = [
 REEL_WEEKDAYS = [0, 2, 4]  # Lunes, Miércoles, Viernes -> 3 Reels/semana
 REEL_SUGGESTED_HOUR = "18:30 hs"
 VALID_POSES = {"saludo", "explicando", "sorprendido", "risa", "mostrando", "cta"}
-VALID_SFX = {"none", "whoosh", "pop", "ding", "rimshot"}
+VALID_SFX = {"none", "whoosh", "pop", "ding", "rimshot", "grinder", "clank"}
+VALID_CAMERAS = {"push_in", "pan_right", "pan_left", "action_shake", "pull_back"}
+VALID_VFX = {"none", "motes", "sparks", "impact_glow"}
 
 
 def pick_weekly_reel_slots(
@@ -269,42 +271,52 @@ def _fallback_reel_script(theme: dict[str, Any], product: dict[str, Any]) -> dic
                 "sub_badge": f"MARCA {brand}",
                 "show_product": True,
                 "sfx": "whoosh",
+                "camera": "push_in",
+                "vfx": "motes",
                 "reaction_emoji": "",
             },
             {
                 "pose": "mostrando",
-                "narration": f"Primero fijate por qué esta {brand} se la re banca en taller y obra: {b1.lower()}.",
+                "narration": f"Primero preparate bien: lentes puestos, empuñadura firme y chequeá antes de arrancar: {b1.lower()}.",
                 "headline": "PASO 1 · PREPARACIÓN",
-                "sub_badge": "REVISÁ ANTES DE ARRANCAR",
+                "sub_badge": "PROTECCIÓN Y AGARRE FIRME",
                 "show_product": True,
-                "sfx": "pop",
+                "sfx": "clank",
+                "camera": "pan_right",
+                "vfx": "motes",
                 "reaction_emoji": "",
             },
             {
                 "pose": "explicando",
-                "narration": f"Segundo punto clave: dejá que la herramienta haga fuerza sola sin apretar de más. {b2}.",
-                "headline": "PASO 2 · USO PROLIJO",
-                "sub_badge": "SIN FORZAR DE MÁS",
+                "narration": f"Ahora mirala en acción: dejá que corte parejo sin apretar de más. {b2}.",
+                "headline": "EN ACCIÓN · CORTE LIMPIO",
+                "sub_badge": "FIRME, PAREJO Y SIN FORZAR",
                 "show_product": True,
-                "sfx": "ding",
+                "sfx": "grinder",
+                "camera": "action_shake",
+                "vfx": "sparks",
                 "reaction_emoji": "",
             },
             {
                 "pose": "sorprendido",
-                "narration": "Y atento al secreto ferretero: trabajá firme con buena protección y notás el cambio al toque.",
+                "narration": "Mirá el resultado en segundos: corte limpio, terminación pareja y control total en cada pasada.",
                 "headline": "PASO 3 · TERMINACIÓN PRO",
                 "sub_badge": "SEGURIDAD Y PRECISIÓN",
                 "show_product": True,
                 "sfx": "ding",
+                "camera": "pull_back",
+                "vfx": "impact_glow",
                 "reaction_emoji": "",
             },
             {
                 "pose": "risa",
-                "narration": "Olvidate de herramientas que patinan o se traban. Con esta salís ganando en cada arreglo.",
+                "narration": "Olvidate de herramientas viejas que se traban. Con esta salís ganando en cada arreglo.",
                 "headline": "CERO RENEGADAS",
                 "sub_badge": "CALIDAD QUE DURA",
                 "show_product": True,
-                "sfx": "pop",
+                "sfx": "rimshot",
+                "camera": "push_in",
+                "vfx": "motes",
                 "reaction_emoji": "",
             },
             {
@@ -314,6 +326,8 @@ def _fallback_reel_script(theme: dict[str, Any], product: dict[str, Any]) -> dic
                 "sub_badge": "WHATSAPP 3751-345909",
                 "show_product": True,
                 "sfx": "whoosh",
+                "camera": "push_in",
+                "vfx": "motes",
                 "reaction_emoji": "",
             },
         ]
@@ -410,6 +424,7 @@ def _normalize_script(raw: dict[str, Any], theme: dict[str, Any], product: dict[
     scenes_in = raw.get("scenes") or []
     scenes_out: list[dict[str, Any]] = []
     default_poses = ["saludo", "mostrando", "explicando", "sorprendido", "risa", "cta"]
+    default_cameras = ["push_in", "pan_right", "action_shake", "pull_back", "push_in", "push_in"]
 
     for idx, sc in enumerate(scenes_in[:7]):
         pose = str(sc.get("pose", default_poses[min(idx, len(default_poses) - 1)])).strip().lower()
@@ -418,21 +433,33 @@ def _normalize_script(raw: dict[str, Any], theme: dict[str, Any], product: dict[
         sfx = str(sc.get("sfx", "pop" if idx > 0 else "whoosh")).strip().lower()
         if sfx not in VALID_SFX:
             sfx = "pop"
+        default_cam = default_cameras[min(idx, len(default_cameras) - 1)]
+        camera = str(sc.get("camera", default_cam)).strip().lower()
+        if camera not in VALID_CAMERAS:
+            camera = default_cam
+        default_vfx = "sparks" if sfx == "grinder" else "motes"
+        vfx = str(sc.get("vfx", default_vfx)).strip().lower()
+        if vfx not in VALID_VFX:
+            vfx = default_vfx
         narration = _strip_forbidden(str(sc.get("narration", "")).strip())
         if not narration:
             continue
-        scenes_out.append(
-            {
-                "pose": pose,
-                "narration": narration,
-                "headline": _strip_pillow_emojis(
-                    _strip_forbidden(str(sc.get("headline", product.get("title", "FERRETERÍA KALU"))))
-                ).upper()[:34],
-                "sub_badge": _strip_pillow_emojis(_strip_forbidden(str(sc.get("sub_badge", "")))).upper()[:42],
-                "show_product": bool(sc.get("show_product", idx >= 1)),
-                "sfx": sfx,
-            }
-        )
+        sc_norm: dict[str, Any] = {
+            "pose": pose,
+            "narration": narration,
+            "headline": _strip_pillow_emojis(
+                _strip_forbidden(str(sc.get("headline", product.get("title", "FERRETERÍA KALU"))))
+            ).upper()[:34],
+            "sub_badge": _strip_pillow_emojis(_strip_forbidden(str(sc.get("sub_badge", "")))).upper()[:42],
+            "show_product": bool(sc.get("show_product", idx >= 1)),
+            "sfx": sfx,
+            "camera": camera,
+            "vfx": vfx,
+        }
+        scene_img = str(sc.get("scene_image") or "").strip()
+        if scene_img:
+            sc_norm["scene_image"] = scene_img
+        scenes_out.append(sc_norm)
 
     if not scenes_out or _word_count(scenes_out) < 68:
         return _fallback_reel_script(theme, product)
@@ -451,6 +478,8 @@ def _normalize_script(raw: dict[str, Any], theme: dict[str, Any], product: dict[
                 "sub_badge": "WHATSAPP 3751-345909",
                 "show_product": True,
                 "sfx": "whoosh",
+                "camera": "push_in",
+                "vfx": "motes",
             }
         )
 
@@ -503,7 +532,9 @@ Devolvé un JSON estricto con este esquema exacto:
       "headline": "TITULO EN PANTALLA MAX 30 CHARS SIN EMOJIS",
       "sub_badge": "SUBTEXTO CORTO MAX 36 CHARS SIN EMOJIS",
       "show_product": true,
-      "sfx": "whoosh | pop | ding | rimshot | none"
+      "sfx": "whoosh | pop | ding | rimshot | grinder | clank | none",
+      "camera": "push_in | pan_right | pan_left | action_shake | pull_back",
+      "vfx": "motes | sparks | impact_glow | none"
     }}
   ]
 }}
@@ -512,7 +543,7 @@ REGLAS OBLIGATORIAS:
 1. Generá exactamente **6 escenas**, sumando entre **85 y 108 palabras** entre las 6 narraciones (clave para que el video dure **entre 32 y 42 segundos**).
 2. Español argentino / misionero natural y simpático ("che", "vos", "laburo", "una masa", "re práctico", "Eldorado", "Misiones"), apto para todo público.
 3. NUNCA menciones precios, plata ni signos "$". Solo características, uso, humor o curiosidad. No pongas emojis en `headline`, `sub_badge`, `title` ni `hook_badge` (solo en `caption_ig`).
-4. La escena 1 tiene que enganchar en los primeros 3 segundos; la escena 6 siempre cierra con `"pose": "cta"` e invita a escribir al WhatsApp **3751-345909** (*"¡Tu consulta no molesta!"*) en **Ferretería KALU**.
+4. La escena 1 tiene que enganchar en los primeros 3 segundos; en la escena 3 mostrá la herramienta trabajando en el taller (usando `"sfx": "grinder"`, `"camera": "action_shake"` y `"vfx": "sparks"` cuando corta/desbasta); y la escena 6 siempre cierra con `"pose": "cta"` invitando al WhatsApp **3751-345909** (*"¡Tu consulta no molesta!"*) en **Ferretería KALU**.
 5. Si usás un chiste o remate gracioso en una escena, poné `"pose": "risa"` y `"sfx": "rimshot"`.
 6. Los números escritos hablados mejor con letras en `"narration"` (ej. "ocho pulgadas", "ciento ochenta milímetros") salvo el teléfono `3751-345909`, para que el locutor los pronuncie natural."""
 

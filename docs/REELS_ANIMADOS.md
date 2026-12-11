@@ -8,11 +8,11 @@ Sistema **híbrido Opción C** para generar y publicar automáticamente **3 Inst
 
 - **Frecuencia:** 3 Reels por semana programados para **Lunes, Miércoles y Viernes a las 18:30 hs (ARG)**.
 - **Generación anticipada (cuida tu cuota):** corre todos los **sábados a las 03:00 AM Argentina** (`cron: '0 6 * * 6'` en [`.github/workflows/weekly_reels.yml`](../.github/workflows/weekly_reels.yml)).
-- **Personaje y estilo:** empleado cómico masculino estilo KALU con 6 poses expresivas (`assets/mascot/`), animaciones fluidas, caja de luz del producto sin fondo, música de fondo con *ducking* automático, efectos de sonido (`whoosh`, `pop`, `ding`, `rimshot`) y subtítulos karaoke palabra por palabra.
+- **Personaje y escenario adaptado (`REEL_BG_MODE=studio`):** empleado rubio de ojos celestes estilo Pixar 3D de Ferretería KALU dentro de un taller/ferretería estilizado en 3D. Cuando existe caché en `assets/scenes/<producto_id>/scene_01..06.jpg`, el personaje agarra y usa la herramienta en escena completa 9:16 con movimientos de cámara (`push_in`, `pull_back`, `pan_right`, `pan_left`, `action_shake`), *crossfades* de `0,35s`, partículas 24fps en vivo (`sparks`, `impact_glow`, `motes`), música de fondo con *ducking* automático, SFX realistas (`grinder`, `clank`, `whoosh`, `pop`, `ding`, `rimshot`) y subtítulos karaoke palabra por palabra.
 - **Rotación automática de 7 temáticas:**
   1. Muestra de funcionamiento del producto
   2. Dato curioso de ferretería
-  3. Personaje en el interior de Ferretería KALU
+  3. Personaje en el taller/local de Ferretería KALU
   4. Cómo se usa paso a paso
   5. Situación graciosa del mostrador
   6. Chiste ferretero
@@ -20,14 +20,14 @@ Sistema **híbrido Opción C** para generar y publicar automáticamente **3 Inst
 
 ---
 
-## 2. Fotos del interior de tu ferretería (`04_Fotos_Local_Reels`)
+## 2. Escenario 3D vs Fotos del interior de tu ferretería (`04_Fotos_Local_Reels`)
 
-Para que el personaje aparezca dentro de tu local real en vez de los fondos base:
-
-1. Abrí la carpeta **`04_Fotos_Local_Reels`** en Google Drive:  
-   https://drive.google.com/drive/folders/13KEvHYzgXb9CIKr6_YI5SH97WQZPvrer
-2. Subí fotos nítidas en **vertical (o buena resolución)** del mostrador, estanterías o pasillos de Ferretería KALU (JPG o PNG).
-3. El sistema detecta y sincroniza automáticamente esas fotos cada sábado y las usa como escenario real. Mientras no subas fotos propias, usa 2 escenarios estilo ferretería KALU incluidos en `assets/backgrounds/`.
+- **Por defecto (`REEL_BG_MODE=studio`, recomendado):** usa el taller/local estilizado 3D optimizado para Reels y, para productos con escenas en `assets/scenes/<producto_id>/`, el personaje interactúa y usa la herramienta en cuadro completo.
+- **Modo fotos reales de tu local (`REEL_BG_MODE=store_photos`):** si en algún momento querés volver a los fondos reales del local para el modo de respaldo:
+  1. Abrí la carpeta **`04_Fotos_Local_Reels`** en Google Drive:  
+     https://drive.google.com/drive/folders/13KEvHYzgXb9CIKr6_YI5SH97WQZPvrer
+  2. Subí fotos nítidas en **vertical (o buena resolución)** de Ferretería KALU (JPG o PNG).
+  3. Configurá la variable de GitHub Actions `REEL_BG_MODE=store_photos` en **Settings → Secrets and variables → Actions → Variables**.
 
 También podés ver muestras renderizadas en **`Muestras_Reels_Animados`**:  
 https://drive.google.com/drive/folders/1ry-pDFYz9xRMF7hExIQpIlXGByaNu2iH
@@ -59,8 +59,12 @@ En `src/tts_engine.py`:
 
 ---
 
-## 5. Escalado futuro a IA de video (`Opción C`)
+## 5. Escalado automático y opciones con facturación (`Gemini Image` / `Gemini Omni`)
 
-`src/video_providers.py` deja listo un conector configurable por Secret (`VIDEO_PROVIDER`):
-- `animated_mascot` *(actual, `$0/mes`)*: render local 1080×1920 con mascota KALU, fotos de tu local, voz ElevenLabs/EdgeTTS y cero costo de GPU.
-- `veo` *(opcional a futuro)*: permite sumar generación de clips con Google Veo si algún día cargás `VIDEO_PROVIDER=veo` y `VEO_API_KEY`.
+1. **Modo actual (`$0/mes`, `VIDEO_PROVIDER=animated_storyboard`):**
+   - Render local 1080×1920 con escenas 3D de acción cacheadas en `assets/scenes/`, cámara animada 24fps, *crossfades*, VFX en vivo (`sparks`, `impact_glow`, `motes`), SFX de taller y voz argentina `es-AR-TomasNeural`.
+2. **Escenas 3D automáticas para productos nuevos (~`$0.23 USD` por Reel nuevo, una sola vez por producto):**
+   - Configurá la variable de Actions **`ENABLE_GEMINI_SCENE_GEN=true`** con facturación activa en tu `GEMINI_API_KEY`.
+   - `src/scene_generator.py` genera las 6 escenas 3D (`gemini-2.5-flash-image`, ~`$0.039 USD/imagen`) tomando como referencia la foto recortada del producto nuevo y el personaje KALU, y las guarda en `assets/scenes/<producto_id>/scene_01..06.jpg` para reutilizarlas gratis en futuros Reels.
+3. **Clips de video 100% continuos con IA (`VIDEO_PROVIDER=gemini_omni`):**
+   - Usa **`gemini-omni-1.2-flash`** mediante Google Interactions API (nivel pago ~`$0.07 USD/seg`, reemplazo oficial del antiguo Veo 3.1 Preview), o créditos pagos en InVideo. Si no hay facturación o saldo disponible, vuelve automáticamente a `animated_storyboard` (`$0/mes`).
