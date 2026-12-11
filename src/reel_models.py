@@ -499,24 +499,44 @@ def _draw_cta_banner_box(
     card_outline = accent if dark_mode else (225, 214, 198)
 
     cy_shift = int(round((1.0 - p) * 60))
-    draw.rounded_rectangle([72, 390 + cy_shift, 968, 1285 + cy_shift], radius=34, fill=card_fill, outline=card_outline, width=4)
+    draw.rounded_rectangle([72, 390 + cy_shift, 968, 1305 + cy_shift], radius=34, fill=card_fill, outline=card_outline, width=4)
 
     if cutout is not None:
         float_y = int(round(math.sin(t * 2.8) * 10))
         c_scale = 0.64 * (0.85 + 0.15 * min(1.0, p))
-        _paste_centered_scaled(frame, cutout, 360, 710 + cy_shift + float_y, c_scale)
-        _draw_mascot_circle_avatar(frame, draw, mascot_cta, 715, 705 + cy_shift, 142, bg_fill=(28, 36, 54), border_fill=accent, border_w=7)
+        _paste_centered_scaled(frame, cutout, 360, 645 + cy_shift + float_y, c_scale)
+        _draw_mascot_circle_avatar(frame, draw, mascot_cta, 715, 645 + cy_shift, 140, bg_fill=(28, 36, 54), border_fill=accent, border_w=7)
     else:
-        _draw_mascot_circle_avatar(frame, draw, mascot_cta, 520, 680 + cy_shift, 175, bg_fill=(28, 36, 54), border_fill=accent, border_w=8)
+        _draw_mascot_circle_avatar(frame, draw, mascot_cta, 520, 635 + cy_shift, 165, bg_fill=(28, 36, 54), border_fill=accent, border_w=8)
 
-    _draw_centered_wrapped(draw, _safe_text(headline), _font(FONT_BLACK, 44), 520, 915 + cy_shift, 820, fill=title_col)
-    _draw_centered_wrapped(draw, _safe_text(subtext), _font(FONT_BOLD, 28), 520, 985 + cy_shift, 800, fill=sub_col)
+    y_after_hl = _draw_centered_wrapped(
+        draw,
+        _safe_text(headline),
+        _font(FONT_BLACK, 42),
+        520,
+        835 + cy_shift,
+        820,
+        fill=title_col,
+        line_gap=10,
+        max_lines=2,
+    )
+    y_after_sub = _draw_centered_wrapped(
+        draw,
+        _safe_text(subtext),
+        _font(FONT_BOLD, 28),
+        520,
+        y_after_hl + 14,
+        820,
+        fill=sub_col,
+        line_gap=8,
+        max_lines=2,
+    )
 
     # Animated glowing WhatsApp CTA pill
     pulse = 1.0 + 0.03 * math.sin(t * 6.0)
     bw = int(round(720 * min(1.05, pulse)))
     bx0 = 520 - bw // 2
-    by0 = 1070 + cy_shift
+    by0 = max(1055 + cy_shift, y_after_sub + 30)
     draw.rounded_rectangle([bx0, by0, bx0 + bw, by0 + 108], radius=28, fill=(255, 97, 0))
     f_wa = _font(FONT_BLACK, 42)
     wa_txt = "WHATSAPP  3751-345909"
@@ -528,7 +548,7 @@ def _draw_cta_banner_box(
         "FERRETERÍA KALU · ELDORADO, MISIONES",
         _font(FONT_SEMIBOLD, 24),
         520,
-        1212 + cy_shift,
+        by0 + 132,
         820,
         fill=(185, 198, 218) if dark_mode else (95, 102, 118),
     )
@@ -870,7 +890,7 @@ def _render_tutorial_frame(ctx: dict[str, Any], active_sc: dict[str, Any], activ
         draw.text((sx - 56, bar_y + 30), slbl, font=_font(FONT_BOLD, 18), fill=charcoal if (done or cur) else (130, 132, 140))
 
     if cue == "cta_editorial":
-        _draw_scene_title_block(draw, active_sc["headline"], active_sc.get("sub_badge", ""), sc_elapsed, y_top=322, title_col=charcoal, stroke_w=0, pill_bg=orange, pill_fg=(255, 255, 255))
+        _draw_scene_title_block(draw, active_sc["headline"], "", sc_elapsed, y_top=314, title_col=charcoal, stroke_w=0, pill_bg=orange, pill_fg=(255, 255, 255))
         _draw_cta_banner_box(frame, draw, cutout, mascot_cta, sc_elapsed, "ESPÁTULAS BREMEN MANGO MADERA", "CALIDAD Y PRECISIÓN PARA TU OBRA", dark_mode=False, accent=orange, t=t)
         return frame
 
