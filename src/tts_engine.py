@@ -13,7 +13,7 @@ from typing import Any
 import requests
 
 ELEVENLABS_BASE = "https://api.elevenlabs.io/v1"
-DEFAULT_ELEVEN_VOICE_ID = "pNInz6obpgDQGcFmaJgB"  # Adam (clear, expressive multilingual male)
+DEFAULT_ELEVEN_VOICE_ID = "kIyh6OkdYnM02DNUILKo"
 DEFAULT_EDGE_VOICE = "es-AR-TomasNeural"
 
 SPEAKER_EDGE_PROFILES: dict[str, dict[str, str]] = {
@@ -22,6 +22,70 @@ SPEAKER_EDGE_PROFILES: dict[str, dict[str, str]] = {
     "cliente": {"voice": "es-UY-MateoNeural", "rate": "+10%", "pitch": "-3Hz"},
     "clienta": {"voice": "es-AR-ElenaNeural", "rate": "+10%", "pitch": "+1Hz"},
 }
+
+KALU_PHONE_RE = re.compile(r"\b3[\s\-]?7[\s\-]?5[\s\-]?1[\s\-]?3[\s\-]?4[\s\-]?5[\s\-]?9[\s\-]?0[\s\-]?9\b")
+KALU_PHONE_SPOKEN = "tres, siete, cinco, uno; treinta y cuatro, cincuenta y nueve, cero nueve"
+_PHONE_SEQ_NORM = ("tres", "siete", "cinco", "uno", "treinta", "y", "cuatro", "cincuenta", "y", "nueve", "cero", "nueve")
+
+
+def format_phone_for_tts(text: str) -> str:
+    """Format 3751-345909 so TTS reads 3-7-5-1 digit-by-digit and 34 59 09 in pairs."""
+    return KALU_PHONE_RE.sub(KALU_PHONE_SPOKEN, text)
+
+
+def collapse_spoken_phone_words(words: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Collapse spoken 12-word phone sequence back into synced '3-7-5-1' + '34 59 09' subtitle tokens."""
+    def _norm(tok: Any) -> str:
+        return re.sub(r"[^\wáéíóúñ]+", "", str(tok or "").lower())
+
+    out: list[dict[str, Any]] = []
+    i = 0
+    n = len(words)
+    seq_len = len(_PHONE_SEQ_NORM)
+    while i < n:
+        if _norm(words[i].get("word")) == _PHONE_SEQ_NORM[0]:
+            pos = i
+            matched: list[int] = []
+            while pos < n and len(matched) < seq_len:
+                nw = _norm(words[pos].get("word"))
+                if not nw:
+                    pos += 1
+                    continue
+                if nw == _PHONE_SEQ_NORM[len(matched)]:
+                    matched.append(pos)
+                    pos += 1
+                else:
+                    break
+            if len(matched) == seq_len:
+                first_i = matched[0]
+                uno_i = matched[3]
+                treinta_i = matched[4]
+                last_i = matched[11]
+                last_raw = str(words[last_i].get("word", ""))
+                m_trail = re.search(r"[.,;:!?]+$", last_raw)
+                trail = m_trail.group(0) if m_trail else ""
+                if not trail and pos < n and re.fullmatch(r"[.,;:!?]+", str(words[pos].get("word", "")).strip()):
+                    trail = str(words[pos].get("word", "")).strip()
+                    pos += 1
+                out.append(
+                    {
+                        "word": "3-7-5-1",
+                        "start": float(words[first_i]["start"]),
+                        "end": float(words[uno_i]["end"]),
+                    }
+                )
+                out.append(
+                    {
+                        "word": f"34 59 09{trail}",
+                        "start": float(words[treinta_i]["start"]),
+                        "end": float(words[last_i]["end"]),
+                    }
+                )
+                i = pos
+                continue
+        out.append(words[i])
+        i += 1
+    return out
 
 
 def _probe_wav_duration(wav_path: Path) -> float:
@@ -144,6 +208,7 @@ def _synthesize_elevenlabs(text: str, out_wav: Path, api_key: str, voice_id: str
     }
     resp = requests.post(url, headers=headers, json=payload, timeout=60)
     if resp.status_code == 404:
+        print(f"Aviso ElevenLabs: voz {voice_id} devolvió HTTP 404; buscando voz masculina alternativa en tu cuenta...")
         alt_voice = _find_elevenlabs_male_voice(api_key)
         if alt_voice and alt_voice != voice_id:
             resp = requests.post(
@@ -172,6 +237,7 @@ def _synthesize_elevenlabs(text: str, out_wav: Path, api_key: str, voice_id: str
     words = _alignment_to_words(alignment)
     if not words:
         words = _interpolate_words(text, duration)
+    words = collapse_spoken_phone_words(words)
 
     return {
         "wav_path": out_wav,
@@ -232,6 +298,7 @@ def _synthesize_edge_tts(
         for w in words:
             w["start"] = min(w["start"], max(0.0, duration - 0.05))
             w["end"] = min(max(w["end"], w["start"] + 0.05), duration)
+    words = collapse_spoken_phone_words(words)
 
     return {
         "wav_path": out_wav,
@@ -249,6 +316,7 @@ def synthesize_speech(
 ) -> dict[str, Any]:
     """Synthesize Argentine/Rioplatense speech with ElevenLabs (if configured) or Edge TTS speaker profiles."""
     clean_text = re.sub(r"\s+", " ", text).strip()
+    spoken_text = format_phone_for_tts(clean_text)
     out_path = Path(out_wav)
     speaker_key = (speaker or "kalu").strip().lower()
     prof = SPEAKER_EDGE_PROFILES.get(speaker_key, SPEAKER_EDGE_PROFILES["kalu"])
@@ -258,13 +326,13 @@ def synthesize_speech(
 
     if eleven_key and speaker_key in ("kalu", "narrador"):
         try:
-            return _synthesize_elevenlabs(clean_text, out_path, eleven_key, eleven_voice)
+            return _synthesize_elevenlabs(spoken_text, out_path, eleven_key, eleven_voice)
         except Exception as exc:
             print(f"Aviso ElevenLabs ({exc}); usando fallback gratuito es-AR-TomasNeural...")
 
     try:
         res = _synthesize_edge_tts(
-            clean_text,
+            spoken_text,
             out_path,
             voice=prof["voice"],
             rate=prof["rate"],
@@ -277,7 +345,7 @@ def synthesize_speech(
         if prof["voice"] != DEFAULT_EDGE_VOICE:
             print(f"Aviso voz {prof['voice']} ({exc}); usando fallback {DEFAULT_EDGE_VOICE} grave...")
             res = _synthesize_edge_tts(
-                clean_text,
+                spoken_text,
                 out_path,
                 voice=DEFAULT_EDGE_VOICE,
                 rate="+7%",

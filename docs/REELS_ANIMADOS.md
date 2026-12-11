@@ -50,8 +50,9 @@ En `src/tts_engine.py`:
 - **Activar ElevenLabs (cuando quieras):**
   1. Entrá a GitHub → tu repo `KALU` → **Settings → Secrets and variables → Actions**.
   2. Creá el secret **`ELEVENLABS_API_KEY`** con tu API key de ElevenLabs.
-  3. *(Opcional)* Creá **`ELEVENLABS_VOICE_ID`** si elegís una voz masculina específica de tu cuenta (por defecto usa una voz masculina multilingüe clara).
+  3. El ID de voz masculino de Ferretería KALU (**`kIyh6OkdYnM02DNUILKo`**) ya viene configurado por defecto en `src/tts_engine.py` *(podés sobrescribirlo opcionalmente con el secret `ELEVENLABS_VOICE_ID`)*.
   4. Si más adelante pasás a un plan pago de ElevenLabs, **no tenés que tocar el código**: el sistema ya toma `eleven_multilingual_v2` con *timestamps* palabra por palabra automáticamente para la voz principal.
+- **Pronunciación del WhatsApp (`3751-345909`):** el motor de voz pronuncia automáticamente la característica por dígitos sueltos (`3-7-5-1`) y el número en pares (`34 59 09`), manteniendo los subtítulos compactos (`3-7-5-1 34 59 09`).
 
 ---
 
