@@ -1,0 +1,16 @@
+{
+  "brand_name": "Ferretería KALU",
+  "slogan": "Tu consulta no molesta",
+  "location": "Eldorado, Misiones, Argentina",
+  "whatsapp": "3751-345909",
+  "colors": {
+    "orange": "#FF6100",
+    "orange_logo": "#FD6303",
+    "dark": "#181B22",
+    "dark_deep": "#101218",
+    "gold": "#F5C518",
+    "gold_muted": "#D5AF22",
+    "white": "#FFFFFF",
+    "offwhite": "#F5F6F8"
+  }
+}

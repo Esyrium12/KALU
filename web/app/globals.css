@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --color-naranja: #ff6100;
+  --color-naranja-logo: #fd6303;
+  --color-naranja-suave: #fff1e8;
+  --color-oscuro: #181b22;
+  --color-oscuro-profundo: #101218;
+  --color-oro: #f5c518;
+  --color-oro-apagado: #d5af22;
+  --color-fondo: #f5f6f8;
+  --color-texto: #181b22;
+  --color-gris: #5d6370;
+  --color-borde: #e3e5ea;
+  --color-verde: #1f9d55;
+  --color-rojo: #d93025;
+  --color-whatsapp: #25d366;
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-naranja);
+  outline-offset: 2px;
+}
+
+dialog::backdrop {
+  background: rgb(16 18 24 / 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
