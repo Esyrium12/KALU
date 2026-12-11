@@ -71,7 +71,7 @@ REGLAS OBLIGATORIAS:
 2. IGNORÁ por completo etiquetas manuscritas internas de stock (ej. "6/1077", "6/1395"), carteles de matafuegos/extintores, y stickers o teléfonos de distribuidores externos (ej. "@fyh.distribuciones", "3743457881", "F&H").
 3. Cada "bbox" debe estar en coordenadas normalizadas de 0 a 1000 [ymin, xmin, ymax, xmax] encuadrando lo mejor posible solo ese producto o familia de producto.
 4. No inventes especificaciones técnicas si no se leen en el envase o no son propias del tipo de herramienta.
-5. Para "caption_ig" (pensado para Posts de feed): usá jerga argentina y misionera amigable y natural (sin exagerar ni sonar forzado), hablándole de "vos" al vecino/laburante de Eldorado y Misiones ("Si estás metiendo mano en casa o en la obra...", "Una herramienta que se la re banca...", "Te esperamos en Ferretería KALU", "¡Tu consulta no molesta!").
+5. Para "caption_ig" (pensado para Posts de feed): usá jerga argentina y misionera amigable y natural manteniendo siempre un lenguaje profesional, técnico y respetuoso (sin exagerar ni usar vulgaridades/lunfardo grosero), hablándole de "vos" al vecino/laburante de Eldorado y Misiones ("Si estás metiendo mano en casa o en la obra...", "Una herramienta de alta resistencia...", "Te esperamos en Ferretería KALU", "¡Tu consulta no molesta!").
 6. Devolvé entre 4 y 5 bullets por producto. Cada bullet "head" máximo 28 caracteres y "desc" máximo 65 caracteres.
 """
 

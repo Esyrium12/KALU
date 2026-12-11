@@ -83,6 +83,11 @@ jobs:
             MODE="scheduled"
           fi
 
+          EXTRA_FORCE=""
+          if [ "${{ github.event.inputs.force_unapproved }}" = "true" ]; then
+            EXTRA_FORCE="--force-unapproved"
+          fi
+
           if [ "$MODE" = "test_connection" ]; then
             python src/instagram_publisher.py --test-connection
           elif [ "$MODE" = "publish_piece" ]; then
@@ -91,14 +96,14 @@ jobs:
               echo "Tenés que indicar piece_number (ej. 1) para publish_piece."
               exit 1
             fi
-            python src/instagram_publisher.py --publish-piece "$PIECE" --drive-mode api
+            python src/instagram_publisher.py --publish-piece "$PIECE" --drive-mode api $EXTRA_FORCE
           elif [ "$MODE" = "publish_reel" ]; then
             PIECE="${{ github.event.inputs.piece_number }}"
             if [ -z "$PIECE" ]; then
               echo "Tenés que indicar piece_number (ej. 1) para publish_reel."
               exit 1
             fi
-            python src/instagram_publisher.py --publish-reel "$PIECE" --drive-mode api
+            python src/instagram_publisher.py --publish-reel "$PIECE" --drive-mode api $EXTRA_FORCE
           else
             python src/instagram_publisher.py --publish-due --drive-mode api
           fi
