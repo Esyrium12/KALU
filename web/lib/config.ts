@@ -3,7 +3,7 @@ import marca from "./marca.json";
 /** Dirección de SELLARA y slug de la tienda (SELLARA → Tienda web). Se pueden cambiar con variables de entorno. */
 export const SELLARA_URL = (process.env.NEXT_PUBLIC_SELLARA_URL ?? "https://sellara.obsidianedgestudio.com").replace(/\/+$/, "");
 export const TIENDA_SLUG = process.env.NEXT_PUBLIC_TIENDA_SLUG ?? "kalu";
-export const SITIO_URL = (process.env.NEXT_PUBLIC_SITIO_URL ?? "https://ferreteriakalu.vercel.app").replace(/\/+$/, "");
+export const SITIO_URL = (process.env.NEXT_PUBLIC_SITIO_URL ?? "https://ferreteriakalu.com.ar").replace(/\/+$/, "");
 
 export const API_TIENDA = `${SELLARA_URL}/api/tienda/${encodeURIComponent(TIENDA_SLUG)}`;
 
