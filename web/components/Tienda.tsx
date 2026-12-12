@@ -23,6 +23,7 @@ import { Eventos } from "./Eventos";
 import { Ficha } from "./Ficha";
 import { IconoBuscar, IconoCerrar, IconoFiltro, IconoUbicacion, IconoWhatsapp } from "./Iconos";
 import { PanelFiltros } from "./PanelFiltros";
+import { PromoSellara } from "./PromoSellara";
 import { Tarjeta } from "./Tarjeta";
 
 const POR_TANDA = 48;
@@ -402,6 +403,7 @@ function Pie({ whatsapp, actualizado }: { whatsapp: string | null; actualizado: 
           Última actualización: {new Date(actualizado).toLocaleString("es-AR", { dateStyle: "short", timeStyle: "short" })}
         </p>
       </div>
+      <PromoSellara />
     </footer>
   );
 }
