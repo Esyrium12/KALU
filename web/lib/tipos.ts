@@ -35,6 +35,8 @@ export interface ProductoTienda {
   oferta: OfertaTienda | null;
   nivel: NivelStock;
   stock: number | null;
+  /** v0.64.0: el comercio pide consultar el stock (no hay cantidad ni «agotado»). */
+  consultarStock?: boolean;
   stockPorDeposito?: { deposito: string; cantidad: number }[];
   fotos: { url: string; mini: string | null }[];
   insignias: InsigniaTienda[];
@@ -68,6 +70,11 @@ export interface Tienda {
   asistente: boolean;
   diasNovedad: number;
   stockModo: "exacto" | "niveles";
+  /** v0.64.0: de SELLARA → Tienda web y Mi comercio. */
+  direccion?: string | null;
+  horario?: string | null;
+  asistenteNombre?: string | null;
+  redes?: Partial<Record<"instagram" | "facebook" | "tiktok", string>>;
   version: string;
   actualizado: string;
   rubros: GrupoTienda[];

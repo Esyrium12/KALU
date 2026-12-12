@@ -11,6 +11,27 @@ const base = (className?: string) => ({
   "aria-hidden": true,
 });
 
+export const IconoInstagram = ({ className }: P) => (
+  <svg {...base(className)}>
+    <rect x="3" y="3" width="18" height="18" rx="5" />
+    <circle cx="12" cy="12" r="4" />
+    <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
+  </svg>
+);
+
+export const IconoFacebook = ({ className }: P) => (
+  <svg {...base(className)}>
+    <path d="M15 3h-2.5A4.5 4.5 0 0 0 8 7.5V10H5.5v3.5H8V21h3.5v-7.5H14l.5-3.5h-3V8a1 1 0 0 1 1-1H15z" />
+  </svg>
+);
+
+export const IconoTiktok = ({ className }: P) => (
+  <svg {...base(className)}>
+    <path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" />
+    <path d="M14 3c.4 2.6 2.2 4.4 5 4.6" />
+  </svg>
+);
+
 export const IconoBuscar = ({ className }: P) => (
   <svg {...base(className)}>
     <circle cx="11" cy="11" r="7" />

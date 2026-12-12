@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { MAPS_URL, MARCA } from "@/lib/config";
+import { ASISTENTE_NOMBRE, enlaceMaps, MARCA } from "@/lib/config";
 import {
   aplicarFiltros,
   contarVistas,
@@ -21,7 +21,16 @@ import { useTiendaEnVivo } from "@/lib/useTiendaEnVivo";
 import { Asistente } from "./Asistente";
 import { Eventos } from "./Eventos";
 import { Ficha } from "./Ficha";
-import { IconoBuscar, IconoCerrar, IconoFiltro, IconoUbicacion, IconoWhatsapp } from "./Iconos";
+import {
+  IconoBuscar,
+  IconoCerrar,
+  IconoFacebook,
+  IconoFiltro,
+  IconoInstagram,
+  IconoTiktok,
+  IconoUbicacion,
+  IconoWhatsapp,
+} from "./Iconos";
 import { PanelFiltros } from "./PanelFiltros";
 import { PromoSellara } from "./PromoSellara";
 import { Tarjeta } from "./Tarjeta";
@@ -45,6 +54,8 @@ export function Tienda({
   const q = useDeferredValue(filtros.q);
 
   const whatsapp = tienda?.whatsapp ?? numeroWhatsapp(MARCA.whatsapp);
+  const direccion = tienda?.direccion || MARCA.address;
+  const maps = enlaceMaps(direccion);
   const productos = useMemo(() => tienda?.productos ?? [], [tienda]);
   const porId = useMemo(() => new Map(productos.map((p) => [p.id, p])), [productos]);
   const indice = useMemo(() => new Map(productos.map((p) => [p.id, indiceTexto(p)])), [productos]);
@@ -84,7 +95,7 @@ export function Tienda({
   return (
     <>
       <Cabecera filtros={filtros} cambiar={cambiar} conectado={conectado} />
-      <Portada whatsapp={whatsapp} total={productos.length} />
+      <Portada whatsapp={whatsapp} total={productos.length} maps={maps} />
       <Eventos eventos={tienda.eventos} />
 
       <main id="productos" className="mx-auto max-w-7xl scroll-mt-24 px-4 pt-6 pb-32">
@@ -169,7 +180,14 @@ export function Tienda({
         </div>
       </main>
 
-      <Pie whatsapp={whatsapp} actualizado={tienda.actualizado} />
+      <Pie
+        whatsapp={whatsapp}
+        actualizado={tienda.actualizado}
+        direccion={direccion}
+        maps={maps}
+        horario={tienda.horario ?? null}
+        redes={tienda.redes ?? {}}
+      />
 
       <dialog
         ref={filtrosMovil}
@@ -201,7 +219,9 @@ export function Tienda({
         mensaje={tienda.mensaje}
         alCerrar={() => setAbiertoId(null)}
       />
-      {tienda.asistente ? <Asistente productos={porId} alAbrir={abrir} /> : null}
+      {tienda.asistente ? (
+        <Asistente productos={porId} alAbrir={abrir} nombre={tienda.asistenteNombre || ASISTENTE_NOMBRE} />
+      ) : null}
       {whatsapp ? <BotonWhatsapp numero={whatsapp} mensaje={tienda.mensaje} /> : null}
     </>
   );
@@ -244,14 +264,14 @@ function Cabecera({ filtros, cambiar, conectado }: { filtros: Filtros; cambiar: 
   );
 }
 
-function Portada({ whatsapp, total }: { whatsapp: string | null; total: number }) {
+function Portada({ whatsapp, total, maps }: { whatsapp: string | null; total: number; maps: string }) {
   return (
     <section className="bg-oscuro relative overflow-hidden text-white">
       <div className="bg-naranja absolute -right-24 -bottom-32 hidden size-96 rounded-full sm:block" aria-hidden />
       <div className="relative mx-auto grid max-w-7xl items-end gap-4 px-4 pt-8 sm:grid-cols-[1fr_auto] sm:pt-10">
         <div className="space-y-4 pb-8">
           <a
-            href={MAPS_URL}
+            href={maps}
             target="_blank"
             rel="noopener noreferrer"
             className="text-oro inline-flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-widest hover:text-white"
@@ -370,7 +390,28 @@ function BotonWhatsapp({ numero, mensaje }: { numero: string; mensaje: string | 
   );
 }
 
-function Pie({ whatsapp, actualizado }: { whatsapp: string | null; actualizado: string }) {
+const REDES = [
+  { red: "instagram", nombre: "Instagram", Icono: IconoInstagram },
+  { red: "facebook", nombre: "Facebook", Icono: IconoFacebook },
+  { red: "tiktok", nombre: "TikTok", Icono: IconoTiktok },
+] as const;
+
+function Pie({
+  whatsapp,
+  actualizado,
+  direccion,
+  maps,
+  horario,
+  redes,
+}: {
+  whatsapp: string | null;
+  actualizado: string;
+  direccion: string;
+  maps: string;
+  horario: string | null;
+  redes: NonNullable<TiendaDTO["redes"]>;
+}) {
+  const conRedes = REDES.filter((r) => redes[r.red]?.startsWith("https://"));
   return (
     <footer className="bg-oscuro-profundo text-white/80">
       <div className="mx-auto grid max-w-7xl gap-6 px-4 py-10 sm:grid-cols-2">
@@ -380,14 +421,14 @@ function Pie({ whatsapp, actualizado }: { whatsapp: string | null; actualizado: 
           </p>
           <p className="text-oro text-sm font-semibold">{MARCA.slogan}</p>
           <a
-            href={MAPS_URL}
+            href={maps}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-start gap-1.5 text-sm hover:text-white"
           >
             <IconoUbicacion className="mt-0.5 size-4 shrink-0" />
             <span>
-              {MARCA.address}
+              {direccion}
               <span className="text-naranja block font-bold">Cómo llegar en Google Maps</span>
             </span>
           </a>
@@ -395,6 +436,23 @@ function Pie({ whatsapp, actualizado }: { whatsapp: string | null; actualizado: 
             <a href={enlaceWhatsapp(whatsapp)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-sm hover:text-white">
               <IconoWhatsapp className="text-whatsapp size-4" /> {MARCA.whatsapp}
             </a>
+          ) : null}
+          {horario ? <p className="text-sm">Horario: {horario}</p> : null}
+          {conRedes.length ? (
+            <div className="flex gap-2 pt-1">
+              {conRedes.map(({ red, nombre, Icono }) => (
+                <a
+                  key={red}
+                  href={redes[red]}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${MARCA.brand_name} en ${nombre}`}
+                  className="hover:bg-naranja grid size-10 place-items-center rounded-full bg-white/10 text-white transition-colors"
+                >
+                  <Icono className="size-5" />
+                </a>
+              ))}
+            </div>
           ) : null}
         </div>
         <p className="text-xs sm:text-right">

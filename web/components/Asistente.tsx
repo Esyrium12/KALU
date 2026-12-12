@@ -13,17 +13,25 @@ interface Mensaje {
   productos?: string[];
 }
 
-const BIENVENIDA: Mensaje = {
+const bienvenida = (nombre: string): Mensaje => ({
   rol: "assistant",
-  texto: "¡Hola! Soy Kal. Contame qué necesitás o qué trabajo vas a hacer y te recomiendo productos. Tu consulta no molesta.",
-};
+  texto: `¡Hola! Soy ${nombre}. Contame qué necesitás o qué trabajo vas a hacer y te recomiendo productos. Tu consulta no molesta.`,
+});
 
 const SUGERENCIAS = ["Necesito colgar un cuadro en pared de ladrillo", "¿Qué ofertas hay?", "Busco una mecha para hormigón"];
 
 /** Chat con el asistente de SELLARA: recomienda productos de la tienda con stock y deriva a WhatsApp. */
-export function Asistente({ productos, alAbrir }: { productos: Map<string, ProductoTienda>; alAbrir: (p: ProductoTienda) => void }) {
+export function Asistente({
+  productos,
+  alAbrir,
+  nombre,
+}: {
+  productos: Map<string, ProductoTienda>;
+  alAbrir: (p: ProductoTienda) => void;
+  nombre: string;
+}) {
   const [abierto, setAbierto] = useState(false);
-  const [mensajes, setMensajes] = useState<Mensaje[]>([BIENVENIDA]);
+  const [mensajes, setMensajes] = useState<Mensaje[]>(() => [bienvenida(nombre)]);
   const [texto, setTexto] = useState("");
   const [esperando, setEsperando] = useState(false);
   const lista = useRef<HTMLDivElement>(null);
@@ -43,7 +51,7 @@ export function Asistente({ productos, alAbrir }: { productos: Map<string, Produ
       const r = await fetch(`${API_TIENDA}/asistente`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ mensajes: nuevos.filter((m) => m !== BIENVENIDA).map(({ rol, texto }) => ({ rol, texto })) }),
+        body: JSON.stringify({ mensajes: nuevos.slice(1).map(({ rol, texto }) => ({ rol, texto })) }),
       });
       const datos = (await r.json().catch(() => null)) as (RespuestaAsistente & { error?: string }) | null;
       setMensajes((m) => [
@@ -83,7 +91,7 @@ export function Asistente({ productos, alAbrir }: { productos: Map<string, Produ
             {/* eslint-disable-next-line @next/next/no-img-element -- Dieguito */}
             <img src="/img/dieguito-cara.webp" alt="" className="bg-naranja size-10 rounded-full object-cover" />
             <div className="flex-1">
-              <p className="font-extrabold">Kal</p>
+              <p className="font-extrabold">{nombre}</p>
               <p className="text-xs text-white/70">Asistente de la ferretería</p>
             </div>
             <button type="button" onClick={() => setAbierto(false)} aria-label="Cerrar asistente" className="rounded-full p-1.5 hover:bg-white/10">
@@ -129,7 +137,7 @@ export function Asistente({ productos, alAbrir }: { productos: Map<string, Produ
                 ) : null}
               </div>
             ))}
-            {esperando ? <p className="text-gris text-xs font-semibold">Kal está escribiendo…</p> : null}
+            {esperando ? <p className="text-gris text-xs font-semibold">{nombre} está escribiendo…</p> : null}
             {mensajes.length === 1 ? (
               <div className="flex flex-wrap gap-1.5">
                 {SUGERENCIAS.map((s) => (

@@ -30,6 +30,14 @@ export function Precio({ producto, grande = false }: { producto: ProductoTienda;
 }
 
 export function Stock({ producto, modo }: { producto: ProductoTienda; modo: "exacto" | "niveles" }) {
+  if (producto.consultarStock) {
+    return (
+      <p className="text-naranja flex items-center gap-1.5 text-xs font-bold">
+        <span className="size-2 rounded-full bg-current" aria-hidden />
+        Consultar stock
+      </p>
+    );
+  }
   if (producto.nivel === "agotado") return <p className="text-gris text-xs font-semibold">Sin stock por ahora</p>;
   const color = producto.nivel === "poco" ? "text-rojo" : "text-verde";
   const texto =
