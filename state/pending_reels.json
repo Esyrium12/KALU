@@ -1,13 +1,13 @@
 {
   "status": "PENDING_REVIEW",
-  "created_at": "2026-12-12T18:34:03.067095-03:00",
+  "created_at": "2026-12-12T19:37:38.450443-03:00",
   "confirmed_at": null,
   "week_folder": "Semana_2026-12-14_al_2026-12-18",
   "week_folder_id": "161CdeEmm2EIAYGzuE1hVQS1ZbHwKQqgy",
   "reels_folder_id": "1jGSDr2ciirfXSmMdJdEosb2pS0WyV-za",
   "pending_url": "https://drive.google.com/drive/folders/1jGSDr2ciirfXSmMdJdEosb2pS0WyV-za",
-  "review_message_id": "1581423917061374114",
-  "last_checked_message_id": "1581423917061374114",
+  "review_message_id": "1581439919597813962",
+  "last_checked_message_id": "1581439919597813962",
   "discord_channel_id": "1580676254846156830",
   "plan": {
     "week_folder": "Semana_2026-12-14_al_2026-12-18",
@@ -32,139 +32,139 @@
           "needs_product": true,
           "prompt_focus": "Contá un dato curioso real y sorprendente sobre el origen, diseño o truco escondido de herramientas/materiales de este rubro y conectalo con el producto de KALU."
         },
-        "product_id": "alicate_corte_diagonal_biassoni_6",
+        "product_id": "disyuntor_diferencial_bipolar_sica",
         "product": {
-          "id": "alicate_corte_diagonal_biassoni_6",
-          "brand": "BIASSONI",
-          "title": "ALICATE CORTE DIAGONAL 6 PULGADAS",
-          "subtitle": "ACERO CR-V • CORTE PRECISO",
+          "id": "disyuntor_diferencial_bipolar_sica",
+          "brand": "SICA",
+          "title": "INTERRUPTOR DIFERENCIAL BIPOLAR",
+          "subtitle": "LÍNEA LIMIT • SEGURIDAD ELÉCTRICA",
           "bullets": [
             {
-              "head": "CORTE LIMPIO",
-              "desc": "Cuchillas alineadas con tratamiento térmico para cortes netos"
+              "head": "PROTECCIÓN TOTAL",
+              "desc": "Protege a las personas ante fugas de corriente y contactos."
             },
             {
-              "head": "ACERO CR-V",
-              "desc": "Forjado en aleación resistente para máxima vida útil"
+              "head": "MONTAJE DIN",
+              "desc": "Instalación estándar y rápida en riel DIN de tablero."
             },
             {
-              "head": "MANGO CONFORTABLE",
-              "desc": "Cubierta bimaterial ergonómica que reduce la fatiga"
+              "head": "CORTE INSTANTÁNEO",
+              "desc": "Interrumpe la energía de inmediato frente a anomalías."
             },
             {
-              "head": "TAMANO COMPACTO",
-              "desc": "Largo de 6 pulgadas (150 mm), ideal para espacios reducidos"
+              "head": "CALIDAD CERTIFICADA",
+              "desc": "Fabricado bajo estrictas normas de seguridad vigentes."
             }
           ],
-          "caption_ig": "✂️ Para cortes limpios y precisos sin pelearte con el cable, ¡este alicate Biassoni de 6\" es re práctico!\nForjado en acero Cr-V con mango bimaterial re cómodo para llegar fácil a cualquier rincón de tu tablero o instalación.\n\n📲 Consultanos al WhatsApp 3751-345909, ¡tu consulta no molesta!\n🟠 Conseguilo en Ferretería KALU (Eldorado, Misiones).",
+          "caption_ig": "⚡ Con la electricidad de tu casa o el taller acá en Misiones no se jode — ¡cuidá a tu familia y a tu laburo!\nEl disyuntor diferencial bipolar SICA corta la corriente al instante ante cualquier fuga eléctrica, dándote seguridad de primera en tu tablero.\n\n📲 Escribinos al WhatsApp 3751-345909 y te asesoramos sin cargo, ¡tu consulta no molesta!\n🟠 Conseguilo en Ferretería KALU (Eldorado, Misiones).",
           "hashtags": [
             "#FerreteriaKALU",
-            "#Biassoni",
-            "#Electricidad",
-            "#HerramientasDeMano",
+            "#ElectricidadSegura",
+            "#SICA",
+            "#Instalaciones",
             "#Misiones"
           ],
-          "cutout_path": "assets/cutouts/alicate_corte_diagonal_biassoni_6.png",
-          "source_drive_file_id": "1XJx9XmIpJBW-CRUdU63GBQe7hgQYSOtb",
-          "source_filename": "WhatsApp Image 2026-12-10 at 5.05.16 PM (1).jpeg",
-          "added_at": "2026-12-10T17:41:46.358274-03:00",
+          "cutout_path": "assets/cutouts/disyuntor_diferencial_bipolar_sica.png",
+          "source_drive_file_id": "1qCmIcvY8bIW1yB7HEN-m3uXrsGge3Imt",
+          "source_filename": "WhatsApp Image 2026-12-10 at 5.05.16 PM.jpeg",
+          "added_at": "2026-12-10T17:43:54.891871-03:00",
           "times_used": 1,
           "last_used_at": "2026-12-10T17:45:17.155719-03:00",
           "last_variant": "C",
           "reel_times_used": 1
         },
-        "filename": "reel_01_dato_curioso_alicate_corte_diagonal_biassoni_6.mp4",
+        "filename": "reel_01_dato_curioso_disyuntor_diferencial_bipolar_sica.mp4",
         "cover_filename": "reel_01_dato_curioso_portada.jpg",
         "script": {
-          "title": "EL SECRETO DEL ALICATE DIAGONAL",
+          "title": "EL SECRETO DEL DISYUNTOR SICA",
           "hook_badge": "DATO CURIOSO",
           "mood": "curious",
           "visual_model": "blueprint_curioso",
-          "caption_ig": "¿Sabías por qué se llama alicate diagonal y para qué sirve ese filo inclinado? 💡 En Ferretería KALU te mostramos el alicate Biassoni de 6 pulgadas en acero cromo vanadio, una masa total para laburar cómodo y prolijo. Escribinos directo a nuestro WhatsApp 3751-345909 o date una vuelta por el local en Eldorado. ¡¡Te esperamos!! 🛠️✨",
+          "caption_ig": "¡Che, mirá qué locura cómo funciona el disyuntor! Protegé tu casa y tu taller con lo mejor de SICA. Escribinos al WhatsApp 3751-345909 o date una vuelta por Ferretería KALU en Eldorado. ¡¡Te esperamos!!",
           "hashtags": [
             "#FerreteriaKALU",
             "#EldoradoMisiones",
             "#Misiones",
-            "#ReelsFerreteria",
-            "#Herramientas"
+            "#ElectricidadSegura",
+            "#SICA"
           ],
           "scenes": [
             {
               "pose": "sorprendido",
-              "narration": "¿Sabías por qué el alicate diagonal tiene sus cuchillas inclinadas a un costado y no al centro?",
-              "headline": "EL MISTERIO DEL ALICATE",
-              "sub_badge": "POR QUE CORTA DE COSTADO",
-              "show_product": true,
-              "sfx": "pop",
+              "narration": "¿Sabías que el disyuntor de tu casa siente una fuga eléctrica antes que tu propio cuerpo?",
+              "headline": "EL SALVAVIDAS INVISIBLE",
+              "sub_badge": "DATO CURIOSO DE FERRETERIA",
+              "show_product": false,
+              "sfx": "whoosh",
               "camera": "push_in",
               "vfx": "none",
               "visual_cue": "wave_hook"
             },
             {
               "pose": "explicando",
-              "narration": "Se diseñó así para cortar al ras de cualquier superficie sin rayar ni dejar puntas peligrosas, che.",
-              "headline": "CORTE AL RAS PERFECTO",
-              "sub_badge": "DISENO SIN REBARBAS",
+              "narration": "Compara la corriente que entra con la que sale, detectando pérdidas mínimas de treinta miliamperios al instante.",
+              "headline": "PRECISION QUIRURGICA",
+              "sub_badge": "CORTE EN MILISEGUNDOS",
               "show_product": true,
               "sfx": "ding",
               "camera": "pan_right",
-              "vfx": "motes",
+              "vfx": "none",
               "visual_cue": "race_bars"
             },
             {
               "pose": "mostrando",
-              "narration": "¡Y este Biassoni de seis pulgadas en acción corta alambre grueso como si fuera manteca tibia!",
-              "headline": "PODER BIASSONI EN ACCION",
-              "sub_badge": "ACERO CR-V DE MAXIMA DUREZA",
-              "show_product": true,
+              "narration": "Si amolando en el taller pelás un cable sin querer, ¡salta de una y evita la tragedia!",
+              "headline": "PROTECCION EN EL TALLER",
+              "sub_badge": "SEGURIDAD TOTAL SICA",
+              "show_product": false,
               "sfx": "grinder",
               "camera": "action_shake",
               "vfx": "sparks",
               "visual_cue": "circuit_leak"
             },
             {
-              "pose": "explicando",
-              "narration": "Viene forjado en acero cromo vanadio super resistente, con mango bimaterial comodísimo para laburar sin cansarte.",
-              "headline": "AGARRE CONFORTABLE Y PRECISO",
-              "sub_badge": "SEIS PULGADAS PURA POTENCIA",
-              "show_product": true,
-              "sfx": "clank",
+              "pose": "risa",
+              "narration": "O sea, ¡es más rápido cortando la mala onda que tu suegra opinando sobre el asado dominical!",
+              "headline": "MAS RAPIDO QUE NINGUNO",
+              "sub_badge": "CORTE INSTANTANEO",
+              "show_product": false,
+              "sfx": "rimshot",
               "camera": "pan_left",
               "vfx": "none",
               "visual_cue": "callout_pin"
             },
             {
-              "pose": "risa",
-              "narration": "Así que dejá de pelar cables con los dientes, ¡cuidá la dentadura que el dentista no perdona!",
-              "headline": "CUIDA TUS DIENTES CHE",
-              "sub_badge": "EL ALICATE ES MAS BARATO",
+              "pose": "mostrando",
+              "narration": "Este diferencial bipolar SICA Línea Limit tiene montaje DIN súper fácil y calidad certificada para protegerte siempre.",
+              "headline": "SICA LINEA LIMIT",
+              "sub_badge": "MONTAJE DIN CERTIFICADO",
               "show_product": true,
-              "sfx": "rimshot",
-              "camera": "pull_back",
-              "vfx": "none",
+              "sfx": "pop",
+              "camera": "push_in",
+              "vfx": "impact_glow",
               "visual_cue": "spec_cards"
             },
             {
               "pose": "cta",
-              "narration": "Conseguí tu Biassoni original en Ferretería KALU comunicándote al WhatsApp 3751-345909 acá en Eldorado.",
-              "headline": "PEDILO EN FERRETERIA KALU",
-              "sub_badge": "WHATSAPP 3751-345909",
+              "narration": "Cuidá a tu familia y tu taller escribiéndonos ya al WhatsApp 3751-345909 acá en Ferretería KALU.",
+              "headline": "ESCRIBINOS POR WHATSAPP",
+              "sub_badge": "FERRETERIA KALU ELDORADO",
               "show_product": true,
               "sfx": "ding",
-              "camera": "push_in",
-              "vfx": "impact_glow",
+              "camera": "pull_back",
+              "vfx": "motes",
               "visual_cue": "cta_badge"
             }
           ]
         },
-        "duration_sec": 44.71,
-        "size_bytes": 3776733,
+        "duration_sec": 43.6,
+        "size_bytes": 3626156,
         "tts_providers": [
           "elevenlabs"
         ],
         "background_used": "default_store_1.jpg",
-        "drive_file_id": "1FHC6D9pg7kLBw5KU0Eak8k0V86xFBKJ_",
-        "drive_file_url": "https://drive.google.com/file/d/1FHC6D9pg7kLBw5KU0Eak8k0V86xFBKJ_/view"
+        "drive_file_id": "13kmmqXoCkvpSnZNKGXkNnUgyTTKWuhUO",
+        "drive_file_url": "https://drive.google.com/file/d/13kmmqXoCkvpSnZNKGXkNnUgyTTKWuhUO/view"
       },
       {
         "piece_number": 2,
@@ -183,55 +183,55 @@
           "needs_product": true,
           "prompt_focus": "Explicá en 3 pasos claros y seguros cómo usar este producto sin mandarse macanas, con tono amigable y consejo de ferretero."
         },
-        "product_id": "espatulas_bremen_madera",
+        "product_id": "llave_ajustable_con_grip_biassoni_8",
         "product": {
-          "id": "espatulas_bremen_madera",
-          "brand": "BREMEN",
-          "title": "ESPÁTULA MANGO MADERA",
-          "subtitle": "ACERO #50 • USO PROFESIONAL • VARIAS MEDIDAS",
+          "id": "llave_ajustable_con_grip_biassoni_8",
+          "brand": "BIASSONI",
+          "title": "LLAVE AJUSTABLE CON GRIP 8 PULGADAS",
+          "subtitle": "ACERO CR-V • APERTURA REGULABLE",
           "bullets": [
             {
-              "head": "HOJA ACERO #50",
-              "desc": "Flexibilidad justa y alta resistencia al desgaste"
+              "head": "MANGO CON GRIP",
+              "desc": "Aislación suave al tacto para un agarre firme y seguro"
             },
             {
-              "head": "MANGO DE MADERA",
-              "desc": "Agarre cómodo y firme con ojal metálico para colgar"
+              "head": "REGULACION PRECISA",
+              "desc": "Mecanismo sin fin suave que asegura un calce perfecto"
             },
             {
-              "head": "VARIAS MEDIDAS EN STOCK",
-              "desc": "Disponibles desde 2\" hasta 4\" para cada superficie"
+              "head": "MAXIMA RESISTENCIA",
+              "desc": "Cuerpo forjado en acero cromo vanadio de alta calidad"
             },
             {
-              "head": "USO PROFESIONAL",
-              "desc": "Ideal para enduido, masilla, pintura y raspado"
+              "head": "MEDIDA 8 PULGADAS",
+              "desc": "Apertura amplia ideal para plomería, mecánica y hogar"
             }
           ],
-          "caption_ig": "🎨 ¿Pintando o arreglando paredes en casa? Con las espátulas BREMEN el laburo queda de primera.\nHoja de acero templado con la flexibilidad justa y mango de madera bien cómodo para aplicar enduido o raspar pintura sin cansarte.\n\n📲 Consultanos al WhatsApp 3751-345909, ¡tu consulta no molesta!\n🟠 Conseguilas en Ferretería KALU (Eldorado, Misiones).",
+          "caption_ig": "🔩 Una llave francesa de 8\" con grip antideslizante para resolver cualquier apuro en casa, la moto o el taller sin patinar ni zafar.\n\n📲 Consultanos al WhatsApp 3751-345909, ¡tu consulta no molesta!\n🟠 Conseguila en Ferretería KALU (Eldorado, Misiones).",
           "hashtags": [
             "#FerreteriaKALU",
-            "#Bremen",
-            "#Espatulas",
-            "#Pintura",
-            "#Durlock",
-            "#HerramientasManuales"
+            "#Biassoni",
+            "#LlaveAjustable",
+            "#Plomeria",
+            "#Herramientas"
           ],
-          "cutout_path": "assets/cutouts/espatulas_bremen_madera.png",
-          "source_filename": "WhatsApp Image 2026-12-10 at 3.49.15 PM.jpeg",
-          "added_at": "2026-12-10T10:55:00-03:00",
+          "cutout_path": "assets/cutouts/llave_ajustable_con_grip_biassoni_8.png",
+          "source_drive_file_id": "1XJx9XmIpJBW-CRUdU63GBQe7hgQYSOtb",
+          "source_filename": "WhatsApp Image 2026-12-10 at 5.05.16 PM (1).jpeg",
+          "added_at": "2026-12-10T17:41:46.358274-03:00",
           "times_used": 1,
           "last_used_at": "2026-12-10T17:45:17.155719-03:00",
           "last_variant": "C",
           "reel_times_used": 1
         },
-        "filename": "reel_02_como_se_usa_espatulas_bremen_madera.mp4",
+        "filename": "reel_02_como_se_usa_llave_ajustable_con_grip_biassoni_8.mp4",
         "cover_filename": "reel_02_como_se_usa_portada.jpg",
         "script": {
-          "title": "PASO A PASO ESPATULA BREMEN",
+          "title": "USA TU LLAVE AJUSTABLE BIASSONI",
           "hook_badge": "PASO A PASO",
           "mood": "upbeat",
           "visual_model": "tutorial_cards",
-          "caption_ig": "¡Dejá tus paredes impecables sin renegar! Chequeá este paso a paso para usar la espátula Bremen de mango de madera como un verdadero profesional en Eldorado. Escribinos directo al WhatsApp 3751-345909. ¡¡Te esperamos!! 🛠️✨",
+          "caption_ig": "¡Che, chamigo! 🔧 Aprendé a usar la llave ajustable Biassoni de 8 pulgadas como un verdadero profesional sin arruinar ninguna tuerca. Es ideal para plomería, mecánica y arreglos de la casa. ¡Vení a buscar la tuya a Ferretería KALU! Escribinos al WhatsApp 3751-345909. ¡¡Te esperamos!!",
           "hashtags": [
             "#FerreteriaKALU",
             "#EldoradoMisiones",
@@ -241,10 +241,10 @@
           ],
           "scenes": [
             {
-              "pose": "sorprendido",
-              "narration": "¿Querés masillar o raspar como los dioses sin dejar surcos en la pared de tu casa?",
-              "headline": "CHAU SURCOS EN LA PARED",
-              "sub_badge": "TRES PASOS CLAVE",
+              "pose": "saludo",
+              "narration": "¡Che, chamigo! ¿Querés ajustar tuercas en casa sin deformar nada ni mandarte ninguna macana? ¡Prestá atención!",
+              "headline": "COMO USAR LA LLAVE AJUSTABLE",
+              "sub_badge": "TUTORIAL DE FERRETERIA KALU",
               "show_product": true,
               "sfx": "pop",
               "camera": "push_in",
@@ -252,21 +252,21 @@
               "visual_cue": "intro_product"
             },
             {
-              "pose": "mostrando",
-              "narration": "Primer paso, che: limpiá bien la superficie y elegí la medida justa de dos a cuatro pulgadas.",
-              "headline": "PASO UNO ELEGÍ LA MEDIDA",
-              "sub_badge": "DE DOS A CUATRO PULGADAS",
+              "pose": "explicando",
+              "narration": "Paso uno: presentás esta Biassoni de ocho pulgadas y regulás la rodela al tamaño exacto de la tuerca.",
+              "headline": "PASO 1 REGULAR A MEDIDA",
+              "sub_badge": "MECANISMO SIN FIN SUAVE",
               "show_product": true,
-              "sfx": "whoosh",
+              "sfx": "ding",
               "camera": "pan_right",
               "vfx": "none",
               "visual_cue": "angle_gauge"
             },
             {
-              "pose": "explicando",
-              "narration": "¡Segundo paso! Raspá con fuerza la pintura vieja con la hoja de acero desbastando cada rebaba rebelde.",
-              "headline": "PASO DOS RASPADO A FONDO",
-              "sub_badge": "HOJA DE ACERO 50",
+              "pose": "mostrando",
+              "narration": "Paso dos: tirás siempre para el lado de la quijada móvil para no zafrar la rosca del caño.",
+              "headline": "PASO 2 HACER FUERZA CORRECTA",
+              "sub_badge": "ACERO CROMO VANADIO RESISTENTE",
               "show_product": true,
               "sfx": "grinder",
               "camera": "action_shake",
@@ -275,47 +275,47 @@
             },
             {
               "pose": "risa",
-              "narration": "Tercer paso: cargás enduido a cuarenta y cinco grados, ¡nada de usarla de cuchara pal guiso!",
-              "headline": "PASO TRES APLICÁ PAREJO",
-              "sub_badge": "ANGULO DE 45 GRADOS",
+              "narration": "Paso tres: aprovechá el mango antideslizante para dar el ajuste final cómodo.. ¡sin terminar volando contra la pared!",
+              "headline": "PASO 3 AGARRE FIRME Y SEGURO",
+              "sub_badge": "MANGO SOFT GRIP ERGONOMICO",
               "show_product": true,
               "sfx": "rimshot",
-              "camera": "pull_back",
+              "camera": "pan_left",
               "vfx": "impact_glow",
               "visual_cue": "checklist_3"
             },
             {
-              "pose": "mostrando",
-              "narration": "El mango de madera tiene un agarre bien firme y ojal metálico para colgarla en tu taller.",
-              "headline": "MANGO COMODO Y RESISTENTE",
-              "sub_badge": "OJAL METALICO PARA COLGAR",
+              "pose": "sorprendido",
+              "narration": "¡Es una masa total! Cuerpo forjado súper resistente, ideal para plomería, mecánica y todos los arreglos del hogar.",
+              "headline": "HERRAMIENTA INDISPENSABLE",
+              "sub_badge": "CALIDAD BIASSONI EN ELDORADO",
               "show_product": true,
-              "sfx": "ding",
-              "camera": "pan_left",
+              "sfx": "whoosh",
+              "camera": "pull_back",
               "vfx": "motes",
               "visual_cue": "product_chips"
             },
             {
               "pose": "cta",
-              "narration": "Escribinos al WhatsApp 3751-345909 en Ferretería KALU y llevate tu espátula Bremen en Eldorado hoy mismo.",
-              "headline": "PEDILA EN FERRETERIA KALU",
-              "sub_badge": "WHATSAPP 3751 345909",
+              "narration": "Escribinos ahora mismo al WhatsApp 3751-345909 y pedí tu llave Biassoni acá en Ferretería KALU de Eldorado.",
+              "headline": "PEDILA POR WHATSAPP",
+              "sub_badge": "CONTACTO 3751-345909",
               "show_product": true,
-              "sfx": "clank",
+              "sfx": "ding",
               "camera": "push_in",
               "vfx": "none",
               "visual_cue": "cta_editorial"
             }
           ]
         },
-        "duration_sec": 42.25,
-        "size_bytes": 2460937,
+        "duration_sec": 50.7,
+        "size_bytes": 2601240,
         "tts_providers": [
           "elevenlabs"
         ],
         "background_used": "default_store_2.jpg",
-        "drive_file_id": "1g-8kbCyH508P8sTVUJvduidnJgbeLETE",
-        "drive_file_url": "https://drive.google.com/file/d/1g-8kbCyH508P8sTVUJvduidnJgbeLETE/view"
+        "drive_file_id": "1BJUB-TMNIYzHbgx9qVdF90TZATYwpZth",
+        "drive_file_url": "https://drive.google.com/file/d/1BJUB-TMNIYzHbgx9qVdF90TZATYwpZth/view"
       },
       {
         "piece_number": 3,
@@ -334,69 +334,68 @@
           "needs_product": true,
           "prompt_focus": "Derribá un mito clásico de taller o dá un consejo profesional que ahorra plata y dolores de cabeza, recomendando hacerlo bien con herramientas de calidad en KALU."
         },
-        "product_id": "pinza_universal_biassoni_8_2",
+        "product_id": "detector_movimiento_sica_orientable",
         "product": {
-          "id": "pinza_universal_biassoni_8_2",
-          "brand": "BIASSONI",
-          "title": "PINZA UNIVERSAL 8 PULGADAS",
-          "subtitle": "ACERO CR-V • USO PROFESIONAL",
+          "id": "detector_movimiento_sica_orientable",
+          "brand": "SICA",
+          "title": "DETECTOR DE MOVIMIENTO ORIENTABLE",
+          "subtitle": "POTENCIA 1200W • MONTAJE EN PARED",
           "bullets": [
             {
-              "head": "ACERO CROMO VANADIO",
-              "desc": "Material Cr-V de alta durabilidad y resistencia al desgaste"
+              "head": "CABEZAL AJUSTABLE",
+              "desc": "Permite orientar el ángulo de detección según el espacio."
             },
             {
-              "head": "MANGO ERGONOMICO",
-              "desc": "Grip bimaterial antideslizante para mayor confort y palanca"
+              "head": "USO EXTERIOR",
+              "desc": "Protección IP44 apta para intemperie y zonas semicubiertas."
             },
             {
-              "head": "FILO TEMPLADO",
-              "desc": "Zona de corte reforzada para alambres y cables diversos"
+              "head": "POTENCIA MÁXIMA",
+              "desc": "Soporta cargas de hasta 1200W en sistemas de iluminación."
             },
             {
-              "head": "MEDIDA 8 PULGADAS",
-              "desc": "Largo de 200 mm, tamaño estándar versátil para todo trabajo"
+              "head": "AHORRO ENERGÉTICO",
+              "desc": "Enciende las luces solo al detectar presencia física."
             }
           ],
-          "caption_ig": "🔧 Si te estás armando la caja de herramientas, ¡esta pinza Biassoni de 8\" es una fija que no puede faltar!\nViene en acero cromo vanadio de alta resistencia, filo templado para cortar cables o alambres al toque y mango ergonómico antideslizante para agarrar firme cualquier laburo.\n\n📲 Escribinos al WhatsApp 3751-345909, ¡tu consulta no molesta!\n🟠 Conseguila en Ferretería KALU (Eldorado, Misiones).",
+          "caption_ig": "💡 ¿Querés que la luz del patio o la entrada se prenda sola apenas llegás? ¡Este detector orientable SICA te soluciona la vida!\n\n📲 Escribinos al WhatsApp 3751-345909, ¡tu consulta no molesta!\n🟠 Conseguilo en Ferretería KALU (Eldorado, Misiones).",
           "hashtags": [
             "#FerreteriaKALU",
-            "#Biassoni",
-            "#Herramientas",
-            "#EldoradoMisiones",
-            "#Ferreteria"
+            "#Electricidad",
+            "#SICA",
+            "#SeguridadHogar",
+            "#EldoradoMisiones"
           ],
-          "cutout_path": "assets/cutouts/pinza_universal_biassoni_8_2.png",
-          "source_drive_file_id": "1XJx9XmIpJBW-CRUdU63GBQe7hgQYSOtb",
-          "source_filename": "WhatsApp Image 2026-12-10 at 5.05.16 PM (1).jpeg",
-          "added_at": "2026-12-10T17:41:46.358274-03:00",
+          "cutout_path": "assets/cutouts/detector_movimiento_sica_orientable.png",
+          "source_drive_file_id": "1qCmIcvY8bIW1yB7HEN-m3uXrsGge3Imt",
+          "source_filename": "WhatsApp Image 2026-12-10 at 5.05.16 PM.jpeg",
+          "added_at": "2026-12-10T17:43:54.891871-03:00",
           "times_used": 1,
           "last_used_at": "2026-12-10T17:45:17.155719-03:00",
           "last_variant": "C",
           "reel_times_used": 1
         },
-        "filename": "reel_03_mito_o_tip_pinza_universal_biassoni_8_2.mp4",
+        "filename": "reel_03_mito_o_tip_detector_movimiento_sica_orientable.mp4",
         "cover_filename": "reel_03_mito_o_tip_portada.jpg",
         "script": {
-          "title": "MITO DE TALLER PINZAS",
+          "title": "SENSOR SICA MITO VS REALIDAD",
           "hook_badge": "MITO VS REALIDAD",
           "mood": "curious",
           "visual_model": "mito_realidad",
-          "caption_ig": "¡Basta de renegar con herramientas que se mellan al primer intento! 🛠️ En el taller misionero se labura con lo mejor: descubrí la pinza universal Biassoni de acero Cr-V en Ferretería KALU. Escribinos directo al WhatsApp 3751-345909 y llevate la tuya. ¡¡Te esperamos!!",
+          "caption_ig": "¡Che! ¿Seguís dejando la luz prendida toda la noche por miedo a gastar más prendiendo y apagando? 💡 Mencioná a ese amigo que regala energía y pasate a un detector de movimiento SICA orientable. Aguanta la intemperie, soporta hasta 1200W y cuida tu bolsillo. 🛠️✨ Escribinos al WhatsApp 3751-345909 o visitanos en Eldorado, Misiones. ¡¡Te esperamos!!",
           "hashtags": [
             "#FerreteriaKALU",
             "#EldoradoMisiones",
             "#Misiones",
             "#ReelsFerreteria",
-            "#Herramientas",
-            "#Biassoni"
+            "#Herramientas"
           ],
           "scenes": [
             {
               "pose": "sorprendido",
-              "narration": "¿Cualquier pinza sirve para cortar alambre duro? ¡Mito total, che! Las comunes terminan melladas al toque.",
-              "headline": "MITO DE TALLER",
-              "sub_badge": "TODA PINZA CORTA IGUAL",
+              "narration": "¡Che, vos! ¿Seguís dejando la luz del patio prendida toda la noche pensando que gasta poco? ¡Gran error!",
+              "headline": "MITO O REALIDAD",
+              "sub_badge": "DEJAR LA LUZ PRENDIDA",
               "show_product": false,
               "sfx": "whoosh",
               "camera": "push_in",
@@ -404,21 +403,21 @@
               "visual_cue": "split_hook"
             },
             {
-              "pose": "mostrando",
-              "narration": "Para laburar en serio necesitás calidad. Mirá esta pinza universal Biassoni de ocho pulgadas en acero cromo vanadio.",
-              "headline": "BIASSONI UNIVERSAL",
-              "sub_badge": "ACERO CROMO VANADIO",
-              "show_product": true,
-              "sfx": "ding",
+              "pose": "explicando",
+              "narration": "Muchos creen que prender y apagar gasta más. Mito total, chamigo, así nomás regalás energía a fin de mes.",
+              "headline": "GASTO SILENCIOSO",
+              "sub_badge": "NO REGALES ENERGIA",
+              "show_product": false,
+              "sfx": "pop",
               "camera": "pan_right",
-              "vfx": "impact_glow",
+              "vfx": "none",
               "visual_cue": "myth_stamp"
             },
             {
-              "pose": "explicando",
-              "narration": "Tiene filo templado de alta resistencia. Corta alambres gruesos como si fueran manteca, sin desafilarse jamás.",
-              "headline": "FILO TEMPLADO REFORZADO",
-              "sub_badge": "CORTE PRECISO Y POTENTE",
+              "pose": "mostrando",
+              "narration": "Cuando laburamos en el taller preparando el soporte exterior para instalarlo bien, hay que hacer un trabajo impecable.",
+              "headline": "PREPARANDO EL MONTAJE",
+              "sub_badge": "INSTALACION PROFESIONAL",
               "show_product": true,
               "sfx": "grinder",
               "camera": "action_shake",
@@ -426,48 +425,48 @@
               "visual_cue": "radar_wipe"
             },
             {
-              "pose": "risa",
-              "narration": "Y su mango antideslizante cuida tus dedos; ¡lo único duro acá tiene que ser el alambre!",
-              "headline": "GRIP ERGONOMICO",
-              "sub_badge": "CERO FATIGA AL LABURAR",
+              "pose": "mostrando",
+              "narration": "La posta es este sensor SICA orientable. Soporta mil doscientos watts, tiene cabezal ajustable y aguanta la intemperie.",
+              "headline": "DETECTOR SICA ORIENTABLE",
+              "sub_badge": "POTENCIA MIL DOSCIENTOS WATTS",
               "show_product": true,
-              "sfx": "rimshot",
+              "sfx": "ding",
               "camera": "pan_left",
-              "vfx": "none",
+              "vfx": "impact_glow",
               "visual_cue": "savings_bars"
             },
             {
-              "pose": "explicando",
-              "narration": "Una herramienta profesional que te ahorra renegadas y te dura toda la vida en el taller misionero.",
-              "headline": "CALIDAD PROFESIONAL",
-              "sub_badge": "INVERSION QUE DURA ANOS",
+              "pose": "risa",
+              "narration": "Se prende solo al detectar presencia. ¡Te ahorra dolores de cabeza y hasta espanta al perro del vecino!",
+              "headline": "AHORRO ENERGÉTICO REAL",
+              "sub_badge": "SE PRENDE SOLO SI HAY MOVIMIENTO",
               "show_product": true,
-              "sfx": "pop",
-              "camera": "pull_back",
-              "vfx": "motes",
+              "sfx": "rimshot",
+              "camera": "push_in",
+              "vfx": "none",
               "visual_cue": "bulb_spotlight"
             },
             {
               "pose": "cta",
-              "narration": "Escribinos ya al WhatsApp 3751-345909 y pedí tu pinza Biassoni acá en Ferretería KALU, Eldorado.",
-              "headline": "CONSEGUILA EN KALU",
-              "sub_badge": "ESCRIBINOS AL WHATSAPP",
+              "narration": "Conseguí tu sensor SICA en Ferretería KALU Eldorado. Escribinos directo al WhatsApp 3751-345909 para equipar tu casa.",
+              "headline": "CONSEGUILO EN KALU",
+              "sub_badge": "WHATSAPP 3751-345909",
               "show_product": true,
-              "sfx": "ding",
-              "camera": "push_in",
-              "vfx": "impact_glow",
+              "sfx": "pop",
+              "camera": "pull_back",
+              "vfx": "none",
               "visual_cue": "cta_myth"
             }
           ]
         },
-        "duration_sec": 46.9,
-        "size_bytes": 3246924,
+        "duration_sec": 49.54,
+        "size_bytes": 3373011,
         "tts_providers": [
           "elevenlabs"
         ],
         "background_used": "default_store_1.jpg",
-        "drive_file_id": "1MPWDeSW4bFmc_daeR-18Wjm8MEDvMnhu",
-        "drive_file_url": "https://drive.google.com/file/d/1MPWDeSW4bFmc_daeR-18Wjm8MEDvMnhu/view"
+        "drive_file_id": "1qBIDMCdKJ0Wx0W44Wbc-IEX7qwNivqwF",
+        "drive_file_url": "https://drive.google.com/file/d/1qBIDMCdKJ0Wx0W44Wbc-IEX7qwNivqwF/view"
       }
     ]
   }
