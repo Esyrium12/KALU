@@ -1,5 +1,5 @@
 import { enlaceWhatsapp, mensajeProducto } from "@/lib/filtros";
-import type { ProductoTienda } from "@/lib/tipos";
+import type { ProductoTienda, StockModo } from "@/lib/tipos";
 import { Foto } from "./Foto";
 import { IconoWhatsapp } from "./Iconos";
 import { ListaInsignias } from "./Insignias";
@@ -13,7 +13,7 @@ export function Tarjeta({
   alAbrir,
 }: {
   producto: ProductoTienda;
-  stockModo: "exacto" | "niveles";
+  stockModo: StockModo;
   whatsapp: string | null;
   mensaje: string | null;
   alAbrir: (p: ProductoTienda) => void;

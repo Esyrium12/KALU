@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { API_TIENDA } from "@/lib/config";
 import { enlaceWhatsapp, mensajeProducto, normalizar } from "@/lib/filtros";
-import type { GrupoTienda, ProductoTienda } from "@/lib/tipos";
+import type { GrupoTienda, ProductoTienda, StockModo } from "@/lib/tipos";
 import { Foto } from "./Foto";
 import { IconoCerrar, IconoWhatsapp } from "./Iconos";
 import { Insignia } from "./Insignias";
@@ -20,7 +20,7 @@ export function Ficha({
 }: {
   producto: ProductoTienda | null;
   grupos: Map<string, GrupoTienda>;
-  stockModo: "exacto" | "niveles";
+  stockModo: StockModo;
   whatsapp: string | null;
   mensaje: string | null;
   alCerrar: () => void;

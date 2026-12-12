@@ -1,5 +1,5 @@
 import { cantidad, pesos, precioFinal } from "@/lib/filtros";
-import type { ProductoTienda } from "@/lib/tipos";
+import type { ProductoTienda, StockModo } from "@/lib/tipos";
 
 /** Precio de la tarjeta y la ficha. Agotado: sin precio. */
 export function Precio({ producto, grande = false }: { producto: ProductoTienda; grande?: boolean }) {
@@ -29,7 +29,7 @@ export function Precio({ producto, grande = false }: { producto: ProductoTienda;
   );
 }
 
-export function Stock({ producto, modo }: { producto: ProductoTienda; modo: "exacto" | "niveles" }) {
+export function Stock({ producto, modo }: { producto: ProductoTienda; modo: StockModo }) {
   if (producto.consultarStock) {
     return (
       <p className="text-naranja flex items-center gap-1.5 text-xs font-bold">

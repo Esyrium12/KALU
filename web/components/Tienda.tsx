@@ -45,6 +45,7 @@ import {
 } from "./Iconos";
 import { PanelFiltros } from "./PanelFiltros";
 import { PromoSellara } from "./PromoSellara";
+import { BloqueSugerencias, useSugerencias } from "./Sugerencias";
 import { Tarjeta } from "./Tarjeta";
 
 const POR_TANDA = 48;
@@ -91,6 +92,9 @@ export function Tienda({
     [productos, filtros, q, indice],
   );
   const vistas = useMemo(() => contarVistas(productos), [productos]);
+  // Búsqueda que encuentra poco: SELLARA sugiere productos parecidos (medidas, sinónimos, IA).
+  const sugerencias = useSugerencias(q, resultado.length < 3);
+  const idsResultado = useMemo(() => new Set(resultado.map((p) => p.id)), [resultado]);
   // Si el producto abierto cambió en SELLARA (precio, stock), la ficha se actualiza sola.
   const abierto = abiertoId ? (porId.get(abiertoId) ?? null) : null;
 
@@ -215,9 +219,22 @@ export function Tienda({
                   />
                 ))}
               </div>
-            ) : (
+            ) : sugerencias?.productos.length ? null : (
               <SinResultados whatsapp={whatsapp} consulta={filtros.q} />
             )}
+
+            {sugerencias ? (
+              <BloqueSugerencias
+                sugerencias={sugerencias}
+                porId={porId}
+                excluir={idsResultado}
+                stockModo={tienda.stockModo}
+                whatsapp={whatsapp}
+                mensaje={tienda.mensaje}
+                alAbrir={abrir}
+                alBuscar={(texto) => cambiar({ q: texto })}
+              />
+            ) : null}
 
             {visibles.length < resultado.length ? (
               <div className="mt-8 text-center">

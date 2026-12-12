@@ -1,3 +1,6 @@
+/** «consultar» (v0.67.0): la tienda pide consultar el stock de todos los productos. */
+export type StockModo = "exacto" | "niveles" | "consultar";
+
 /**
  * Lo que manda SELLARA en `/api/tienda/<slug>` (copia de `src/domain/tienda/tienda.ts` de SELLARA, v0.63.0).
  * Si SELLARA agrega campos, esta web los ignora hasta que se sumen acá.
@@ -71,7 +74,7 @@ export interface Tienda {
   mensaje: string | null;
   asistente: boolean;
   diasNovedad: number;
-  stockModo: "exacto" | "niveles";
+  stockModo: StockModo;
   /** v0.64.0: de SELLARA → Tienda web y Mi comercio. */
   direccion?: string | null;
   horario?: string | null;
