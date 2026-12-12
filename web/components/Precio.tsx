@@ -55,3 +55,22 @@ export function Stock({ producto, modo }: { producto: ProductoTienda; modo: "exa
     </p>
   );
 }
+
+/** Todas las formas de venta con su precio (por metro, caño completo, caja…). */
+export function FormasDeVenta({ producto }: { producto: ProductoTienda }) {
+  const formas = producto.formas ?? [];
+  if (formas.length === 0) return null;
+  return (
+    <div className="rounded-xl border border-neutral-200 p-3">
+      <p className="mb-1.5 text-xs font-bold tracking-wide text-neutral-500 uppercase">Formas de venta</p>
+      <ul className="divide-y divide-neutral-100 text-sm">
+        {formas.map((f) => (
+          <li key={f.nombre} className="flex items-baseline justify-between gap-3 py-1.5">
+            <span>{f.nombre}</span>
+            <span className="font-extrabold tabular-nums">{pesos(f.precio)}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}

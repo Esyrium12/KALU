@@ -1,6 +1,14 @@
 "use client";
 
-import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import { Suscribirse } from "./Suscribirse";
+import {
+  useCallback,
+  useDeferredValue,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { ASISTENTE_NOMBRE, enlaceMaps, MARCA } from "@/lib/config";
 import {
   aplicarFiltros,
@@ -16,7 +24,11 @@ import {
   type Filtros,
   type Orden,
 } from "@/lib/filtros";
-import type { GrupoTienda, ProductoTienda, Tienda as TiendaDTO } from "@/lib/tipos";
+import type {
+  GrupoTienda,
+  ProductoTienda,
+  Tienda as TiendaDTO,
+} from "@/lib/tipos";
 import { useTiendaEnVivo } from "@/lib/useTiendaEnVivo";
 import { Asistente } from "./Asistente";
 import { Eventos } from "./Eventos";
@@ -57,13 +69,27 @@ export function Tienda({
   const direccion = tienda?.direccion || MARCA.address;
   const maps = enlaceMaps(direccion);
   const productos = useMemo(() => tienda?.productos ?? [], [tienda]);
-  const porId = useMemo(() => new Map(productos.map((p) => [p.id, p])), [productos]);
-  const indice = useMemo(() => new Map(productos.map((p) => [p.id, indiceTexto(p)])), [productos]);
+  const porId = useMemo(
+    () => new Map(productos.map((p) => [p.id, p])),
+    [productos],
+  );
+  const indice = useMemo(
+    () => new Map(productos.map((p) => [p.id, indiceTexto(p)])),
+    [productos],
+  );
   const grupos = useMemo(
-    () => new Map<string, GrupoTienda>([...(tienda?.rubros ?? []), ...(tienda?.clasificaciones ?? [])].map((g) => [g.id, g])),
+    () =>
+      new Map<string, GrupoTienda>(
+        [...(tienda?.rubros ?? []), ...(tienda?.clasificaciones ?? [])].map(
+          (g) => [g.id, g],
+        ),
+      ),
     [tienda],
   );
-  const resultado = useMemo(() => aplicarFiltros(productos, { ...filtros, q }, indice), [productos, filtros, q, indice]);
+  const resultado = useMemo(
+    () => aplicarFiltros(productos, { ...filtros, q }, indice),
+    [productos, filtros, q, indice],
+  );
   const vistas = useMemo(() => contarVistas(productos), [productos]);
   // Si el producto abierto cambió en SELLARA (precio, stock), la ficha se actualiza sola.
   const abierto = abiertoId ? (porId.get(abiertoId) ?? null) : null;
@@ -79,7 +105,11 @@ export function Tienda({
     const p = new URLSearchParams(base.slice(1));
     if (abiertoId) p.set("p", abiertoId);
     const s = p.toString();
-    window.history.replaceState(null, "", s ? `?${s}` : window.location.pathname);
+    window.history.replaceState(
+      null,
+      "",
+      s ? `?${s}` : window.location.pathname,
+    );
   }, [filtros, abiertoId]);
 
   const abrir = useCallback((p: ProductoTienda) => setAbiertoId(p.id), []);
@@ -90,7 +120,9 @@ export function Tienda({
 
   const visibles = resultado.slice(0, cantidad);
   const filtrosActivos =
-    [filtros.rubro, filtros.clasificacion, filtros.min, filtros.max].filter((x) => x !== null).length + (filtros.conStock ? 1 : 0);
+    [filtros.rubro, filtros.clasificacion, filtros.min, filtros.max].filter(
+      (x) => x !== null,
+    ).length + (filtros.conStock ? 1 : 0);
 
   return (
     <>
@@ -98,13 +130,27 @@ export function Tienda({
       <Portada whatsapp={whatsapp} total={productos.length} maps={maps} />
       <Eventos eventos={tienda.eventos} />
 
-      <main id="productos" className="mx-auto max-w-7xl scroll-mt-24 px-4 pt-6 pb-32">
-        <div className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Atajos">
-          <Chip activo={filtros.ver === null} onClick={() => cambiar({ ver: null })}>
+      <main
+        id="productos"
+        className="mx-auto max-w-7xl scroll-mt-24 px-4 pt-6 pb-32"
+      >
+        <div
+          className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1"
+          role="group"
+          aria-label="Atajos"
+        >
+          <Chip
+            activo={filtros.ver === null}
+            onClick={() => cambiar({ ver: null })}
+          >
             Todo · {productos.length}
           </Chip>
           {VISTAS.filter((v) => vistas[v] > 0).map((v) => (
-            <Chip key={v} activo={filtros.ver === v} onClick={() => cambiar({ ver: filtros.ver === v ? null : v })}>
+            <Chip
+              key={v}
+              activo={filtros.ver === v}
+              onClick={() => cambiar({ ver: filtros.ver === v ? null : v })}
+            >
               {TEXTO_VISTA[v]} · {vistas[v]}
             </Chip>
           ))}
@@ -113,14 +159,21 @@ export function Tienda({
         <div className="grid gap-6 lg:grid-cols-[15rem_1fr]">
           <aside className="hidden lg:block">
             <div className="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto rounded-2xl bg-white p-4 ring-1 ring-borde">
-              <PanelFiltros filtros={filtros} cambiar={cambiar} rubros={tienda.rubros} clasificaciones={tienda.clasificaciones} />
+              <PanelFiltros
+                filtros={filtros}
+                cambiar={cambiar}
+                rubros={tienda.rubros}
+                clasificaciones={tienda.clasificaciones}
+              />
             </div>
           </aside>
 
           <section aria-label="Productos">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <p className="text-gris text-sm font-semibold" aria-live="polite">
-                {resultado.length === 1 ? "1 producto" : `${resultado.length.toLocaleString("es-AR")} productos`}
+                {resultado.length === 1
+                  ? "1 producto"
+                  : `${resultado.length.toLocaleString("es-AR")} productos`}
               </p>
               <div className="flex items-center gap-2">
                 <button
@@ -128,7 +181,8 @@ export function Tienda({
                   onClick={() => filtrosMovil.current?.showModal()}
                   className="flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-sm font-bold ring-1 ring-borde lg:hidden"
                 >
-                  <IconoFiltro className="size-4" /> Filtros{filtrosActivos ? ` (${filtrosActivos})` : ""}
+                  <IconoFiltro className="size-4" /> Filtros
+                  {filtrosActivos ? ` (${filtrosActivos})` : ""}
                 </button>
                 <label className="sr-only" htmlFor="orden">
                   Ordenar
@@ -172,7 +226,9 @@ export function Tienda({
                   onClick={() => setCantidad((n) => n + POR_TANDA)}
                   className="bg-oscuro rounded-full px-6 py-3 text-sm font-extrabold text-white hover:bg-oscuro-profundo"
                 >
-                  Ver más productos ({(resultado.length - visibles.length).toLocaleString("es-AR")})
+                  Ver más productos (
+                  {(resultado.length - visibles.length).toLocaleString("es-AR")}
+                  )
                 </button>
               </div>
             ) : null}
@@ -187,21 +243,34 @@ export function Tienda({
         maps={maps}
         horario={tienda.horario ?? null}
         redes={tienda.redes ?? {}}
+        suscripcion={tienda.suscripcion === true}
       />
 
       <dialog
         ref={filtrosMovil}
-        onClick={(e) => e.target === filtrosMovil.current && filtrosMovil.current?.close()}
+        onClick={(e) =>
+          e.target === filtrosMovil.current && filtrosMovil.current?.close()
+        }
         className="mt-auto mb-0 max-h-[85dvh] w-full max-w-none overflow-y-auto rounded-t-3xl bg-white p-5"
         aria-label="Filtros"
       >
         <div className="mb-4 flex items-center justify-between">
           <p className="text-lg font-extrabold">Filtros</p>
-          <button type="button" onClick={() => filtrosMovil.current?.close()} aria-label="Cerrar filtros" className="p-2">
+          <button
+            type="button"
+            onClick={() => filtrosMovil.current?.close()}
+            aria-label="Cerrar filtros"
+            className="p-2"
+          >
             <IconoCerrar />
           </button>
         </div>
-        <PanelFiltros filtros={filtros} cambiar={cambiar} rubros={tienda.rubros} clasificaciones={tienda.clasificaciones} />
+        <PanelFiltros
+          filtros={filtros}
+          cambiar={cambiar}
+          rubros={tienda.rubros}
+          clasificaciones={tienda.clasificaciones}
+        />
         <button
           type="button"
           onClick={() => filtrosMovil.current?.close()}
@@ -220,28 +289,61 @@ export function Tienda({
         alCerrar={() => setAbiertoId(null)}
       />
       {tienda.asistente ? (
-        <Asistente productos={porId} alAbrir={abrir} nombre={tienda.asistenteNombre || ASISTENTE_NOMBRE} />
+        <Asistente
+          productos={porId}
+          alAbrir={abrir}
+          nombre={tienda.asistenteNombre || ASISTENTE_NOMBRE}
+        />
       ) : null}
-      {whatsapp ? <BotonWhatsapp numero={whatsapp} mensaje={tienda.mensaje} /> : null}
+      {whatsapp ? (
+        <BotonWhatsapp numero={whatsapp} mensaje={tienda.mensaje} />
+      ) : null}
     </>
   );
 }
 
-function Cabecera({ filtros, cambiar, conectado }: { filtros: Filtros; cambiar: (f: Partial<Filtros>) => void; conectado: boolean }) {
+function Cabecera({
+  filtros,
+  cambiar,
+  conectado,
+}: {
+  filtros: Filtros;
+  cambiar: (f: Partial<Filtros>) => void;
+  conectado: boolean;
+}) {
   return (
     <header className="bg-oscuro sticky top-0 z-20 text-white shadow-md">
       <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3">
-        <a href="#" className="flex shrink-0 items-center gap-2.5" aria-label={MARCA.brand_name}>
+        <a
+          href="#"
+          className="flex shrink-0 items-center gap-2.5"
+          aria-label={MARCA.brand_name}
+        >
           {/* eslint-disable-next-line @next/next/no-img-element -- logo local */}
-          <img src="/img/logo.webp" alt="" width={44} height={44} className="size-11 rounded-full bg-white p-0.5" />
+          <img
+            src="/img/logo.webp"
+            alt=""
+            width={44}
+            height={44}
+            className="size-11 rounded-full bg-white p-0.5"
+          />
           <span className="hidden leading-tight sm:block">
             <span className="block text-lg font-black tracking-tight">
               Ferretería <span className="text-naranja">KALU</span>
             </span>
-            <span className="text-oro block text-[11px] font-semibold">{MARCA.slogan}</span>
+            <span className="text-oro block text-[11px] font-semibold">
+              {MARCA.slogan}
+            </span>
           </span>
         </a>
-        <form role="search" onSubmit={(e) => { e.preventDefault(); document.getElementById("productos")?.scrollIntoView(); }} className="relative flex-1">
+        <form
+          role="search"
+          onSubmit={(e) => {
+            e.preventDefault();
+            document.getElementById("productos")?.scrollIntoView();
+          }}
+          className="relative flex-1"
+        >
           <IconoBuscar className="text-gris pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2" />
           <input
             type="search"
@@ -256,7 +358,10 @@ function Cabecera({ filtros, cambiar, conectado }: { filtros: Filtros; cambiar: 
           className={`hidden items-center gap-1.5 text-xs font-semibold md:flex ${conectado ? "text-white/80" : "text-oro"}`}
           title={conectado ? "Precios y stock al día" : "Reconectando…"}
         >
-          <span className={`size-2 rounded-full ${conectado ? "animate-pulse bg-green-400" : "bg-oro"}`} aria-hidden />
+          <span
+            className={`size-2 rounded-full ${conectado ? "animate-pulse bg-green-400" : "bg-oro"}`}
+            aria-hidden
+          />
           {conectado ? "En vivo" : "Reconectando"}
         </span>
       </div>
@@ -264,10 +369,21 @@ function Cabecera({ filtros, cambiar, conectado }: { filtros: Filtros; cambiar: 
   );
 }
 
-function Portada({ whatsapp, total, maps }: { whatsapp: string | null; total: number; maps: string }) {
+function Portada({
+  whatsapp,
+  total,
+  maps,
+}: {
+  whatsapp: string | null;
+  total: number;
+  maps: string;
+}) {
   return (
     <section className="bg-oscuro relative overflow-hidden text-white">
-      <div className="bg-naranja absolute -right-24 -bottom-32 hidden size-96 rounded-full sm:block" aria-hidden />
+      <div
+        className="bg-naranja absolute -right-24 -bottom-32 hidden size-96 rounded-full sm:block"
+        aria-hidden
+      />
       <div className="relative mx-auto grid max-w-7xl items-end gap-4 px-4 pt-8 sm:grid-cols-[1fr_auto] sm:pt-10">
         <div className="space-y-4 pb-8">
           <a
@@ -279,18 +395,26 @@ function Portada({ whatsapp, total, maps }: { whatsapp: string | null; total: nu
             <IconoUbicacion className="size-4" /> {MARCA.location}
           </a>
           <h1 className="max-w-xl text-3xl leading-[1.05] font-black tracking-tight text-balance sm:text-5xl">
-            Todo para tu obra y tu casa, <span className="text-naranja">con precio y stock real.</span>
+            Todo para tu obra y tu casa,{" "}
+            <span className="text-naranja">con precio y stock real.</span>
           </h1>
           <p className="max-w-lg text-sm text-white/80 sm:text-base">
-            {total.toLocaleString("es-AR")} productos actualizados al instante desde nuestro local. ¿Dudas? {MARCA.slogan}.
+            {total.toLocaleString("es-AR")} productos actualizados al instante
+            desde nuestro local. ¿Dudas? {MARCA.slogan}.
           </p>
           <div className="flex flex-wrap gap-2">
-            <a href="#productos" className="bg-naranja rounded-full px-5 py-3 text-sm font-extrabold hover:brightness-110">
+            <a
+              href="#productos"
+              className="bg-naranja rounded-full px-5 py-3 text-sm font-extrabold hover:brightness-110"
+            >
               Ver productos
             </a>
             {whatsapp ? (
               <a
-                href={enlaceWhatsapp(whatsapp, "Hola, quería hacer una consulta.")}
+                href={enlaceWhatsapp(
+                  whatsapp,
+                  "Hola, quería hacer una consulta.",
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-extrabold text-oscuro"
@@ -312,14 +436,24 @@ function Portada({ whatsapp, total, maps }: { whatsapp: string | null; total: nu
   );
 }
 
-function Chip({ activo, onClick, children }: { activo: boolean; onClick: () => void; children: React.ReactNode }) {
+function Chip({
+  activo,
+  onClick,
+  children,
+}: {
+  activo: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
   return (
     <button
       type="button"
       onClick={onClick}
       aria-pressed={activo}
       className={`shrink-0 rounded-full px-4 py-2 text-sm font-bold whitespace-nowrap transition-colors ${
-        activo ? "bg-naranja text-white" : "hover:bg-naranja-suave bg-white ring-1 ring-borde"
+        activo
+          ? "bg-naranja text-white"
+          : "hover:bg-naranja-suave bg-white ring-1 ring-borde"
       }`}
     >
       {children}
@@ -327,16 +461,33 @@ function Chip({ activo, onClick, children }: { activo: boolean; onClick: () => v
   );
 }
 
-function SinResultados({ whatsapp, consulta }: { whatsapp: string | null; consulta: string }) {
+function SinResultados({
+  whatsapp,
+  consulta,
+}: {
+  whatsapp: string | null;
+  consulta: string;
+}) {
   return (
     <div className="flex flex-col items-center gap-3 rounded-3xl bg-white px-6 py-12 text-center ring-1 ring-borde">
       {/* eslint-disable-next-line @next/next/no-img-element -- Dieguito */}
-      <img src="/img/dieguito-sorprendido.webp" alt="" className="h-36 w-auto" />
+      <img
+        src="/img/dieguito-sorprendido.webp"
+        alt=""
+        className="h-36 w-auto"
+      />
       <p className="text-lg font-extrabold">No encontramos eso en la web</p>
-      <p className="text-gris max-w-sm text-sm">Puede que lo tengamos igual o lo consigamos. Preguntanos sin compromiso.</p>
+      <p className="text-gris max-w-sm text-sm">
+        Puede que lo tengamos igual o lo consigamos. Preguntanos sin compromiso.
+      </p>
       {whatsapp ? (
         <a
-          href={enlaceWhatsapp(whatsapp, consulta ? `Hola, ¿tienen ${consulta}?` : "Hola, quería hacer una consulta.")}
+          href={enlaceWhatsapp(
+            whatsapp,
+            consulta
+              ? `Hola, ¿tienen ${consulta}?`
+              : "Hola, quería hacer una consulta.",
+          )}
           target="_blank"
           rel="noopener noreferrer"
           className="bg-whatsapp inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-extrabold text-white"
@@ -348,18 +499,30 @@ function SinResultados({ whatsapp, consulta }: { whatsapp: string | null; consul
   );
 }
 
-function SinTienda({ whatsapp, conectado }: { whatsapp: string | null; conectado: boolean }) {
+function SinTienda({
+  whatsapp,
+  conectado,
+}: {
+  whatsapp: string | null;
+  conectado: boolean;
+}) {
   return (
     <main className="bg-oscuro grid min-h-dvh place-items-center px-6 text-center text-white">
       <div className="flex max-w-md flex-col items-center gap-4">
         {/* eslint-disable-next-line @next/next/no-img-element -- Dieguito */}
-        <img src="/img/dieguito-explicando.webp" alt="" className="h-52 w-auto" />
+        <img
+          src="/img/dieguito-explicando.webp"
+          alt=""
+          className="h-52 w-auto"
+        />
         <h1 className="text-3xl font-black">
           Ferretería <span className="text-naranja">KALU</span>
         </h1>
         <p className="text-white/80">
-          {conectado ? "Estamos preparando la tienda." : "Estamos actualizando la tienda. Volvé en unos minutos."} Mientras tanto,
-          escribinos: {MARCA.slogan.toLowerCase()}.
+          {conectado
+            ? "Estamos preparando la tienda."
+            : "Estamos actualizando la tienda. Volvé en unos minutos."}{" "}
+          Mientras tanto, escribinos: {MARCA.slogan.toLowerCase()}.
         </p>
         {whatsapp ? (
           <a
@@ -376,10 +539,19 @@ function SinTienda({ whatsapp, conectado }: { whatsapp: string | null; conectado
   );
 }
 
-function BotonWhatsapp({ numero, mensaje }: { numero: string; mensaje: string | null }) {
+function BotonWhatsapp({
+  numero,
+  mensaje,
+}: {
+  numero: string;
+  mensaje: string | null;
+}) {
   return (
     <a
-      href={enlaceWhatsapp(numero, mensaje ?? "Hola, quería hacer una consulta.")}
+      href={enlaceWhatsapp(
+        numero,
+        mensaje ?? "Hola, quería hacer una consulta.",
+      )}
       target="_blank"
       rel="noopener noreferrer"
       className="bg-whatsapp fixed right-4 bottom-5 z-30 grid size-14 place-items-center rounded-full text-white shadow-xl transition-transform hover:scale-110"
@@ -403,6 +575,7 @@ function Pie({
   maps,
   horario,
   redes,
+  suscripcion,
 }: {
   whatsapp: string | null;
   actualizado: string;
@@ -410,6 +583,7 @@ function Pie({
   maps: string;
   horario: string | null;
   redes: NonNullable<TiendaDTO["redes"]>;
+  suscripcion: boolean;
 }) {
   const conRedes = REDES.filter((r) => redes[r.red]?.startsWith("https://"));
   return (
@@ -429,12 +603,20 @@ function Pie({
             <IconoUbicacion className="mt-0.5 size-4 shrink-0" />
             <span>
               {direccion}
-              <span className="text-naranja block font-bold">Cómo llegar en Google Maps</span>
+              <span className="text-naranja block font-bold">
+                Cómo llegar en Google Maps
+              </span>
             </span>
           </a>
           {whatsapp ? (
-            <a href={enlaceWhatsapp(whatsapp)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-sm hover:text-white">
-              <IconoWhatsapp className="text-whatsapp size-4" /> {MARCA.whatsapp}
+            <a
+              href={enlaceWhatsapp(whatsapp)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 text-sm hover:text-white"
+            >
+              <IconoWhatsapp className="text-whatsapp size-4" />{" "}
+              {MARCA.whatsapp}
             </a>
           ) : null}
           {horario ? <p className="text-sm">Horario: {horario}</p> : null}
@@ -455,11 +637,22 @@ function Pie({
             </div>
           ) : null}
         </div>
-        <p className="text-xs sm:text-right">
-          Precios y stock en tiempo real desde nuestro sistema.
-          <br />
-          Última actualización: {new Date(actualizado).toLocaleString("es-AR", { dateStyle: "short", timeStyle: "short" })}
-        </p>
+        <div className="space-y-4 sm:text-right">
+          {suscripcion ? (
+            <div className="sm:text-left">
+              <Suscribirse />
+            </div>
+          ) : null}
+          <p className="text-xs">
+            Precios y stock en tiempo real desde nuestro sistema.
+            <br />
+            Última actualización:{" "}
+            {new Date(actualizado).toLocaleString("es-AR", {
+              dateStyle: "short",
+              timeStyle: "short",
+            })}
+          </p>
+        </div>
       </div>
       <PromoSellara />
     </footer>

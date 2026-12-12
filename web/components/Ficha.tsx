@@ -7,7 +7,7 @@ import type { GrupoTienda, ProductoTienda } from "@/lib/tipos";
 import { Foto } from "./Foto";
 import { IconoCerrar, IconoWhatsapp } from "./Iconos";
 import { Insignia } from "./Insignias";
-import { Precio, Stock } from "./Precio";
+import { FormasDeVenta, Precio, Stock } from "./Precio";
 
 /** Ficha del producto (diálogo). Suma una vista en SELLARA para «más buscado». */
 export function Ficha({
@@ -84,6 +84,7 @@ export function Ficha({
               </div>
             ) : null}
             <Precio producto={p} grande />
+            <FormasDeVenta producto={p} />
             <Stock producto={p} modo={stockModo} />
             {p.descripcion && normalizar(p.descripcion) !== normalizar(p.nombre) ? <p className="text-sm leading-relaxed whitespace-pre-line">{p.descripcion}</p> : null}
             {whatsapp ? (

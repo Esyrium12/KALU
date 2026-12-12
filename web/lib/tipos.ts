@@ -37,6 +37,8 @@ export interface ProductoTienda {
   stock: number | null;
   /** v0.64.0: el comercio pide consultar el stock (no hay cantidad ni «agotado»). */
   consultarStock?: boolean;
+  /** Otras formas de venta con su precio («Caño 4 m», «Caja x100»). */
+  formas?: { nombre: string; precio: number }[];
   stockPorDeposito?: { deposito: string; cantidad: number }[];
   fotos: { url: string; mini: string | null }[];
   insignias: InsigniaTienda[];
@@ -75,6 +77,8 @@ export interface Tienda {
   horario?: string | null;
   asistenteNombre?: string | null;
   redes?: Partial<Record<"instagram" | "facebook" | "tiktok", string>>;
+  /** SELLARA ofrece novedades por correo (v0.66.0). */
+  suscripcion?: boolean;
   version: string;
   actualizado: string;
   rubros: GrupoTienda[];
