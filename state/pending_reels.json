@@ -1,0 +1,474 @@
+{
+  "status": "PENDING_REVIEW",
+  "created_at": "2026-12-12T18:34:03.067095-03:00",
+  "confirmed_at": null,
+  "week_folder": "Semana_2026-12-14_al_2026-12-18",
+  "week_folder_id": "161CdeEmm2EIAYGzuE1hVQS1ZbHwKQqgy",
+  "reels_folder_id": "1jGSDr2ciirfXSmMdJdEosb2pS0WyV-za",
+  "pending_url": "https://drive.google.com/drive/folders/1jGSDr2ciirfXSmMdJdEosb2pS0WyV-za",
+  "review_message_id": "1581423917061374114",
+  "last_checked_message_id": "1581423917061374114",
+  "discord_channel_id": "1580676254846156830",
+  "plan": {
+    "week_folder": "Semana_2026-12-14_al_2026-12-18",
+    "monday": "2026-12-14",
+    "friday": "2026-12-18",
+    "total_pieces": 3,
+    "reels": [
+      {
+        "piece_number": 1,
+        "reel_number": 1,
+        "day_folder": "01_Lunes",
+        "day_label": "Lunes",
+        "date": "2026-12-14",
+        "suggested_hour": "18:30 hs",
+        "theme_id": "dato_curioso",
+        "theme_label": "Dato curioso de ferretería",
+        "theme": {
+          "id": "dato_curioso",
+          "label": "Dato curioso de ferretería",
+          "hook_badge": "DATO CURIOSO",
+          "mood": "curious",
+          "needs_product": true,
+          "prompt_focus": "Contá un dato curioso real y sorprendente sobre el origen, diseño o truco escondido de herramientas/materiales de este rubro y conectalo con el producto de KALU."
+        },
+        "product_id": "alicate_corte_diagonal_biassoni_6",
+        "product": {
+          "id": "alicate_corte_diagonal_biassoni_6",
+          "brand": "BIASSONI",
+          "title": "ALICATE CORTE DIAGONAL 6 PULGADAS",
+          "subtitle": "ACERO CR-V • CORTE PRECISO",
+          "bullets": [
+            {
+              "head": "CORTE LIMPIO",
+              "desc": "Cuchillas alineadas con tratamiento térmico para cortes netos"
+            },
+            {
+              "head": "ACERO CR-V",
+              "desc": "Forjado en aleación resistente para máxima vida útil"
+            },
+            {
+              "head": "MANGO CONFORTABLE",
+              "desc": "Cubierta bimaterial ergonómica que reduce la fatiga"
+            },
+            {
+              "head": "TAMANO COMPACTO",
+              "desc": "Largo de 6 pulgadas (150 mm), ideal para espacios reducidos"
+            }
+          ],
+          "caption_ig": "✂️ Para cortes limpios y precisos sin pelearte con el cable, ¡este alicate Biassoni de 6\" es re práctico!\nForjado en acero Cr-V con mango bimaterial re cómodo para llegar fácil a cualquier rincón de tu tablero o instalación.\n\n📲 Consultanos al WhatsApp 3751-345909, ¡tu consulta no molesta!\n🟠 Conseguilo en Ferretería KALU (Eldorado, Misiones).",
+          "hashtags": [
+            "#FerreteriaKALU",
+            "#Biassoni",
+            "#Electricidad",
+            "#HerramientasDeMano",
+            "#Misiones"
+          ],
+          "cutout_path": "assets/cutouts/alicate_corte_diagonal_biassoni_6.png",
+          "source_drive_file_id": "1XJx9XmIpJBW-CRUdU63GBQe7hgQYSOtb",
+          "source_filename": "WhatsApp Image 2026-12-10 at 5.05.16 PM (1).jpeg",
+          "added_at": "2026-12-10T17:41:46.358274-03:00",
+          "times_used": 1,
+          "last_used_at": "2026-12-10T17:45:17.155719-03:00",
+          "last_variant": "C",
+          "reel_times_used": 1
+        },
+        "filename": "reel_01_dato_curioso_alicate_corte_diagonal_biassoni_6.mp4",
+        "cover_filename": "reel_01_dato_curioso_portada.jpg",
+        "script": {
+          "title": "EL SECRETO DEL ALICATE DIAGONAL",
+          "hook_badge": "DATO CURIOSO",
+          "mood": "curious",
+          "visual_model": "blueprint_curioso",
+          "caption_ig": "¿Sabías por qué se llama alicate diagonal y para qué sirve ese filo inclinado? 💡 En Ferretería KALU te mostramos el alicate Biassoni de 6 pulgadas en acero cromo vanadio, una masa total para laburar cómodo y prolijo. Escribinos directo a nuestro WhatsApp 3751-345909 o date una vuelta por el local en Eldorado. ¡¡Te esperamos!! 🛠️✨",
+          "hashtags": [
+            "#FerreteriaKALU",
+            "#EldoradoMisiones",
+            "#Misiones",
+            "#ReelsFerreteria",
+            "#Herramientas"
+          ],
+          "scenes": [
+            {
+              "pose": "sorprendido",
+              "narration": "¿Sabías por qué el alicate diagonal tiene sus cuchillas inclinadas a un costado y no al centro?",
+              "headline": "EL MISTERIO DEL ALICATE",
+              "sub_badge": "POR QUE CORTA DE COSTADO",
+              "show_product": true,
+              "sfx": "pop",
+              "camera": "push_in",
+              "vfx": "none",
+              "visual_cue": "wave_hook"
+            },
+            {
+              "pose": "explicando",
+              "narration": "Se diseñó así para cortar al ras de cualquier superficie sin rayar ni dejar puntas peligrosas, che.",
+              "headline": "CORTE AL RAS PERFECTO",
+              "sub_badge": "DISENO SIN REBARBAS",
+              "show_product": true,
+              "sfx": "ding",
+              "camera": "pan_right",
+              "vfx": "motes",
+              "visual_cue": "race_bars"
+            },
+            {
+              "pose": "mostrando",
+              "narration": "¡Y este Biassoni de seis pulgadas en acción corta alambre grueso como si fuera manteca tibia!",
+              "headline": "PODER BIASSONI EN ACCION",
+              "sub_badge": "ACERO CR-V DE MAXIMA DUREZA",
+              "show_product": true,
+              "sfx": "grinder",
+              "camera": "action_shake",
+              "vfx": "sparks",
+              "visual_cue": "circuit_leak"
+            },
+            {
+              "pose": "explicando",
+              "narration": "Viene forjado en acero cromo vanadio super resistente, con mango bimaterial comodísimo para laburar sin cansarte.",
+              "headline": "AGARRE CONFORTABLE Y PRECISO",
+              "sub_badge": "SEIS PULGADAS PURA POTENCIA",
+              "show_product": true,
+              "sfx": "clank",
+              "camera": "pan_left",
+              "vfx": "none",
+              "visual_cue": "callout_pin"
+            },
+            {
+              "pose": "risa",
+              "narration": "Así que dejá de pelar cables con los dientes, ¡cuidá la dentadura que el dentista no perdona!",
+              "headline": "CUIDA TUS DIENTES CHE",
+              "sub_badge": "EL ALICATE ES MAS BARATO",
+              "show_product": true,
+              "sfx": "rimshot",
+              "camera": "pull_back",
+              "vfx": "none",
+              "visual_cue": "spec_cards"
+            },
+            {
+              "pose": "cta",
+              "narration": "Conseguí tu Biassoni original en Ferretería KALU comunicándote al WhatsApp 3751-345909 acá en Eldorado.",
+              "headline": "PEDILO EN FERRETERIA KALU",
+              "sub_badge": "WHATSAPP 3751-345909",
+              "show_product": true,
+              "sfx": "ding",
+              "camera": "push_in",
+              "vfx": "impact_glow",
+              "visual_cue": "cta_badge"
+            }
+          ]
+        },
+        "duration_sec": 44.71,
+        "size_bytes": 3776733,
+        "tts_providers": [
+          "elevenlabs"
+        ],
+        "background_used": "default_store_1.jpg",
+        "drive_file_id": "1FHC6D9pg7kLBw5KU0Eak8k0V86xFBKJ_",
+        "drive_file_url": "https://drive.google.com/file/d/1FHC6D9pg7kLBw5KU0Eak8k0V86xFBKJ_/view"
+      },
+      {
+        "piece_number": 2,
+        "reel_number": 2,
+        "day_folder": "03_Miercoles",
+        "day_label": "Miércoles",
+        "date": "2026-12-16",
+        "suggested_hour": "18:30 hs",
+        "theme_id": "como_se_usa",
+        "theme_label": "Cómo se usa paso a paso",
+        "theme": {
+          "id": "como_se_usa",
+          "label": "Cómo se usa paso a paso",
+          "hook_badge": "PASO A PASO",
+          "mood": "upbeat",
+          "needs_product": true,
+          "prompt_focus": "Explicá en 3 pasos claros y seguros cómo usar este producto sin mandarse macanas, con tono amigable y consejo de ferretero."
+        },
+        "product_id": "espatulas_bremen_madera",
+        "product": {
+          "id": "espatulas_bremen_madera",
+          "brand": "BREMEN",
+          "title": "ESPÁTULA MANGO MADERA",
+          "subtitle": "ACERO #50 • USO PROFESIONAL • VARIAS MEDIDAS",
+          "bullets": [
+            {
+              "head": "HOJA ACERO #50",
+              "desc": "Flexibilidad justa y alta resistencia al desgaste"
+            },
+            {
+              "head": "MANGO DE MADERA",
+              "desc": "Agarre cómodo y firme con ojal metálico para colgar"
+            },
+            {
+              "head": "VARIAS MEDIDAS EN STOCK",
+              "desc": "Disponibles desde 2\" hasta 4\" para cada superficie"
+            },
+            {
+              "head": "USO PROFESIONAL",
+              "desc": "Ideal para enduido, masilla, pintura y raspado"
+            }
+          ],
+          "caption_ig": "🎨 ¿Pintando o arreglando paredes en casa? Con las espátulas BREMEN el laburo queda de primera.\nHoja de acero templado con la flexibilidad justa y mango de madera bien cómodo para aplicar enduido o raspar pintura sin cansarte.\n\n📲 Consultanos al WhatsApp 3751-345909, ¡tu consulta no molesta!\n🟠 Conseguilas en Ferretería KALU (Eldorado, Misiones).",
+          "hashtags": [
+            "#FerreteriaKALU",
+            "#Bremen",
+            "#Espatulas",
+            "#Pintura",
+            "#Durlock",
+            "#HerramientasManuales"
+          ],
+          "cutout_path": "assets/cutouts/espatulas_bremen_madera.png",
+          "source_filename": "WhatsApp Image 2026-12-10 at 3.49.15 PM.jpeg",
+          "added_at": "2026-12-10T10:55:00-03:00",
+          "times_used": 1,
+          "last_used_at": "2026-12-10T17:45:17.155719-03:00",
+          "last_variant": "C",
+          "reel_times_used": 1
+        },
+        "filename": "reel_02_como_se_usa_espatulas_bremen_madera.mp4",
+        "cover_filename": "reel_02_como_se_usa_portada.jpg",
+        "script": {
+          "title": "PASO A PASO ESPATULA BREMEN",
+          "hook_badge": "PASO A PASO",
+          "mood": "upbeat",
+          "visual_model": "tutorial_cards",
+          "caption_ig": "¡Dejá tus paredes impecables sin renegar! Chequeá este paso a paso para usar la espátula Bremen de mango de madera como un verdadero profesional en Eldorado. Escribinos directo al WhatsApp 3751-345909. ¡¡Te esperamos!! 🛠️✨",
+          "hashtags": [
+            "#FerreteriaKALU",
+            "#EldoradoMisiones",
+            "#Misiones",
+            "#ReelsFerreteria",
+            "#Herramientas"
+          ],
+          "scenes": [
+            {
+              "pose": "sorprendido",
+              "narration": "¿Querés masillar o raspar como los dioses sin dejar surcos en la pared de tu casa?",
+              "headline": "CHAU SURCOS EN LA PARED",
+              "sub_badge": "TRES PASOS CLAVE",
+              "show_product": true,
+              "sfx": "pop",
+              "camera": "push_in",
+              "vfx": "none",
+              "visual_cue": "intro_product"
+            },
+            {
+              "pose": "mostrando",
+              "narration": "Primer paso, che: limpiá bien la superficie y elegí la medida justa de dos a cuatro pulgadas.",
+              "headline": "PASO UNO ELEGÍ LA MEDIDA",
+              "sub_badge": "DE DOS A CUATRO PULGADAS",
+              "show_product": true,
+              "sfx": "whoosh",
+              "camera": "pan_right",
+              "vfx": "none",
+              "visual_cue": "angle_gauge"
+            },
+            {
+              "pose": "explicando",
+              "narration": "¡Segundo paso! Raspá con fuerza la pintura vieja con la hoja de acero desbastando cada rebaba rebelde.",
+              "headline": "PASO DOS RASPADO A FONDO",
+              "sub_badge": "HOJA DE ACERO 50",
+              "show_product": true,
+              "sfx": "grinder",
+              "camera": "action_shake",
+              "vfx": "sparks",
+              "visual_cue": "wall_pass"
+            },
+            {
+              "pose": "risa",
+              "narration": "Tercer paso: cargás enduido a cuarenta y cinco grados, ¡nada de usarla de cuchara pal guiso!",
+              "headline": "PASO TRES APLICÁ PAREJO",
+              "sub_badge": "ANGULO DE 45 GRADOS",
+              "show_product": true,
+              "sfx": "rimshot",
+              "camera": "pull_back",
+              "vfx": "impact_glow",
+              "visual_cue": "checklist_3"
+            },
+            {
+              "pose": "mostrando",
+              "narration": "El mango de madera tiene un agarre bien firme y ojal metálico para colgarla en tu taller.",
+              "headline": "MANGO COMODO Y RESISTENTE",
+              "sub_badge": "OJAL METALICO PARA COLGAR",
+              "show_product": true,
+              "sfx": "ding",
+              "camera": "pan_left",
+              "vfx": "motes",
+              "visual_cue": "product_chips"
+            },
+            {
+              "pose": "cta",
+              "narration": "Escribinos al WhatsApp 3751-345909 en Ferretería KALU y llevate tu espátula Bremen en Eldorado hoy mismo.",
+              "headline": "PEDILA EN FERRETERIA KALU",
+              "sub_badge": "WHATSAPP 3751 345909",
+              "show_product": true,
+              "sfx": "clank",
+              "camera": "push_in",
+              "vfx": "none",
+              "visual_cue": "cta_editorial"
+            }
+          ]
+        },
+        "duration_sec": 42.25,
+        "size_bytes": 2460937,
+        "tts_providers": [
+          "elevenlabs"
+        ],
+        "background_used": "default_store_2.jpg",
+        "drive_file_id": "1g-8kbCyH508P8sTVUJvduidnJgbeLETE",
+        "drive_file_url": "https://drive.google.com/file/d/1g-8kbCyH508P8sTVUJvduidnJgbeLETE/view"
+      },
+      {
+        "piece_number": 3,
+        "reel_number": 3,
+        "day_folder": "05_Viernes",
+        "day_label": "Viernes",
+        "date": "2026-12-18",
+        "suggested_hour": "18:30 hs",
+        "theme_id": "mito_o_tip",
+        "theme_label": "Mito vs Realidad",
+        "theme": {
+          "id": "mito_o_tip",
+          "label": "Mito vs Realidad",
+          "hook_badge": "MITO VS REALIDAD",
+          "mood": "curious",
+          "needs_product": true,
+          "prompt_focus": "Derribá un mito clásico de taller o dá un consejo profesional que ahorra plata y dolores de cabeza, recomendando hacerlo bien con herramientas de calidad en KALU."
+        },
+        "product_id": "pinza_universal_biassoni_8_2",
+        "product": {
+          "id": "pinza_universal_biassoni_8_2",
+          "brand": "BIASSONI",
+          "title": "PINZA UNIVERSAL 8 PULGADAS",
+          "subtitle": "ACERO CR-V • USO PROFESIONAL",
+          "bullets": [
+            {
+              "head": "ACERO CROMO VANADIO",
+              "desc": "Material Cr-V de alta durabilidad y resistencia al desgaste"
+            },
+            {
+              "head": "MANGO ERGONOMICO",
+              "desc": "Grip bimaterial antideslizante para mayor confort y palanca"
+            },
+            {
+              "head": "FILO TEMPLADO",
+              "desc": "Zona de corte reforzada para alambres y cables diversos"
+            },
+            {
+              "head": "MEDIDA 8 PULGADAS",
+              "desc": "Largo de 200 mm, tamaño estándar versátil para todo trabajo"
+            }
+          ],
+          "caption_ig": "🔧 Si te estás armando la caja de herramientas, ¡esta pinza Biassoni de 8\" es una fija que no puede faltar!\nViene en acero cromo vanadio de alta resistencia, filo templado para cortar cables o alambres al toque y mango ergonómico antideslizante para agarrar firme cualquier laburo.\n\n📲 Escribinos al WhatsApp 3751-345909, ¡tu consulta no molesta!\n🟠 Conseguila en Ferretería KALU (Eldorado, Misiones).",
+          "hashtags": [
+            "#FerreteriaKALU",
+            "#Biassoni",
+            "#Herramientas",
+            "#EldoradoMisiones",
+            "#Ferreteria"
+          ],
+          "cutout_path": "assets/cutouts/pinza_universal_biassoni_8_2.png",
+          "source_drive_file_id": "1XJx9XmIpJBW-CRUdU63GBQe7hgQYSOtb",
+          "source_filename": "WhatsApp Image 2026-12-10 at 5.05.16 PM (1).jpeg",
+          "added_at": "2026-12-10T17:41:46.358274-03:00",
+          "times_used": 1,
+          "last_used_at": "2026-12-10T17:45:17.155719-03:00",
+          "last_variant": "C",
+          "reel_times_used": 1
+        },
+        "filename": "reel_03_mito_o_tip_pinza_universal_biassoni_8_2.mp4",
+        "cover_filename": "reel_03_mito_o_tip_portada.jpg",
+        "script": {
+          "title": "MITO DE TALLER PINZAS",
+          "hook_badge": "MITO VS REALIDAD",
+          "mood": "curious",
+          "visual_model": "mito_realidad",
+          "caption_ig": "¡Basta de renegar con herramientas que se mellan al primer intento! 🛠️ En el taller misionero se labura con lo mejor: descubrí la pinza universal Biassoni de acero Cr-V en Ferretería KALU. Escribinos directo al WhatsApp 3751-345909 y llevate la tuya. ¡¡Te esperamos!!",
+          "hashtags": [
+            "#FerreteriaKALU",
+            "#EldoradoMisiones",
+            "#Misiones",
+            "#ReelsFerreteria",
+            "#Herramientas",
+            "#Biassoni"
+          ],
+          "scenes": [
+            {
+              "pose": "sorprendido",
+              "narration": "¿Cualquier pinza sirve para cortar alambre duro? ¡Mito total, che! Las comunes terminan melladas al toque.",
+              "headline": "MITO DE TALLER",
+              "sub_badge": "TODA PINZA CORTA IGUAL",
+              "show_product": false,
+              "sfx": "whoosh",
+              "camera": "push_in",
+              "vfx": "none",
+              "visual_cue": "split_hook"
+            },
+            {
+              "pose": "mostrando",
+              "narration": "Para laburar en serio necesitás calidad. Mirá esta pinza universal Biassoni de ocho pulgadas en acero cromo vanadio.",
+              "headline": "BIASSONI UNIVERSAL",
+              "sub_badge": "ACERO CROMO VANADIO",
+              "show_product": true,
+              "sfx": "ding",
+              "camera": "pan_right",
+              "vfx": "impact_glow",
+              "visual_cue": "myth_stamp"
+            },
+            {
+              "pose": "explicando",
+              "narration": "Tiene filo templado de alta resistencia. Corta alambres gruesos como si fueran manteca, sin desafilarse jamás.",
+              "headline": "FILO TEMPLADO REFORZADO",
+              "sub_badge": "CORTE PRECISO Y POTENTE",
+              "show_product": true,
+              "sfx": "grinder",
+              "camera": "action_shake",
+              "vfx": "sparks",
+              "visual_cue": "radar_wipe"
+            },
+            {
+              "pose": "risa",
+              "narration": "Y su mango antideslizante cuida tus dedos; ¡lo único duro acá tiene que ser el alambre!",
+              "headline": "GRIP ERGONOMICO",
+              "sub_badge": "CERO FATIGA AL LABURAR",
+              "show_product": true,
+              "sfx": "rimshot",
+              "camera": "pan_left",
+              "vfx": "none",
+              "visual_cue": "savings_bars"
+            },
+            {
+              "pose": "explicando",
+              "narration": "Una herramienta profesional que te ahorra renegadas y te dura toda la vida en el taller misionero.",
+              "headline": "CALIDAD PROFESIONAL",
+              "sub_badge": "INVERSION QUE DURA ANOS",
+              "show_product": true,
+              "sfx": "pop",
+              "camera": "pull_back",
+              "vfx": "motes",
+              "visual_cue": "bulb_spotlight"
+            },
+            {
+              "pose": "cta",
+              "narration": "Escribinos ya al WhatsApp 3751-345909 y pedí tu pinza Biassoni acá en Ferretería KALU, Eldorado.",
+              "headline": "CONSEGUILA EN KALU",
+              "sub_badge": "ESCRIBINOS AL WHATSAPP",
+              "show_product": true,
+              "sfx": "ding",
+              "camera": "push_in",
+              "vfx": "impact_glow",
+              "visual_cue": "cta_myth"
+            }
+          ]
+        },
+        "duration_sec": 46.9,
+        "size_bytes": 3246924,
+        "tts_providers": [
+          "elevenlabs"
+        ],
+        "background_used": "default_store_1.jpg",
+        "drive_file_id": "1MPWDeSW4bFmc_daeR-18Wjm8MEDvMnhu",
+        "drive_file_url": "https://drive.google.com/file/d/1MPWDeSW4bFmc_daeR-18Wjm8MEDvMnhu/view"
+      }
+    ]
+  }
+}

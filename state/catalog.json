@@ -167,7 +167,8 @@
       "added_at": "2026-12-10T10:55:00-03:00",
       "times_used": 1,
       "last_used_at": "2026-12-10T17:45:17.155719-03:00",
-      "last_variant": "C"
+      "last_variant": "C",
+      "reel_times_used": 1
     },
     {
       "id": "amoladora_dogo_2250w",
@@ -472,7 +473,8 @@
       "added_at": "2026-12-10T17:41:46.358274-03:00",
       "times_used": 1,
       "last_used_at": "2026-12-10T17:45:17.155719-03:00",
-      "last_variant": "C"
+      "last_variant": "C",
+      "reel_times_used": 1
     },
     {
       "id": "alicate_corte_diagonal_biassoni_6",
@@ -511,7 +513,8 @@
       "added_at": "2026-12-10T17:41:46.358274-03:00",
       "times_used": 1,
       "last_used_at": "2026-12-10T17:45:17.155719-03:00",
-      "last_variant": "C"
+      "last_variant": "C",
+      "reel_times_used": 1
     },
     {
       "id": "llave_ajustable_con_grip_biassoni_8",
