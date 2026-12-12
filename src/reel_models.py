@@ -668,6 +668,45 @@ def _draw_scene_title_block(
     return y_end + 8
 
 
+def _product_info(ctx: dict[str, Any]) -> dict[str, Any]:
+    prod = dict(ctx.get("product") or {})
+    pid = str(prod.get("id") or "").strip().lower()
+    brand = _safe_text(prod.get("brand") or "KALU").upper()
+    title = _safe_text(prod.get("title") or "HERRAMIENTA DE CALIDAD").upper()
+    subtitle = _safe_text(prod.get("subtitle") or "CALIDAD Y RESPALDO EN FERRETERÍA KALU").upper()
+    bullets_raw = list(prod.get("bullets") or [])
+    bullets: list[tuple[str, str]] = []
+    for b in bullets_raw:
+        if isinstance(b, dict):
+            h = _safe_text(b.get("head") or "").upper()
+            d = _safe_text(b.get("desc") or "").upper()
+            if h or d:
+                bullets.append((h or brand, d or subtitle))
+    full_title = title if (not brand or brand in title) else f"{title} {brand}"
+    return {
+        "id": pid,
+        "brand": brand,
+        "title": title,
+        "full_title": full_title[:44],
+        "subtitle": subtitle[:48],
+        "bullets": bullets,
+    }
+
+
+def _product_bullets(info: dict[str, Any], count: int = 3) -> list[tuple[str, str]]:
+    items = list(info.get("bullets") or [])
+    fallbacks = [
+        (f"MARCA {info['brand']}", info["subtitle"]),
+        ("USO PROFESIONAL", "IDEAL PARA HOGAR, OBRA Y TALLER"),
+        ("STOCK EN KALU", "ELDORADO, MISIONES · ASESORAMIENTO REAL"),
+    ]
+    idx = 0
+    while len(items) < count:
+        items.append(fallbacks[idx % len(fallbacks)])
+        idx += 1
+    return items[:count]
+
+
 def _render_blueprint_frame(ctx: dict[str, Any], active_sc: dict[str, Any], active_idx: int, t: float, sc_elapsed: float, sc_dur: float) -> Image.Image:
     frame = ctx["bg"].copy()
     draw = ImageDraw.Draw(frame)
@@ -675,6 +714,9 @@ def _render_blueprint_frame(ctx: dict[str, Any], active_sc: dict[str, Any], acti
     cue = str(active_sc.get("visual_cue") or "wave_hook")
     cutout = ctx["cutout"]
     mascot_cta = ctx["mascots"].get("cta")
+    info = _product_info(ctx)
+    bullets = _product_bullets(info, 3)
+    is_disyuntor = ("disyuntor" in info["id"]) or ("disyuntor" in info["title"].lower())
     cyan = (56, 189, 248)
     orange = (255, 97, 0)
     green = (34, 197, 94)
@@ -684,14 +726,13 @@ def _render_blueprint_frame(ctx: dict[str, Any], active_sc: dict[str, Any], acti
 
     if cue == "cta_badge":
         _draw_scene_title_block(draw, active_sc["headline"], active_sc.get("sub_badge", ""), sc_elapsed, pill_bg=cyan, pill_fg=(10, 18, 32))
-        _draw_cta_banner_box(frame, draw, cutout, mascot_cta, sc_elapsed, "DISYUNTOR BIPOLAR SICA", "SEGURIDAD PARA TU HOGAR Y TALLER", dark_mode=True, accent=cyan, t=t)
+        _draw_cta_banner_box(frame, draw, cutout, mascot_cta, sc_elapsed, info["full_title"], info["subtitle"], dark_mode=True, accent=cyan, t=t)
         return frame
 
     y_after = _draw_scene_title_block(draw, active_sc["headline"], active_sc.get("sub_badge", ""), sc_elapsed, pill_bg=cyan, pill_fg=(10, 18, 32))
     stage_top = max(365, y_after + 14)
 
     if cue == "wave_hook":
-        # Glowing 60Hz double sine wave + pulsing target rings + speed badge
         cy_wave = 720
         pts_a = []
         pts_b = []
@@ -713,95 +754,127 @@ def _render_blueprint_frame(ctx: dict[str, Any], active_sc: dict[str, Any], acti
         draw.rounded_rectangle([130, 930, 910, 1210], radius=28, fill=(16, 32, 60), outline=cyan, width=3)
         if cutout is not None:
             _paste_centered_scaled(frame, cutout, 250, 1070, 0.42 * min(1.05, eo))
-        _draw_icon_bolt(draw, 825, 1020, 42, fill=(250, 204, 21))
-        draw.text((390, 975), "< 30 ms", font=_font(FONT_BLACK, 84), fill=green)
-        draw.text((390, 1085), "CORTE AUTOMÁTICO REAL", font=_font(FONT_EXTRABOLD, 27), fill=(224, 242, 254))
-        draw.text((390, 1128), "ANTES DE QUE LO SIENTAS", font=_font(FONT_BOLD, 24), fill=cyan)
+        if is_disyuntor:
+            _draw_icon_bolt(draw, 825, 1020, 42, fill=(250, 204, 21))
+            draw.text((390, 975), "< 30 ms", font=_font(FONT_BLACK, 84), fill=green)
+            draw.text((390, 1085), "CORTE AUTOMÁTICO REAL", font=_font(FONT_EXTRABOLD, 27), fill=(224, 242, 254))
+            draw.text((390, 1128), "ANTES DE QUE LO SIENTAS", font=_font(FONT_BOLD, 24), fill=cyan)
+        else:
+            _draw_icon_sparkle(draw, 845, 985, 28, fill=(250, 204, 21))
+            draw.text((385, 965), info["brand"][:18], font=_font(FONT_BLACK, 44), fill=green)
+            _draw_centered_wrapped(draw, info["title"][:44], _font(FONT_EXTRABOLD, 27), 625, 1030, 460, fill=(224, 242, 254), max_lines=2)
+            _draw_centered_wrapped(draw, _safe_text(active_sc.get("sub_badge") or info["subtitle"])[:44], _font(FONT_BOLD, 22), 625, 1122, 460, fill=cyan, max_lines=2)
 
     elif cue == "race_bars":
         draw.rounded_rectangle([68, stage_top + 10, 972, 1270], radius=30, fill=(14, 27, 50), outline=(42, 86, 145), width=3)
-        _draw_centered_wrapped(draw, "CARRERA EN MILISEGUNDOS", _font(FONT_EXTRABOLD, 34), 520, stage_top + 48, 820, fill=(224, 242, 254))
+        if is_disyuntor:
+            _draw_centered_wrapped(draw, "CARRERA EN MILISEGUNDOS", _font(FONT_EXTRABOLD, 34), 520, stage_top + 48, 820, fill=(224, 242, 254))
+            bar_p_hum = _clamp01(sc_prog / 0.85)
+            hum_ms = int(round(300 * bar_p_hum))
+            y1 = stage_top + 150
+            draw.text((112, y1), "PARPADEO HUMANO", font=_font(FONT_EXTRABOLD, 28), fill=amber)
+            draw.text((735, y1 - 6), f"{hum_ms:03d} ms", font=_font(FONT_BLACK, 38), fill=amber)
+            draw.rounded_rectangle([112, y1 + 48, 928, y1 + 116], radius=20, fill=(22, 40, 72), outline=(65, 92, 130), width=2)
+            fw1 = max(28, int(round(816 * bar_p_hum)))
+            draw.rounded_rectangle([112, y1 + 48, 112 + fw1, y1 + 116], radius=20, fill=amber)
 
-        # Bar 1: Parpadeo humano 0 -> 300ms
-        bar_p_hum = _clamp01(sc_prog / 0.85)
-        hum_ms = int(round(300 * bar_p_hum))
-        y1 = stage_top + 150
-        draw.text((112, y1), "PARPADEO HUMANO", font=_font(FONT_EXTRABOLD, 28), fill=amber)
-        draw.text((735, y1 - 6), f"{hum_ms:03d} ms", font=_font(FONT_BLACK, 38), fill=amber)
-        draw.rounded_rectangle([112, y1 + 48, 928, y1 + 116], radius=20, fill=(22, 40, 72), outline=(65, 92, 130), width=2)
-        fw1 = max(28, int(round(816 * bar_p_hum)))
-        draw.rounded_rectangle([112, y1 + 48, 112 + fw1, y1 + 116], radius=20, fill=amber)
+            lock_p = _clamp01(sc_prog / 0.28)
+            sica_ms = int(round(30 * _ease_out_cubic(lock_p)))
+            y2 = y1 + 215
+            draw.text((112, y2), "DISYUNTOR SICA", font=_font(FONT_EXTRABOLD, 28), fill=green)
+            draw.text((735, y2 - 6), f"{sica_ms:03d} ms", font=_font(FONT_BLACK, 38), fill=green)
+            draw.rounded_rectangle([112, y2 + 48, 928, y2 + 116], radius=20, fill=(22, 40, 72), outline=green, width=3)
+            fw2 = max(32, int(round(125 * _ease_out_cubic(lock_p))))
+            draw.rounded_rectangle([112, y2 + 48, 112 + fw2, y2 + 116], radius=20, fill=green)
+            if lock_p >= 0.95:
+                pop = _ease_out_back((sc_prog - 0.28) / 0.14)
+                badge_x = 112 + fw2 + 24
+                _draw_icon_check(draw, badge_x + 24, y2 + 82, int(round(24 * min(1.1, pop))), bg=green)
+                draw.rounded_rectangle([badge_x + 62, y2 + 54, 898, y2 + 110], radius=16, fill=(20, 83, 45), outline=green, width=2)
+                draw.text((badge_x + 84, y2 + 67), "10X MÁS RÁPIDO · CORTA YA", font=_font(FONT_EXTRABOLD, 25), fill=(255, 255, 255))
 
-        # Bar 2: Disyuntor SICA locks at 30ms (0.28 of scene)
-        lock_p = _clamp01(sc_prog / 0.28)
-        sica_ms = int(round(30 * _ease_out_cubic(lock_p)))
-        y2 = y1 + 215
-        draw.text((112, y2), "DISYUNTOR SICA", font=_font(FONT_EXTRABOLD, 28), fill=green)
-        draw.text((735, y2 - 6), f"{sica_ms:03d} ms", font=_font(FONT_BLACK, 38), fill=green)
-        draw.rounded_rectangle([112, y2 + 48, 928, y2 + 116], radius=20, fill=(22, 40, 72), outline=green, width=3)
-        # Visual 10x width comparison (~10% of 300ms bar, highlighted with crisp badge!)
-        fw2 = max(32, int(round(125 * _ease_out_cubic(lock_p))))
-        draw.rounded_rectangle([112, y2 + 48, 112 + fw2, y2 + 116], radius=20, fill=green)
-        if lock_p >= 0.95:
-            pop = _ease_out_back((sc_prog - 0.28) / 0.14)
-            badge_x = 112 + fw2 + 24
-            _draw_icon_check(draw, badge_x + 24, y2 + 82, int(round(24 * min(1.1, pop))), bg=green)
-            draw.rounded_rectangle([badge_x + 62, y2 + 54, 898, y2 + 110], radius=16, fill=(20, 83, 45), outline=green, width=2)
-            draw.text((badge_x + 84, y2 + 67), "10X MÁS RÁPIDO · CORTA YA", font=_font(FONT_EXTRABOLD, 25), fill=(255, 255, 255))
+            draw.rounded_rectangle([112, y2 + 190, 928, 1215], radius=24, fill=(19, 38, 68), outline=cyan, width=2)
+            if cutout is not None:
+                _paste_centered_scaled(frame, cutout, 260, y2 + 325, 0.46)
+            draw.text((405, y2 + 235), "30 ms", font=_font(FONT_BLACK, 92), fill=(255, 255, 255))
+            draw.text((405, y2 + 345), "ANTES DE QUE LLEGUE", font=_font(FONT_EXTRABOLD, 28), fill=cyan)
+            draw.text((405, y2 + 383), "AL CORAZÓN", font=_font(FONT_EXTRABOLD, 28), fill=(250, 204, 21))
+        else:
+            hdr = _safe_text(active_sc.get("sub_badge") or "RENDIMIENTO COMPARADO")[:38]
+            _draw_centered_wrapped(draw, hdr, _font(FONT_EXTRABOLD, 34), 520, stage_top + 48, 820, fill=(224, 242, 254))
+            p1 = _ease_out_cubic(sc_prog / 0.70)
+            y1 = stage_top + 150
+            draw.text((112, y1), "OPCIÓN GENÉRICA", font=_font(FONT_EXTRABOLD, 28), fill=amber)
+            draw.text((755, y1 - 6), f"{int(round(45 * p1))}%", font=_font(FONT_BLACK, 38), fill=amber)
+            draw.rounded_rectangle([112, y1 + 48, 928, y1 + 116], radius=20, fill=(22, 40, 72), outline=(65, 92, 130), width=2)
+            draw.rounded_rectangle([112, y1 + 48, 112 + max(28, int(round(370 * p1))), y1 + 116], radius=20, fill=amber)
 
-        # Big takeaway metric box
-        draw.rounded_rectangle([112, y2 + 190, 928, 1215], radius=24, fill=(19, 38, 68), outline=cyan, width=2)
-        if cutout is not None:
-            _paste_centered_scaled(frame, cutout, 260, y2 + 325, 0.46)
-        draw.text((405, y2 + 235), "30 ms", font=_font(FONT_BLACK, 92), fill=(255, 255, 255))
-        draw.text((405, y2 + 345), "ANTES DE QUE LLEGUE", font=_font(FONT_EXTRABOLD, 28), fill=cyan)
-        draw.text((405, y2 + 383), "AL CORAZÓN", font=_font(FONT_EXTRABOLD, 28), fill=(250, 204, 21))
+            p2 = _ease_out_cubic(sc_prog / 0.55)
+            y2 = y1 + 215
+            draw.text((112, y2), f"{info['brand']} · KALU"[:28], font=_font(FONT_EXTRABOLD, 28), fill=green)
+            draw.text((735, y2 - 6), f"{int(round(100 * p2))}%", font=_font(FONT_BLACK, 38), fill=green)
+            draw.rounded_rectangle([112, y2 + 48, 928, y2 + 116], radius=20, fill=(22, 40, 72), outline=green, width=3)
+            draw.rounded_rectangle([112, y2 + 48, 112 + max(32, int(round(816 * p2))), y2 + 116], radius=20, fill=green)
+            if p2 >= 0.88:
+                draw.rounded_rectangle([320, y2 + 56, 905, y2 + 108], radius=16, fill=(20, 83, 45), outline=green, width=2)
+                draw.text((352, y2 + 69), "PRECISIÓN Y DURABILIDAD REAL", font=_font(FONT_EXTRABOLD, 24), fill=(255, 255, 255))
+
+            draw.rounded_rectangle([112, y2 + 190, 928, 1215], radius=24, fill=(19, 38, 68), outline=cyan, width=2)
+            if cutout is not None:
+                _paste_centered_scaled(frame, cutout, 250, y2 + 325, 0.45)
+            _draw_centered_wrapped(draw, bullets[0][0][:28], _font(FONT_BLACK, 36), 635, y2 + 235, 450, fill=(255, 255, 255), max_lines=2)
+            _draw_centered_wrapped(draw, bullets[0][1][:58], _font(FONT_BOLD, 25), 635, y2 + 325, 450, fill=cyan, max_lines=3)
 
     elif cue == "circuit_leak":
         draw.rounded_rectangle([68, stage_top + 10, 972, 1270], radius=30, fill=(14, 27, 50), outline=(42, 86, 145), width=3)
-        _draw_centered_wrapped(draw, "CORRIENTE DE FASE Y NEUTRO", _font(FONT_EXTRABOLD, 32), 520, stage_top + 46, 820, fill=(224, 242, 254))
+        if is_disyuntor:
+            _draw_centered_wrapped(draw, "CORRIENTE DE FASE Y NEUTRO", _font(FONT_EXTRABOLD, 32), 520, stage_top + 46, 820, fill=(224, 242, 254))
+            y_fase = stage_top + 190
+            y_neut = stage_top + 430
+            tripped = sc_prog >= 0.44
+            draw.line([(120, y_fase), (680, y_fase)], fill=orange, width=10)
+            draw.line([(120, y_neut), (680, y_neut)], fill=cyan, width=10)
+            draw.text((120, y_fase - 44), "FASE (ENTRA)", font=_font(FONT_BOLD, 24), fill=orange)
+            draw.text((120, y_neut + 22), "NEUTRO (VUELVE)", font=_font(FONT_BOLD, 24), fill=cyan)
 
-        y_fase = stage_top + 190
-        y_neut = stage_top + 430
-        tripped = sc_prog >= 0.44
+            flow_t = t if not tripped else (sc_dur * 0.44)
+            for k in range(5):
+                px_f = 140 + ((int(flow_t * 220) + k * 110) % 520)
+                draw.ellipse([px_f - 9, y_fase - 9, px_f + 9, y_fase + 9], fill=(255, 235, 180))
+                px_n = 660 - ((int(flow_t * 220) + k * 110) % 520)
+                draw.ellipse([px_n - 9, y_neut - 9, px_n + 9, y_neut + 9], fill=(224, 242, 254))
 
-        # Parallel cables
-        draw.line([(120, y_fase), (680, y_fase)], fill=orange, width=10)
-        draw.line([(120, y_neut), (680, y_neut)], fill=cyan, width=10)
-        draw.text((120, y_fase - 44), "FASE (ENTRA)", font=_font(FONT_BOLD, 24), fill=orange)
-        draw.text((120, y_neut + 22), "NEUTRO (VUELVE)", font=_font(FONT_BOLD, 24), fill=cyan)
+            leak_col = (239, 68, 68)
+            draw.line([(430, y_fase), (430, y_fase + 150)], fill=leak_col, width=7)
+            draw.polygon([(412, y_fase + 145), (448, y_fase + 145), (430, y_fase + 175)], fill=leak_col)
+            draw.rounded_rectangle([305, y_fase + 62, 555, y_fase + 112], radius=12, fill=(127, 29, 29), outline=leak_col, width=2)
+            draw.text((332, y_fase + 74), "FUGA 30 mA", font=_font(FONT_EXTRABOLD, 25), fill=(255, 255, 255))
 
-        # Flowing electrons (halt smoothly once tripped!)
-        flow_t = t if not tripped else (sc_dur * 0.44)
-        for k in range(5):
-            px_f = 140 + ((int(flow_t * 220) + k * 110) % 520)
-            draw.ellipse([px_f - 9, y_fase - 9, px_f + 9, y_fase + 9], fill=(255, 235, 180))
-            px_n = 660 - ((int(flow_t * 220) + k * 110) % 520)
-            draw.ellipse([px_n - 9, y_neut - 9, px_n + 9, y_neut + 9], fill=(224, 242, 254))
+            bx0, by0 = 700, stage_top + 145
+            box_col = (20, 83, 45) if not tripped else (127, 29, 29)
+            bdr_col = green if not tripped else leak_col
+            draw.rounded_rectangle([bx0, by0, bx0 + 230, by0 + 340], radius=24, fill=box_col, outline=bdr_col, width=4)
+            draw.text((bx0 + 35, by0 + 26), "DISYUNTOR", font=_font(FONT_EXTRABOLD, 26), fill=(255, 255, 255))
+            sw_y = by0 + 135 if not tripped else by0 + 205
+            draw.rounded_rectangle([bx0 + 55, by0 + 110, bx0 + 175, by0 + 250], radius=18, fill=(15, 23, 42))
+            draw.rounded_rectangle([bx0 + 65, sw_y - 24, bx0 + 165, sw_y + 24], radius=12, fill=green if not tripped else leak_col)
+            status_txt = "ON" if not tripped else "CORTE!"
+            draw.text((bx0 + (88 if not tripped else 56), by0 + 280), status_txt, font=_font(FONT_BLACK, 32), fill=(255, 255, 255))
 
-        # Leak arrow branching down at x=430
-        leak_col = (239, 68, 68)
-        draw.line([(430, y_fase), (430, y_fase + 150)], fill=leak_col, width=7)
-        draw.polygon([(412, y_fase + 145), (448, y_fase + 145), (430, y_fase + 175)], fill=leak_col)
-        draw.rounded_rectangle([305, y_fase + 62, 555, y_fase + 112], radius=12, fill=(127, 29, 29), outline=leak_col, width=2)
-        draw.text((332, y_fase + 74), "FUGA 30 mA", font=_font(FONT_EXTRABOLD, 25), fill=(255, 255, 255))
-
-        # Animated Breaker Toggle on right (x=700..930)
-        bx0, by0 = 700, stage_top + 145
-        box_col = (20, 83, 45) if not tripped else (127, 29, 29)
-        bdr_col = green if not tripped else leak_col
-        draw.rounded_rectangle([bx0, by0, bx0 + 230, by0 + 340], radius=24, fill=box_col, outline=bdr_col, width=4)
-        draw.text((bx0 + 35, by0 + 26), "DISYUNTOR", font=_font(FONT_EXTRABOLD, 26), fill=(255, 255, 255))
-        # Toggle switch graphic
-        sw_y = by0 + 135 if not tripped else by0 + 205
-        draw.rounded_rectangle([bx0 + 55, by0 + 110, bx0 + 175, by0 + 250], radius=18, fill=(15, 23, 42))
-        draw.rounded_rectangle([bx0 + 65, sw_y - 24, bx0 + 165, sw_y + 24], radius=12, fill=green if not tripped else leak_col)
-        status_txt = "ON" if not tripped else "CORTE!"
-        draw.text((bx0 + (88 if not tripped else 56), by0 + 280), status_txt, font=_font(FONT_BLACK, 32), fill=(255, 255, 255))
-
-        footer_msg = "MIDE LA DIFERENCIA AL INSTANTE Y CORTA EL CIRCUITO" if tripped else "DETECTA SI FALTA CORRIENTE AL VOLVER..."
-        draw.rounded_rectangle([108, stage_top + 575, 932, 1215], radius=22, fill=(19, 38, 68), outline=cyan, width=2)
-        _draw_centered_wrapped(draw, footer_msg, _font(FONT_EXTRABOLD, 29), 520, stage_top + 615, 760, fill=(250, 204, 21) if tripped else (224, 242, 254))
+            footer_msg = "MIDE LA DIFERENCIA AL INSTANTE Y CORTA EL CIRCUITO" if tripped else "DETECTA SI FALTA CORRIENTE AL VOLVER..."
+            draw.rounded_rectangle([108, stage_top + 575, 932, 1215], radius=22, fill=(19, 38, 68), outline=cyan, width=2)
+            _draw_centered_wrapped(draw, footer_msg, _font(FONT_EXTRABOLD, 29), 520, stage_top + 615, 760, fill=(250, 204, 21) if tripped else (224, 242, 254))
+        else:
+            _draw_centered_wrapped(draw, f"INGENIERÍA {info['brand']}"[:32], _font(FONT_EXTRABOLD, 34), 520, stage_top + 46, 820, fill=(224, 242, 254))
+            cx_p, cy_p = 520, stage_top + 335
+            for k in range(3):
+                rr = 140 + k * 58 + int(round(math.sin(t * 3.5 + k) * 10))
+                draw.ellipse([cx_p - rr, cy_p - rr, cx_p + rr, cy_p + rr], outline=cyan if k == 0 else (34, 96, 160), width=3)
+            if cutout is not None:
+                _paste_centered_scaled(frame, cutout, cx_p, cy_p, 0.84)
+            draw.rounded_rectangle([108, stage_top + 575, 932, 1215], radius=22, fill=(19, 38, 68), outline=cyan, width=2)
+            _draw_centered_wrapped(draw, bullets[1][0][:34], _font(FONT_BLACK, 32), 520, stage_top + 605, 760, fill=(250, 204, 21), max_lines=1)
+            _draw_centered_wrapped(draw, bullets[1][1][:66], _font(FONT_EXTRABOLD, 27), 520, stage_top + 658, 760, fill=(224, 242, 254), max_lines=2)
 
     elif cue == "callout_pin":
         draw.rounded_rectangle([68, stage_top + 10, 972, 1270], radius=30, fill=(14, 27, 50), outline=(42, 86, 145), width=3)
@@ -809,7 +882,6 @@ def _render_blueprint_frame(ctx: dict[str, Any], active_sc: dict[str, Any], acti
         draw.ellipse([340 - glow_r, 820 - glow_r, 340 + glow_r, 820 + glow_r], fill=(18, 42, 78), outline=cyan, width=3)
         if cutout is not None:
             _paste_centered_scaled(frame, cutout, 340, 820, 0.96)
-        # Pulsing target ring over TEST area of SICA unit + animated callout elbow line
         pr = int(round(28 + 10 * math.sin(t * 7.0)))
         tx_pin, ty_pin = 378, 805
         draw.ellipse([tx_pin - pr, ty_pin - pr, tx_pin + pr, ty_pin + pr], outline=orange, width=5)
@@ -819,9 +891,12 @@ def _render_blueprint_frame(ctx: dict[str, Any], active_sc: dict[str, Any], acti
         eo = _ease_out_back(sc_elapsed / 0.45)
         bx0 = 590 + int(round((1.0 - eo) * 140))
         draw.rounded_rectangle([bx0, 515, min(950, bx0 + 345), 755], radius=24, fill=orange)
-        _draw_centered_wrapped(draw, "BOTÓN TEST", _font(FONT_BLACK, 38), min(775, bx0 + 172), 545, 310, fill=(255, 255, 255))
-        _draw_centered_wrapped(draw, "APRETALO 1 VEZ AL MES PARA PROBAR EL RESORTE", _font(FONT_BOLD, 24), min(775, bx0 + 172), 608, 310, fill=(255, 245, 220), max_lines=3)
-        _draw_centered_wrapped(draw, "SI CORTA AL TOQUE, ESTÁ 10 PUNTOS", _font(FONT_EXTRABOLD, 28), 520, 1140, 820, fill=green)
+        pin_title = "BOTÓN TEST" if is_disyuntor else (_safe_text(active_sc.get("sub_badge") or bullets[1][0])[:22])
+        pin_desc = "APRETALO 1 VEZ AL MES PARA PROBAR EL RESORTE" if is_disyuntor else (bullets[1][1][:54] or info["subtitle"])
+        pin_foot = "SI CORTA AL TOQUE, ESTÁ 10 PUNTOS" if is_disyuntor else f"{info['title'][:34]} · EN KALU"
+        _draw_centered_wrapped(draw, pin_title, _font(FONT_BLACK, 34), min(775, bx0 + 172), 545, 310, fill=(255, 255, 255), max_lines=2)
+        _draw_centered_wrapped(draw, pin_desc, _font(FONT_BOLD, 23), min(775, bx0 + 172), 622, 310, fill=(255, 245, 220), max_lines=3)
+        _draw_centered_wrapped(draw, pin_foot, _font(FONT_EXTRABOLD, 28), 520, 1140, 820, fill=green)
 
     else:  # spec_cards
         draw.rounded_rectangle([68, stage_top + 10, 972, 1270], radius=30, fill=(14, 27, 50), outline=(42, 86, 145), width=3)
@@ -829,11 +904,15 @@ def _render_blueprint_frame(ctx: dict[str, Any], active_sc: dict[str, Any], acti
             float_dy = int(round(math.sin(t * 3.0) * 10))
             draw.ellipse([95, 580, 445, 930], fill=(20, 45, 82), outline=cyan, width=3)
             _paste_centered_scaled(frame, cutout, 270, 755 + float_dy, 0.85)
-        specs = [
-            ("CORTE < 30 MS", "ACTÚA EN FRACCIÓN DE SEGUNDO", cyan),
-            ("BIPOLAR REAL", "CORTA FASE Y NEUTRO A LA VEZ", green),
-            ("NORMA SICA", "IDEAL PARA CASA Y OBRA", (250, 204, 21)),
-        ]
+        if is_disyuntor:
+            specs = [
+                ("CORTE < 30 MS", "ACTÚA EN FRACCIÓN DE SEGUNDO", cyan),
+                ("BIPOLAR REAL", "CORTA FASE Y NEUTRO A LA VEZ", green),
+                ("NORMA SICA", "IDEAL PARA CASA Y OBRA", (250, 204, 21)),
+            ]
+        else:
+            acc_list = [cyan, green, (250, 204, 21)]
+            specs = [(bullets[i][0][:24], bullets[i][1][:48], acc_list[i]) for i in range(3)]
         for idx, (h_txt, s_txt, accent_c) in enumerate(specs):
             delay = idx * 0.25
             ep = _ease_out_back((sc_elapsed - delay) / 0.42)
@@ -842,7 +921,7 @@ def _render_blueprint_frame(ctx: dict[str, Any], active_sc: dict[str, Any], acti
             x0 = 480 + slide_x
             draw.rounded_rectangle([x0, y0, min(945, x0 + 455), y0 + 195], radius=24, fill=(19, 38, 68), outline=accent_c, width=3)
             _draw_icon_check(draw, x0 + 44, y0 + 96, 24, bg=accent_c, fg=(14, 20, 32))
-            draw.text((x0 + 84, y0 + 46), h_txt, font=_font(FONT_BLACK, 30), fill=(255, 255, 255))
+            draw.text((x0 + 84, y0 + 46), h_txt, font=_font(FONT_BLACK, 28), fill=(255, 255, 255))
             _draw_centered_wrapped(draw, s_txt, _font(FONT_BOLD, 22), x0 + 265, y0 + 98, 345, fill=(205, 222, 245), max_lines=2)
 
     return frame
@@ -855,6 +934,9 @@ def _render_tutorial_frame(ctx: dict[str, Any], active_sc: dict[str, Any], activ
     cue = str(active_sc.get("visual_cue") or "intro_product")
     cutout = ctx["cutout"]
     mascot_cta = ctx["mascots"].get("cta")
+    info = _product_info(ctx)
+    bullets = _product_bullets(info, 3)
+    is_espatula = ("espatula" in info["id"]) or ("espátula" in info["title"].lower()) or ("espatula" in info["title"].lower())
     orange = (255, 97, 0)
     charcoal = (28, 32, 42)
     green = (22, 163, 74)
@@ -878,7 +960,7 @@ def _render_tutorial_frame(ctx: dict[str, Any], active_sc: dict[str, Any], activ
         draw.rounded_rectangle([bar_x0, bar_y - 6, bar_x0 + int((bar_x1 - bar_x0) * fill_frac), bar_y + 6], radius=6, fill=orange)
 
     step_xs = [bar_x0, (bar_x0 + bar_x1) // 2, bar_x1]
-    step_lbls = ["1 · ÁNGULO", "2 · PASADA", "3 · TERMINADO"]
+    step_lbls = ["1 · ÁNGULO", "2 · PASADA", "3 · TERMINADO"] if is_espatula else ["1 · PREPARÁ", "2 · APLICÁ", "3 · RESULTADO"]
     for idx_s, (sx, slbl) in enumerate(zip(step_xs, step_lbls), start=1):
         done = idx_s < active_step
         cur = idx_s == active_step
@@ -891,7 +973,7 @@ def _render_tutorial_frame(ctx: dict[str, Any], active_sc: dict[str, Any], activ
 
     if cue == "cta_editorial":
         _draw_scene_title_block(draw, active_sc["headline"], "", sc_elapsed, y_top=314, title_col=charcoal, stroke_w=0, pill_bg=orange, pill_fg=(255, 255, 255))
-        _draw_cta_banner_box(frame, draw, cutout, mascot_cta, sc_elapsed, "ESPÁTULAS BREMEN MANGO MADERA", "CALIDAD Y PRECISIÓN PARA TU OBRA", dark_mode=False, accent=orange, t=t)
+        _draw_cta_banner_box(frame, draw, cutout, mascot_cta, sc_elapsed, info["full_title"], info["subtitle"], dark_mode=False, accent=orange, t=t)
         return frame
 
     y_after = _draw_scene_title_block(draw, active_sc["headline"], active_sc.get("sub_badge", ""), sc_elapsed, y_top=322, title_col=charcoal, stroke_w=0, pill_bg=orange, pill_fg=(255, 255, 255))
@@ -906,76 +988,93 @@ def _render_tutorial_frame(ctx: dict[str, Any], active_sc: dict[str, Any], activ
         if cutout is not None:
             _paste_centered_scaled(frame, cutout, 520, cy_card + 355 + float_y, 0.96 * min(1.06, eo))
         draw.rounded_rectangle([180, cy_card + 655, 860, cy_card + 745], radius=22, fill=charcoal)
-        _draw_centered_wrapped(draw, "3 PASOS PARA ENDUIR SIN RAYAS", _font(FONT_EXTRABOLD, 30), 520, cy_card + 682, 650, fill=(255, 255, 255))
+        intro_pill = "3 PASOS PARA ENDUIR SIN RAYAS" if is_espatula else (_safe_text(active_sc.get("sub_badge") or f"GUÍA PRÁCTICA · {info['brand']}")[:38])
+        _draw_centered_wrapped(draw, intro_pill, _font(FONT_EXTRABOLD, 30), 520, cy_card + 682, 650, fill=(255, 255, 255))
 
     elif cue == "angle_gauge":
-        _draw_centered_wrapped(draw, "INCLINACIÓN DE LA HOJA", _font(FONT_EXTRABOLD, 32), 520, cy_card + 44, 780, fill=charcoal)
-        px, py, pr = 520, cy_card + 505, 290
-        # Protractor gauge sectors (PIL 0 deg=right, 270 deg=up, 180 deg=left)
-        # Put wall horizontally at bottom y=py, angles measured above right side (180..360 -> 0..180 deg above surface)
-        draw.pieslice([px - pr, py - pr, px + pr, py + pr], start=180, end=360, fill=(248, 245, 240), outline=(215, 208, 198), width=3)
-        # Bad steep red zone (260..285)
-        draw.pieslice([px - pr, py - pr, px + pr, py + pr], start=255, end=285, fill=(254, 202, 202))
-        # Ideal emerald 35-45 deg zone from right horizontal -> 315..328 in PIL angles
-        draw.pieslice([px - pr, py - pr, px + pr, py + pr], start=310, end=330, fill=(187, 247, 208), outline=green, width=4)
-        # Wall floor bar
-        draw.rounded_rectangle([170, py, 870, py + 24], radius=8, fill=charcoal)
+        if is_espatula:
+            _draw_centered_wrapped(draw, "INCLINACIÓN DE LA HOJA", _font(FONT_EXTRABOLD, 32), 520, cy_card + 44, 780, fill=charcoal)
+            px, py, pr = 520, cy_card + 505, 290
+            draw.pieslice([px - pr, py - pr, px + pr, py + pr], start=180, end=360, fill=(248, 245, 240), outline=(215, 208, 198), width=3)
+            draw.pieslice([px - pr, py - pr, px + pr, py + pr], start=255, end=285, fill=(254, 202, 202))
+            draw.pieslice([px - pr, py - pr, px + pr, py + pr], start=310, end=330, fill=(187, 247, 208), outline=green, width=4)
+            draw.rounded_rectangle([170, py, 870, py + 24], radius=8, fill=charcoal)
 
-        # Animated blade pivoting smoothly from 78 deg down to 40 deg!
-        rot_p = _ease_in_out(_clamp01(sc_prog / 0.65))
-        deg = 78.0 - 38.0 * rot_p
-        rad = math.radians(-deg)  # upward-right from floor contact (px, py)
-        bx2 = px + int(round(math.cos(rad) * 265))
-        by2 = py + int(round(math.sin(rad) * 265))
-        hx2 = px + int(round(math.cos(rad) * 410))
-        hy2 = py + int(round(math.sin(rad) * 410))
-        draw.line([(px, py), (bx2, by2)], fill=(148, 163, 184), width=22)
-        draw.line([(bx2, by2), (hx2, hy2)], fill=(180, 105, 48), width=32)
-        draw.ellipse([px - 14, py - 14, px + 14, py + 14], fill=orange)
+            rot_p = _ease_in_out(_clamp01(sc_prog / 0.65))
+            deg = 78.0 - 38.0 * rot_p
+            rad = math.radians(-deg)
+            bx2 = px + int(round(math.cos(rad) * 265))
+            by2 = py + int(round(math.sin(rad) * 265))
+            hx2 = px + int(round(math.cos(rad) * 410))
+            hy2 = py + int(round(math.sin(rad) * 410))
+            draw.line([(px, py), (bx2, by2)], fill=(148, 163, 184), width=22)
+            draw.line([(bx2, by2), (hx2, hy2)], fill=(180, 105, 48), width=32)
+            draw.ellipse([px - 14, py - 14, px + 14, py + 14], fill=orange)
 
-        in_zone = deg <= 46.0
-        deg_col = green if in_zone else (220, 38, 38)
-        draw.rounded_rectangle([200, py + 72, 840, py + 230], radius=24, fill=(240, 253, 244) if in_zone else (254, 242, 242), outline=deg_col, width=3)
-        draw.text((250, py + 102), f"{int(round(deg))}°", font=_font(FONT_BLACK, 82), fill=deg_col)
-        draw.text((430, py + 114), "ÁNGULO IDEAL" if in_zone else "MUY PARADA", font=_font(FONT_BLACK, 34), fill=charcoal)
-        draw.text((430, py + 162), "CARGA Y BARRE PAREJO" if in_zone else "RAYA EL ENDUIDO...", font=_font(FONT_BOLD, 24), fill=(90, 96, 110))
+            in_zone = deg <= 46.0
+            deg_col = green if in_zone else (220, 38, 38)
+            draw.rounded_rectangle([200, py + 72, 840, py + 230], radius=24, fill=(240, 253, 244) if in_zone else (254, 242, 242), outline=deg_col, width=3)
+            draw.text((250, py + 102), f"{int(round(deg))}°", font=_font(FONT_BLACK, 82), fill=deg_col)
+            draw.text((430, py + 114), "ÁNGULO IDEAL" if in_zone else "MUY PARADA", font=_font(FONT_BLACK, 34), fill=charcoal)
+            draw.text((430, py + 162), "CARGA Y BARRE PAREJO" if in_zone else "RAYA EL ENDUIDO...", font=_font(FONT_BOLD, 24), fill=(90, 96, 110))
+        else:
+            _draw_centered_wrapped(draw, f"PASO 1 · {bullets[0][0]}"[:34], _font(FONT_EXTRABOLD, 32), 520, cy_card + 44, 780, fill=charcoal)
+            draw.ellipse([280, cy_card + 115, 760, cy_card + 595], fill=(255, 244, 232), outline=orange, width=4)
+            if cutout is not None:
+                _paste_centered_scaled(frame, cutout, 520, cy_card + 355, 0.88)
+            draw.rounded_rectangle([135, cy_card + 630, 905, cy_card + 790], radius=24, fill=(240, 253, 244), outline=green, width=3)
+            _draw_icon_check(draw, 195, cy_card + 710, 28, bg=green)
+            _draw_centered_wrapped(draw, bullets[0][1][:64], _font(FONT_EXTRABOLD, 27), 565, cy_card + 675, 630, fill=charcoal, max_lines=2)
 
     elif cue == "wall_pass":
-        _draw_centered_wrapped(draw, "PASADA LARGA Y CONTINUA", _font(FONT_EXTRABOLD, 32), 520, cy_card + 44, 780, fill=charcoal)
-        wx0, wy0, wx1, wy1 = 135, cy_card + 135, 905, cy_card + 640
-        sweep_p = _ease_in_out((sc_prog % 0.60) / 0.60) if sc_prog < 0.60 else 1.0
-        sweep_x = int(round(wx0 + 70 + (wx1 - wx0 - 140) * sweep_p))
+        if is_espatula:
+            _draw_centered_wrapped(draw, "PASADA LARGA Y CONTINUA", _font(FONT_EXTRABOLD, 32), 520, cy_card + 44, 780, fill=charcoal)
+            wx0, wy0, wx1, wy1 = 135, cy_card + 135, 905, cy_card + 640
+            sweep_p = _ease_in_out((sc_prog % 0.60) / 0.60) if sc_prog < 0.60 else 1.0
+            sweep_x = int(round(wx0 + 70 + (wx1 - wx0 - 140) * sweep_p))
 
-        # Rough right half vs smooth left half
-        draw.rounded_rectangle([wx0, wy0, wx1, wy1], radius=22, fill=(226, 222, 214), outline=(195, 188, 176), width=3)
-        for bx in range(sweep_x, wx1 - 24, 34):
-            for by in range(wy0 + 30, wy1 - 30, 56):
-                draw.arc([bx, by, bx + 28, by + 22], start=0, end=180, fill=(175, 168, 158), width=4)
-        draw.rounded_rectangle([wx0, wy0, sweep_x, wy1], radius=22, fill=(255, 250, 244))
-        draw.rectangle([max(wx0 + 20, sweep_x - 24), wy0, sweep_x, wy1], fill=(255, 250, 244))
+            draw.rounded_rectangle([wx0, wy0, wx1, wy1], radius=22, fill=(226, 222, 214), outline=(195, 188, 176), width=3)
+            for bx in range(sweep_x, wx1 - 24, 34):
+                for by in range(wy0 + 30, wy1 - 30, 56):
+                    draw.arc([bx, by, bx + 28, by + 22], start=0, end=180, fill=(175, 168, 158), width=4)
+            draw.rounded_rectangle([wx0, wy0, sweep_x, wy1], radius=22, fill=(255, 250, 244))
+            draw.rectangle([max(wx0 + 20, sweep_x - 24), wy0, sweep_x, wy1], fill=(255, 250, 244))
 
-        # Animated putty blade + wooden handle angled along sweep_x
-        tilt_x = 55
-        draw.polygon(
-            [(sweep_x - 10, wy0 + 40), (sweep_x + 12, wy0 + 40), (sweep_x + tilt_x + 16, wy1 - 120), (sweep_x + tilt_x - 12, wy1 - 120)],
-            fill=(148, 163, 184),
-            outline=charcoal,
-        )
-        draw.rounded_rectangle([sweep_x + tilt_x - 18, wy1 - 125, sweep_x + tilt_x + 26, wy1 - 18], radius=12, fill=(180, 105, 48), outline=charcoal, width=3)
-        if sc_prog > 0.35:
-            _draw_icon_sparkle(draw, sweep_x - 75, wy0 + 130, 22, fill=orange)
-            _draw_icon_sparkle(draw, sweep_x - 135, wy0 + 270, 16, fill=(250, 204, 21))
+            tilt_x = 55
+            draw.polygon(
+                [(sweep_x - 10, wy0 + 40), (sweep_x + 12, wy0 + 40), (sweep_x + tilt_x + 16, wy1 - 120), (sweep_x + tilt_x - 12, wy1 - 120)],
+                fill=(148, 163, 184),
+                outline=charcoal,
+            )
+            draw.rounded_rectangle([sweep_x + tilt_x - 18, wy1 - 125, sweep_x + tilt_x + 26, wy1 - 18], radius=12, fill=(180, 105, 48), outline=charcoal, width=3)
+            if sc_prog > 0.35:
+                _draw_icon_sparkle(draw, sweep_x - 75, wy0 + 130, 22, fill=orange)
+                _draw_icon_sparkle(draw, sweep_x - 135, wy0 + 270, 16, fill=(250, 204, 21))
 
-        draw.rounded_rectangle([135, wy1 + 36, 905, wy1 + 146], radius=20, fill=(255, 244, 232), outline=orange, width=2)
-        _draw_centered_wrapped(draw, "CAPAS FINAS · CERO REBABAS AL LIJAR", _font(FONT_EXTRABOLD, 28), 520, wy1 + 74, 720, fill=charcoal)
+            draw.rounded_rectangle([135, wy1 + 36, 905, wy1 + 146], radius=20, fill=(255, 244, 232), outline=orange, width=2)
+            _draw_centered_wrapped(draw, "CAPAS FINAS · CERO REBABAS AL LIJAR", _font(FONT_EXTRABOLD, 28), 520, wy1 + 74, 720, fill=charcoal)
+        else:
+            _draw_centered_wrapped(draw, f"PASO 2 · {bullets[1][0]}"[:34], _font(FONT_EXTRABOLD, 32), 520, cy_card + 44, 780, fill=charcoal)
+            draw.rounded_rectangle([135, cy_card + 125, 905, cy_card + 595], radius=26, fill=(255, 247, 238), outline=(232, 224, 212), width=3)
+            if cutout is not None:
+                float_y = int(round(math.sin(t * 3.0) * 10))
+                _paste_centered_scaled(frame, cutout, 520, cy_card + 360 + float_y, 0.86)
+            bar_p = _ease_out_cubic(sc_prog / 0.70)
+            draw.rounded_rectangle([165, cy_card + 625, 875, cy_card + 660], radius=16, fill=(235, 228, 216))
+            draw.rounded_rectangle([165, cy_card + 625, 165 + max(36, int(round(710 * bar_p))), cy_card + 660], radius=16, fill=orange)
+            draw.rounded_rectangle([135, cy_card + 688, 905, cy_card + 810], radius=20, fill=(255, 244, 232), outline=orange, width=2)
+            _draw_centered_wrapped(draw, bullets[1][1][:64], _font(FONT_EXTRABOLD, 27), 520, cy_card + 718, 720, fill=charcoal, max_lines=2)
 
     elif cue == "checklist_3":
         _draw_centered_wrapped(draw, "3 CLAVES QUE MARCAN LA DIFERENCIA", _font(FONT_EXTRABOLD, 30), 520, cy_card + 44, 800, fill=charcoal)
-        items = [
-            ("LIMPIÁ LA HOJA", "CADA 2 O 3 PASADAS", 0.0),
-            ("CAPAS FINITAS", "MEJOR 2 FINAS QUE 1 GRUESA", 0.32),
-            ("SECA ANTES DE LIJAR", "TERMINACIÓN DE PINTOR PRO", 0.64),
-        ]
+        if is_espatula:
+            items = [
+                ("LIMPIÁ LA HOJA", "CADA 2 O 3 PASADAS", 0.0),
+                ("CAPAS FINITAS", "MEJOR 2 FINAS QUE 1 GRUESA", 0.32),
+                ("SECA ANTES DE LIJAR", "TERMINACIÓN DE PINTOR PRO", 0.64),
+            ]
+        else:
+            items = [(bullets[i][0][:24], bullets[i][1][:44], i * 0.32) for i in range(3)]
         for idx, (t1, t2, delay) in enumerate(items):
             ep = _ease_out_back((sc_elapsed - delay) / 0.42)
             slide_x = int(round((1.0 - min(1.0, ep)) * 180))
@@ -983,26 +1082,33 @@ def _render_tutorial_frame(ctx: dict[str, Any], active_sc: dict[str, Any], activ
             rx = 112 + slide_x
             draw.rounded_rectangle([rx, ry, min(924, rx + 812), ry + 185], radius=24, fill=(248, 244, 238), outline=(228, 216, 200), width=3)
             _draw_icon_check(draw, rx + 58, ry + 92, 30, bg=green)
-            draw.text((rx + 112, ry + 42), t1, font=_font(FONT_BLACK, 32), fill=charcoal)
-            draw.text((rx + 112, ry + 96), t2, font=_font(FONT_BOLD, 24), fill=(95, 102, 118))
+            draw.text((rx + 112, ry + 42), t1, font=_font(FONT_BLACK, 30), fill=charcoal)
+            draw.text((rx + 112, ry + 96), t2, font=_font(FONT_BOLD, 23), fill=(95, 102, 118))
 
     else:  # product_chips
         if cutout is not None:
             float_y = int(round(math.sin(t * 2.8) * 10))
             draw.ellipse([96, cy_card + 180, 446, cy_card + 530], fill=(255, 244, 232))
             _paste_centered_scaled(frame, cutout, 270, cy_card + 355 + float_y, 0.85)
-        chips = [
-            ("ACERO TEMPLADO", "FLEXIÓN JUSTA Y PRECISA", orange),
-            ("MANGO DE MADERA", "AGARRE CÓMODO TODO EL DÍA", charcoal),
-            ("MARCA BREMEN", "CALIDAD DE TALLER EN KALU", green),
-        ]
+        if is_espatula:
+            chips = [
+                ("ACERO TEMPLADO", "FLEXIÓN JUSTA Y PRECISA", orange),
+                ("MANGO DE MADERA", "AGARRE CÓMODO TODO EL DÍA", charcoal),
+                ("MARCA BREMEN", "CALIDAD DE TALLER EN KALU", green),
+            ]
+        else:
+            chips = [
+                (bullets[0][0][:22], bullets[0][1][:44], orange),
+                (bullets[1][0][:22], bullets[1][1][:44], charcoal),
+                (f"MARCA {info['brand']}"[:22], "CALIDAD DE TALLER EN KALU", green),
+            ]
         for idx, (c1, c2, acc) in enumerate(chips):
             ep = _ease_out_back((sc_elapsed - idx * 0.25) / 0.42)
             slide_x = int(round((1.0 - min(1.0, ep)) * 180))
             ry = cy_card + 115 + idx * 225
             rx = 468 + slide_x
             draw.rounded_rectangle([rx, ry, min(932, rx + 464), ry + 180], radius=22, fill=acc)
-            draw.text((rx + 28, ry + 38), c1, font=_font(FONT_BLACK, 29), fill=(255, 255, 255))
+            draw.text((rx + 28, ry + 38), c1, font=_font(FONT_BLACK, 28), fill=(255, 255, 255))
             _draw_centered_wrapped(draw, c2, _font(FONT_BOLD, 22), rx + 232, ry + 92, 410, fill=(255, 248, 240))
 
     return frame
@@ -1323,6 +1429,9 @@ def _render_mito_frame(ctx: dict[str, Any], active_sc: dict[str, Any], active_id
     cue = str(active_sc.get("visual_cue") or "split_hook")
     cutout = ctx["cutout"]
     mascot_cta = ctx["mascots"].get("cta")
+    info = _product_info(ctx)
+    bullets = _product_bullets(info, 3)
+    is_led = ("led" in info["id"]) or ("lampara" in info["id"]) or ("lámpara" in info["title"].lower()) or ("candela" in info["brand"].lower())
     crimson = (220, 38, 38)
     emerald = (22, 163, 74)
     gold = (250, 204, 21)
@@ -1333,24 +1442,25 @@ def _render_mito_frame(ctx: dict[str, Any], active_sc: dict[str, Any], active_id
 
     if cue == "cta_myth":
         _draw_scene_title_block(draw, active_sc["headline"], active_sc.get("sub_badge", ""), sc_elapsed, pill_bg=emerald, pill_fg=(255, 255, 255))
-        _draw_cta_banner_box(frame, draw, cutout, mascot_cta, sc_elapsed, "LÁMPARA LED CON SENSOR CANDELA", "AHORRO AUTOMÁTICO SIN CABLES", dark_mode=True, accent=emerald, t=t)
+        _draw_cta_banner_box(frame, draw, cutout, mascot_cta, sc_elapsed, info["full_title"], info["subtitle"], dark_mode=True, accent=emerald, t=t)
         return frame
 
     y_after = _draw_scene_title_block(draw, active_sc["headline"], active_sc.get("sub_badge", ""), sc_elapsed, pill_bg=head_acc, pill_fg=(255, 255, 255))
     stage_top = max(365, y_after + 14)
 
     if cue == "split_hook":
-        # Top half crimson MITO vs bottom half emerald REALIDAD + animated bolt divider
         eo = _ease_out_cubic(sc_elapsed / 0.35)
         off_l = int(round((1.0 - eo) * -280))
         off_r = int(round((1.0 - eo) * 280))
+        myth_txt = "GASTA ENERGÍA TODO EL DÍA" if is_led else (_safe_text(active_sc.get("sub_badge") or f"MITO COMÚN EN EL TALLER")[:44])
+        real_txt = "SOLO PRENDE CUANDO DETECTA MOVIMIENTO" if is_led else (bullets[0][1][:54] or info["subtitle"])
         draw.rounded_rectangle([72 + off_l, stage_top + 10, 968 + off_l, stage_top + 410], radius=28, fill=(127, 29, 29), outline=crimson, width=4)
         draw.text((120 + off_l, stage_top + 60), "MITO", font=_font(FONT_BLACK, 82), fill=(254, 202, 202))
-        _draw_centered_wrapped(draw, "GASTA ENERGÍA TODO EL DÍA", _font(FONT_EXTRABOLD, 34), 520 + off_l, stage_top + 195, 760, fill=(255, 255, 255))
+        _draw_centered_wrapped(draw, myth_txt, _font(FONT_EXTRABOLD, 34), 520 + off_l, stage_top + 195, 760, fill=(255, 255, 255))
 
         draw.rounded_rectangle([72 + off_r, stage_top + 460, 968 + off_r, 1280], radius=28, fill=(20, 83, 45), outline=emerald, width=4)
         draw.text((120 + off_r, stage_top + 510), "REALIDAD", font=_font(FONT_BLACK, 72), fill=(187, 247, 208))
-        _draw_centered_wrapped(draw, "SOLO PRENDE CUANDO DETECTA MOVIMIENTO", _font(FONT_EXTRABOLD, 32), 520 + off_r, stage_top + 635, 760, fill=(255, 255, 255))
+        _draw_centered_wrapped(draw, real_txt, _font(FONT_EXTRABOLD, 32), 520 + off_r, stage_top + 635, 760, fill=(255, 255, 255))
 
         if cutout is not None:
             draw.ellipse([660, stage_top + 280, 950, stage_top + 570], fill=(24, 28, 38), outline=gold, width=4)
@@ -1358,18 +1468,22 @@ def _render_mito_frame(ctx: dict[str, Any], active_sc: dict[str, Any], active_id
         _draw_icon_bolt(draw, 520, stage_top + 435, 54, fill=gold)
 
     elif cue == "myth_stamp":
-        # Shake right as rubber stamp slams at sc_elapsed >= 0.70s!
         stamped = sc_elapsed >= 0.70
         shake = int(round(math.sin(t * 60.0) * (10.0 * (1.0 - min(1.0, max(0.0, sc_elapsed - 0.70) / 0.35))))) if stamped else 0
         draw.rounded_rectangle([72 + shake, stage_top + 10, 968 + shake, 1275], radius=30, fill=(56, 18, 24), outline=crimson, width=4)
-        _draw_centered_wrapped(draw, "EL MEDIDOR NO GIRA SOLO POR EL SENSOR", _font(FONT_EXTRABOLD, 32), 520 + shake, stage_top + 60, 780, fill=(254, 202, 202))
+        stamp_hdr = "EL MEDIDOR NO GIRA SOLO POR EL SENSOR" if is_led else (_safe_text(active_sc.get("sub_badge") or f"DESMITIFICANDO: {info['title'][:28]}")[:46])
+        _draw_centered_wrapped(draw, stamp_hdr, _font(FONT_EXTRABOLD, 32), 520 + shake, stage_top + 60, 780, fill=(254, 202, 202))
 
-        # Spinning meter wheel graphic
         mcx, mcy = 520 + shake, stage_top + 445
-        draw.ellipse([mcx - 190, mcy - 190, mcx + 190, mcy + 190], fill=(28, 18, 24), outline=(185, 28, 28), width=6)
-        ang = t * 4.5 if not stamped else 3.1
-        draw.line([(mcx, mcy), (mcx + int(math.cos(ang) * 145), mcy + int(math.sin(ang) * 145))], fill=gold, width=10)
-        draw.ellipse([mcx - 18, mcy - 18, mcx + 18, mcy + 18], fill=(255, 255, 255))
+        if is_led:
+            draw.ellipse([mcx - 190, mcy - 190, mcx + 190, mcy + 190], fill=(28, 18, 24), outline=(185, 28, 28), width=6)
+            ang = t * 4.5 if not stamped else 3.1
+            draw.line([(mcx, mcy), (mcx + int(math.cos(ang) * 145), mcy + int(math.sin(ang) * 145))], fill=gold, width=10)
+            draw.ellipse([mcx - 18, mcy - 18, mcx + 18, mcy + 18], fill=(255, 255, 255))
+        else:
+            draw.ellipse([mcx - 210, mcy - 210, mcx + 210, mcy + 210], fill=(34, 20, 26), outline=(185, 28, 28), width=5)
+            if cutout is not None:
+                _paste_centered_scaled(frame, cutout, mcx, mcy, 0.78)
 
         if stamped:
             sp = _ease_out_back((sc_elapsed - 0.70) / 0.25)
@@ -1381,14 +1495,12 @@ def _render_mito_frame(ctx: dict[str, Any], active_sc: dict[str, Any], active_id
             draw.text((bx0 + int(bw * 0.28), by0 + int(bh * 0.28)), "MITO FALSO", font=f_st, fill=crimson)
 
     elif cue == "radar_wipe":
-        # Horizontal emerald wipe for first 0.28s
         wipe_p = _ease_out_cubic(sc_elapsed / 0.28)
         draw.rounded_rectangle([72, stage_top + 10, 968, 1275], radius=30, fill=(14, 46, 30), outline=emerald, width=4)
         if wipe_p < 1.0:
             x_wipe = int(round(72 + 896 * wipe_p))
             draw.rectangle([x_wipe, stage_top + 10, 968, 1275], fill=(56, 18, 24))
 
-        # Concentric pulsing green radar rings around CANDELA bulb
         bcx, bcy = 520, stage_top + 380
         for k in range(3):
             rp = ((t * 0.85 + k * 0.33) % 1.0)
@@ -1402,44 +1514,75 @@ def _render_mito_frame(ctx: dict[str, Any], active_sc: dict[str, Any], active_id
         if cutout is not None:
             _paste_centered_scaled(frame, cutout, bcx, bcy, 0.84)
 
-        # Walking person dot entering sensor zone
-        dot_x = int(round(145 + 750 * sc_prog))
-        dot_y = stage_top + 690
-        draw.line([(135, dot_y), (905, dot_y)], fill=(30, 80, 52), width=6)
-        draw.rounded_rectangle([320, dot_y - 36, 720, dot_y + 36], radius=16, fill=(20, 83, 45), outline=emerald, width=2)
-        draw.ellipse([dot_x - 20, dot_y - 20, dot_x + 20, dot_y + 20], fill=gold if detected else (220, 226, 236))
+        if is_led:
+            dot_x = int(round(145 + 750 * sc_prog))
+            dot_y = stage_top + 690
+            draw.line([(135, dot_y), (905, dot_y)], fill=(30, 80, 52), width=6)
+            draw.rounded_rectangle([320, dot_y - 36, 720, dot_y + 36], radius=16, fill=(20, 83, 45), outline=emerald, width=2)
+            draw.ellipse([dot_x - 20, dot_y - 20, dot_x + 20, dot_y + 20], fill=gold if detected else (220, 226, 236))
 
-        st_col = gold if detected else (148, 163, 184)
-        st_txt = "MOVIMIENTO DETECTADO · ON" if detected else "ESPERANDO MOVIMIENTO · MODO AHORRO"
-        draw.rounded_rectangle([140, dot_y + 66, 900, 1225], radius=20, fill=(20, 74, 42) if detected else (22, 34, 40), outline=st_col, width=3)
-        _draw_centered_wrapped(draw, st_txt, _font(FONT_BLACK, 30), 520, dot_y + 92, 710, fill=st_col)
+            st_col = gold if detected else (148, 163, 184)
+            st_txt = "MOVIMIENTO DETECTADO · ON" if detected else "ESPERANDO MOVIMIENTO · MODO AHORRO"
+            draw.rounded_rectangle([140, dot_y + 66, 900, 1225], radius=20, fill=(20, 74, 42) if detected else (22, 34, 40), outline=st_col, width=3)
+            _draw_centered_wrapped(draw, st_txt, _font(FONT_BLACK, 30), 520, dot_y + 92, 710, fill=st_col)
+        else:
+            box_y = stage_top + 650
+            draw.rounded_rectangle([130, box_y, 910, 1225], radius=22, fill=(20, 74, 42), outline=gold, width=3)
+            _draw_centered_wrapped(draw, f"LA VERDAD: {bullets[0][0]}"[:34], _font(FONT_BLACK, 30), 520, box_y + 28, 720, fill=gold, max_lines=1)
+            _draw_centered_wrapped(draw, bullets[0][1][:64], _font(FONT_BOLD, 25), 520, box_y + 78, 720, fill=(255, 255, 255), max_lines=2)
 
     elif cue == "savings_bars":
         draw.rounded_rectangle([72, stage_top + 10, 968, 1275], radius=30, fill=(22, 26, 36), outline=emerald, width=3)
-        _draw_centered_wrapped(draw, "CONSUMO COMPARADO EN PASILLO", _font(FONT_EXTRABOLD, 32), 520, stage_top + 48, 820, fill=(255, 255, 255))
+        if is_led:
+            _draw_centered_wrapped(draw, "CONSUMO COMPARADO EN PASILLO", _font(FONT_EXTRABOLD, 32), 520, stage_top + 48, 820, fill=(255, 255, 255))
 
-        p1 = _ease_out_cubic(sc_prog / 0.65)
-        y1 = stage_top + 165
-        draw.text((116, y1), "FOCO COMÚN (TODA LA NOCHE)", font=_font(FONT_EXTRABOLD, 26), fill=(254, 202, 202))
-        draw.rounded_rectangle([116, y1 + 48, 924, y1 + 116], radius=18, fill=(38, 42, 54))
-        draw.rounded_rectangle([116, y1 + 48, 116 + max(24, int(round(808 * p1))), y1 + 116], radius=18, fill=crimson)
-        draw.text((775, y1), f"{int(round(100 * p1))}%", font=_font(FONT_BLACK, 34), fill=crimson)
+            p1 = _ease_out_cubic(sc_prog / 0.65)
+            y1 = stage_top + 165
+            draw.text((116, y1), "FOCO COMÚN (TODA LA NOCHE)", font=_font(FONT_EXTRABOLD, 26), fill=(254, 202, 202))
+            draw.rounded_rectangle([116, y1 + 48, 924, y1 + 116], radius=18, fill=(38, 42, 54))
+            draw.rounded_rectangle([116, y1 + 48, 116 + max(24, int(round(808 * p1))), y1 + 116], radius=18, fill=crimson)
+            draw.text((775, y1), f"{int(round(100 * p1))}%", font=_font(FONT_BLACK, 34), fill=crimson)
 
-        p2 = _ease_out_cubic(sc_prog / 0.50)
-        y2 = y1 + 210
-        draw.text((116, y2), "LED SENSOR CANDELA", font=_font(FONT_EXTRABOLD, 26), fill=(187, 247, 208))
-        draw.rounded_rectangle([116, y2 + 48, 924, y2 + 116], radius=18, fill=(38, 42, 54), outline=emerald, width=2)
-        draw.rounded_rectangle([116, y2 + 48, 116 + max(24, int(round(165 * p2))), y2 + 116], radius=18, fill=emerald)
-        draw.text((775, y2), f"{int(round(20 * p2))}%", font=_font(FONT_BLACK, 34), fill=emerald)
-        if p2 >= 0.9:
-            draw.rounded_rectangle([305, y2 + 58, 905, y2 + 106], radius=14, fill=(20, 83, 45))
-            draw.text((330, y2 + 69), "PRENDE SOLO CUANDO PASÁS", font=_font(FONT_EXTRABOLD, 23), fill=(255, 255, 255))
+            p2 = _ease_out_cubic(sc_prog / 0.50)
+            y2 = y1 + 210
+            draw.text((116, y2), "LED SENSOR CANDELA", font=_font(FONT_EXTRABOLD, 26), fill=(187, 247, 208))
+            draw.rounded_rectangle([116, y2 + 48, 924, y2 + 116], radius=18, fill=(38, 42, 54), outline=emerald, width=2)
+            draw.rounded_rectangle([116, y2 + 48, 116 + max(24, int(round(165 * p2))), y2 + 116], radius=18, fill=emerald)
+            draw.text((775, y2), f"{int(round(20 * p2))}%", font=_font(FONT_BLACK, 34), fill=emerald)
+            if p2 >= 0.9:
+                draw.rounded_rectangle([305, y2 + 58, 905, y2 + 106], radius=14, fill=(20, 83, 45))
+                draw.text((330, y2 + 69), "PRENDE SOLO CUANDO PASÁS", font=_font(FONT_EXTRABOLD, 23), fill=(255, 255, 255))
 
-        draw.rounded_rectangle([116, y2 + 185, 924, 1215], radius=24, fill=(20, 83, 45), outline=emerald, width=2)
-        if cutout is not None:
-            _paste_centered_scaled(frame, cutout, 255, y2 + 305, 0.45)
-        draw.text((400, y2 + 230), "CUIDA TU BOLETA", font=_font(FONT_BLACK, 36), fill=gold)
-        draw.text((400, y2 + 282), "Y DURA MUCHÍSIMO MÁS", font=_font(FONT_BOLD, 26), fill=(255, 255, 255))
+            draw.rounded_rectangle([116, y2 + 185, 924, 1215], radius=24, fill=(20, 83, 45), outline=emerald, width=2)
+            if cutout is not None:
+                _paste_centered_scaled(frame, cutout, 255, y2 + 305, 0.45)
+            draw.text((400, y2 + 230), "CUIDA TU BOLETA", font=_font(FONT_BLACK, 36), fill=gold)
+            draw.text((400, y2 + 282), "Y DURA MUCHÍSIMO MÁS", font=_font(FONT_BOLD, 26), fill=(255, 255, 255))
+        else:
+            _draw_centered_wrapped(draw, "COMPARATIVA REAL EN EL TALLER", _font(FONT_EXTRABOLD, 32), 520, stage_top + 48, 820, fill=(255, 255, 255))
+
+            p1 = _ease_out_cubic(sc_prog / 0.65)
+            y1 = stage_top + 165
+            draw.text((116, y1), "MITO / USO INCORRECTO", font=_font(FONT_EXTRABOLD, 26), fill=(254, 202, 202))
+            draw.rounded_rectangle([116, y1 + 48, 924, y1 + 116], radius=18, fill=(38, 42, 54))
+            draw.rounded_rectangle([116, y1 + 48, 116 + max(24, int(round(360 * p1))), y1 + 116], radius=18, fill=crimson)
+            draw.text((775, y1), f"{int(round(45 * p1))}%", font=_font(FONT_BLACK, 34), fill=crimson)
+
+            p2 = _ease_out_cubic(sc_prog / 0.50)
+            y2 = y1 + 210
+            draw.text((116, y2), f"{info['brand']} · USO CORRECTO"[:28], font=_font(FONT_EXTRABOLD, 26), fill=(187, 247, 208))
+            draw.rounded_rectangle([116, y2 + 48, 924, y2 + 116], radius=18, fill=(38, 42, 54), outline=emerald, width=2)
+            draw.rounded_rectangle([116, y2 + 48, 116 + max(24, int(round(808 * p2))), y2 + 116], radius=18, fill=emerald)
+            draw.text((755, y2), f"{int(round(100 * p2))}%", font=_font(FONT_BLACK, 34), fill=emerald)
+            if p2 >= 0.9:
+                draw.rounded_rectangle([320, y2 + 58, 905, y2 + 106], radius=14, fill=(20, 83, 45))
+                draw.text((345, y2 + 69), "RENDIMIENTO Y VIDA ÚTIL REAL", font=_font(FONT_EXTRABOLD, 23), fill=(255, 255, 255))
+
+            draw.rounded_rectangle([116, y2 + 185, 924, 1215], radius=24, fill=(20, 83, 45), outline=emerald, width=2)
+            if cutout is not None:
+                _paste_centered_scaled(frame, cutout, 255, y2 + 305, 0.45)
+            _draw_centered_wrapped(draw, bullets[1][0][:28], _font(FONT_BLACK, 34), 635, y2 + 225, 450, fill=gold, max_lines=2)
+            _draw_centered_wrapped(draw, bullets[1][1][:54], _font(FONT_BOLD, 25), 635, y2 + 295, 450, fill=(255, 255, 255), max_lines=2)
 
     else:  # bulb_spotlight
         draw.rounded_rectangle([72, stage_top + 10, 968, 1275], radius=30, fill=(20, 26, 36), outline=emerald, width=3)
@@ -1447,11 +1590,15 @@ def _render_mito_frame(ctx: dict[str, Any], active_sc: dict[str, Any], active_id
             float_dy = int(round(math.sin(t * 2.8) * 10))
             _paste_centered_scaled(frame, ctx["gold_glow"], 275, 760 + float_dy, 1.05)
             _paste_centered_scaled(frame, cutout, 275, 760 + float_dy, 0.85)
-        chips = [
-            ("ROSCA E27 COMÚN", "ENROSCÁS COMO CUALQUIER FOCO", emerald),
-            ("SENSOR INTEGRADO", "SE ACTIVA SOLO AL PASO", orange),
-            ("CERO CABLEADO", "INSTALACIÓN EN SEGUNDOS", (56, 189, 248)),
-        ]
+        if is_led:
+            chips = [
+                ("ROSCA E27 COMÚN", "ENROSCÁS COMO CUALQUIER FOCO", emerald),
+                ("SENSOR INTEGRADO", "SE ACTIVA SOLO AL PASO", orange),
+                ("CERO CABLEADO", "INSTALACIÓN EN SEGUNDOS", (56, 189, 248)),
+            ]
+        else:
+            acc_list = [emerald, orange, (56, 189, 248)]
+            chips = [(bullets[i][0][:24], bullets[i][1][:48], acc_list[i]) for i in range(3)]
         for idx, (c1, c2, acc) in enumerate(chips):
             ep = _ease_out_back((sc_elapsed - idx * 0.24) / 0.40)
             slide_x = int(round((1.0 - min(1.0, ep)) * 200))
@@ -1459,7 +1606,7 @@ def _render_mito_frame(ctx: dict[str, Any], active_sc: dict[str, Any], active_id
             rx = 475 + slide_x
             draw.rounded_rectangle([rx, ry, min(945, rx + 465), ry + 185], radius=22, fill=(28, 36, 48), outline=acc, width=3)
             _draw_icon_check(draw, rx + 42, ry + 92, 22, bg=acc, fg=(16, 20, 28))
-            draw.text((rx + 80, ry + 42), c1, font=_font(FONT_BLACK, 29), fill=(255, 255, 255))
+            draw.text((rx + 80, ry + 42), c1, font=_font(FONT_BLACK, 28), fill=(255, 255, 255))
             _draw_centered_wrapped(draw, c2, _font(FONT_BOLD, 21), rx + 265, ry + 94, 345, fill=(205, 222, 238))
 
     return frame
@@ -1502,6 +1649,7 @@ def render_model_frame(
         "bg": bg,
         "logo": _load_logo(60),
         "cutout": _load_cutout(product, (460, 460)),
+        "product": dict(product or {}),
         "mascots": _load_mascot_dict(),
         "gold_glow": _bake_radial_glow(420, (250, 204, 21), max_alpha=155),
         "hook_badge": str(script.get("hook_badge") or "FERRETERÍA KALU"),
@@ -1666,6 +1814,7 @@ def render_styled_reel(
             "bg": bg,
             "logo": logo_small,
             "cutout": _load_cutout(product, (460, 460)),
+            "product": dict(product or {}),
             "mascots": mascots,
             "gold_glow": _bake_radial_glow(420, (250, 204, 21), max_alpha=155),
             "hook_badge": str(script.get("hook_badge") or "FERRETERÍA KALU"),

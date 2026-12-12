@@ -18,12 +18,10 @@ sys.path.insert(0, str(ROOT_DIR / "src"))
 from drive_sync import get_backend
 from notifier import (
     build_post_captions_embeds,
-    build_reels_preview_collage,
     post_discord_bot_message,
 )
 from reel_planner import _normalize_script, format_reels_plan_documents
-from renderer import load_brand_config, render_batch
-from video_providers import render_reel_with_provider
+from renderer import load_brand_config
 from vision_extractor import _strip_forbidden, call_gemini_json
 from weekly_planner import (
     ARG_TZ,
@@ -367,6 +365,9 @@ def _process_reels_review(
         print("ACTION=CLARIFY_REEL")
         return "MODIFY_REEL"
 
+    from notifier import build_reels_preview_collage
+    from video_providers import render_reel_with_provider
+
     reels_plan = reels_rev["plan"]
     by_num = {int(r["piece_number"]): r for r in reels_plan.get("reels", [])}
     out_root = ROOT_DIR / "out_reels" / reels_plan["week_folder"]
@@ -382,7 +383,10 @@ def _process_reels_review(
         if num not in by_num:
             continue
         reel = by_num[num]
-        new_script = _normalize_script(upd.get("script") or {}, reel["theme"], reel["product"])
+        raw_upd_script = dict(upd.get("script") or {})
+        if not raw_upd_script.get("visual_model") and reel.get("script", {}).get("visual_model"):
+            raw_upd_script["visual_model"] = reel["script"]["visual_model"]
+        new_script = _normalize_script(raw_upd_script, reel["theme"], reel["product"])
         out_mp4 = out_root / reel["filename"]
         out_cover = out_root / reel["cover_filename"]
         bg_choice = bg_pool[(num - 1) % len(bg_pool)] if bg_pool else None
@@ -669,6 +673,8 @@ def process_review(check_only: bool = False, drive_mode: str = "api") -> str:
             rerender_items.append((day, it, out_png))
 
     if render_jobs:
+        from renderer import render_batch
+
         render_batch(render_jobs)
 
     md_doc, txt_doc = format_plan_documents(plan, brand_cfg)
