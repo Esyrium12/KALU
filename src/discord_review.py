@@ -253,7 +253,7 @@ def _plan_reel_modifications_with_gemini(
         "    }\n"
         "  ]\n"
         "}\n\n"
-        "REGLAS: Español argentino/misionero natural, NUNCA precios ni '$', mantener 6 escenas con 95-120 palabras totales para superar los 30 segundos."
+        'REGLAS: Español argentino comercial y técnico de ferretería (tono profesional de mostrador, sin muletillas informales como "che", "vos", "chamigo", "ey", "laburo" o "una masa"), NUNCA precios ni "$", mantener 6 escenas con 95-120 palabras totales para superar los 30 segundos.'
     )
     parsed = call_gemini_json([{"text": prompt}], api_key=api_key)
     return parsed.get("reel_updates", [])

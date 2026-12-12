@@ -26,16 +26,31 @@ _REEL_TRAILING_ESPERAMOS_RE = re.compile(
     r"(?:[\s.,;·\-!¡]*¡+\s*te\s+esperamos(?:\s+en\s+ferreter[ií]a\s+kalu)?\s*!+|[\s.,;·\-]*te\s+esperamos(?:\s+en\s+ferreter[ií]a\s+kalu)?\s*[!.]*)\s*$",
     re.IGNORECASE,
 )
+_REEL_INFORMAL_WORDS_RE = re.compile(
+    r"(?:,\s*)?\b(?:che|chamigo|chamigos|ey|vos)\b(?:\s*,)?",
+    re.IGNORECASE,
+)
+_REEL_INFORMAL_REPLACEMENTS: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"\bal\s+pedo\b", re.IGNORECASE), "innecesarios"),
+    (re.compile(r"\buna\s+masa\b", re.IGNORECASE), "excelente"),
+    (re.compile(r"\blaburos\b", re.IGNORECASE), "trabajos"),
+    (re.compile(r"\blaburo\b", re.IGNORECASE), "trabajo"),
+    (re.compile(r"\blaburar\b", re.IGNORECASE), "trabajar"),
+]
 
 
 def _strip_reel_banned_phrases(text: str, strip_trailing_esperamos: bool = False) -> str:
     out = _REEL_CONSULTA_BANNED_RE.sub("", str(text or ""))
     if strip_trailing_esperamos:
         out = _REEL_TRAILING_ESPERAMOS_RE.sub("", out)
+    out = _REEL_INFORMAL_WORDS_RE.sub(" ", out)
+    for pat, repl in _REEL_INFORMAL_REPLACEMENTS:
+        out = pat.sub(repl, out)
     out = re.sub(r"[ \t]*[·,;:]+\s*(?=[.!?\n]|$)", "", out)
     out = re.sub(r"\.\s*\.", ".", out)
     out = re.sub(r"[ \t]{2,}", " ", out)
     out = re.sub(r"[ \t]+([.,!?])", r"\1", out)
+    out = re.sub(r"([¡¿])\s+", r"\1", out)
     lines = [re.sub(r"^[·,;\s]+|[·,;\s]+$", "", ln) for ln in out.splitlines()]
     return "\n".join(lines).strip()
 
@@ -166,7 +181,7 @@ def _fallback_reel_script(theme: dict[str, Any], product: dict[str, Any]) -> dic
     brand = _short_phrase(product.get("brand", "KALU"), 24)
     subtitle = _short_phrase(product.get("subtitle", ""), 38)
     bullets = product.get("bullets") or []
-    b1 = _short_phrase(bullets[0]["desc"] if len(bullets) > 0 else "Rendimiento firme para laburos exigentes", 56)
+    b1 = _short_phrase(bullets[0]["desc"] if len(bullets) > 0 else "Rendimiento firme para trabajos exigentes", 56)
     b2 = _short_phrase(bullets[1]["desc"] if len(bullets) > 1 else "Ergonómica, segura y pensada para durar", 52)
     tid = theme["id"]
 
@@ -174,8 +189,8 @@ def _fallback_reel_script(theme: dict[str, Any], product: dict[str, Any]) -> dic
         scenes = [
             {
                 "pose": "saludo",
-                "narration": "¡Buenas vecinos de Eldorado! Hoy te cuento algo que pasa seguido acá en Ferretería KALU.",
-                "headline": "CHISTE DEL MOSTRADOR",
+                "narration": "Bienvenidos a Ferretería KALU en Eldorado. Hoy compartimos una situación clásica de mostrador.",
+                "headline": "CLÁSICO DE MOSTRADOR",
                 "sub_badge": "FERRETERÍA KALU · MISIONES",
                 "show_product": False,
                 "sfx": "whoosh",
@@ -183,43 +198,43 @@ def _fallback_reel_script(theme: dict[str, Any], product: dict[str, Any]) -> dic
             },
             {
                 "pose": "explicando",
-                "narration": "Entra un cliente apurado y me pide: maestro, dame el cosito metálico del coso raro.",
-                "headline": "EL COSITO DEL COSO",
-                "sub_badge": "CLÁSICO DE FERRETERÍA",
+                "narration": "Llega un cliente apurado al local y pide el repuesto metálico de la pieza del lavadero.",
+                "headline": "EL REPUESTO SIN MEDIDA",
+                "sub_badge": "ASESORAMIENTO EN LOCAL",
                 "show_product": False,
                 "sfx": "pop",
                 "reaction_emoji": "",
             },
             {
                 "pose": "sorprendido",
-                "narration": "Lo miro serio y le pregunto la medida. ¡Y me muestra una foto toda borrosa!",
+                "narration": "Le pedimos la medida exacta para darle el correcto y nos muestra una foto borrosa.",
                 "headline": "¿DE QUÉ MEDIDA ES?",
-                "sub_badge": "SIN MEDIDA NI MUESTRA",
+                "sub_badge": "PRECISIÓN EN CADA PIEZA",
                 "show_product": False,
                 "sfx": "ding",
                 "reaction_emoji": "",
             },
             {
                 "pose": "risa",
-                "narration": "¡Ja ja! Igual se la rebuscamos al toque porque de herramientas acá sabemos un montón.",
-                "headline": "¡AL TOQUE LO RESOLVEMOS!",
-                "sub_badge": "ACÁ NO TE DEJAMOS A GAMBA",
+                "narration": "Por suerte en nuestro mostrador identificamos rápido cada medida y te damos la solución exacta.",
+                "headline": "SOLUCIÓN AL INSTANTE",
+                "sub_badge": "ASESORAMIENTO TÉCNICO",
                 "show_product": False,
                 "sfx": "rimshot",
                 "reaction_emoji": "",
             },
             {
                 "pose": "mostrando",
-                "narration": f"Y ya que pasás, mirá esta {title.lower()} marca {brand}: {b1.lower()}. ¡Una masa!",
+                "narration": f"Además contamos con {title.lower()} marca {brand}: {b1.lower()}. Calidad profesional.",
                 "headline": f"{brand} · CALIDAD REAL",
-                "sub_badge": subtitle or "LISTA PARA EL LABURO",
+                "sub_badge": subtitle or "LISTA PARA EL TALLER",
                 "show_product": True,
                 "sfx": "pop",
                 "reaction_emoji": "",
             },
             {
                 "pose": "cta",
-                "narration": "Mandanos foto de tu cosito al WhatsApp 3751-345909. En Ferretería KALU te ayudamos al toque.",
+                "narration": "Envianos la foto de tu repuesto al WhatsApp 3751-345909. En Ferretería KALU te asesoramos.",
                 "headline": "ESCRIBINOS AL WHATSAPP",
                 "sub_badge": "WHATSAPP 3751-345909",
                 "show_product": True,
@@ -228,15 +243,15 @@ def _fallback_reel_script(theme: dict[str, Any], product: dict[str, Any]) -> dic
             },
         ]
         caption = (
-            "😂 ¡Decime si no te pasó alguna vez venir a pedir 'el cosito del coso'!\n"
-            "Acá en Ferretería KALU nos reímos un rato y te ayudamos igual a encontrar justo lo que necesitás.\n\n"
-            "📲 Mandanos foto por WhatsApp al 3751-345909 (Eldorado, Misiones). ¡¡Te esperamos!!"
+            "🔧 En Ferretería KALU te ayudamos a encontrar el repuesto o la herramienta exacta que necesitás.\n"
+            "Asesoramiento técnico en mostrador para obra, taller y hogar.\n\n"
+            "📲 Consultanos por WhatsApp al 3751-345909 (Eldorado, Misiones). ¡¡Te esperamos!!"
         )
     elif tid in ("funcionamiento", "como_se_usa"):
         scenes = [
             {
                 "pose": "saludo",
-                "narration": f"¡Buenas Misiones! ¿Querés sacar un laburo prolijo sin renegar con tu {title.lower()}? Mirá esto.",
+                "narration": f"En Ferretería KALU te mostramos cómo lograr un trabajo prolijo y seguro con {title.lower()}.",
                 "headline": f"{title[:30]}",
                 "sub_badge": f"MARCA {brand}",
                 "show_product": True,
@@ -247,7 +262,7 @@ def _fallback_reel_script(theme: dict[str, Any], product: dict[str, Any]) -> dic
             },
             {
                 "pose": "mostrando",
-                "narration": f"Primero preparate bien: lentes puestos, empuñadura firme y chequeá antes de arrancar: {b1.lower()}.",
+                "narration": f"Primer paso: elementos de protección, agarre firme y revisión previa de la herramienta: {b1.lower()}.",
                 "headline": "PASO 1 · PREPARACIÓN",
                 "sub_badge": "PROTECCIÓN Y AGARRE FIRME",
                 "show_product": True,
@@ -258,7 +273,7 @@ def _fallback_reel_script(theme: dict[str, Any], product: dict[str, Any]) -> dic
             },
             {
                 "pose": "explicando",
-                "narration": f"Ahora mirala en acción: dejá que corte parejo sin apretar de más. {b2}.",
+                "narration": f"Segundo paso: aplicá presión uniforme sin forzar el material. {b2}.",
                 "headline": "EN ACCIÓN · CORTE LIMPIO",
                 "sub_badge": "FIRME, PAREJO Y SIN FORZAR",
                 "show_product": True,
@@ -269,7 +284,7 @@ def _fallback_reel_script(theme: dict[str, Any], product: dict[str, Any]) -> dic
             },
             {
                 "pose": "sorprendido",
-                "narration": "Mirá el resultado en segundos: corte limpio, terminación pareja y control total en cada pasada.",
+                "narration": "Observá el resultado en segundos: terminación pareja, precisión y control total en cada pasada.",
                 "headline": "PASO 3 · TERMINACIÓN PRO",
                 "sub_badge": "SEGURIDAD Y PRECISIÓN",
                 "show_product": True,
@@ -280,8 +295,8 @@ def _fallback_reel_script(theme: dict[str, Any], product: dict[str, Any]) -> dic
             },
             {
                 "pose": "risa",
-                "narration": "Olvidate de herramientas viejas que se traban. Con esta salís ganando en cada arreglo.",
-                "headline": "CERO RENEGADAS",
+                "narration": "Dejá atrás las herramientas desgastadas que se traban y ganá rendimiento en cada proyecto.",
+                "headline": "RENDIMIENTO ASEGURADO",
                 "sub_badge": "CALIDAD QUE DURA",
                 "show_product": True,
                 "sfx": "rimshot",
@@ -303,14 +318,14 @@ def _fallback_reel_script(theme: dict[str, Any], product: dict[str, Any]) -> dic
         ]
         caption = (
             f"🔧 ¿Querés aprovechar al máximo tu {title.lower()} {brand}?\n"
-            "Mirá estos pasos rápidos desde el mostrador de Ferretería KALU para laburar más cómodo, seguro y prolijo.\n\n"
+            "Mirá estos pasos técnicos desde Ferretería KALU para trabajar con mayor seguridad, precisión y durabilidad.\n\n"
             "📲 Escribinos por WhatsApp al 3751-345909 (Eldorado, Misiones). ¡¡Te esperamos!!"
         )
     else:
         scenes = [
             {
                 "pose": "sorprendido",
-                "narration": f"¡Pará un segundo! ¿Sabés por qué tanta gente reniega al elegir mal su {title.lower()}?",
+                "narration": f"¿Sabías por qué tantas instalaciones fallan por elegir una herramienta inadecuada para {title.lower()}?",
                 "headline": "¿SABÍAS ESTO DE TU TALLER?",
                 "sub_badge": "DESDE FERRETERÍA KALU",
                 "show_product": False,
@@ -319,7 +334,7 @@ def _fallback_reel_script(theme: dict[str, Any], product: dict[str, Any]) -> dic
             },
             {
                 "pose": "mostrando",
-                "narration": f"Muchos compran a las apuradas, pero con este modelo de {brand} notás la diferencia al instante.",
+                "narration": f"Elegir sin asesoramiento genera desgaste rápido, pero con este modelo de {brand} la diferencia es inmediata.",
                 "headline": f"{brand} EN KALU",
                 "sub_badge": subtitle or title[:38],
                 "show_product": True,
@@ -328,8 +343,8 @@ def _fallback_reel_script(theme: dict[str, Any], product: dict[str, Any]) -> dic
             },
             {
                 "pose": "explicando",
-                "narration": f"Mirá cómo rinde en la práctica: {b1.lower()}. Y además suma este detalle clave: {b2.lower()}.",
-                "headline": "LA POSTA TÉCNICA",
+                "narration": f"En el uso diario se destaca su desempeño: {b1.lower()}. Y suma una ventaja clave: {b2.lower()}.",
+                "headline": "CLAVE TÉCNICA",
                 "sub_badge": "DETALLES QUE SUMAN",
                 "show_product": True,
                 "sfx": "ding",
@@ -337,17 +352,17 @@ def _fallback_reel_script(theme: dict[str, Any], product: dict[str, Any]) -> dic
             },
             {
                 "pose": "risa",
-                "narration": "Te ahorrás viajes al pedo y arreglos atados con alambre que fallan justo un domingo.",
-                "headline": "BASTA DE ATAR CON ALAMBRE",
-                "sub_badge": "SOLUCIÓN DEFINITIVA",
+                "narration": "Evitás retrabajos innecesarios y reparaciones provisorias que terminan fallando en el momento menos pensado.",
+                "headline": "SOLUCIÓN PROFESIONAL",
+                "sub_badge": "DURABILIDAD GARANTIZADA",
                 "show_product": True,
                 "sfx": "rimshot",
                 "reaction_emoji": "",
             },
             {
                 "pose": "saludo",
-                "narration": "Pasate por nuestro local en Eldorado o mandanos mensaje antes de arrancar tu proyecto en casa.",
-                "headline": "TE ASESORAMOS EN ELDORADO",
+                "narration": "Acercate a nuestro local en Eldorado o consultanos por mensaje antes de iniciar tu obra o proyecto.",
+                "headline": "ASESORAMIENTO EN ELDORADO",
                 "sub_badge": "FERRETERÍA KALU · MISIONES",
                 "show_product": True,
                 "sfx": "pop",
@@ -355,7 +370,7 @@ def _fallback_reel_script(theme: dict[str, Any], product: dict[str, Any]) -> dic
             },
             {
                 "pose": "cta",
-                "narration": "Agendate el WhatsApp 3751-345909. Conseguilo acá en Ferretería KALU, Eldorado.",
+                "narration": "Agendá nuestro WhatsApp 3751-345909. Stock disponible en Ferretería KALU, Eldorado.",
                 "headline": "WHATSAPP 3751-345909",
                 "sub_badge": "FERRETERÍA KALU · ELDORADO",
                 "show_product": True,
@@ -364,9 +379,9 @@ def _fallback_reel_script(theme: dict[str, Any], product: dict[str, Any]) -> dic
             },
         ]
         caption = (
-            f"💡 Mirá esta posta ferretera sobre {title.lower()} ({brand}) que te ahorra tiempo y dolores de cabeza.\n"
-            "Guardate el Reel y compartíselo a ese amigo que siempre arregla todo a las apuradas.\n\n"
-            "📲 Consultanos por WhatsApp al 3751-345909 (Eldorado, Misiones). ¡¡Te esperamos!!"
+            f"💡 Conocé este dato técnico sobre {title.lower()} ({brand}) para ahorrar tiempo y lograr terminaciones profesionales.\n"
+            "Guardá este Reel y consultanos por stock disponible en nuestro local.\n\n"
+            "📲 WhatsApp 3751-345909 (Eldorado, Misiones). ¡¡Te esperamos!!"
         )
 
     vmodel = THEME_TO_VISUAL_MODEL.get(tid, "action_3d")
@@ -536,12 +551,12 @@ Devolvé un JSON estricto con este esquema exacto:
   "title": "TITULO CORTO DEL REEL (MAX 36 CHARS, SIN EMOJIS)",
   "hook_badge": "{theme['hook_badge']}",
   "mood": "{theme['mood']}",
-  "caption_ig": "Descripción amigable misionera para publicar el Reel en Instagram (tuteo con vos, sin precios, WhatsApp 3751-345909, ¡¡Te esperamos!!).",
+  "caption_ig": "Descripción comercial y amigable para publicar el Reel en Instagram (sin precios, sin muletillas informales, WhatsApp 3751-345909, ¡¡Te esperamos!!).",
   "hashtags": ["#FerreteriaKALU", "#EldoradoMisiones", "#Misiones", "#ReelsFerreteria", "#Herramientas"],
   "scenes": [
     {{
       "pose": "saludo | explicando | sorprendido | risa | mostrando | cta",
-      "narration": "Texto hablado natural en español argentino/misionero (13 a 18 palabras por escena).",
+      "narration": "Texto hablado claro y profesional en español argentino comercial de ferretería (13 a 18 palabras por escena).",
       "headline": "TITULO EN PANTALLA MAX 30 CHARS SIN EMOJIS",
       "sub_badge": "SUBTEXTO CORTO MAX 36 CHARS SIN EMOJIS",
       "show_product": true,
@@ -554,7 +569,7 @@ Devolvé un JSON estricto con este esquema exacto:
 
 REGLAS OBLIGATORIAS:
 1. Generá exactamente **6 escenas**, sumando entre **85 y 108 palabras** entre las 6 narraciones (clave para que el video dure **entre 32 y 42 segundos**).
-2. Español argentino / misionero natural y simpático ("che", "vos", "laburo", "una masa", "re práctico", "Eldorado", "Misiones"), apto para todo público.
+2. Tono **profesional, amigable y comercial de ferretería/comercio** (Eldorado, Misiones). Usá vocabulario técnico y de mostrador (rendimiento, precisión, durabilidad, seguridad, terminación, asesoramiento, stock). **PROHIBIDO** usar muletillas o vocabulario informal como "che", "vos", "chamigo", "ey", "laburo", "una masa", "al pedo" o "posta".
 3. NUNCA menciones precios, plata ni signos "$". Tampoco uses el antiguo slogan del mostrador sobre consultas que no molestan. Solo características, uso, humor o curiosidad. No pongas emojis en `headline`, `sub_badge`, `title` ni `hook_badge` (solo en `caption_ig`).
 4. La escena 1 tiene que enganchar en los primeros 3 segundos; en la escena 3 mostrá la herramienta trabajando en el taller (usando `"sfx": "grinder"`, `"camera": "action_shake"` y `"vfx": "sparks"` cuando corta/desbasta); y la escena 6 siempre cierra con `"pose": "cta"` invitando al WhatsApp **3751-345909** en **Ferretería KALU** **sin** añadir slogans de consulta ni decir *"te esperamos"* (porque el sistema agrega automáticamente el remate **"¡¡Te esperamos!!"** tras 1 segundo de pausa).
 5. Si usás un chiste o remate gracioso en una escena, poné `"pose": "risa"` y `"sfx": "rimshot"`.
