@@ -1,5 +1,5 @@
 import { Tienda } from "@/components/Tienda";
-import { MARCA, SITIO_URL } from "@/lib/config";
+import { MAPS_URL, MARCA, SITIO_URL } from "@/lib/config";
 import { cargarTienda } from "@/lib/datos";
 import { filtrosDesdeURL } from "@/lib/filtros";
 
@@ -15,7 +15,8 @@ export default async function Inicio({ searchParams }: { searchParams: Promise<R
     url: SITIO_URL,
     logo: `${SITIO_URL}/img/logo-512.png`,
     telephone: MARCA.whatsapp,
-    address: { "@type": "PostalAddress", addressLocality: "Eldorado", addressRegion: "Misiones", addressCountry: "AR" },
+    hasMap: MAPS_URL,
+    address: { "@type": "PostalAddress", streetAddress: "Dr. Zieschank 237, km 8", addressLocality: "Eldorado", addressRegion: "Misiones", addressCountry: "AR" },
   };
   return (
     <>

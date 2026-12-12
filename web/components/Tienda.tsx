@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { MARCA } from "@/lib/config";
+import { MAPS_URL, MARCA } from "@/lib/config";
 import {
   aplicarFiltros,
   contarVistas,
@@ -249,7 +249,14 @@ function Portada({ whatsapp, total }: { whatsapp: string | null; total: number }
       <div className="bg-naranja absolute -right-24 -bottom-32 hidden size-96 rounded-full sm:block" aria-hidden />
       <div className="relative mx-auto grid max-w-7xl items-end gap-4 px-4 pt-8 sm:grid-cols-[1fr_auto] sm:pt-10">
         <div className="space-y-4 pb-8">
-          <p className="text-oro text-sm font-extrabold uppercase tracking-widest">{MARCA.location}</p>
+          <a
+            href={MAPS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-oro inline-flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-widest hover:text-white"
+          >
+            <IconoUbicacion className="size-4" /> {MARCA.location}
+          </a>
           <h1 className="max-w-xl text-3xl leading-[1.05] font-black tracking-tight text-balance sm:text-5xl">
             Todo para tu obra y tu casa, <span className="text-naranja">con precio y stock real.</span>
           </h1>
@@ -371,9 +378,18 @@ function Pie({ whatsapp, actualizado }: { whatsapp: string | null; actualizado: 
             Ferretería <span className="text-naranja">KALU</span>
           </p>
           <p className="text-oro text-sm font-semibold">{MARCA.slogan}</p>
-          <p className="flex items-center gap-1.5 text-sm">
-            <IconoUbicacion className="size-4" /> {MARCA.location}
-          </p>
+          <a
+            href={MAPS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-start gap-1.5 text-sm hover:text-white"
+          >
+            <IconoUbicacion className="mt-0.5 size-4 shrink-0" />
+            <span>
+              {MARCA.address}
+              <span className="text-naranja block font-bold">Cómo llegar en Google Maps</span>
+            </span>
+          </a>
           {whatsapp ? (
             <a href={enlaceWhatsapp(whatsapp)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-sm hover:text-white">
               <IconoWhatsapp className="text-whatsapp size-4" /> {MARCA.whatsapp}

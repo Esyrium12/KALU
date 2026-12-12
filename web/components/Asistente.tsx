@@ -15,7 +15,7 @@ interface Mensaje {
 
 const BIENVENIDA: Mensaje = {
   rol: "assistant",
-  texto: "¡Hola! Soy Dieguito. Contame qué necesitás o qué trabajo vas a hacer y te recomiendo productos. Tu consulta no molesta.",
+  texto: "¡Hola! Soy Kal. Contame qué necesitás o qué trabajo vas a hacer y te recomiendo productos. Tu consulta no molesta.",
 };
 
 const SUGERENCIAS = ["Necesito colgar un cuadro en pared de ladrillo", "¿Qué ofertas hay?", "Busco una mecha para hormigón"];
@@ -83,7 +83,7 @@ export function Asistente({ productos, alAbrir }: { productos: Map<string, Produ
             {/* eslint-disable-next-line @next/next/no-img-element -- Dieguito */}
             <img src="/img/dieguito-cara.webp" alt="" className="bg-naranja size-10 rounded-full object-cover" />
             <div className="flex-1">
-              <p className="font-extrabold">Dieguito</p>
+              <p className="font-extrabold">Kal</p>
               <p className="text-xs text-white/70">Asistente de la ferretería</p>
             </div>
             <button type="button" onClick={() => setAbierto(false)} aria-label="Cerrar asistente" className="rounded-full p-1.5 hover:bg-white/10">
@@ -129,7 +129,7 @@ export function Asistente({ productos, alAbrir }: { productos: Map<string, Produ
                 ) : null}
               </div>
             ))}
-            {esperando ? <p className="text-gris text-xs font-semibold">Dieguito está escribiendo…</p> : null}
+            {esperando ? <p className="text-gris text-xs font-semibold">Kal está escribiendo…</p> : null}
             {mensajes.length === 1 ? (
               <div className="flex flex-wrap gap-1.5">
                 {SUGERENCIAS.map((s) => (

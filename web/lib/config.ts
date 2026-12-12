@@ -12,3 +12,6 @@ export const INTERVALO_VERSION_MS = 10_000;
 
 /** Datos de marca de `brand/brand_config.json` (los mismos que usa el resto del repo). */
 export const MARCA = marca;
+
+/** Enlace a Google Maps con la dirección del local (abre la app de Maps en el celular). */
+export const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Ferretería KALU, ${MARCA.address}`)}`;
