@@ -3,8 +3,12 @@ import type { ProductoTienda } from "@/lib/tipos";
 
 /** Precio de la tarjeta y la ficha. Agotado: sin precio. */
 export function Precio({ producto, grande = false }: { producto: ProductoTienda; grande?: boolean }) {
-  if (producto.nivel === "agotado" || producto.precio === null) {
+  if (producto.nivel === "agotado") {
     return <p className={`text-gris font-bold ${grande ? "text-xl" : "text-base"}`}>Agotado</p>;
+  }
+  if (producto.precio === null) {
+    // Con stock pero sin precio cargado en SELLARA: se consulta.
+    return <p className={`text-naranja font-bold ${grande ? "text-xl" : "text-base"}`}>Consultar precio</p>;
   }
   const final = precioFinal(producto) ?? producto.precio;
   const conDescuento = final < producto.precio;
