@@ -101,7 +101,13 @@ def ingest_new_drive_photos(
             pid = unique_product_id(prod["id"], existing_prod_ids)
             cutout_rel = Path("assets/cutouts") / f"{pid}.png"
             cutout_abs = ROOT_DIR / cutout_rel
-            remove_background_from_file(local_orig, cutout_abs, bbox=prod.get("bbox"))
+            remove_background_from_file(
+                local_orig,
+                cutout_abs,
+                bbox=prod.get("bbox"),
+                studio_recreate=True,
+                product_hint=f"{prod.get('brand', '')} {prod.get('title', '')}".strip(),
+            )
 
             state["products"].append(
                 {

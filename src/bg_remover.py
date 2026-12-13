@@ -72,17 +72,72 @@ def _get_rembg_session(model_name: str):
     return _REMBG_SESSIONS[model_name]
 
 
+def recreate_studio_product_photo(
+    cropped_image: Image.Image,
+    product_hint: str = "",
+    api_key: str | None = None,
+) -> Image.Image:
+    """Optionally recreate a raw product photo as clean studio e-commerce photography via Gemini Image."""
+    import base64
+    import io
+    import os
+    import requests
+
+    enabled = os.environ.get("ENABLE_STUDIO_PHOTO_RECREATION", "true").strip().lower() in ("1", "true", "yes")
+    key = (api_key or os.environ.get("GEMINI_API_KEY", "")).strip()
+    if not enabled or not key:
+        return cropped_image
+
+    buf = io.BytesIO()
+    cropped_image.convert("RGB").save(buf, format="JPEG", quality=92)
+    b64 = base64.b64encode(buf.getvalue()).decode("ascii")
+    hint = f" ({product_hint.strip()})" if product_hint.strip() else ""
+    prompt = (
+        f"Recreate this hardware store product{hint} as clean studio e-commerce product photography "
+        "on a pure solid white background (#FFFFFF). Remove any handwritten marker numbers, price tags, "
+        "pegboard hooks, glare, torn packaging, or extra stacked boxes behind it. Keep the exact product, "
+        "colors, and legible brand/model text crisp, front-facing, and photorealistic."
+    )
+    url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent"
+    try:
+        resp = requests.post(
+            url,
+            params={"key": key},
+            json={
+                "contents": [{"parts": [{"inline_data": {"mime_type": "image/jpeg", "data": b64}}, {"text": prompt}]}],
+                "generationConfig": {"responseModalities": ["IMAGE"]},
+            },
+            timeout=60,
+        )
+        if resp.status_code != 200:
+            return cropped_image
+        data = resp.json()
+        for cand in data.get("candidates", []):
+            for part in (cand.get("content") or {}).get("parts", []):
+                inline = part.get("inlineData") or part.get("inline_data")
+                if inline and inline.get("data"):
+                    raw = base64.b64decode(inline["data"])
+                    return Image.open(io.BytesIO(raw)).convert("RGB")
+    except Exception:
+        return cropped_image
+    return cropped_image
+
+
 def remove_background_from_file(
     source_path: Path | str,
     output_path: Path | str,
     bbox: Iterable[float] | None = None,
     model_name: str = "isnet-general-use",
+    studio_recreate: bool = False,
+    product_hint: str = "",
 ) -> Path:
-    """Crop (if bbox provided), strip background with rembg, trim, and save RGBA PNG."""
+    """Crop (if bbox provided), optionally studio-recreate, strip background with rembg, trim, and save RGBA PNG."""
     import rembg
 
     src_img = Image.open(source_path).convert("RGB")
     cropped = crop_normalized_bbox(src_img, bbox)
+    if studio_recreate:
+        cropped = recreate_studio_product_photo(cropped, product_hint=product_hint)
     try:
         session = _get_rembg_session(model_name)
         cut = rembg.remove(cropped, session=session, post_process_mask=True)

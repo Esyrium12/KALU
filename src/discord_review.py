@@ -123,7 +123,7 @@ def _parse_discord_approval_time(human_msgs: list[dict[str, Any]]) -> dt.datetim
 
 def _is_reels_message(text: str, has_posts_pending: bool, has_reels_pending: bool) -> bool:
     low = text.lower()
-    if "reel" in low or "video" in low:
+    if "reel" in low or "video" in low or "vídeo" in low:
         return True
     if not has_posts_pending and has_reels_pending:
         return True

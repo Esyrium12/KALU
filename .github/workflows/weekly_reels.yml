@@ -22,6 +22,10 @@ on:
         description: 'Opcional: renderizar muestras (ej. all o blueprint_curioso)'
         required: false
         default: ''
+      re_render_current:
+        description: 'Re-renderizar los 3 Reels pendientes actuales sin cambiar productos'
+        required: false
+        default: 'false'
 
 permissions:
   contents: write
@@ -65,6 +69,9 @@ jobs:
           EXTRA_ARGS=(--count "${{ github.event.inputs.count || '3' }}")
           if [ "${{ github.event.inputs.force }}" = "true" ]; then
             EXTRA_ARGS+=(--force)
+          fi
+          if [ "${{ github.event.inputs.re_render_current }}" = "true" ]; then
+            EXTRA_ARGS+=(--re-render-current)
           fi
           if [ -n "$SHOWCASE_MODEL" ]; then
             EXTRA_ARGS+=(--showcase-model "$SHOWCASE_MODEL")

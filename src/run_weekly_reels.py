@@ -90,12 +90,13 @@ def run_reels_pipeline(
     force: bool = False,
     count: int = 3,
     showcase_model: str = "",
+    re_render_current: bool = False,
 ) -> dict[str, Any]:
     showcase_key = (showcase_model or "").strip().lower()
     target_monday = next_monday_arg()
     target_week = f"Semana_{target_monday.isoformat()}_al_{(target_monday + dt.timedelta(days=4)).isoformat()}"
 
-    if not showcase_key and not dry_run and not force and PENDING_REELS_PATH.exists():
+    if not showcase_key and not dry_run and not force and not re_render_current and PENDING_REELS_PATH.exists():
         existing = _load_json(PENDING_REELS_PATH, {})
         if existing.get("week_folder") == target_week and existing.get("status") in (
             "PENDING_REVIEW",
@@ -199,16 +200,21 @@ def run_reels_pipeline(
         backend = get_backend(drive_mode)
         sync_store_backgrounds(backend, folders_cfg)
 
-    reels_plan = pick_weekly_reel_slots(
-        catalog_state.get("products", []),
-        history_themes=history.get("recent_themes", []),
-        monday=target_monday,
-        count=max(1, min(3, count)),
-    )
+    existing_pending = _load_json(PENDING_REELS_PATH, {}) if (re_render_current and PENDING_REELS_PATH.exists()) else {}
+    if re_render_current and existing_pending.get("plan", {}).get("reels"):
+        reels_plan = existing_pending["plan"]
+    else:
+        reels_plan = pick_weekly_reel_slots(
+            catalog_state.get("products", []),
+            history_themes=history.get("recent_themes", []),
+            monday=target_monday,
+            count=max(1, min(3, count)),
+        )
 
     out_root = ROOT_DIR / ("out_dry_run" if dry_run else "out_reels") / reels_plan["week_folder"]
     out_root.mkdir(parents=True, exist_ok=True)
 
+    from reel_planner import _normalize_script
     from scene_generator import ensure_product_action_scenes
 
     bg_mode = os.environ.get("REEL_BG_MODE", "studio").strip().lower()
@@ -222,11 +228,14 @@ def run_reels_pipeline(
     week_offset = (int(target_monday.strftime("%W")) * 3) % len(bg_pool) if bg_pool else 0
 
     for idx, reel in enumerate(reels_plan["reels"]):
-        script = generate_reel_script(reel["theme"], reel["product"])
-        scene_paths = ensure_product_action_scenes(reel["product"], script)
-        for sc, spath in zip(script.get("scenes", []), scene_paths):
-            if spath is not None and not sc.get("scene_image"):
-                sc["scene_image"] = str(spath)
+        if re_render_current and reel.get("script"):
+            script = _normalize_script(reel["script"], reel["theme"], reel["product"])
+        else:
+            script = generate_reel_script(reel["theme"], reel["product"])
+            scene_paths = ensure_product_action_scenes(reel["product"], script)
+            for sc, spath in zip(script.get("scenes", []), scene_paths):
+                if spath is not None and not sc.get("scene_image"):
+                    sc["scene_image"] = str(spath)
         out_mp4 = out_root / reel["filename"]
         out_cover = out_root / reel["cover_filename"]
         bg_choice = bg_pool[(week_offset + idx) % len(bg_pool)] if bg_pool else None
@@ -263,6 +272,22 @@ def run_reels_pipeline(
         week_folder_id = backend.ensure_subfolder(pending_parent_id, reels_plan["week_folder"])
         reels_folder_id = backend.ensure_subfolder(week_folder_id, "Reels_Animados")
         reels_folder_url = backend.get_web_url(reels_folder_id)
+
+        keep_names = {
+            "reels_guiones_semana.md",
+            "reels_guiones_semana.txt",
+            "preview_reels_semana.png",
+        }
+        for reel in reels_plan["reels"]:
+            keep_names.add(Path(reel["mp4_path"]).name)
+            keep_names.add(Path(reel["cover_path"]).name)
+        try:
+            for existing_item in backend.list_files(reels_folder_id):
+                ename = str(existing_item.get("name") or "")
+                if (ename.startswith("reel_") and (ename.endswith(".mp4") or ename.endswith("_portada.jpg"))) and ename not in keep_names:
+                    backend.delete_file(str(existing_item.get("id") or ""))
+        except Exception as exc:
+            print(f"Aviso limpieza previa Reels_Animados ({exc})")
 
         backend.upload_file(out_root / "reels_guiones_semana.md", reels_folder_id)
         backend.upload_file(out_root / "reels_guiones_semana.txt", reels_folder_id)
@@ -342,6 +367,7 @@ def main() -> None:
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--count", type=int, default=3)
     parser.add_argument("--showcase-model", default="")
+    parser.add_argument("--re-render-current", action="store_true")
     args = parser.parse_args()
 
     res = run_reels_pipeline(
@@ -351,6 +377,7 @@ def main() -> None:
         force=args.force,
         count=args.count,
         showcase_model=args.showcase_model,
+        re_render_current=args.re_render_current,
     )
     print(json.dumps(res, indent=2, ensure_ascii=False))
 
