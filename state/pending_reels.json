@@ -1,13 +1,13 @@
 {
   "status": "PENDING_REVIEW",
-  "created_at": "2026-12-12T21:35:14.136267-03:00",
+  "created_at": "2026-12-12T22:10:22.566801-03:00",
   "confirmed_at": null,
   "week_folder": "Semana_2026-12-14_al_2026-12-18",
   "week_folder_id": "161CdeEmm2EIAYGzuE1hVQS1ZbHwKQqgy",
   "reels_folder_id": "1jGSDr2ciirfXSmMdJdEosb2pS0WyV-za",
   "pending_url": "https://drive.google.com/drive/folders/1jGSDr2ciirfXSmMdJdEosb2pS0WyV-za",
-  "review_message_id": "1581469514636460192",
-  "last_checked_message_id": "1581469514636460192",
+  "review_message_id": "1581478357789315072",
+  "last_checked_message_id": "1581478357789315072",
   "discord_channel_id": "1580676254846156830",
   "plan": {
     "week_folder": "Semana_2026-12-14_al_2026-12-18",
@@ -159,8 +159,8 @@
             }
           ]
         },
-        "duration_sec": 45.97,
-        "size_bytes": 4058649,
+        "duration_sec": 44.9,
+        "size_bytes": 4003803,
         "tts_providers": [
           "elevenlabs"
         ],
@@ -311,8 +311,8 @@
             }
           ]
         },
-        "duration_sec": 56.42,
-        "size_bytes": 2889063,
+        "duration_sec": 53.63,
+        "size_bytes": 2794555,
         "tts_providers": [
           "elevenlabs"
         ],
@@ -462,8 +462,8 @@
             }
           ]
         },
-        "duration_sec": 45.97,
-        "size_bytes": 3183007,
+        "duration_sec": 46.48,
+        "size_bytes": 3263429,
         "tts_providers": [
           "elevenlabs"
         ],
