@@ -27,15 +27,19 @@ _REEL_TRAILING_ESPERAMOS_RE = re.compile(
     re.IGNORECASE,
 )
 _REEL_INFORMAL_WORDS_RE = re.compile(
-    r"(?:,\s*)?\b(?:che|chamigo|chamigos|ey|vos)\b(?:\s*,)?",
+    r"(?:,\s*)?\b(?:che|chamigo|chamigos|ey|vos|o\s+sea)\b(?:\s*,)?",
     re.IGNORECASE,
 )
 _REEL_INFORMAL_REPLACEMENTS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\bal\s+pedo\b", re.IGNORECASE), "innecesarios"),
-    (re.compile(r"\buna\s+masa\b", re.IGNORECASE), "excelente"),
+    (re.compile(r"\buna\s+masa(?:\s+total)?\b", re.IGNORECASE), "excelente"),
+    (re.compile(r"\bla\s+posta\b", re.IGNORECASE), "la solución"),
+    (re.compile(r"\bposta\b", re.IGNORECASE), "clave"),
     (re.compile(r"\blaburos\b", re.IGNORECASE), "trabajos"),
     (re.compile(r"\blaburo\b", re.IGNORECASE), "trabajo"),
     (re.compile(r"\blaburar\b", re.IGNORECASE), "trabajar"),
+    (re.compile(r"\blaburamos\b", re.IGNORECASE), "trabajamos"),
+    (re.compile(r"\blabura\b", re.IGNORECASE), "trabaja"),
 ]
 
 
@@ -46,12 +50,13 @@ def _strip_reel_banned_phrases(text: str, strip_trailing_esperamos: bool = False
     out = _REEL_INFORMAL_WORDS_RE.sub(" ", out)
     for pat, repl in _REEL_INFORMAL_REPLACEMENTS:
         out = pat.sub(repl, out)
+    out = re.sub(r"[¡¿]\s*[!?.]+", " ", out)
     out = re.sub(r"[ \t]*[·,;:]+\s*(?=[.!?\n]|$)", "", out)
     out = re.sub(r"\.\s*\.", ".", out)
     out = re.sub(r"[ \t]{2,}", " ", out)
     out = re.sub(r"[ \t]+([.,!?])", r"\1", out)
     out = re.sub(r"([¡¿])\s+", r"\1", out)
-    lines = [re.sub(r"^[·,;\s]+|[·,;\s]+$", "", ln) for ln in out.splitlines()]
+    lines = [re.sub(r"^[·,;\s!?.]+(?=[A-ZÁÉÍÓÚÑ¿¡])|^[·,;\s]+|[·,;\s]+$", "", ln) for ln in out.splitlines()]
     return "\n".join(lines).strip()
 
 
