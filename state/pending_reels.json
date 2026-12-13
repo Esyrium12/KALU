@@ -1,13 +1,13 @@
 {
-  "status": "PENDING_REVIEW",
+  "status": "CONFIRMED",
   "created_at": "2026-12-12T22:10:22.566801-03:00",
-  "confirmed_at": null,
+  "confirmed_at": "2026-12-12T22:24:29.407000-03:00",
   "week_folder": "Semana_2026-12-14_al_2026-12-18",
   "week_folder_id": "161CdeEmm2EIAYGzuE1hVQS1ZbHwKQqgy",
   "reels_folder_id": "1jGSDr2ciirfXSmMdJdEosb2pS0WyV-za",
   "pending_url": "https://drive.google.com/drive/folders/1jGSDr2ciirfXSmMdJdEosb2pS0WyV-za",
   "review_message_id": "1581478357789315072",
-  "last_checked_message_id": "1581478357789315072",
+  "last_checked_message_id": "1581481908112461907",
   "discord_channel_id": "1580676254846156830",
   "plan": {
     "week_folder": "Semana_2026-12-14_al_2026-12-18",
@@ -166,7 +166,10 @@
         ],
         "background_used": "default_store_1.jpg",
         "drive_file_id": "1Bbw7v4j9FkbLLl48u4_nL5dHXBIzAt5J",
-        "drive_file_url": "https://drive.google.com/file/d/1Bbw7v4j9FkbLLl48u4_nL5dHXBIzAt5J/view"
+        "drive_file_url": "https://drive.google.com/file/d/1Bbw7v4j9FkbLLl48u4_nL5dHXBIzAt5J/view",
+        "scheduled_date": "2026-12-14",
+        "scheduled_hour": "18:30 hs",
+        "deferred_to_next_week": false
       },
       {
         "piece_number": 2,
@@ -318,7 +321,10 @@
         ],
         "background_used": "default_store_2.jpg",
         "drive_file_id": "109MM0_ugFJvcIockgXO3uv8lqOcFk3Yo",
-        "drive_file_url": "https://drive.google.com/file/d/109MM0_ugFJvcIockgXO3uv8lqOcFk3Yo/view"
+        "drive_file_url": "https://drive.google.com/file/d/109MM0_ugFJvcIockgXO3uv8lqOcFk3Yo/view",
+        "scheduled_date": "2026-12-16",
+        "scheduled_hour": "18:30 hs",
+        "deferred_to_next_week": false
       },
       {
         "piece_number": 3,
@@ -469,8 +475,13 @@
         ],
         "background_used": "default_store_1.jpg",
         "drive_file_id": "1B1Cn6CMjaOuBBvUFhykFZgxukUkXcT8_",
-        "drive_file_url": "https://drive.google.com/file/d/1B1Cn6CMjaOuBBvUFhykFZgxukUkXcT8_/view"
+        "drive_file_url": "https://drive.google.com/file/d/1B1Cn6CMjaOuBBvUFhykFZgxukUkXcT8_/view",
+        "scheduled_date": "2026-12-18",
+        "scheduled_hour": "18:30 hs",
+        "deferred_to_next_week": false
       }
     ]
-  }
+  },
+  "publish_not_before": "2026-12-14T10:30:00-03:00",
+  "reschedule_summary": "Confirmado a tiempo: arranca el Lunes 2026-12-14 a las 10:30 hs (calendario original)."
 }
