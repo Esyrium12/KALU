@@ -673,7 +673,8 @@
       "added_at": "2026-12-10T17:43:54.891871-03:00",
       "times_used": 1,
       "last_used_at": "2026-12-10T17:45:17.155719-03:00",
-      "last_variant": "C"
+      "last_variant": "C",
+      "reel_times_used": 1
     },
     {
       "id": "lampara_led_candela_a60_sensor_movimiento",
@@ -712,7 +713,8 @@
       "added_at": "2026-12-10T17:43:54.891871-03:00",
       "times_used": 1,
       "last_used_at": "2026-12-10T17:45:17.155719-03:00",
-      "last_variant": "C"
+      "last_variant": "C",
+      "reel_times_used": 1
     },
     {
       "id": "lampara_led_candela_a60_15w",
@@ -751,7 +753,8 @@
       "added_at": "2026-12-10T17:43:54.891871-03:00",
       "times_used": 1,
       "last_used_at": "2026-12-10T17:45:17.155719-03:00",
-      "last_variant": "C"
+      "last_variant": "C",
+      "reel_times_used": 1
     },
     {
       "id": "lampara_led_candela_gota_5w",

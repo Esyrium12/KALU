@@ -1,13 +1,13 @@
 {
   "status": "PENDING_REVIEW",
-  "created_at": "2026-12-12T19:37:38.450443-03:00",
+  "created_at": "2026-12-12T21:35:14.136267-03:00",
   "confirmed_at": null,
   "week_folder": "Semana_2026-12-14_al_2026-12-18",
   "week_folder_id": "161CdeEmm2EIAYGzuE1hVQS1ZbHwKQqgy",
   "reels_folder_id": "1jGSDr2ciirfXSmMdJdEosb2pS0WyV-za",
   "pending_url": "https://drive.google.com/drive/folders/1jGSDr2ciirfXSmMdJdEosb2pS0WyV-za",
-  "review_message_id": "1581439919597813962",
-  "last_checked_message_id": "1581439919597813962",
+  "review_message_id": "1581469514636460192",
+  "last_checked_message_id": "1581469514636460192",
   "discord_channel_id": "1580676254846156830",
   "plan": {
     "week_folder": "Semana_2026-12-14_al_2026-12-18",
@@ -32,39 +32,39 @@
           "needs_product": true,
           "prompt_focus": "Contá un dato curioso real y sorprendente sobre el origen, diseño o truco escondido de herramientas/materiales de este rubro y conectalo con el producto de KALU."
         },
-        "product_id": "disyuntor_diferencial_bipolar_sica",
+        "product_id": "lampara_led_candela_a60_15w",
         "product": {
-          "id": "disyuntor_diferencial_bipolar_sica",
-          "brand": "SICA",
-          "title": "INTERRUPTOR DIFERENCIAL BIPOLAR",
-          "subtitle": "LÍNEA LIMIT • SEGURIDAD ELÉCTRICA",
+          "id": "lampara_led_candela_a60_15w",
+          "brand": "CANDELA",
+          "title": "LÁMPARA LED CLÁSICA A60 15W",
+          "subtitle": "LUZ FRÍA 6500K • ROSCA E27",
           "bullets": [
             {
-              "head": "PROTECCIÓN TOTAL",
-              "desc": "Protege a las personas ante fugas de corriente y contactos."
+              "head": "ALTA POTENCIA",
+              "desc": "15W de potencia ideal para iluminar ambientes amplios."
             },
             {
-              "head": "MONTAJE DIN",
-              "desc": "Instalación estándar y rápida en riel DIN de tablero."
+              "head": "AHORRO DE ENERGÍA",
+              "desc": "Reduce hasta un 90% el consumo respecto a lámparas clásicas."
             },
             {
-              "head": "CORTE INSTANTÁNEO",
-              "desc": "Interrumpe la energía de inmediato frente a anomalías."
+              "head": "ENCENDIDO INSTANTÁNEO",
+              "desc": "Brillo total al instante sin parpadeos molestos."
             },
             {
-              "head": "CALIDAD CERTIFICADA",
-              "desc": "Fabricado bajo estrictas normas de seguridad vigentes."
+              "head": "FORMATO ESTÁNDAR",
+              "desc": "Rosca E27 lista para instalar en cualquier ambiente."
             }
           ],
-          "caption_ig": "⚡ Con la electricidad de tu casa o el taller acá en Misiones no se jode — ¡cuidá a tu familia y a tu laburo!\nEl disyuntor diferencial bipolar SICA corta la corriente al instante ante cualquier fuga eléctrica, dándote seguridad de primera en tu tablero.\n\n📲 Escribinos al WhatsApp 3751-345909 y te asesoramos sin cargo, ¡tu consulta no molesta!\n🟠 Conseguilo en Ferretería KALU (Eldorado, Misiones).",
+          "caption_ig": "💡 Buena luz y bajo consumo para toda la casa con la clásica LED Candela A60 de 15W.\n\n📲 Consultanos al WhatsApp 3751-345909, ¡tu consulta no molesta!\n🟠 Conseguila en Ferretería KALU (Eldorado, Misiones).",
           "hashtags": [
             "#FerreteriaKALU",
-            "#ElectricidadSegura",
-            "#SICA",
-            "#Instalaciones",
-            "#Misiones"
+            "#IluminacionLED",
+            "#Candela",
+            "#Ferreteria",
+            "#EldoradoMisiones"
           ],
-          "cutout_path": "assets/cutouts/disyuntor_diferencial_bipolar_sica.png",
+          "cutout_path": "assets/cutouts/lampara_led_candela_a60_15w.png",
           "source_drive_file_id": "1qCmIcvY8bIW1yB7HEN-m3uXrsGge3Imt",
           "source_filename": "WhatsApp Image 2026-12-10 at 5.05.16 PM.jpeg",
           "added_at": "2026-12-10T17:43:54.891871-03:00",
@@ -73,39 +73,41 @@
           "last_variant": "C",
           "reel_times_used": 1
         },
-        "filename": "reel_01_dato_curioso_disyuntor_diferencial_bipolar_sica.mp4",
+        "filename": "reel_01_dato_curioso_lampara_led_candela_a60_15w.mp4",
         "cover_filename": "reel_01_dato_curioso_portada.jpg",
         "script": {
-          "title": "EL SECRETO DEL DISYUNTOR SICA",
+          "title": "EL SECRETO DE LA ROSCA E27",
           "hook_badge": "DATO CURIOSO",
           "mood": "curious",
           "visual_model": "blueprint_curioso",
-          "caption_ig": "¡Che, mirá qué locura cómo funciona el disyuntor! Protegé tu casa y tu taller con lo mejor de SICA. Escribinos al WhatsApp 3751-345909 o date una vuelta por Ferretería KALU en Eldorado. ¡¡Te esperamos!!",
+          "caption_ig": "¿Sabías de dónde viene el nombre de la rosca E27? 💡 Un estándar histórico que hoy se combina con la mejor eficiencia moderna. La lámpara LED Candela de 15W y luz fría 6500K ofrece encendido instantáneo y hasta un 90% de ahorro energético para tu hogar o taller. Comunicate por WhatsApp al 3751-345909 para asesorarte con el mejor stock. ¡¡Te esperamos!!",
           "hashtags": [
             "#FerreteriaKALU",
             "#EldoradoMisiones",
             "#Misiones",
-            "#ElectricidadSegura",
-            "#SICA"
+            "#ReelsFerreteria",
+            "#Herramientas",
+            "#IluminacionLED",
+            "#CandelaLED"
           ],
           "scenes": [
             {
               "pose": "sorprendido",
-              "narration": "¿Sabías que el disyuntor de tu casa siente una fuga eléctrica antes que tu propio cuerpo?",
-              "headline": "EL SALVAVIDAS INVISIBLE",
-              "sub_badge": "DATO CURIOSO DE FERRETERIA",
+              "narration": "¿Sabe usted qué significa realmente la letra E en las lámparas de rosca común?",
+              "headline": "EL SECRETO DE LA ROSCA E27",
+              "sub_badge": "DATO CURIOSO DE ILUMINACION",
               "show_product": false,
-              "sfx": "whoosh",
+              "sfx": "pop",
               "camera": "push_in",
-              "vfx": "none",
+              "vfx": "impact_glow",
               "visual_cue": "wave_hook"
             },
             {
               "pose": "explicando",
-              "narration": "Compara la corriente que entra con la que sale, detectando pérdidas mínimas de treinta miliamperios al instante.",
-              "headline": "PRECISION QUIRURGICA",
-              "sub_badge": "CORTE EN MILISEGUNDOS",
-              "show_product": true,
+              "narration": "Significa Edison, inventada hace más de un siglo y con veintisiete milímetros exactos de diámetro.",
+              "headline": "HOMENAJE A THOMAS EDISON",
+              "sub_badge": "ROSCA HISTORICA Y UNIVERSAL",
+              "show_product": false,
               "sfx": "ding",
               "camera": "pan_right",
               "vfx": "none",
@@ -113,9 +115,9 @@
             },
             {
               "pose": "mostrando",
-              "narration": "Si amolando en el taller pelás un cable sin querer, ¡salta de una y evita la tragedia!",
-              "headline": "PROTECCION EN EL TALLER",
-              "sub_badge": "SEGURIDAD TOTAL SICA",
+              "narration": "En el taller cortamos perfiles bajo una iluminación potente que garantiza máxima visibilidad y seguridad.",
+              "headline": "TRABAJO CON TOTAL CLARIDAD",
+              "sub_badge": "SEGURIDAD Y PRECISION",
               "show_product": false,
               "sfx": "grinder",
               "camera": "action_shake",
@@ -123,48 +125,48 @@
               "visual_cue": "circuit_leak"
             },
             {
-              "pose": "risa",
-              "narration": "O sea, ¡es más rápido cortando la mala onda que tu suegra opinando sobre el asado dominical!",
-              "headline": "MAS RAPIDO QUE NINGUNO",
-              "sub_badge": "CORTE INSTANTANEO",
-              "show_product": false,
-              "sfx": "rimshot",
-              "camera": "pan_left",
-              "vfx": "none",
+              "pose": "mostrando",
+              "narration": "Esa rosca clásica sostiene esta lámpara Candela de quince watts y luz fría seis mil quinientos kelvin.",
+              "headline": "LED CANDELA QUINCE WATTS",
+              "sub_badge": "LUZ FRIA 6500K POTENTE",
+              "show_product": true,
+              "sfx": "whoosh",
+              "camera": "push_in",
+              "vfx": "motes",
               "visual_cue": "callout_pin"
             },
             {
-              "pose": "mostrando",
-              "narration": "Este diferencial bipolar SICA Línea Limit tiene montaje DIN súper fácil y calidad certificada para protegerte siempre.",
-              "headline": "SICA LINEA LIMIT",
-              "sub_badge": "MONTAJE DIN CERTIFICADO",
+              "pose": "explicando",
+              "narration": "Brinda encendido instantáneo sin parpadeos molestos, logrando hasta un noventa por ciento de ahorro energético.",
+              "headline": "AHORRO DEL NOVENTA POR CIENTO",
+              "sub_badge": "ENCENDIDO INSTANTANEO",
               "show_product": true,
               "sfx": "pop",
-              "camera": "push_in",
+              "camera": "pan_left",
               "vfx": "impact_glow",
               "visual_cue": "spec_cards"
             },
             {
               "pose": "cta",
-              "narration": "Cuidá a tu familia y tu taller escribiéndonos ya al WhatsApp 3751-345909 acá en Ferretería KALU.",
-              "headline": "ESCRIBINOS POR WHATSAPP",
+              "narration": "Consiga este rendimiento para su hogar o taller enviando un mensaje al WhatsApp 3751-345909 en Ferretería KALU.",
+              "headline": "PEDILAS POR WHATSAPP",
               "sub_badge": "FERRETERIA KALU ELDORADO",
               "show_product": true,
               "sfx": "ding",
               "camera": "pull_back",
-              "vfx": "motes",
+              "vfx": "none",
               "visual_cue": "cta_badge"
             }
           ]
         },
-        "duration_sec": 43.6,
-        "size_bytes": 3626156,
+        "duration_sec": 45.97,
+        "size_bytes": 4058649,
         "tts_providers": [
           "elevenlabs"
         ],
         "background_used": "default_store_1.jpg",
-        "drive_file_id": "13kmmqXoCkvpSnZNKGXkNnUgyTTKWuhUO",
-        "drive_file_url": "https://drive.google.com/file/d/13kmmqXoCkvpSnZNKGXkNnUgyTTKWuhUO/view"
+        "drive_file_id": "1Bbw7v4j9FkbLLl48u4_nL5dHXBIzAt5J",
+        "drive_file_url": "https://drive.google.com/file/d/1Bbw7v4j9FkbLLl48u4_nL5dHXBIzAt5J/view"
       },
       {
         "piece_number": 2,
@@ -183,68 +185,69 @@
           "needs_product": true,
           "prompt_focus": "Explicá en 3 pasos claros y seguros cómo usar este producto sin mandarse macanas, con tono amigable y consejo de ferretero."
         },
-        "product_id": "llave_ajustable_con_grip_biassoni_8",
+        "product_id": "detector_movimiento_sica_techo_360",
         "product": {
-          "id": "llave_ajustable_con_grip_biassoni_8",
-          "brand": "BIASSONI",
-          "title": "LLAVE AJUSTABLE CON GRIP 8 PULGADAS",
-          "subtitle": "ACERO CR-V • APERTURA REGULABLE",
+          "id": "detector_movimiento_sica_techo_360",
+          "brand": "SICA",
+          "title": "DETECTOR DE MOVIMIENTO 360°",
+          "subtitle": "MONTAJE EN TECHO • POTENCIA 1200W",
           "bullets": [
             {
-              "head": "MANGO CON GRIP",
-              "desc": "Aislación suave al tacto para un agarre firme y seguro"
+              "head": "COBERTURA 360°",
+              "desc": "Sensado omnidireccional ideal para pasillos y oficinas."
             },
             {
-              "head": "REGULACION PRECISA",
-              "desc": "Mecanismo sin fin suave que asegura un calce perfecto"
+              "head": "USO INTERIOR",
+              "desc": "Protección IP20 pensada para cielorrasos y techos."
             },
             {
-              "head": "MAXIMA RESISTENCIA",
-              "desc": "Cuerpo forjado en acero cromo vanadio de alta calidad"
+              "head": "ENCENDIDO AUTOMÁTICO",
+              "desc": "Activa luminarias al paso evitando consumos innecesarios."
             },
             {
-              "head": "MEDIDA 8 PULGADAS",
-              "desc": "Apertura amplia ideal para plomería, mecánica y hogar"
+              "head": "FÁCIL APLICACIÓN",
+              "desc": "Diseñado para una instalación ágil y prolija."
             }
           ],
-          "caption_ig": "🔩 Una llave francesa de 8\" con grip antideslizante para resolver cualquier apuro en casa, la moto o el taller sin patinar ni zafar.\n\n📲 Consultanos al WhatsApp 3751-345909, ¡tu consulta no molesta!\n🟠 Conseguila en Ferretería KALU (Eldorado, Misiones).",
+          "caption_ig": "👀 ¿Querés ahorrar luz en el pasillo, la galería o el local sin andar tocando teclas a cada rato?\nEl detector de movimiento 360° SICA para techo prende y apaga solo apenas entrás o salís del ambiente. ¡Re práctico y de instalación sencilla!\n\n📲 Escribinos al WhatsApp 3751-345909, ¡tu consulta no molesta!\n🟠 Conseguilo en Ferretería KALU (Eldorado, Misiones).",
           "hashtags": [
             "#FerreteriaKALU",
-            "#Biassoni",
-            "#LlaveAjustable",
-            "#Plomeria",
-            "#Herramientas"
+            "#Iluminacion",
+            "#AhorroDeEnergia",
+            "#SICA",
+            "#Eldorado"
           ],
-          "cutout_path": "assets/cutouts/llave_ajustable_con_grip_biassoni_8.png",
-          "source_drive_file_id": "1XJx9XmIpJBW-CRUdU63GBQe7hgQYSOtb",
-          "source_filename": "WhatsApp Image 2026-12-10 at 5.05.16 PM (1).jpeg",
-          "added_at": "2026-12-10T17:41:46.358274-03:00",
+          "cutout_path": "assets/cutouts/detector_movimiento_sica_techo_360.png",
+          "source_drive_file_id": "1qCmIcvY8bIW1yB7HEN-m3uXrsGge3Imt",
+          "source_filename": "WhatsApp Image 2026-12-10 at 5.05.16 PM.jpeg",
+          "added_at": "2026-12-10T17:43:54.891871-03:00",
           "times_used": 1,
           "last_used_at": "2026-12-10T17:45:17.155719-03:00",
           "last_variant": "C",
           "reel_times_used": 1
         },
-        "filename": "reel_02_como_se_usa_llave_ajustable_con_grip_biassoni_8.mp4",
+        "filename": "reel_02_como_se_usa_detector_movimiento_sica_techo_360.mp4",
         "cover_filename": "reel_02_como_se_usa_portada.jpg",
         "script": {
-          "title": "USA TU LLAVE AJUSTABLE BIASSONI",
+          "title": "COMO INSTALAR DETECTOR SICA 360",
           "hook_badge": "PASO A PASO",
           "mood": "upbeat",
           "visual_model": "tutorial_cards",
-          "caption_ig": "¡Che, chamigo! 🔧 Aprendé a usar la llave ajustable Biassoni de 8 pulgadas como un verdadero profesional sin arruinar ninguna tuerca. Es ideal para plomería, mecánica y arreglos de la casa. ¡Vení a buscar la tuya a Ferretería KALU! Escribinos al WhatsApp 3751-345909. ¡¡Te esperamos!!",
+          "caption_ig": "¡Ahorrá energía y automatizá tus espacios con el detector de movimiento SICA 360°! Ideal para oficinas, pasillos y cielorrasos residenciales. Te asesoramos con stock permanente en Ferretería KALU, Eldorado, Misiones. Comunicate por WhatsApp al 3751-345909. ¡¡Te esperamos!!",
           "hashtags": [
             "#FerreteriaKALU",
             "#EldoradoMisiones",
             "#Misiones",
             "#ReelsFerreteria",
-            "#Herramientas"
+            "#Herramientas",
+            "#SICA"
           ],
           "scenes": [
             {
               "pose": "saludo",
-              "narration": "¡Che, chamigo! ¿Querés ajustar tuercas en casa sin deformar nada ni mandarte ninguna macana? ¡Prestá atención!",
-              "headline": "COMO USAR LA LLAVE AJUSTABLE",
-              "sub_badge": "TUTORIAL DE FERRETERIA KALU",
+              "narration": "¿Quiere iluminar pasillos y oficinas automáticamente sin gastar de más? Hoy vemos cómo instalar este detector SICA.",
+              "headline": "DETECTOR SICA 360 GRADOS",
+              "sub_badge": "PASO A PASO SEGURO",
               "show_product": true,
               "sfx": "pop",
               "camera": "push_in",
@@ -253,69 +256,69 @@
             },
             {
               "pose": "explicando",
-              "narration": "Paso uno: presentás esta Biassoni de ocho pulgadas y regulás la rodela al tamaño exacto de la tuerca.",
-              "headline": "PASO 1 REGULAR A MEDIDA",
-              "sub_badge": "MECANISMO SIN FIN SUAVE",
+              "narration": "Primer paso fundamental: interrumpa la energía eléctrica y elija una posición central en el cielo raso para cobertura total.",
+              "headline": "PASO UNO: UBICACION",
+              "sub_badge": "SEGURIDAD ELECTRICA",
               "show_product": true,
-              "sfx": "ding",
+              "sfx": "whoosh",
               "camera": "pan_right",
               "vfx": "none",
               "visual_cue": "angle_gauge"
             },
             {
               "pose": "mostrando",
-              "narration": "Paso dos: tirás siempre para el lado de la quijada móvil para no zafrar la rosca del caño.",
-              "headline": "PASO 2 HACER FUERZA CORRECTA",
-              "sub_badge": "ACERO CROMO VANADIO RESISTENTE",
+              "narration": "Segundo paso: conecte fase, neutro y retorno hacia la lámpara, fijando la base plástica con total firmeza.",
+              "headline": "PASO DOS: CONEXION",
+              "sub_badge": "MONTAJE AGIL Y PROLIJO",
               "show_product": true,
-              "sfx": "grinder",
+              "sfx": "ding",
               "camera": "action_shake",
-              "vfx": "sparks",
+              "vfx": "impact_glow",
               "visual_cue": "wall_pass"
             },
             {
-              "pose": "risa",
-              "narration": "Paso tres: aprovechá el mango antideslizante para dar el ajuste final cómodo.. ¡sin terminar volando contra la pared!",
-              "headline": "PASO 3 AGARRE FIRME Y SEGURO",
-              "sub_badge": "MANGO SOFT GRIP ERGONOMICO",
+              "pose": "explicando",
+              "narration": "Tercer paso: calibre el tiempo de encendido y la sensibilidad lumínica para que active únicamente cuando sea necesario.",
+              "headline": "PASO TRES: REGULACION",
+              "sub_badge": "CONTROL DE TIEMPO Y LUZ",
               "show_product": true,
-              "sfx": "rimshot",
+              "sfx": "whoosh",
               "camera": "pan_left",
-              "vfx": "impact_glow",
+              "vfx": "none",
               "visual_cue": "checklist_3"
             },
             {
               "pose": "sorprendido",
-              "narration": "¡Es una masa total! Cuerpo forjado súper resistente, ideal para plomería, mecánica y todos los arreglos del hogar.",
-              "headline": "HERRAMIENTA INDISPENSABLE",
-              "sub_badge": "CALIDAD BIASSONI EN ELDORADO",
+              "narration": "Soporta hasta mil doscientos watts de potencia y garantiza durabilidad impecable en interiores, evitando consumos innecesarios.",
+              "headline": "MAXIMO RENDIMIENTO",
+              "sub_badge": "POTENCIA MIL DOSCIENTOS W",
               "show_product": true,
-              "sfx": "whoosh",
+              "sfx": "ding",
               "camera": "pull_back",
               "vfx": "motes",
               "visual_cue": "product_chips"
             },
             {
               "pose": "cta",
-              "narration": "Escribinos ahora mismo al WhatsApp 3751-345909 y pedí tu llave Biassoni acá en Ferretería KALU de Eldorado.",
-              "headline": "PEDILA POR WHATSAPP",
-              "sub_badge": "CONTACTO 3751-345909",
+              "narration": "Consiga este detector SICA en Ferretería KALU escribiendo al WhatsApp 3751-345909 para recibir asesoramiento técnico personalizado.",
+              "headline": "ASESORAMIENTO EN KALU",
+              "sub_badge": "WHATSAPP 3751 345909",
               "show_product": true,
-              "sfx": "ding",
+              "sfx": "pop",
               "camera": "push_in",
               "vfx": "none",
               "visual_cue": "cta_editorial"
             }
           ]
         },
-        "duration_sec": 50.7,
-        "size_bytes": 2601240,
+        "duration_sec": 56.42,
+        "size_bytes": 2889063,
         "tts_providers": [
           "elevenlabs"
         ],
         "background_used": "default_store_2.jpg",
-        "drive_file_id": "1BJUB-TMNIYzHbgx9qVdF90TZATYwpZth",
-        "drive_file_url": "https://drive.google.com/file/d/1BJUB-TMNIYzHbgx9qVdF90TZATYwpZth/view"
+        "drive_file_id": "109MM0_ugFJvcIockgXO3uv8lqOcFk3Yo",
+        "drive_file_url": "https://drive.google.com/file/d/109MM0_ugFJvcIockgXO3uv8lqOcFk3Yo/view"
       },
       {
         "piece_number": 3,
@@ -334,39 +337,39 @@
           "needs_product": true,
           "prompt_focus": "Derribá un mito clásico de taller o dá un consejo profesional que ahorra plata y dolores de cabeza, recomendando hacerlo bien con herramientas de calidad en KALU."
         },
-        "product_id": "detector_movimiento_sica_orientable",
+        "product_id": "lampara_led_candela_a60_sensor_movimiento",
         "product": {
-          "id": "detector_movimiento_sica_orientable",
-          "brand": "SICA",
-          "title": "DETECTOR DE MOVIMIENTO ORIENTABLE",
-          "subtitle": "POTENCIA 1200W • MONTAJE EN PARED",
+          "id": "lampara_led_candela_a60_sensor_movimiento",
+          "brand": "CANDELA",
+          "title": "LÁMPARA LED A60 CON SENSOR",
+          "subtitle": "12W • ROSCA E27 • LUZ FRÍA",
           "bullets": [
             {
-              "head": "CABEZAL AJUSTABLE",
-              "desc": "Permite orientar el ángulo de detección según el espacio."
+              "head": "SENSOR INCORPORADO",
+              "desc": "Detecta movimiento en su área sin requerir cables extras."
             },
             {
-              "head": "USO EXTERIOR",
-              "desc": "Protección IP44 apta para intemperie y zonas semicubiertas."
+              "head": "FOTOCÉLULA DÍA/NOCHE",
+              "desc": "No se enciende si hay luz natural suficiente."
             },
             {
-              "head": "POTENCIA MÁXIMA",
-              "desc": "Soporta cargas de hasta 1200W en sistemas de iluminación."
+              "head": "ROSCA UNIVERSAL",
+              "desc": "Conector E27 compatible con portalámparas tradicionales."
             },
             {
-              "head": "AHORRO ENERGÉTICO",
-              "desc": "Enciende las luces solo al detectar presencia física."
+              "head": "ALTA EFICIENCIA",
+              "desc": "12W de potencia LED con excelente flujo lumínico."
             }
           ],
-          "caption_ig": "💡 ¿Querés que la luz del patio o la entrada se prenda sola apenas llegás? ¡Este detector orientable SICA te soluciona la vida!\n\n📲 Escribinos al WhatsApp 3751-345909, ¡tu consulta no molesta!\n🟠 Conseguilo en Ferretería KALU (Eldorado, Misiones).",
+          "caption_ig": "💡 Ponela en el portalámparas común y listo: la LED Candela A60 con sensor se enciende sola cuando pasás.\n\n📲 Consultanos al WhatsApp 3751-345909, ¡tu consulta no molesta!\n🟠 Conseguila en Ferretería KALU (Eldorado, Misiones).",
           "hashtags": [
             "#FerreteriaKALU",
-            "#Electricidad",
-            "#SICA",
-            "#SeguridadHogar",
-            "#EldoradoMisiones"
+            "#CandelaLED",
+            "#IluminacionLED",
+            "#HogarInteligente",
+            "#Misiones"
           ],
-          "cutout_path": "assets/cutouts/detector_movimiento_sica_orientable.png",
+          "cutout_path": "assets/cutouts/lampara_led_candela_a60_sensor_movimiento.png",
           "source_drive_file_id": "1qCmIcvY8bIW1yB7HEN-m3uXrsGge3Imt",
           "source_filename": "WhatsApp Image 2026-12-10 at 5.05.16 PM.jpeg",
           "added_at": "2026-12-10T17:43:54.891871-03:00",
@@ -375,14 +378,14 @@
           "last_variant": "C",
           "reel_times_used": 1
         },
-        "filename": "reel_03_mito_o_tip_detector_movimiento_sica_orientable.mp4",
+        "filename": "reel_03_mito_o_tip_lampara_led_candela_a60_sensor_movimiento.mp4",
         "cover_filename": "reel_03_mito_o_tip_portada.jpg",
         "script": {
-          "title": "SENSOR SICA MITO VS REALIDAD",
+          "title": "ILUMINACION INTELIGENTE EN KALU",
           "hook_badge": "MITO VS REALIDAD",
           "mood": "curious",
           "visual_model": "mito_realidad",
-          "caption_ig": "¡Che! ¿Seguís dejando la luz prendida toda la noche por miedo a gastar más prendiendo y apagando? 💡 Mencioná a ese amigo que regala energía y pasate a un detector de movimiento SICA orientable. Aguanta la intemperie, soporta hasta 1200W y cuida tu bolsillo. 🛠️✨ Escribinos al WhatsApp 3751-345909 o visitanos en Eldorado, Misiones. ¡¡Te esperamos!!",
+          "caption_ig": "¡Derribamos mitos de taller en Ferretería KALU! 💡 Descubrí la practicidad de la lámpara LED Candela de doce watts con sensor integrado y fotocélula. Máxima eficiencia y seguridad para tus accesos o galpones. Escribinos por WhatsApp al 3751-345909. ¡¡Te esperamos!!",
           "hashtags": [
             "#FerreteriaKALU",
             "#EldoradoMisiones",
@@ -393,9 +396,9 @@
           "scenes": [
             {
               "pose": "sorprendido",
-              "narration": "¡Che, vos! ¿Seguís dejando la luz del patio prendida toda la noche pensando que gasta poco? ¡Gran error!",
-              "headline": "MITO O REALIDAD",
-              "sub_badge": "DEJAR LA LUZ PRENDIDA",
+              "narration": "Existe el mito de que instalar iluminación automática requiere romper paredes o colocar cableados muy costosos.",
+              "headline": "MITO DE INSTALACION",
+              "sub_badge": "CABLES Y ROTURAS DE PARED",
               "show_product": false,
               "sfx": "whoosh",
               "camera": "push_in",
@@ -404,21 +407,21 @@
             },
             {
               "pose": "explicando",
-              "narration": "Muchos creen que prender y apagar gasta más. Mito total, chamigo, así nomás regalás energía a fin de mes.",
-              "headline": "GASTO SILENCIOSO",
-              "sub_badge": "NO REGALES ENERGIA",
+              "narration": "Muchos compran fotocélulas complicadas pensando que es la única opción para el ingreso del taller.",
+              "headline": "LA REALIDAD TECNICA",
+              "sub_badge": "COMPLICACIONES INNECESARIAS",
               "show_product": false,
               "sfx": "pop",
-              "camera": "pan_right",
+              "camera": "pan_left",
               "vfx": "none",
               "visual_cue": "myth_stamp"
             },
             {
               "pose": "mostrando",
-              "narration": "Cuando laburamos en el taller preparando el soporte exterior para instalarlo bien, hay que hacer un trabajo impecable.",
-              "headline": "PREPARANDO EL MONTAJE",
-              "sub_badge": "INSTALACION PROFESIONAL",
-              "show_product": true,
+              "narration": "Al trabajar cortando perfiles metálicos en el taller, una buena iluminación automática brinda máxima seguridad.",
+              "headline": "SEGURIDAD EN TALLER",
+              "sub_badge": "TRABAJO CON PRECISION",
+              "show_product": false,
               "sfx": "grinder",
               "camera": "action_shake",
               "vfx": "sparks",
@@ -426,47 +429,47 @@
             },
             {
               "pose": "mostrando",
-              "narration": "La posta es este sensor SICA orientable. Soporta mil doscientos watts, tiene cabezal ajustable y aguanta la intemperie.",
-              "headline": "DETECTOR SICA ORIENTABLE",
-              "sub_badge": "POTENCIA MIL DOSCIENTOS WATTS",
+              "narration": "La lámpara Candela de doce watts incorpora sensor directo en su clásica rosca universal E veintisiete.",
+              "headline": "LAMPARA LED CANDELA",
+              "sub_badge": "SENSOR INTEGRADO E27",
               "show_product": true,
               "sfx": "ding",
-              "camera": "pan_left",
+              "camera": "push_in",
               "vfx": "impact_glow",
               "visual_cue": "savings_bars"
             },
             {
               "pose": "risa",
-              "narration": "Se prende solo al detectar presencia. ¡Te ahorra dolores de cabeza y hasta espanta al perro del vecino!",
-              "headline": "AHORRO ENERGÉTICO REAL",
-              "sub_badge": "SE PRENDE SOLO SI HAY MOVIMIENTO",
+              "narration": "Enciende únicamente de noche al detectar movimiento, evitando tropezar con las herramientas en la oscuridad.",
+              "headline": "DETECCION INTELIGENTE",
+              "sub_badge": "AHORRO Y COMODIDAD",
               "show_product": true,
               "sfx": "rimshot",
-              "camera": "push_in",
+              "camera": "pan_right",
               "vfx": "none",
               "visual_cue": "bulb_spotlight"
             },
             {
               "pose": "cta",
-              "narration": "Conseguí tu sensor SICA en Ferretería KALU Eldorado. Escribinos directo al WhatsApp 3751-345909 para equipar tu casa.",
-              "headline": "CONSEGUILO EN KALU",
-              "sub_badge": "WHATSAPP 3751-345909",
+              "narration": "Encuentre esta solución práctica y el mejor asesoramiento escribiendo al WhatsApp 3751-345909 en Ferretería KALU.",
+              "headline": "WHATSAPP 3751-345909",
+              "sub_badge": "FERRETERIA KALU ELDORADO",
               "show_product": true,
               "sfx": "pop",
               "camera": "pull_back",
-              "vfx": "none",
+              "vfx": "motes",
               "visual_cue": "cta_myth"
             }
           ]
         },
-        "duration_sec": 49.54,
-        "size_bytes": 3373011,
+        "duration_sec": 45.97,
+        "size_bytes": 3183007,
         "tts_providers": [
           "elevenlabs"
         ],
         "background_used": "default_store_1.jpg",
-        "drive_file_id": "1qBIDMCdKJ0Wx0W44Wbc-IEX7qwNivqwF",
-        "drive_file_url": "https://drive.google.com/file/d/1qBIDMCdKJ0Wx0W44Wbc-IEX7qwNivqwF/view"
+        "drive_file_id": "1B1Cn6CMjaOuBBvUFhykFZgxukUkXcT8_",
+        "drive_file_url": "https://drive.google.com/file/d/1B1Cn6CMjaOuBBvUFhykFZgxukUkXcT8_/view"
       }
     ]
   }
