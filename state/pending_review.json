@@ -1,7 +1,7 @@
 {
-  "status": "PENDING_REVIEW",
+  "status": "CONFIRMED",
   "created_at": "2026-12-10T17:45:17.155719-03:00",
-  "confirmed_at": null,
+  "confirmed_at": "2026-12-12T22:24:29.407000-03:00",
   "week_folder": "Semana_2026-12-14_al_2026-12-18",
   "week_folder_id": "161CdeEmm2EIAYGzuE1hVQS1ZbHwKQqgy",
   "pending_url": "https://drive.google.com/drive/folders/161CdeEmm2EIAYGzuE1hVQS1ZbHwKQqgy",
@@ -13,7 +13,7 @@
     "05_Viernes": "1SIgog1mLXwck_9isoPyh3BkoArWVQA6s"
   },
   "review_message_id": "1580686875448836158",
-  "last_checked_message_id": "1580715194848378984",
+  "last_checked_message_id": "1581481908112461907",
   "discord_channel_id": "1580676254846156830",
   "plan": {
     "week_folder": "Semana_2026-12-14_al_2026-12-18",
@@ -77,7 +77,10 @@
             "drive_file_id": "1E1wPigdDoGLX6rjOPnJ_Xa0jSjmKEwYe",
             "published_at": "2026-12-11T08:25:32.366233-03:00",
             "ig_media_id": "18113423879220946",
-            "ig_permalink": "https://www.instagram.com/p/Dgznc3yDNEp/"
+            "ig_permalink": "https://www.instagram.com/p/Dgznc3yDNEp/",
+            "scheduled_date": "2026-12-14",
+            "scheduled_hour": "10:30 hs",
+            "deferred_to_next_week": false
           },
           {
             "piece_number": 2,
@@ -130,7 +133,10 @@
             "drive_file_id": "1zI_pS_UDi3HxoMYZ4jfZdIqwEgE0WFWv",
             "published_at": "2026-12-11T08:26:48.068836-03:00",
             "ig_media_id": "18121250906032009",
-            "ig_permalink": "https://www.instagram.com/stories/ferreteria.kalu/4049754655298443704"
+            "ig_permalink": "https://www.instagram.com/stories/ferreteria.kalu/4049754655298443704",
+            "scheduled_date": "2026-12-14",
+            "scheduled_hour": "15:30 hs",
+            "deferred_to_next_week": false
           }
         ]
       },
@@ -187,7 +193,10 @@
             "origin": "NUEVO",
             "suggested_hour": "10:30 hs",
             "filename": "01_story_llave_ajustable_con_grip_biassoni_8_varC.png",
-            "drive_file_id": "1Q_0sISHrBFCLXHmoHfkUFS9QUkd8hggo"
+            "drive_file_id": "1Q_0sISHrBFCLXHmoHfkUFS9QUkd8hggo",
+            "scheduled_date": "2026-12-15",
+            "scheduled_hour": "10:30 hs",
+            "deferred_to_next_week": false
           },
           {
             "piece_number": 4,
@@ -237,7 +246,10 @@
             "origin": "NUEVO",
             "suggested_hour": "15:30 hs",
             "filename": "02_story_detector_movimiento_sica_orientable_varC.png",
-            "drive_file_id": "1EJ4nl0Xk4dvDnfy31BnbEkYx8oppRDCq"
+            "drive_file_id": "1EJ4nl0Xk4dvDnfy31BnbEkYx8oppRDCq",
+            "scheduled_date": "2026-12-15",
+            "scheduled_hour": "15:30 hs",
+            "deferred_to_next_week": false
           },
           {
             "piece_number": 5,
@@ -287,7 +299,10 @@
             "origin": "NUEVO",
             "suggested_hour": "19:30 hs",
             "filename": "03_post_disyuntor_diferencial_bipolar_sica_varC.png",
-            "drive_file_id": "1rW_oUJBW7ibo-Z34EyLN5DyufBpxhpeK"
+            "drive_file_id": "1rW_oUJBW7ibo-Z34EyLN5DyufBpxhpeK",
+            "scheduled_date": "2026-12-15",
+            "scheduled_hour": "19:30 hs",
+            "deferred_to_next_week": false
           }
         ]
       },
@@ -344,7 +359,10 @@
             "origin": "NUEVO",
             "suggested_hour": "10:30 hs",
             "filename": "01_post_detector_movimiento_sica_techo_360_varC.png",
-            "drive_file_id": "1aAYFRl75TsCYmsn3DCRQUvcvowPPLvsZ"
+            "drive_file_id": "1aAYFRl75TsCYmsn3DCRQUvcvowPPLvsZ",
+            "scheduled_date": "2026-12-16",
+            "scheduled_hour": "10:30 hs",
+            "deferred_to_next_week": false
           },
           {
             "piece_number": 7,
@@ -394,7 +412,10 @@
             "origin": "NUEVO",
             "suggested_hour": "15:30 hs",
             "filename": "02_story_lampara_led_candela_a60_sensor_movimiento_varC.png",
-            "drive_file_id": "1dSC2lopJZJdALA-l4s3LbVVZQiQ1hsEB"
+            "drive_file_id": "1dSC2lopJZJdALA-l4s3LbVVZQiQ1hsEB",
+            "scheduled_date": "2026-12-16",
+            "scheduled_hour": "15:30 hs",
+            "deferred_to_next_week": false
           }
         ]
       },
@@ -451,7 +472,10 @@
             "origin": "NUEVO",
             "suggested_hour": "10:30 hs",
             "filename": "01_story_lampara_led_candela_a60_15w_varC.png",
-            "drive_file_id": "12vAa3uZsfsSjb8rbPi7SvLilqeRNkSRV"
+            "drive_file_id": "12vAa3uZsfsSjb8rbPi7SvLilqeRNkSRV",
+            "scheduled_date": "2026-12-17",
+            "scheduled_hour": "10:30 hs",
+            "deferred_to_next_week": false
           },
           {
             "piece_number": 9,
@@ -501,7 +525,10 @@
             "origin": "NUEVO",
             "suggested_hour": "15:30 hs",
             "filename": "02_post_lampara_led_candela_gota_5w_varC.png",
-            "drive_file_id": "1VghvuyWU9oCLFOdsvLHr2nPN8QsL4YZ1"
+            "drive_file_id": "1VghvuyWU9oCLFOdsvLHr2nPN8QsL4YZ1",
+            "scheduled_date": "2026-12-17",
+            "scheduled_hour": "15:30 hs",
+            "deferred_to_next_week": false
           }
         ]
       },
@@ -558,7 +585,10 @@
             "origin": "EN COLA",
             "suggested_hour": "10:30 hs",
             "filename": "01_post_disco_sinpar_180mm_varC.png",
-            "drive_file_id": "1WNs5amcGWImFuF0t2L5EDmT4mHKmp-yK"
+            "drive_file_id": "1WNs5amcGWImFuF0t2L5EDmT4mHKmp-yK",
+            "scheduled_date": "2026-12-18",
+            "scheduled_hour": "10:30 hs",
+            "deferred_to_next_week": false
           },
           {
             "piece_number": 11,
@@ -608,7 +638,10 @@
             "origin": "EN COLA",
             "suggested_hour": "15:30 hs",
             "filename": "02_post_discos_tigerlion_flap_varC.png",
-            "drive_file_id": "1NK_rJKk9_KOn-hWkdY3odo85CSx_k6k2"
+            "drive_file_id": "1NK_rJKk9_KOn-hWkdY3odo85CSx_k6k2",
+            "scheduled_date": "2026-12-18",
+            "scheduled_hour": "15:30 hs",
+            "deferred_to_next_week": false
           },
           {
             "piece_number": 12,
@@ -658,10 +691,15 @@
             "origin": "EN COLA",
             "suggested_hour": "19:30 hs",
             "filename": "03_story_espatulas_bremen_madera_varC.png",
-            "drive_file_id": "1xVOOdDduwsfoHIT69SxMVjzuYSyRVA5x"
+            "drive_file_id": "1xVOOdDduwsfoHIT69SxMVjzuYSyRVA5x",
+            "scheduled_date": "2026-12-18",
+            "scheduled_hour": "19:30 hs",
+            "deferred_to_next_week": false
           }
         ]
       }
     ]
-  }
+  },
+  "publish_not_before": "2026-12-14T10:30:00-03:00",
+  "reschedule_summary": "Confirmado a tiempo: arranca el Lunes 2026-12-14 a las 10:30 hs (calendario original)."
 }
