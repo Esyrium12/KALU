@@ -1,7 +1,7 @@
 {
-  "status": "PENDING_REVIEW",
+  "status": "CONFIRMED",
   "created_at": "2026-12-14T17:23:58.455987-03:00",
-  "confirmed_at": null,
+  "confirmed_at": "2026-12-14T17:24:29.719095-03:00",
   "week_folder": "Semana_2026-12-14_al_2026-12-18",
   "week_folder_id": "161CdeEmm2EIAYGzuE1hVQS1ZbHwKQqgy",
   "reels_folder_id": "1jGSDr2ciirfXSmMdJdEosb2pS0WyV-za",
@@ -148,7 +148,12 @@
           "edge_tts"
         ],
         "drive_file_id": "1vRXuksZIgpZSs7AEQGJeezF6vDYQxG1V",
-        "drive_file_url": "https://drive.google.com/file/d/1vRXuksZIgpZSs7AEQGJeezF6vDYQxG1V/view"
+        "drive_file_url": "https://drive.google.com/file/d/1vRXuksZIgpZSs7AEQGJeezF6vDYQxG1V/view",
+        "scheduled_date": "2026-12-14",
+        "scheduled_hour": "18:30 hs",
+        "deferred_to_next_week": false,
+        "published_at": "2026-12-14T15:05:57.374956-03:00",
+        "ig_media_id": "17930578437204784"
       },
       {
         "piece_number": 2,
@@ -283,7 +288,10 @@
           "edge_tts"
         ],
         "drive_file_id": "1d-PJMne4XnGG_deFtz82-t0BmWl9dkqW",
-        "drive_file_url": "https://drive.google.com/file/d/1d-PJMne4XnGG_deFtz82-t0BmWl9dkqW/view"
+        "drive_file_url": "https://drive.google.com/file/d/1d-PJMne4XnGG_deFtz82-t0BmWl9dkqW/view",
+        "scheduled_date": "2026-12-15",
+        "scheduled_hour": "18:30 hs",
+        "deferred_to_next_week": false
       },
       {
         "piece_number": 3,
@@ -418,7 +426,10 @@
           "edge_tts"
         ],
         "drive_file_id": "1ysHwfXH5_hQNEr_fiLgckocEjbRliEc7",
-        "drive_file_url": "https://drive.google.com/file/d/1ysHwfXH5_hQNEr_fiLgckocEjbRliEc7/view"
+        "drive_file_url": "https://drive.google.com/file/d/1ysHwfXH5_hQNEr_fiLgckocEjbRliEc7/view",
+        "scheduled_date": "2026-12-16",
+        "scheduled_hour": "18:30 hs",
+        "deferred_to_next_week": false
       },
       {
         "piece_number": 4,
@@ -553,7 +564,10 @@
           "edge_tts"
         ],
         "drive_file_id": "117pJrkLvwyZZcIVOw9_pz1xpvbv9b62y",
-        "drive_file_url": "https://drive.google.com/file/d/117pJrkLvwyZZcIVOw9_pz1xpvbv9b62y/view"
+        "drive_file_url": "https://drive.google.com/file/d/117pJrkLvwyZZcIVOw9_pz1xpvbv9b62y/view",
+        "scheduled_date": "2026-12-17",
+        "scheduled_hour": "18:30 hs",
+        "deferred_to_next_week": false
       },
       {
         "piece_number": 5,
@@ -688,8 +702,13 @@
           "edge_tts"
         ],
         "drive_file_id": "1b2odVmLLAmyok1qaEm-L78zEuRHEAETU",
-        "drive_file_url": "https://drive.google.com/file/d/1b2odVmLLAmyok1qaEm-L78zEuRHEAETU/view"
+        "drive_file_url": "https://drive.google.com/file/d/1b2odVmLLAmyok1qaEm-L78zEuRHEAETU/view",
+        "scheduled_date": "2026-12-18",
+        "scheduled_hour": "18:30 hs",
+        "deferred_to_next_week": false
       }
     ]
-  }
+  },
+  "publish_not_before": "2026-12-14T10:30:00-03:00",
+  "reschedule_summary": "Reels regenerados sin '¡Te esperamos!' y con nuevo cierre; #1 ya publicado hoy, Lun-Vie confirmados."
 }
