@@ -1,0 +1,80 @@
+name: Generador Semanal YouTube Shorts KALU
+
+on:
+  schedule:
+    # Todos los viernes 12:00 hs Argentina (UTC-3 -> 15:00 UTC)
+    - cron: '0 15 * * 5'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Simular sin subir a Drive ni modificar state/'
+        required: false
+        default: 'false'
+      force:
+        description: 'Forzar regeneración aunque los Shorts de la semana ya existan'
+        required: false
+        default: 'false'
+      samples_only:
+        description: 'Generar las 5 muestras temáticas (Paso a paso, Mito, Dato curioso, Qué es mejor, Cómo reparar)'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+
+jobs:
+  build-weekly-shorts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+
+    steps:
+      - name: Checkout KALU repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install FFmpeg & dependencies
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+          pip install --quiet pillow numpy requests google-api-python-client google-auth edge-tts
+
+      - name: Generate weekly YouTube Shorts
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          GDRIVE_OAUTH_JSON: ${{ secrets.GDRIVE_OAUTH_JSON }}
+          GDRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_CHANNEL_ID: ${{ secrets.DISCORD_CHANNEL_ID }}
+        run: |
+          EXTRA_ARGS=()
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then
+            EXTRA_ARGS+=(--force)
+          fi
+          if [ "${{ github.event.inputs.samples_only }}" = "true" ]; then
+            EXTRA_ARGS+=(--samples)
+          fi
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            python src/run_weekly_shorts.py --dry-run "${EXTRA_ARGS[@]}"
+          else
+            python src/run_weekly_shorts.py --drive-mode api "${EXTRA_ARGS[@]}"
+          fi
+
+      - name: Commit updated YouTube Shorts state
+        if: github.event.inputs.dry_run != 'true' && github.event.inputs.samples_only != 'true'
+        run: |
+          git config user.name "KALU Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add state/
+          if ! git diff --staged --quiet; then
+            git pull --rebase origin main || true
+            git commit -m "chore: generación semanal YouTube Shorts KALU ($(date -u +%Y-%m-%d))"
+            git push
+          else
+            echo "Sin cambios en estado de Shorts."
+          fi

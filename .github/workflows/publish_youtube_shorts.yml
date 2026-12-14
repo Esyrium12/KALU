@@ -1,0 +1,64 @@
+name: Publicador Diario YouTube Shorts KALU
+
+on:
+  schedule:
+    # Lunes a Viernes 19:00 hs Argentina (UTC-3 -> 22:00 UTC)
+    - cron: '5 22 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-youtube-shorts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout KALU repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Fast gate check
+        id: gate
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          pip install --quiet requests
+          OUT=$(python src/youtube_publisher.py --check-only)
+          echo "$OUT"
+          ACTION=$(echo "$OUT" | grep '^ACTION=' | cut -d= -f2 || true)
+          echo "action=${ACTION:-NONE}" >> "$GITHUB_OUTPUT"
+
+      - name: Install Drive deps & upload Short to YouTube
+        if: steps.gate.outputs.action == 'DUE'
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          GDRIVE_OAUTH_JSON: ${{ secrets.GDRIVE_OAUTH_JSON }}
+          GDRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_CHANNEL_ID: ${{ secrets.DISCORD_CHANNEL_ID }}
+        run: |
+          pip install --quiet google-api-python-client google-auth requests
+          python src/youtube_publisher.py --drive-mode api
+
+      - name: Commit published Shorts state
+        if: steps.gate.outputs.action == 'DUE'
+        run: |
+          git config user.name "KALU Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add state/
+          if ! git diff --staged --quiet; then
+            git pull --rebase origin main || true
+            git commit -m "chore: YouTube Short publicado KALU ($(date -u +%Y-%m-%d))"
+            git push
+          fi

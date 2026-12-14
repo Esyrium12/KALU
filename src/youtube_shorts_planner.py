@@ -1,0 +1,549 @@
+"""YouTube Shorts planner & script generator (5 themes Mon-Fri, generated every Friday)."""
+from __future__ import annotations
+
+import datetime as dt
+import os
+import random
+from pathlib import Path
+from typing import Any
+
+from kalu_web_catalog import CURATED_WEB_SHORTS_ITEMS, fetch_web_products
+from reel_planner import _normalize_script, _short_phrase, _strip_pillow_emojis, _strip_reel_banned_phrases
+from vision_extractor import _strip_forbidden, call_gemini_json
+from weekly_planner import ARG_TZ, WEEKDAY_LABELS_ES, next_monday_arg
+
+SHORTS_THEMES: list[dict[str, Any]] = [
+    {
+        "id": "paso_a_paso",
+        "label": "Paso a paso de ferretería",
+        "hook_badge": "PASO A PASO",
+        "visual_model": "tutorial_cards",
+        "mood": "upbeat",
+        "prompt_focus": "Explicá en 3 pasos claros, dinámicos y entretenidos cómo usar este elemento de ferretería para lograr un resultado profesional sin errores.",
+    },
+    {
+        "id": "mito_vs_realidad",
+        "label": "Mito vs Realidad",
+        "hook_badge": "MITO VS REALIDAD",
+        "visual_model": "mito_realidad",
+        "mood": "curious",
+        "prompt_focus": "Derribá un mito muy común de taller o del hogar con un giro entretenido y explicá la realidad técnica con este producto.",
+    },
+    {
+        "id": "dato_curioso",
+        "label": "Dato curioso de ferretería",
+        "hook_badge": "DATO CURIOSO",
+        "visual_model": "blueprint_curioso",
+        "mood": "curious",
+        "prompt_focus": "Contá un dato curioso llamativo sobre por qué existe o cómo funciona este elemento de ferretería y sorprendé en los primeros 3 segundos.",
+    },
+    {
+        "id": "que_es_mejor",
+        "label": "¿Qué es mejor para: esto o esto?",
+        "hook_badge": "ESTO O ESTO",
+        "visual_model": "mito_realidad",
+        "mood": "curious",
+        "prompt_focus": "Compará dos opciones típicas de ferretería (esto vs esto) explicando cuándo conviene cada una para no dañar materiales ni perder tiempo.",
+    },
+    {
+        "id": "como_reparar",
+        "label": "Cómo reparar cosas cotidianas",
+        "hook_badge": "CÓMO REPARAR",
+        "visual_model": "tutorial_cards",
+        "mood": "upbeat",
+        "prompt_focus": "Mostrá cómo resolver una reparación cotidiana del hogar (pérdidas de agua, fijaciones flojas, instalaciones) paso a paso de forma práctica.",
+    },
+]
+
+SHORTS_WEEKDAYS = [0, 1, 2, 3, 4]  # Lunes a Viernes (1 Short por día = 5 por semana)
+SHORTS_SUGGESTED_HOUR = "19:00 hs"
+
+
+def _fallback_short_script(theme: dict[str, Any], product: dict[str, Any]) -> dict[str, Any]:
+    tid = theme["id"]
+    title = _short_phrase(product.get("title", "HERRAMIENTA DE FERRETERÍA"), 42)
+    brand = _short_phrase(product.get("brand", "KALU"), 22)
+    bullets = product.get("bullets") or []
+    b1 = _short_phrase(bullets[0]["desc"] if len(bullets) > 0 else "Rendimiento firme y terminación pareja", 56)
+    b2 = _short_phrase(bullets[1]["desc"] if len(bullets) > 1 else "Material resistente para uso intensivo", 52)
+
+    if tid == "paso_a_paso":
+        scenes = [
+            {
+                "pose": "saludo",
+                "narration": f"¿Colocando cerámicos o porcelanatos en casa? Así se evita el molesto desnivel usando {title.lower()}.",
+                "headline": "NIVELACIÓN PERFECTA",
+                "sub_badge": "PASO A PASO · FERRETERÍA KALU",
+                "visual_cue": "intro_product",
+                "sfx": "whoosh",
+            },
+            {
+                "pose": "mostrando",
+                "narration": "Primer paso: colocá el arco elevador debajo del borde del cerámico recién apoyado sobre el adhesivo.",
+                "headline": "PASO 1 · UBICAR EL ARCO",
+                "sub_badge": "BASE FIRME BAJO LA PLACA",
+                "visual_cue": "angle_gauge",
+                "sfx": "pop",
+            },
+            {
+                "pose": "explicando",
+                "narration": f"Segundo paso: insertá la cuña naranja hasta emparejar ambas placas. {b1}.",
+                "headline": "PASO 2 · AJUSTAR LA CUÑA",
+                "sub_badge": "ALINEACIÓN EXACTA AL INSTANTE",
+                "visual_cue": "wall_pass",
+                "sfx": "clank",
+            },
+            {
+                "pose": "sorprendido",
+                "narration": "Tercer paso: cuando fragua el pegamento, un golpe lateral suave retira el arco y deja la junta limpia.",
+                "headline": "PASO 3 · RETIRO LIMPIO",
+                "sub_badge": "CUÑAS REUTILIZABLES",
+                "visual_cue": "checklist_3",
+                "sfx": "ding",
+            },
+            {
+                "pose": "mostrando",
+                "narration": f"Conseguí el sistema completo en nuestra web ferreteriakalu.com.ar: {b2.lower()}.",
+                "headline": "STOCK EN FERRETERIAKALU",
+                "sub_badge": "PISOS Y REVESTIMIENTOS PRO",
+                "visual_cue": "product_chips",
+                "sfx": "pop",
+            },
+            {
+                "pose": "cta",
+                "narration": "Consultá por WhatsApp al 3751-345909 o en ferreteriakalu.com.ar en Eldorado, Misiones.",
+                "headline": "FERRETERIAKALU.COM.AR",
+                "sub_badge": "WHATSAPP 3751-345909",
+                "visual_cue": "cta_editorial",
+                "sfx": "whoosh",
+            },
+        ]
+        yt_title = "Cómo nivelar cerámicos SIN desniveles paso a paso #Shorts"
+    elif tid == "mito_vs_realidad":
+        scenes = [
+            {
+                "pose": "sorprendido",
+                "narration": "¿Cualquier tarugo sirve igual para colgar un estante pesado? Atención con ese mito de ferretería.",
+                "headline": "¿CUALQUIER TARUGO SIRVE?",
+                "sub_badge": "MITO VS REALIDAD · KALU",
+                "visual_cue": "split_hook",
+                "sfx": "whoosh",
+            },
+            {
+                "pose": "explicando",
+                "narration": "Muchos colocan tarugos comunes sin tope en ladrillo hueco y terminan girando adentro de la pared.",
+                "headline": "EL ERROR MÁS COMÚN",
+                "sub_badge": "SIN TOPE SE HUNDE Y GIRA",
+                "visual_cue": "myth_stamp",
+                "sfx": "stamp",
+            },
+            {
+                "pose": "mostrando",
+                "narration": f"La realidad técnica: el {title.lower()} traba en el borde y expande parejo al ajustar.",
+                "headline": "FIJACIÓN CON TOPE 8MM",
+                "sub_badge": "NYLON DE ALTA DENSIDAD",
+                "visual_cue": "radar_wipe",
+                "sfx": "ding",
+            },
+            {
+                "pose": "explicando",
+                "narration": f"Comparado con opciones económicas de plástico rígido, {b1.lower()} y soporta mucha más carga.",
+                "headline": "NYLON VS PLÁSTICO RÍGIDO",
+                "sub_badge": "AGARRE SEGURO Y DURADERO",
+                "visual_cue": "savings_bars",
+                "sfx": "pop",
+            },
+            {
+                "pose": "mostrando",
+                "narration": f"Elegí siempre la mecha exacta de ocho milímetros y el tornillo correcto: {b2.lower()}.",
+                "headline": "MECHA Y TORNILLO EXACTOS",
+                "sub_badge": "DISPONIBLE EN KALU",
+                "visual_cue": "bulb_spotlight",
+                "sfx": "ding",
+            },
+            {
+                "pose": "cta",
+                "narration": "Encontrá todas las medidas en ferreteriakalu.com.ar o por WhatsApp al 3751-345909 en Eldorado.",
+                "headline": "WHATSAPP 3751-345909",
+                "sub_badge": "FERRETERÍA KALU · MISIONES",
+                "visual_cue": "cta_myth",
+                "sfx": "whoosh",
+            },
+        ]
+        yt_title = "Mito vs Realidad: ¿Cualquier tarugo aguanta peso? #Shorts"
+    elif tid == "dato_curioso":
+        scenes = [
+            {
+                "pose": "sorprendido",
+                "narration": "¿Sabías que los remaches ciegos nacieron para armar aviones donde no se podía sujetar desde atrás?",
+                "headline": "EL SECRETO DEL REMACHE",
+                "sub_badge": "DATO CURIOSO · FERRETERÍA KALU",
+                "visual_cue": "wave_hook",
+                "sfx": "whoosh",
+            },
+            {
+                "pose": "explicando",
+                "narration": "A diferencia de un tornillo que puede aflojarse con vibraciones, el remache expande su cuerpo por dentro.",
+                "headline": "UNIÓN PERMANENTE",
+                "sub_badge": "RESISTENCIA A VIBRACIONES",
+                "visual_cue": "race_bars",
+                "sfx": "pop",
+            },
+            {
+                "pose": "mostrando",
+                "narration": f"Con la remachadora manual y este {title.lower()}, fijás chapas y perfiles desde un solo lado.",
+                "headline": "FIJACIÓN EN SEGUNDOS",
+                "sub_badge": "SIN ACCESO TRASERO",
+                "visual_cue": "circuit_leak",
+                "sfx": "clank",
+            },
+            {
+                "pose": "explicando",
+                "narration": f"Al accionar la pinza, el clavo interno tracciona, deforma el aluminio y se corta al punto exacto.",
+                "headline": "CORTE EN EL PUNTO EXACTO",
+                "sub_badge": "MEDIDA 4X10 MILÍMETROS",
+                "visual_cue": "callout_pin",
+                "sfx": "ding",
+            },
+            {
+                "pose": "mostrando",
+                "narration": f"Ideal para zinguería, portones y herrería liviana: {b1.lower()}.",
+                "headline": "ALUMINIO ANTICORROSIÓN",
+                "sub_badge": "STOCK EN FERRETERIAKALU",
+                "visual_cue": "spec_cards",
+                "sfx": "pop",
+            },
+            {
+                "pose": "cta",
+                "narration": "Conseguí remaches y remachadoras en ferreteriakalu.com.ar o por WhatsApp al 3751-345909.",
+                "headline": "FERRETERIAKALU.COM.AR",
+                "sub_badge": "WHATSAPP 3751-345909",
+                "visual_cue": "cta_badge",
+                "sfx": "whoosh",
+            },
+        ]
+        yt_title = "¿Por qué el remache pop NO se afloja como un tornillo? #Shorts"
+    elif tid == "que_es_mejor":
+        scenes = [
+            {
+                "pose": "sorprendido",
+                "narration": "¿Tornillo dorado Fix o tornillo negro Drywall? Usar el equivocado puede quebrar la cabeza en plena obra.",
+                "headline": "¿FIX O DRYWALL?",
+                "sub_badge": "QUÉ ES MEJOR · ESTO O ESTO",
+                "visual_cue": "split_hook",
+                "sfx": "whoosh",
+            },
+            {
+                "pose": "explicando",
+                "narration": "El tornillo negro Drywall está pensado para placas de yeso; en madera dura puede partirse por torque.",
+                "headline": "NO USES DRYWALL EN MADERAS",
+                "sub_badge": "RIESGO DE QUIEBRE POR TORQUE",
+                "visual_cue": "myth_stamp",
+                "sfx": "stamp",
+            },
+            {
+                "pose": "mostrando",
+                "narration": "El tornillo Fix dorado tiene acero tratado para carpintería, melamina, bisagras y tarugos exigentes.",
+                "headline": "FIX DORADO PARA MADERA",
+                "sub_badge": "MAYOR RESISTENCIA AL TORQUE",
+                "visual_cue": "radar_wipe",
+                "sfx": "ding",
+            },
+            {
+                "pose": "explicando",
+                "narration": "Cada uno rinde al ciento por ciento en su material: Drywall en durlock y perfiles; Fix en madera y fijaciones.",
+                "headline": "CADA TORNILLO EN SU LUGAR",
+                "sub_badge": "RENDIMIENTO PROFESIONAL",
+                "visual_cue": "savings_bars",
+                "sfx": "pop",
+            },
+            {
+                "pose": "mostrando",
+                "narration": f"En Ferretería KALU tenemos todas las medidas de ambos modelos: {b1.lower()}.",
+                "headline": "TODAS LAS MEDIDAS EN KALU",
+                "sub_badge": "FERRETERIAKALU.COM.AR",
+                "visual_cue": "bulb_spotlight",
+                "sfx": "ding",
+            },
+            {
+                "pose": "cta",
+                "narration": "Consultá por medidas y cajas al WhatsApp 3751-345909 o en ferreteriakalu.com.ar, Eldorado.",
+                "headline": "WHATSAPP 3751-345909",
+                "sub_badge": "FERRETERÍA KALU · ELDORADO",
+                "visual_cue": "cta_myth",
+                "sfx": "whoosh",
+            },
+        ]
+        yt_title = "Tornillo Fix vs Drywall: ¿Cuál conviene usar? #Shorts"
+    else:  # como_reparar
+        scenes = [
+            {
+                "pose": "saludo",
+                "narration": "¿Pérdida de agua en la conexión de la bomba o el termotanque? Reparalo fácil sin soldar caños.",
+                "headline": "REPARÁ PÉRDIDAS SIN SOLDAR",
+                "sub_badge": "CÓMO REPARAR · KALU",
+                "visual_cue": "intro_product",
+                "sfx": "whoosh",
+            },
+            {
+                "pose": "mostrando",
+                "narration": "Primer paso: cerrá la llave de paso principal y limpiá bien las roscas antes de armar la unión.",
+                "headline": "PASO 1 · CERRAR Y LIMPIAR",
+                "sub_badge": "PREPARACIÓN DE LA ROSCA",
+                "visual_cue": "angle_gauge",
+                "sfx": "pop",
+            },
+            {
+                "pose": "explicando",
+                "narration": f"Segundo paso: colocá la {title.lower()} alineada y verificá que el o-ring negro asiente parejo.",
+                "headline": "PASO 2 · ASENTAR LA JUNTA",
+                "sub_badge": "CIERRE HERMÉTICO SIN FUGAS",
+                "visual_cue": "wall_pass",
+                "sfx": "clank",
+            },
+            {
+                "pose": "sorprendido",
+                "narration": "Tercer paso: ajustá la tuerca unión a mano y da un cuarto de vuelta suave para sellar al instante.",
+                "headline": "PASO 3 · AJUSTE SIN FORZAR",
+                "sub_badge": "DESARMABLE PARA MANTENIMIENTO",
+                "visual_cue": "checklist_3",
+                "sfx": "ding",
+            },
+            {
+                "pose": "mostrando",
+                "narration": f"Además te permite desmontar la bomba cuando necesites servicio: {b1.lower()}.",
+                "headline": "POLIPROPILENO DE ALTA CALIDAD",
+                "sub_badge": "STOCK EN FERRETERIAKALU",
+                "visual_cue": "product_chips",
+                "sfx": "pop",
+            },
+            {
+                "pose": "cta",
+                "narration": "Conseguí accesorios sanitarios en ferreteriakalu.com.ar o por WhatsApp al 3751-345909.",
+                "headline": "FERRETERIAKALU.COM.AR",
+                "sub_badge": "WHATSAPP 3751-345909",
+                "visual_cue": "cta_editorial",
+                "sfx": "whoosh",
+            },
+        ]
+        yt_title = "Cómo reparar pérdidas en caños sin soldar en minutos #Shorts"
+
+    script = _normalize_script(
+        {
+            "title": yt_title[:38],
+            "hook_badge": theme["hook_badge"],
+            "mood": theme["mood"],
+            "visual_model": theme["visual_model"],
+            "caption_ig": (
+                f"{yt_title}\n\n"
+                "Encontrá herramientas, fijaciones y sanitarios en https://ferreteriakalu.com.ar\n"
+                "📲 WhatsApp: 3751-345909 · Eldorado, Misiones. ¡¡Te esperamos!!"
+            ),
+            "hashtags": ["#Shorts", "#FerreteriaKALU", "#Herramientas", "#EldoradoMisiones", "#Bricolaje"],
+            "scenes": scenes,
+        },
+        {"id": tid, "label": theme["label"], "hook_badge": theme["hook_badge"], "mood": theme["mood"]},
+        product,
+    )
+    script["visual_model"] = theme["visual_model"]
+    script["youtube_title"] = _strip_reel_banned_phrases(_strip_pillow_emojis(yt_title))[:95]
+    script["youtube_description"] = _strip_reel_banned_phrases(
+        f"{yt_title}\n\n"
+        f"Producto destacado: {product.get('title')} ({product.get('brand', 'KALU')})\n"
+        "🛒 Tienda web: https://ferreteriakalu.com.ar\n"
+        "📲 Consultas por WhatsApp: 3751-345909 · Eldorado, Misiones.\n\n"
+        "#Shorts #FerreteriaKALU #Ferreteria #Herramientas #Misiones"
+    )
+    return script
+
+
+def generate_short_script(
+    theme: dict[str, Any],
+    product: dict[str, Any],
+    api_key: str | None = None,
+) -> dict[str, Any]:
+    """Generate an engaging >=30s YouTube Short script via Gemini (or deterministic fallback)."""
+    key = (api_key or os.environ.get("GEMINI_API_KEY", "")).strip()
+    if not key:
+        return _fallback_short_script(theme, product)
+
+    prompt = f"""Sos el guionista de **Ferretería KALU** (Eldorado, Misiones, Argentina · web ferreteriakalu.com.ar) para **YouTube Shorts**.
+Creá el guion de un **YouTube Short animado de 32 a 42 segundos** (entre **85 y 108 palabras habladas en total**) que sea **llamativo, entretenido y útil**.
+
+TEMÁTICA DEL DÍA:
+- Tipo: {theme['label']}
+- Objetivo: {theme['prompt_focus']}
+
+PRODUCTO / TEMA DE FERRETERÍA (sin precios):
+- Marca: {product.get('brand', 'KALU')}
+- Producto: {product.get('title')}
+- Especificación: {product.get('subtitle', '')}
+- Puntos clave: {product.get('bullets', [])[:3]}
+
+Devolvé un JSON estricto:
+{{
+  "youtube_title": "Título atractivo para YouTube Shorts (max 88 chars, incluir #Shorts al final)",
+  "title": "TITULO CORTO EN VIDEO (MAX 36 CHARS SIN EMOJIS)",
+  "hook_badge": "{theme['hook_badge']}",
+  "mood": "{theme['mood']}",
+  "caption_ig": "Descripción breve para YouTube Shorts mencionando ferreteriakalu.com.ar y WhatsApp 3751-345909 (sin precios).",
+  "hashtags": ["#Shorts", "#FerreteriaKALU", "#Herramientas", "#EldoradoMisiones"],
+  "scenes": [
+    {{
+      "pose": "saludo | explicando | sorprendido | risa | mostrando | cta",
+      "narration": "Texto hablado claro y comercial de ferretería (13 a 18 palabras por escena).",
+      "headline": "TITULO EN PANTALLA MAX 30 CHARS SIN EMOJIS",
+      "sub_badge": "SUBTEXTO CORTO MAX 36 CHARS SIN EMOJIS",
+      "show_product": true,
+      "sfx": "whoosh | pop | ding | rimshot | grinder | clank | none",
+      "camera": "push_in | pan_right | pan_left | action_shake | pull_back",
+      "vfx": "motes | sparks | impact_glow | none"
+    }}
+  ]
+}}
+
+REGLAS OBLIGATORIAS:
+1. Exactamente **6 escenas**, sumando entre **85 y 108 palabras** en total.
+2. Tono **profesional, comercial, entretenido y claro de ferretería/comercio**. **PROHIBIDO** usar muletillas informales como "che", "vos", "chamigo", "ey", "laburo", "una masa", "al pedo" o "posta".
+3. NUNCA menciones precios ni "$". Tampoco digas "te esperamos" al final porque el sistema lo agrega automáticamente tras 1 segundo de pausa.
+4. En la escena 6 cierra invitando a visitar `ferreteriakalu.com.ar` o escribir al WhatsApp `3751-345909`."""
+
+    try:
+        parsed = call_gemini_json([{"text": prompt}], api_key=key)
+        norm = _normalize_script(
+            {**parsed, "visual_model": theme["visual_model"]},
+            {"id": theme["id"], "label": theme["label"], "hook_badge": theme["hook_badge"], "mood": theme["mood"]},
+            product,
+        )
+        norm["visual_model"] = theme["visual_model"]
+        yt_title = _strip_reel_banned_phrases(_strip_pillow_emojis(_strip_forbidden(str(parsed.get("youtube_title") or product.get("title")))))
+        if "#shorts" not in yt_title.lower():
+            yt_title = f"{yt_title[:85]} #Shorts".strip()
+        norm["youtube_title"] = yt_title[:95]
+        norm["youtube_description"] = _strip_reel_banned_phrases(
+            f"{yt_title}\n\n"
+            f"Producto: {product.get('title')} ({product.get('brand', 'KALU')})\n"
+            "🛒 Tienda web: https://ferreteriakalu.com.ar\n"
+            "📲 WhatsApp: 3751-345909 · Eldorado, Misiones.\n\n"
+            + " ".join(norm.get("hashtags", ["#Shorts", "#FerreteriaKALU"]))
+        )
+        return norm
+    except Exception as exc:
+        print(f"Aviso Gemini script Short ({exc}); usando guion respaldo KALU.")
+        return _fallback_short_script(theme, product)
+
+
+def pick_weekly_shorts_slots(
+    monday: dt.date | None = None,
+    recent_ids: list[str] | None = None,
+) -> dict[str, Any]:
+    """Select 5 daily YouTube Shorts (Mon-Fri) using ferreteriakalu.com.ar + studio cutouts."""
+    target_monday = monday or next_monday_arg()
+    recent = set(recent_ids or [])
+
+    # Combine studio-cutout curated items with live web products from ferreteriakalu.com.ar
+    pool = list(CURATED_WEB_SHORTS_ITEMS)
+    web_items = fetch_web_products()
+    existing_titles = {p["title"].lower() for p in pool}
+    seed = int(target_monday.strftime("%Y%W")) + 313
+    rng = random.Random(seed)
+
+    # Map web-only items onto matching studio cutouts by category so they always have crisp studio visuals
+    cutout_by_kw = [
+        (("ceramico", "cerámico", "cuña", "arco"), "assets/shorts_cutouts/shorts_arco_ceramicos.png"),
+        (("tarugo", "piton", "pitón", "grampa"), "assets/shorts_cutouts/shorts_tarugo_nylon_8mm.png"),
+        (("remache", "clavo", "bulon", "bulón"), "assets/shorts_cutouts/shorts_remache_pop_4x10.png"),
+        (("tornillo", "tirafondo", "fix", "drywall"), "assets/shorts_cutouts/shorts_fix_vs_drywall.png"),
+        (("union", "unión", "caño", "inodoro", "valvula"), "assets/shorts_cutouts/shorts_union_doble_ppn.png"),
+    ]
+    for w in web_items:
+        t_low = w["title"].lower()
+        if t_low in existing_titles:
+            continue
+        chosen_cutout = None
+        for kws, cpath in cutout_by_kw:
+            if any(k in t_low for k in kws):
+                chosen_cutout = cpath
+                break
+        if chosen_cutout:
+            slug = f"web_{w['code'].replace('/', '_')}"
+            pool.append(
+                {
+                    "id": slug,
+                    "brand": "FERRETERÍA KALU",
+                    "title": w["title"][:44],
+                    "subtitle": "STOCK DISPONIBLE EN FERRETERIAKALU.COM.AR",
+                    "cutout_path": chosen_cutout,
+                    "bullets": [
+                        {"head": "STOCK EN WEB", "desc": "ENCONTRALO EN FERRETERIAKALU.COM.AR"},
+                        {"head": "USO PROFESIONAL", "desc": "IDEAL PARA HOGAR, TALLER Y OBRA"},
+                        {"head": "ASESORAMIENTO REAL", "desc": "WHATSAPP 3751-345909 · ELDORADO"},
+                    ],
+                }
+            )
+            existing_titles.add(t_low)
+
+    fresh = [p for p in pool if p["id"] not in recent]
+    if len(fresh) < 5:
+        fresh = pool
+    rng.shuffle(fresh)
+
+    friday = target_monday + dt.timedelta(days=4)
+    week_folder = f"Shorts_{target_monday.isoformat()}_al_{friday.isoformat()}"
+    slots: list[dict[str, Any]] = []
+    for idx, (wd, th) in enumerate(zip(SHORTS_WEEKDAYS, SHORTS_THEMES), start=1):
+        slot_date = target_monday + dt.timedelta(days=wd)
+        prod = fresh[(idx - 1) % len(fresh)]
+        day_label = WEEKDAY_LABELS_ES.get(wd, "Lunes")
+        slots.append(
+            {
+                "piece_number": idx,
+                "short_number": idx,
+                "day_label": day_label,
+                "date": slot_date.isoformat(),
+                "suggested_hour": SHORTS_SUGGESTED_HOUR,
+                "theme_id": th["id"],
+                "theme_label": th["label"],
+                "theme": th,
+                "product_id": prod["id"],
+                "product": prod,
+                "filename": f"short_{idx:02d}_{th['id']}.mp4",
+                "cover_filename": f"short_{idx:02d}_{th['id']}_portada.jpg",
+            }
+        )
+
+    return {
+        "week_folder": week_folder,
+        "monday": target_monday.isoformat(),
+        "friday": friday.isoformat(),
+        "total_pieces": len(slots),
+        "shorts": slots,
+    }
+
+
+def build_five_sample_shorts_specs() -> list[dict[str, Any]]:
+    """Return 5 deterministic sample Shorts specs (1 per theme) for immediate review."""
+    today_mon = next_monday_arg()
+    specs: list[dict[str, Any]] = []
+    for idx, (th, prod) in enumerate(zip(SHORTS_THEMES, CURATED_WEB_SHORTS_ITEMS), start=1):
+        wd = SHORTS_WEEKDAYS[idx - 1]
+        day_label = WEEKDAY_LABELS_ES.get(wd, "Lunes")
+        script = _fallback_short_script(th, prod)
+        specs.append(
+            {
+                "piece_number": idx,
+                "short_number": idx,
+                "day_label": day_label,
+                "date": (today_mon + dt.timedelta(days=wd)).isoformat(),
+                "suggested_hour": SHORTS_SUGGESTED_HOUR,
+                "theme_id": th["id"],
+                "theme_label": th["label"],
+                "theme": th,
+                "product_id": prod["id"],
+                "product": prod,
+                "filename": f"muestra_short_{idx:02d}_{th['id']}.mp4",
+                "cover_filename": f"muestra_short_{idx:02d}_{th['id']}_portada.jpg",
+                "script": script,
+            }
+        )
+    return specs
