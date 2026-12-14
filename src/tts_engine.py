@@ -28,9 +28,65 @@ KALU_PHONE_SPOKEN = "tres, siete, cinco, uno; treinta y cuatro, cincuenta y nuev
 _PHONE_SEQ_NORM = ("tres", "siete", "cinco", "uno", "treinta", "y", "cuatro", "cincuenta", "y", "nueve", "cero", "nueve")
 
 
+_INCH_FRACTIONS = {
+    "1/2": "media pulgada",
+    "3/4": "tres cuartos de pulgada",
+    "1/4": "un cuarto de pulgada",
+    "1/8": "un octavo de pulgada",
+    "3/8": "tres octavos de pulgada",
+    "5/8": "cinco octavos de pulgada",
+    "7/8": "siete octavos de pulgada",
+    "5/16": "cinco dieciseisavos de pulgada",
+    "3/16": "tres dieciseisavos de pulgada",
+}
+
+_MIXED_INCH_RE = re.compile(
+    r"\b(\d+)[\s\-]+(1/2|1/4|3/4|1/8|3/8|5/8|7/8)\s*(?:[\"”″]|pulgadas?|pulg\.?)",
+    re.IGNORECASE,
+)
+_FRAC_INCH_RE = re.compile(
+    r"\b(1/2|3/4|1/4|1/8|3/8|5/8|7/8|5/16|3/16)\s*(?:[\"”″]|pulgadas?|pulg\.?)",
+    re.IGNORECASE,
+)
+_WHOLE_INCH_RE = re.compile(r"\b(\d+)\s*[\"”″]")
+_MM_RE = re.compile(r"\b(\d+(?:[.,]\d+)?)\s*mm\b", re.IGNORECASE)
+
+
+def format_measurements_for_tts(text: str) -> str:
+    """Convert inch symbols/fractions (1/2\", 3/4\", etc.) and mm to natural Spanish speech."""
+    def _mixed_repl(m: re.Match[str]) -> str:
+        whole = int(m.group(1))
+        frac = m.group(2)
+        whole_word = "una pulgada" if whole == 1 else f"{whole} pulgadas"
+        frac_tail = {
+            "1/2": "y media",
+            "1/4": "y cuarto",
+            "3/4": "y tres cuartos",
+            "1/8": "y un octavo",
+            "3/8": "y tres octavos",
+            "5/8": "y cinco octavos",
+            "7/8": "y siete octavos",
+        }.get(frac, f"y {frac}")
+        return f"{whole_word} {frac_tail}"
+
+    out = _MIXED_INCH_RE.sub(_mixed_repl, text)
+    out = _FRAC_INCH_RE.sub(lambda m: _INCH_FRACTIONS.get(m.group(1), m.group(0)), out)
+    out = _WHOLE_INCH_RE.sub(
+        lambda m: "una pulgada" if m.group(1) == "1" else f"{m.group(1)} pulgadas",
+        out,
+    )
+    out = _MM_RE.sub(r"\1 milímetros", out)
+    return out
+
+
 def format_phone_for_tts(text: str) -> str:
     """Format 3751-345909 so TTS reads 3-7-5-1 digit-by-digit and 34 59 09 in pairs."""
     return KALU_PHONE_RE.sub(KALU_PHONE_SPOKEN, text)
+
+
+def format_text_for_tts(text: str) -> str:
+    """Format phone numbers and inch/mm measurements for natural Argentine TTS pronunciation."""
+    return format_measurements_for_tts(format_phone_for_tts(text))
 
 
 def collapse_spoken_phone_words(words: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -316,7 +372,7 @@ def synthesize_speech(
 ) -> dict[str, Any]:
     """Synthesize Argentine/Rioplatense speech with ElevenLabs (if configured) or Edge TTS speaker profiles."""
     clean_text = re.sub(r"\s+", " ", text).strip()
-    spoken_text = format_phone_for_tts(clean_text)
+    spoken_text = format_text_for_tts(clean_text)
     out_path = Path(out_wav)
     speaker_key = (speaker or "kalu").strip().lower()
     prof = SPEAKER_EDGE_PROFILES.get(speaker_key, SPEAKER_EDGE_PROFILES["kalu"])

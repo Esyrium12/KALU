@@ -92,6 +92,7 @@ def run_shorts_pipeline(
     samples_only: bool = False,
     sample_index: int = 0,
     both_platforms: bool = False,
+    re_render_current: bool = False,
 ) -> dict[str, Any]:
     target_monday = next_monday_arg()
     target_week_ig = f"Semana_{target_monday.isoformat()}_al_{(target_monday + dt.timedelta(days=4)).isoformat()}"
@@ -101,7 +102,7 @@ def run_shorts_pipeline(
         else f"Shorts_{target_monday.isoformat()}_al_{(target_monday + dt.timedelta(days=4)).isoformat()}"
     )
 
-    if not samples_only and not dry_run and not force and PENDING_SHORTS_PATH.exists():
+    if not samples_only and not dry_run and not force and not re_render_current and PENDING_SHORTS_PATH.exists():
         existing = _load_json(PENDING_SHORTS_PATH, {})
         if existing.get("week_folder") == target_week and existing.get("status") in (
             "PENDING_REVIEW",
@@ -130,6 +131,8 @@ def run_shorts_pipeline(
             "total_pieces": len(specs),
             "shorts": specs,
         }
+    elif re_render_current and PENDING_SHORTS_PATH.exists() and _load_json(PENDING_SHORTS_PATH, {}).get("plan", {}).get("shorts"):
+        shorts_plan = _load_json(PENDING_SHORTS_PATH, {})["plan"]
     else:
         shorts_plan = pick_weekly_shorts_slots(
             monday=target_monday,
@@ -141,7 +144,11 @@ def run_shorts_pipeline(
 
     base_scripts: list[dict[str, Any]] = []
     for sh in shorts_plan["shorts"]:
-        raw_sc = sh.get("script") if samples_only else generate_short_script(sh["theme"], sh["product"])
+        raw_sc = (
+            sh.get("script")
+            if (samples_only or (re_render_current and sh.get("script")))
+            else generate_short_script(sh["theme"], sh["product"])
+        )
         base_scripts.append(raw_sc)
         yt_script = adapt_short_script_for_platform(raw_sc, sh["product"], "youtube_shorts")
         out_mp4 = out_root / sh["filename"]
@@ -393,6 +400,7 @@ def main() -> None:
     parser.add_argument("--samples", action="store_true")
     parser.add_argument("--sample-index", type=int, default=0)
     parser.add_argument("--both-platforms", action="store_true")
+    parser.add_argument("--re-render-current", action="store_true")
     args = parser.parse_args()
     res = run_shorts_pipeline(
         drive_mode=args.drive_mode,
@@ -402,6 +410,7 @@ def main() -> None:
         samples_only=args.samples,
         sample_index=args.sample_index,
         both_platforms=args.both_platforms,
+        re_render_current=args.re_render_current,
     )
     print(json.dumps(res, indent=2, ensure_ascii=False))
 

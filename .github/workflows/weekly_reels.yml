@@ -70,20 +70,18 @@ jobs:
           if [ "${{ github.event.inputs.force }}" = "true" ]; then
             EXTRA_ARGS+=(--force)
           fi
-          if [ -n "$SHOWCASE_MODEL" ] || [ "${{ github.event.inputs.re_render_current }}" = "true" ]; then
+          if [ -n "$SHOWCASE_MODEL" ]; then
             EXTRA_ARGS+=(--count "${{ github.event.inputs.count || '5' }}")
-            if [ "${{ github.event.inputs.re_render_current }}" = "true" ]; then
-              EXTRA_ARGS+=(--re-render-current)
-            fi
-            if [ -n "$SHOWCASE_MODEL" ]; then
-              EXTRA_ARGS+=(--showcase-model "$SHOWCASE_MODEL")
-            fi
+            EXTRA_ARGS+=(--showcase-model "$SHOWCASE_MODEL")
             if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
               python src/run_weekly_reels.py --dry-run "${EXTRA_ARGS[@]}"
             else
               python src/run_weekly_reels.py --drive-mode api "${EXTRA_ARGS[@]}"
             fi
           else
+            if [ "${{ github.event.inputs.re_render_current }}" = "true" ]; then
+              EXTRA_ARGS+=(--re-render-current)
+            fi
             if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
               python src/run_weekly_shorts.py --dry-run --both-platforms "${EXTRA_ARGS[@]}"
             else

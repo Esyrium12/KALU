@@ -76,16 +76,19 @@ CURATED_WEB_SHORTS_ITEMS: list[dict[str, Any]] = [
 
 
 def fetch_web_products(timeout: int = 10) -> list[dict[str, str]]:
-    """Fetch product titles & codes directly from ferreteriakalu.com.ar WhatsApp catalog links."""
+    """Fetch product titles, codes & real product image URLs from ferreteriakalu.com.ar."""
     try:
         resp = requests.get(KALU_WEB_URL, timeout=timeout)
         if resp.status_code != 200:
             return []
-        wa_links = re.findall(r"https://wa\.me/5493751345909\?text=([^\"'&]+)", resp.text)
+        articles = re.findall(r"<article\b[^>]*>.*?</article>", resp.text, flags=re.DOTALL | re.IGNORECASE)
         seen: set[str] = set()
         items: list[dict[str, str]] = []
-        for raw in wa_links:
-            txt = urllib.parse.unquote(raw)
+        for art in articles:
+            wa_m = re.search(r"https://wa\.me/5493751345909\?text=([^\"'&]+)", art)
+            if not wa_m:
+                continue
+            txt = urllib.parse.unquote(wa_m.group(1))
             m = re.search(r"•\s*(.+?)\s*\(cód\.\s*([^)]+)\)", txt)
             if not m:
                 continue
@@ -95,7 +98,96 @@ def fetch_web_products(timeout: int = 10) -> list[dict[str, str]]:
             if key in seen:
                 continue
             seen.add(key)
-            items.append({"code": code, "title": name.upper(), "source": KALU_WEB_URL})
+            img_m = re.search(
+                r'<img[^>]+src="(https://[^"]*supabase\.co/storage/v1/object/public/productos/[^"]+)"',
+                art,
+            )
+            image_url = img_m.group(1).strip() if img_m else ""
+            items.append(
+                {
+                    "code": code,
+                    "title": name.upper(),
+                    "image_url": image_url,
+                    "source": KALU_WEB_URL,
+                }
+            )
         return items
     except Exception:
         return []
+
+
+def ensure_web_product_cutout(
+    product: dict[str, Any],
+    dest_dir: Path | str = "assets/shorts_cutouts",
+    timeout: int = 15,
+) -> str | None:
+    """Download the real web product image from ferreteriakalu.com.ar and create a clean transparent cutout."""
+    existing = str(product.get("cutout_path") or "").strip()
+    if existing and Path(existing).exists():
+        return existing
+
+    image_url = str(product.get("image_url") or "").strip()
+    if not image_url:
+        return None
+
+    slug = re.sub(r"[^a-z0-9]+", "_", str(product.get("title") or "producto").lower()).strip("_")[:48]
+    out_dir = Path(dest_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_path = out_dir / f"web_{slug}.png"
+    if out_path.exists():
+        return str(out_path)
+
+    try:
+        resp = requests.get(image_url, timeout=timeout)
+        if resp.status_code != 200 or not resp.content:
+            return None
+        import io
+        import numpy as np
+        from collections import deque
+        from PIL import Image
+
+        im = Image.open(io.BytesIO(resp.content)).convert("RGBA")
+        if max(im.size) < 600:
+            scale = 800 / max(im.size)
+            im = im.resize((int(im.width * scale), int(im.height * scale)), Image.Resampling.LANCZOS)
+
+        arr = np.array(im, dtype=np.float32)
+        h, w = arr.shape[:2]
+        bg = np.array([255.0, 255.0, 255.0], dtype=np.float32)
+        dist = np.sqrt(np.sum((arr[:, :, :3] - bg) ** 2, axis=2))
+        tol, soft = 18.0, 12.0
+        visited = np.zeros((h, w), dtype=bool)
+        q: deque[tuple[int, int]] = deque()
+        for x in range(w):
+            for y in (0, h - 1):
+                if dist[y, x] <= tol + soft and not visited[y, x]:
+                    visited[y, x] = True
+                    q.append((y, x))
+        for y in range(h):
+            for x in (0, w - 1):
+                if dist[y, x] <= tol + soft and not visited[y, x]:
+                    visited[y, x] = True
+                    q.append((y, x))
+        while q:
+            cy, cx = q.popleft()
+            for ny, nx in ((cy - 1, cx), (cy + 1, cx), (cy, cx - 1), (cy, cx + 1)):
+                if 0 <= ny < h and 0 <= nx < w and not visited[ny, nx]:
+                    if dist[ny, nx] <= tol + soft:
+                        visited[ny, nx] = True
+                        q.append((ny, nx))
+        alpha = arr[:, :, 3].copy()
+        bg_hard = visited & (dist <= tol)
+        bg_soft = visited & (dist > tol) & (dist <= tol + soft)
+        alpha[bg_hard] = 0.0
+        alpha[bg_soft] = np.clip(((dist[bg_soft] - tol) / soft) * 255.0, 0.0, 255.0)
+        arr[:, :, 3] = alpha
+        cut_im = Image.fromarray(arr.astype(np.uint8), "RGBA")
+
+        bbox = cut_im.getbbox()
+        if bbox:
+            cut_im = cut_im.crop(bbox)
+        cut_im.save(out_path)
+        return str(out_path)
+    except Exception:
+        return None
+

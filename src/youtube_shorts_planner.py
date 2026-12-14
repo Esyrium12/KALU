@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from kalu_web_catalog import CURATED_WEB_SHORTS_ITEMS, fetch_web_products
+from kalu_web_catalog import CURATED_WEB_SHORTS_ITEMS, ensure_web_product_cutout, fetch_web_products
 from reel_planner import _normalize_script, _short_phrase, _strip_pillow_emojis, _strip_reel_banned_phrases
 from vision_extractor import _strip_forbidden, call_gemini_json
 from weekly_planner import ARG_TZ, WEEKDAY_LABELS_ES, next_monday_arg
@@ -513,7 +513,8 @@ def pick_weekly_shorts_slots(
         (("tarugo", "piton", "pitón", "grampa"), "assets/shorts_cutouts/shorts_tarugo_nylon_8mm.png"),
         (("remache", "clavo", "bulon", "bulón"), "assets/shorts_cutouts/shorts_remache_pop_4x10.png"),
         (("tornillo", "tirafondo", "fix", "drywall"), "assets/shorts_cutouts/shorts_fix_vs_drywall.png"),
-        (("union", "unión", "caño", "inodoro", "valvula"), "assets/shorts_cutouts/shorts_union_doble_ppn.png"),
+        (("caño", "cano"), "assets/shorts_cutouts/shorts_cano_pvc_40.png"),
+        (("union", "unión", "inodoro", "valvula"), "assets/shorts_cutouts/shorts_union_doble_ppn.png"),
     ]
     for w in web_items:
         t_low = w["title"].lower()
@@ -524,7 +525,7 @@ def pick_weekly_shorts_slots(
             if any(k in t_low for k in kws):
                 chosen_cutout = cpath
                 break
-        if chosen_cutout:
+        if chosen_cutout or w.get("image_url"):
             slug = f"web_{w['code'].replace('/', '_')}"
             pool.append(
                 {
@@ -532,7 +533,8 @@ def pick_weekly_shorts_slots(
                     "brand": "FERRETERÍA KALU",
                     "title": w["title"][:44],
                     "subtitle": "STOCK DISPONIBLE EN FERRETERIAKALU.COM.AR",
-                    "cutout_path": chosen_cutout,
+                    "cutout_path": chosen_cutout or "",
+                    "image_url": w.get("image_url", ""),
                     "bullets": [
                         {"head": "STOCK EN WEB", "desc": "ENCONTRALO EN FERRETERIAKALU.COM.AR"},
                         {"head": "USO PROFESIONAL", "desc": "IDEAL PARA HOGAR, TALLER Y OBRA"},
@@ -552,7 +554,9 @@ def pick_weekly_shorts_slots(
     slots: list[dict[str, Any]] = []
     for idx, (wd, th) in enumerate(zip(SHORTS_WEEKDAYS, SHORTS_THEMES), start=1):
         slot_date = target_monday + dt.timedelta(days=wd)
-        prod = fresh[(idx - 1) % len(fresh)]
+        prod = dict(fresh[(idx - 1) % len(fresh)])
+        if not prod.get("cutout_path") and prod.get("image_url"):
+            prod["cutout_path"] = ensure_web_product_cutout(prod) or ""
         day_label = WEEKDAY_LABELS_ES.get(wd, "Lunes")
         slots.append(
             {
