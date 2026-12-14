@@ -25,11 +25,19 @@ export const metadata: Metadata = {
   openGraph: {
     title: MARCA.brand_name,
     description: descripcion,
+    url: SITIO_URL,
     locale: "es_AR",
     type: "website",
     images: [{ url: "/img/logo-512.png", width: 512, height: 512 }],
   },
-  icons: { apple: "/img/logo-192.png" },
+  icons: {
+    icon: [
+      { url: "/img/logo-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/img/logo-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    shortcut: "/img/logo-192.png",
+    apple: "/img/logo-192.png",
+  },
 };
 
 export const viewport: Viewport = { themeColor: "#181B22", width: "device-width", initialScale: 1 };
