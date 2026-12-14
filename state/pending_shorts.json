@@ -1,0 +1,677 @@
+{
+  "status": "PENDING_REVIEW",
+  "created_at": "2026-12-13T23:44:15.610841-03:00",
+  "week_folder": "Shorts_2026-12-14_al_2026-12-18",
+  "shorts_folder_id": "17B5Ae4MhGskZCa5w99aSMMhKxvYtCWWA",
+  "pending_url": "https://drive.google.com/drive/folders/17B5Ae4MhGskZCa5w99aSMMhKxvYtCWWA",
+  "review_message_id": "1581864368021311510",
+  "discord_channel_id": "1580676254846156830",
+  "plan": {
+    "week_folder": "Shorts_2026-12-14_al_2026-12-18",
+    "monday": "2026-12-14",
+    "friday": "2026-12-18",
+    "total_pieces": 5,
+    "shorts": [
+      {
+        "piece_number": 1,
+        "short_number": 1,
+        "day_label": "Lunes",
+        "date": "2026-12-14",
+        "suggested_hour": "19:00 hs",
+        "theme_id": "paso_a_paso",
+        "theme_label": "Paso a paso de ferretería",
+        "theme": {
+          "id": "paso_a_paso",
+          "label": "Paso a paso de ferretería",
+          "hook_badge": "PASO A PASO",
+          "visual_model": "tutorial_cards",
+          "mood": "upbeat",
+          "prompt_focus": "Explicá en 3 pasos claros, dinámicos y entretenidos cómo usar este elemento de ferretería para lograr un resultado profesional sin errores."
+        },
+        "product_id": "web_6_658",
+        "product": {
+          "id": "web_6_658",
+          "brand": "FERRETERÍA KALU",
+          "title": "TARUGO C/TOPE NYLON 6MM",
+          "subtitle": "STOCK DISPONIBLE EN FERRETERIAKALU.COM.AR",
+          "cutout_path": "assets/shorts_cutouts/shorts_tarugo_nylon_8mm.png",
+          "bullets": [
+            {
+              "head": "STOCK EN WEB",
+              "desc": "ENCONTRALO EN FERRETERIAKALU.COM.AR"
+            },
+            {
+              "head": "USO PROFESIONAL",
+              "desc": "IDEAL PARA HOGAR, TALLER Y OBRA"
+            },
+            {
+              "head": "ASESORAMIENTO REAL",
+              "desc": "VISITÁ FERRETERIAKALU.COM.AR"
+            }
+          ]
+        },
+        "filename": "short_01_paso_a_paso.mp4",
+        "cover_filename": "short_01_paso_a_paso_portada.jpg",
+        "script": {
+          "title": "GUIA PASO A PASO TARUGOS 6MM",
+          "hook_badge": "PASO A PASO",
+          "mood": "upbeat",
+          "visual_model": "tutorial_cards",
+          "caption_ig": "Aprendé a instalar tarugos de nylon de 6 milímetros con tope para lograr fijaciones sólidas y seguras en tus paredes.",
+          "hashtags": [
+            "#Shorts",
+            "#FerreteriaKALU",
+            "#Herramientas",
+            "#Bricolaje"
+          ],
+          "scenes": [
+            {
+              "pose": "mostrando",
+              "narration": "Lograr fijaciones firmes en tus paredes es muy sencillo usando el tarugo con tope adecuado.",
+              "headline": "FIJACIONES PERFECTAS",
+              "sub_badge": "TARUGO CON TOPE 6MM",
+              "show_product": true,
+              "sfx": "whoosh",
+              "camera": "push_in",
+              "vfx": "impact_glow",
+              "visual_cue": "intro_product"
+            },
+            {
+              "pose": "explicando",
+              "narration": "Paso uno: perforá la pared utilizando siempre una mecha de widia de seis milímetros exactos.",
+              "headline": "PASO 1 PERFORAR BIEN",
+              "sub_badge": "MECHA DE SEIS MILIMETROS",
+              "show_product": true,
+              "sfx": "pop",
+              "camera": "pan_right",
+              "vfx": "none",
+              "visual_cue": "angle_gauge"
+            },
+            {
+              "pose": "mostrando",
+              "narration": "Paso dos: limpiá el polvo del orificio e insertá el tarugo hasta que haga tope.",
+              "headline": "PASO 2 LIMPIAR E INSERTAR",
+              "sub_badge": "EL TOPE EVITA QUE SE HUNDA",
+              "show_product": true,
+              "sfx": "clank",
+              "camera": "push_in",
+              "vfx": "none",
+              "visual_cue": "wall_pass"
+            },
+            {
+              "pose": "explicando",
+              "narration": "Paso tres: colocá el tornillo correspondiente y ajustalo firmemente sin pasarte de fuerza.",
+              "headline": "PASO 3 ATORNILLAR",
+              "sub_badge": "AJUSTE FIRME Y SEGURO",
+              "show_product": true,
+              "sfx": "ding",
+              "camera": "pan_left",
+              "vfx": "none",
+              "visual_cue": "checklist_3"
+            },
+            {
+              "pose": "sorprendido",
+              "narration": "El nylon de alta calidad expande perfectamente dentro del muro garantizando un agarre duradero.",
+              "headline": "AGARRE RESISTENTE",
+              "sub_badge": "CALIDAD PROFESIONAL NYLON",
+              "show_product": true,
+              "sfx": "pop",
+              "camera": "push_in",
+              "vfx": "sparks",
+              "visual_cue": "product_chips"
+            },
+            {
+              "pose": "cta",
+              "narration": "Suscribite, dale like, compartí este video y seguinos para más consejos.",
+              "headline": "SUSCRIBITE Y DALE LIKE",
+              "sub_badge": "COMPARTÍ Y SEGUINOS PARA MÁS",
+              "show_product": false,
+              "sfx": "whoosh",
+              "camera": "pull_back",
+              "vfx": "motes",
+              "visual_cue": "cta_editorial"
+            }
+          ],
+          "youtube_title": "Cómo Usar Tarugos con Tope en 3 Pasos Fáciles #Shorts",
+          "youtube_description": "Cómo Usar Tarugos con Tope en 3 Pasos Fáciles #Shorts\n\nTema: TARUGO C/TOPE NYLON 6MM\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
+          "platform": "youtube_shorts"
+        },
+        "duration_sec": 40.56,
+        "size_bytes": 2177189,
+        "tts_providers": [
+          "elevenlabs"
+        ],
+        "drive_file_id": "1LY_rvpUagRlpDY2HZxnNEOyx0mKJpwBR",
+        "drive_file_url": "https://drive.google.com/file/d/1LY_rvpUagRlpDY2HZxnNEOyx0mKJpwBR/view"
+      },
+      {
+        "piece_number": 2,
+        "short_number": 2,
+        "day_label": "Martes",
+        "date": "2026-12-15",
+        "suggested_hour": "19:00 hs",
+        "theme_id": "mito_vs_realidad",
+        "theme_label": "Mito vs Realidad",
+        "theme": {
+          "id": "mito_vs_realidad",
+          "label": "Mito vs Realidad",
+          "hook_badge": "MITO VS REALIDAD",
+          "visual_model": "mito_realidad",
+          "mood": "curious",
+          "prompt_focus": "Derribá un mito muy común de taller o del hogar con un giro entretenido y explicá la realidad técnica con este producto."
+        },
+        "product_id": "web_6_512",
+        "product": {
+          "id": "web_6_512",
+          "brand": "FERRETERÍA KALU",
+          "title": "REMACHE CABEZA ALOMADA 4X10",
+          "subtitle": "STOCK DISPONIBLE EN FERRETERIAKALU.COM.AR",
+          "cutout_path": "assets/shorts_cutouts/shorts_remache_pop_4x10.png",
+          "bullets": [
+            {
+              "head": "STOCK EN WEB",
+              "desc": "ENCONTRALO EN FERRETERIAKALU.COM.AR"
+            },
+            {
+              "head": "USO PROFESIONAL",
+              "desc": "IDEAL PARA HOGAR, TALLER Y OBRA"
+            },
+            {
+              "head": "ASESORAMIENTO REAL",
+              "desc": "VISITÁ FERRETERIAKALU.COM.AR"
+            }
+          ]
+        },
+        "filename": "short_02_mito_vs_realidad.mp4",
+        "cover_filename": "short_02_mito_vs_realidad_portada.jpg",
+        "script": {
+          "title": "MITO DE LAS FIJACIONES",
+          "hook_badge": "MITO VS REALIDAD",
+          "mood": "curious",
+          "visual_model": "mito_realidad",
+          "caption_ig": "Derribamos un mito clásico del taller: descubrí por qué el remache cabeza alomada supera al tornillo común frente a las vibraciones.",
+          "hashtags": [
+            "#Shorts",
+            "#FerreteriaKALU",
+            "#Herramientas",
+            "#Bricolaje"
+          ],
+          "scenes": [
+            {
+              "pose": "sorprendido",
+              "narration": "¿Creer que un tornillo común siempre sujeta mejor que un remache? Cuidado, eso es falso.",
+              "headline": "EL GRAN MITO DEL TORNILLO",
+              "sub_badge": "NO SIEMPRE ES LA MEJOR OPCION",
+              "show_product": false,
+              "sfx": "whoosh",
+              "camera": "push_in",
+              "vfx": "none",
+              "visual_cue": "split_hook"
+            },
+            {
+              "pose": "explicando",
+              "narration": "Con vibraciones constantes, las roscas terminan cediendo y aflojando las uniones de tus chapas.",
+              "headline": "VIBRACIONES Y DESGASTE",
+              "sub_badge": "LAS ROSCAS SE AFLOJAN FACIL",
+              "show_product": false,
+              "sfx": "clank",
+              "camera": "action_shake",
+              "vfx": "sparks",
+              "visual_cue": "myth_stamp"
+            },
+            {
+              "pose": "mostrando",
+              "narration": "Para estos casos necesitás el remache de cabeza alomada cuatro por diez de Ferretería KALU.",
+              "headline": "REMACHE CABEZA ALOMADA",
+              "sub_badge": "MEDIDA CUATRO POR DIEZ",
+              "show_product": true,
+              "sfx": "pop",
+              "camera": "pan_right",
+              "vfx": "impact_glow",
+              "visual_cue": "radar_wipe"
+            },
+            {
+              "pose": "explicando",
+              "narration": "Su cabeza distribuye la presión de forma pareja, evitando deformaciones y bloqueando cualquier movimiento indeseado.",
+              "headline": "PRESION HOMOGENEA",
+              "sub_badge": "MAYOR SEGURIDAD ESTRUCTURAL",
+              "show_product": true,
+              "sfx": "ding",
+              "camera": "pull_back",
+              "vfx": "none",
+              "visual_cue": "savings_bars"
+            },
+            {
+              "pose": "mostrando",
+              "narration": "Es la solución profesional definitiva para fijaciones seguras y duraderas en tus proyectos de metal.",
+              "headline": "UNION INQUEBRANTABLE",
+              "sub_badge": "FIJACION RAPIDA Y SEGURA",
+              "show_product": true,
+              "sfx": "whoosh",
+              "camera": "pan_left",
+              "vfx": "motes",
+              "visual_cue": "bulb_spotlight"
+            },
+            {
+              "pose": "cta",
+              "narration": "Suscribite, dale like, compartí este video y seguinos para más consejos.",
+              "headline": "SUSCRIBITE Y DALE LIKE",
+              "sub_badge": "COMPARTÍ Y SEGUINOS PARA MÁS",
+              "show_product": false,
+              "sfx": "ding",
+              "camera": "push_in",
+              "vfx": "none",
+              "visual_cue": "cta_myth"
+            }
+          ],
+          "youtube_title": "¿Tornillo o remache? La verdad sobre fijaciones #Shorts",
+          "youtube_description": "¿Tornillo o remache? La verdad sobre fijaciones #Shorts\n\nTema: REMACHE CABEZA ALOMADA 4X10\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
+          "platform": "youtube_shorts"
+        },
+        "duration_sec": 39.63,
+        "size_bytes": 2867591,
+        "tts_providers": [
+          "elevenlabs"
+        ],
+        "drive_file_id": "1Mxab5pHoLbQqdjaxG0ksrU89jVFVszOr",
+        "drive_file_url": "https://drive.google.com/file/d/1Mxab5pHoLbQqdjaxG0ksrU89jVFVszOr/view"
+      },
+      {
+        "piece_number": 3,
+        "short_number": 3,
+        "day_label": "Miércoles",
+        "date": "2026-12-16",
+        "suggested_hour": "19:00 hs",
+        "theme_id": "dato_curioso",
+        "theme_label": "Dato curioso de ferretería",
+        "theme": {
+          "id": "dato_curioso",
+          "label": "Dato curioso de ferretería",
+          "hook_badge": "DATO CURIOSO",
+          "visual_model": "blueprint_curioso",
+          "mood": "curious",
+          "prompt_focus": "Contá un dato curioso llamativo sobre por qué existe o cómo funciona este elemento de ferretería y sorprendé en los primeros 3 segundos."
+        },
+        "product_id": "web_6_1778",
+        "product": {
+          "id": "web_6_1778",
+          "brand": "FERRETERÍA KALU",
+          "title": "UNION DOBLE CON JUNTA 1/2\" PPN",
+          "subtitle": "STOCK DISPONIBLE EN FERRETERIAKALU.COM.AR",
+          "cutout_path": "assets/shorts_cutouts/shorts_union_doble_ppn.png",
+          "bullets": [
+            {
+              "head": "STOCK EN WEB",
+              "desc": "ENCONTRALO EN FERRETERIAKALU.COM.AR"
+            },
+            {
+              "head": "USO PROFESIONAL",
+              "desc": "IDEAL PARA HOGAR, TALLER Y OBRA"
+            },
+            {
+              "head": "ASESORAMIENTO REAL",
+              "desc": "VISITÁ FERRETERIAKALU.COM.AR"
+            }
+          ]
+        },
+        "filename": "short_03_dato_curioso.mp4",
+        "cover_filename": "short_03_dato_curioso_portada.jpg",
+        "script": {
+          "title": "SECRETO DE LA UNION DOBLE",
+          "hook_badge": "DATO CURIOSO",
+          "mood": "curious",
+          "visual_model": "blueprint_curioso",
+          "caption_ig": "Descubrí por qué la unión doble con junta es la solución definitiva para conectar bombas y termotanques sin complicaciones.",
+          "hashtags": [
+            "#Shorts",
+            "#FerreteriaKALU",
+            "#Herramientas",
+            "#Bricolaje"
+          ],
+          "scenes": [
+            {
+              "pose": "sorprendido",
+              "narration": "¿Sabía que una pequeña pieza plástica puede salvarlo de romper toda la cañería de agua?",
+              "headline": "EVITE ROMPER CAÑOS",
+              "sub_badge": "SOLUCION INTELIGENTE",
+              "show_product": true,
+              "sfx": "pop",
+              "camera": "push_in",
+              "vfx": "impact_glow",
+              "visual_cue": "wave_hook"
+            },
+            {
+              "pose": "explicando",
+              "narration": "Se llama unión doble con junta y su gran secreto radica en permitir desmontar tramos fácilmente.",
+              "headline": "UNION DOBLE PPN",
+              "sub_badge": "DESARME RAPIDO",
+              "show_product": true,
+              "sfx": "ding",
+              "camera": "pan_right",
+              "vfx": "none",
+              "visual_cue": "race_bars"
+            },
+            {
+              "pose": "mostrando",
+              "narration": "Su tuerca central separa las dos secciones sin girar los caños, evitando roturas muy costosas.",
+              "headline": "TUERCA DE DESACOPLE",
+              "sub_badge": "SIN FORZAR LA LINEA",
+              "show_product": true,
+              "sfx": "whoosh",
+              "camera": "push_in",
+              "vfx": "none",
+              "visual_cue": "circuit_leak"
+            },
+            {
+              "pose": "explicando",
+              "narration": "Además, la junta elástica incorporada asegura un cierre completamente hermético sin requerir selladores extras.",
+              "headline": "JUNTA ESTANCA",
+              "sub_badge": "SELLADO TOTAL",
+              "show_product": true,
+              "sfx": "clank",
+              "camera": "pan_left",
+              "vfx": "none",
+              "visual_cue": "callout_pin"
+            },
+            {
+              "pose": "mostrando",
+              "narration": "Resulta indispensable para instalar bombas centrífugas, filtros de agua y termotanques en cualquier hogar.",
+              "headline": "USO PROFESIONAL",
+              "sub_badge": "BOMBAS Y TERMOTANQUES",
+              "show_product": true,
+              "sfx": "ding",
+              "camera": "pull_back",
+              "vfx": "none",
+              "visual_cue": "spec_cards"
+            },
+            {
+              "pose": "cta",
+              "narration": "Suscribite, dale like, compartí este video y seguinos para más consejos.",
+              "headline": "SUSCRIBITE Y DALE LIKE",
+              "sub_badge": "COMPARTÍ Y SEGUINOS PARA MÁS",
+              "show_product": true,
+              "sfx": "pop",
+              "camera": "push_in",
+              "vfx": "sparks",
+              "visual_cue": "cta_badge"
+            }
+          ],
+          "youtube_title": "El secreto de la unión doble para plomería #Shorts",
+          "youtube_description": "El secreto de la unión doble para plomería #Shorts\n\nTema: UNION DOBLE CON JUNTA 1/2\" PPN\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
+          "platform": "youtube_shorts"
+        },
+        "duration_sec": 42.23,
+        "size_bytes": 3767043,
+        "tts_providers": [
+          "elevenlabs"
+        ],
+        "drive_file_id": "1TCaJqEwn_9keB6IvAvgOK0Tn58d2qW3t",
+        "drive_file_url": "https://drive.google.com/file/d/1TCaJqEwn_9keB6IvAvgOK0Tn58d2qW3t/view"
+      },
+      {
+        "piece_number": 4,
+        "short_number": 4,
+        "day_label": "Jueves",
+        "date": "2026-12-17",
+        "suggested_hour": "19:00 hs",
+        "theme_id": "que_es_mejor",
+        "theme_label": "¿Qué es mejor para: esto o esto?",
+        "theme": {
+          "id": "que_es_mejor",
+          "label": "¿Qué es mejor para: esto o esto?",
+          "hook_badge": "ESTO O ESTO",
+          "visual_model": "mito_realidad",
+          "mood": "curious",
+          "prompt_focus": "Compará dos opciones típicas de ferretería (esto vs esto) explicando cuándo conviene cada una para no dañar materiales ni perder tiempo."
+        },
+        "product_id": "web_6_394",
+        "product": {
+          "id": "web_6_394",
+          "brand": "FERRETERÍA KALU",
+          "title": "CAÑO PVC 40 3,2 X 4M",
+          "subtitle": "STOCK DISPONIBLE EN FERRETERIAKALU.COM.AR",
+          "cutout_path": "assets/shorts_cutouts/shorts_union_doble_ppn.png",
+          "bullets": [
+            {
+              "head": "STOCK EN WEB",
+              "desc": "ENCONTRALO EN FERRETERIAKALU.COM.AR"
+            },
+            {
+              "head": "USO PROFESIONAL",
+              "desc": "IDEAL PARA HOGAR, TALLER Y OBRA"
+            },
+            {
+              "head": "ASESORAMIENTO REAL",
+              "desc": "VISITÁ FERRETERIAKALU.COM.AR"
+            }
+          ]
+        },
+        "filename": "short_04_que_es_mejor.mp4",
+        "cover_filename": "short_04_que_es_mejor_portada.jpg",
+        "script": {
+          "title": "CANO PVC LIVIANO VS REFORZADO",
+          "hook_badge": "ESTO O ESTO",
+          "mood": "curious",
+          "visual_model": "mito_realidad",
+          "caption_ig": "Aprendé a elegir entre caño PVC liviano y caño reforzado de 3.2 mm para tus instalaciones de desagüe sin cometer errores.",
+          "hashtags": [
+            "#Shorts",
+            "#FerreteriaKALU",
+            "#Herramientas",
+            "#Bricolaje"
+          ],
+          "scenes": [
+            {
+              "pose": "sorprendido",
+              "narration": "¿Caño de PVC liviano o caño reforzado de 3.2 milímetros? Te explicamos cuál conviene usar hoy.",
+              "headline": "LIVIANO VS REFORZADO",
+              "sub_badge": "ELEGIR BIEN EVITA PROBLEMAS",
+              "show_product": true,
+              "sfx": "whoosh",
+              "camera": "push_in",
+              "vfx": "none",
+              "visual_cue": "split_hook"
+            },
+            {
+              "pose": "explicando",
+              "narration": "El caño liviano funciona bien para desagües simples donde no hay presión ni riesgo de impactos.",
+              "headline": "USO DE CAÑO LIVIANO",
+              "sub_badge": "DESAGUES SECUNDARIOS",
+              "show_product": false,
+              "sfx": "pop",
+              "camera": "pan_left",
+              "vfx": "none",
+              "visual_cue": "myth_stamp"
+            },
+            {
+              "pose": "mostrando",
+              "narration": "Para descargas importantes, el caño de 40 milímetros con pared de 3.2 es la mejor opción.",
+              "headline": "CAÑO PVC 40 X 3.2 MM",
+              "sub_badge": "RESISTENCIA SUPERIOR",
+              "show_product": true,
+              "sfx": "clank",
+              "camera": "push_in",
+              "vfx": "sparks",
+              "visual_cue": "radar_wipe"
+            },
+            {
+              "pose": "explicando",
+              "narration": "Su gran espesor soporta golpes, cambios de temperatura y evita roturas indeseadas en la instalación.",
+              "headline": "MAYOR DURABILIDAD",
+              "sub_badge": "EVITA RAJADURAS Y FUGAS",
+              "show_product": false,
+              "sfx": "ding",
+              "camera": "pan_right",
+              "vfx": "none",
+              "visual_cue": "savings_bars"
+            },
+            {
+              "pose": "mostrando",
+              "narration": "En Ferretería KALU recomendamos este material para lograr instalaciones duraderas, seguras y de calidad.",
+              "headline": "CALIDAD PROFESIONAL",
+              "sub_badge": "USO EN HOGAR Y OBRA",
+              "show_product": true,
+              "sfx": "ding",
+              "camera": "pull_back",
+              "vfx": "impact_glow",
+              "visual_cue": "bulb_spotlight"
+            },
+            {
+              "pose": "cta",
+              "narration": "Suscribite, dale like, compartí este video y seguinos para más consejos.",
+              "headline": "SUSCRIBITE Y DALE LIKE",
+              "sub_badge": "COMPARTÍ Y SEGUINOS PARA MÁS",
+              "show_product": false,
+              "sfx": "pop",
+              "camera": "push_in",
+              "vfx": "motes",
+              "visual_cue": "cta_myth"
+            }
+          ],
+          "youtube_title": "¿Caño PVC Liviano o Reforzado 3.2? Descubrí cuál elegir #Shorts",
+          "youtube_description": "¿Caño PVC Liviano o Reforzado 3.2? Descubrí cuál elegir #Shorts\n\nTema: CAÑO PVC 40 3,2 X 4M\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
+          "platform": "youtube_shorts"
+        },
+        "duration_sec": 42.7,
+        "size_bytes": 2896233,
+        "tts_providers": [
+          "elevenlabs"
+        ],
+        "drive_file_id": "1mUmGMpxPP8IEQCUGK1G_z3yAm2JEMUsv",
+        "drive_file_url": "https://drive.google.com/file/d/1mUmGMpxPP8IEQCUGK1G_z3yAm2JEMUsv/view"
+      },
+      {
+        "piece_number": 5,
+        "short_number": 5,
+        "day_label": "Viernes",
+        "date": "2026-12-18",
+        "suggested_hour": "19:00 hs",
+        "theme_id": "como_reparar",
+        "theme_label": "Cómo reparar cosas cotidianas",
+        "theme": {
+          "id": "como_reparar",
+          "label": "Cómo reparar cosas cotidianas",
+          "hook_badge": "CÓMO REPARAR",
+          "visual_model": "tutorial_cards",
+          "mood": "upbeat",
+          "prompt_focus": "Mostrá cómo resolver una reparación cotidiana del hogar (pérdidas de agua, fijaciones flojas, instalaciones) paso a paso de forma práctica."
+        },
+        "product_id": "web_6_1271",
+        "product": {
+          "id": "web_6_1271",
+          "brand": "FERRETERÍA KALU",
+          "title": "TORNILLO FIX DORADO 3.5X13",
+          "subtitle": "STOCK DISPONIBLE EN FERRETERIAKALU.COM.AR",
+          "cutout_path": "assets/shorts_cutouts/shorts_fix_vs_drywall.png",
+          "bullets": [
+            {
+              "head": "STOCK EN WEB",
+              "desc": "ENCONTRALO EN FERRETERIAKALU.COM.AR"
+            },
+            {
+              "head": "USO PROFESIONAL",
+              "desc": "IDEAL PARA HOGAR, TALLER Y OBRA"
+            },
+            {
+              "head": "ASESORAMIENTO REAL",
+              "desc": "VISITÁ FERRETERIAKALU.COM.AR"
+            }
+          ]
+        },
+        "filename": "short_05_como_reparar.mp4",
+        "cover_filename": "short_05_como_reparar_portada.jpg",
+        "script": {
+          "title": "REPARA BISAGRAS EN SEGUNDOS",
+          "hook_badge": "CÓMO REPARAR",
+          "mood": "upbeat",
+          "visual_model": "tutorial_cards",
+          "caption_ig": "Descubra cómo asegurar bisagras y herrajes flojos en sus muebles con la fijación adecuada. Un arreglo rápido, resistente y duradero para su hogar.",
+          "hashtags": [
+            "#Shorts",
+            "#FerreteriaKALU",
+            "#Herramientas",
+            "#Bricolaje"
+          ],
+          "scenes": [
+            {
+              "pose": "explicando",
+              "narration": "¿Tiene una puerta de mueble desalineada o una bisagra que se mueve constantemente en su hogar?",
+              "headline": "PUERTA DE MUEBLE FLOJA",
+              "sub_badge": "REPARACION COTIDIANA",
+              "show_product": false,
+              "sfx": "clank",
+              "camera": "push_in",
+              "vfx": "none",
+              "visual_cue": "intro_product"
+            },
+            {
+              "pose": "sorprendido",
+              "narration": "El uso continuo suele falsear la madera y aflojar las fijaciones originales de sus muebles.",
+              "headline": "FIJACIONES SUELTAS",
+              "sub_badge": "DESGASTE HABITUAL",
+              "show_product": false,
+              "sfx": "whoosh",
+              "camera": "pan_left",
+              "vfx": "none",
+              "visual_cue": "angle_gauge"
+            },
+            {
+              "pose": "mostrando",
+              "narration": "La solución rápida y definitiva es utilizar este tornillo fix dorado tres punto cinco por trece.",
+              "headline": "TORNILLO FIX DORADO",
+              "sub_badge": "MEDIDA ESPECIFICA",
+              "show_product": true,
+              "sfx": "pop",
+              "camera": "push_in",
+              "vfx": "impact_glow",
+              "visual_cue": "wall_pass"
+            },
+            {
+              "pose": "explicando",
+              "narration": "Su rosca afilada genera un agarre perfecto en aglomerado sin necesidad de perforar previamente la placa.",
+              "headline": "AGARRE PERFECTO",
+              "sub_badge": "ROSCA AUTOPERFORANTE",
+              "show_product": true,
+              "sfx": "ding",
+              "camera": "pan_right",
+              "vfx": "motes",
+              "visual_cue": "checklist_3"
+            },
+            {
+              "pose": "risa",
+              "narration": "Ajuste firmemente con destornillador y recupere la estabilidad total de sus puertas en pocos segundos.",
+              "headline": "MUEBLE COMO NUEVO",
+              "sub_badge": "FIRMEZA GARANTIZADA",
+              "show_product": true,
+              "sfx": "ding",
+              "camera": "pull_back",
+              "vfx": "sparks",
+              "visual_cue": "product_chips"
+            },
+            {
+              "pose": "cta",
+              "narration": "Suscribite, dale like, compartí este video y seguinos para más consejos.",
+              "headline": "SUSCRIBITE Y DALE LIKE",
+              "sub_badge": "COMPARTÍ Y SEGUINOS PARA MÁS",
+              "show_product": false,
+              "sfx": "pop",
+              "camera": "action_shake",
+              "vfx": "none",
+              "visual_cue": "cta_editorial"
+            }
+          ],
+          "youtube_title": "Cómo reparar bisagras flojas fácil con tornillos fix #Shorts",
+          "youtube_description": "Cómo reparar bisagras flojas fácil con tornillos fix #Shorts\n\nTema: TORNILLO FIX DORADO 3.5X13\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
+          "platform": "youtube_shorts"
+        },
+        "duration_sec": 41.95,
+        "size_bytes": 2187456,
+        "tts_providers": [
+          "elevenlabs"
+        ],
+        "drive_file_id": "1TuofWdPqvWmi0zxOh9lS3ddP8sQvd_6Q",
+        "drive_file_url": "https://drive.google.com/file/d/1TuofWdPqvWmi0zxOh9lS3ddP8sQvd_6Q/view"
+      }
+    ]
+  }
+}

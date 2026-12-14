@@ -1,19 +1,19 @@
 {
-  "status": "CONFIRMED",
-  "created_at": "2026-12-12T22:10:22.566801-03:00",
-  "confirmed_at": "2026-12-12T22:24:29.407000-03:00",
+  "status": "PENDING_REVIEW",
+  "created_at": "2026-12-13T23:48:31.679062-03:00",
+  "confirmed_at": null,
   "week_folder": "Semana_2026-12-14_al_2026-12-18",
   "week_folder_id": "161CdeEmm2EIAYGzuE1hVQS1ZbHwKQqgy",
   "reels_folder_id": "1jGSDr2ciirfXSmMdJdEosb2pS0WyV-za",
   "pending_url": "https://drive.google.com/drive/folders/1jGSDr2ciirfXSmMdJdEosb2pS0WyV-za",
-  "review_message_id": "1581478357789315072",
-  "last_checked_message_id": "1581481908112461907",
+  "review_message_id": "1581865442484686908",
+  "last_checked_message_id": "1581865442484686908",
   "discord_channel_id": "1580676254846156830",
   "plan": {
     "week_folder": "Semana_2026-12-14_al_2026-12-18",
     "monday": "2026-12-14",
     "friday": "2026-12-18",
-    "total_pieces": 3,
+    "total_pieces": 5,
     "reels": [
       {
         "piece_number": 1,
@@ -22,376 +22,180 @@
         "day_label": "Lunes",
         "date": "2026-12-14",
         "suggested_hour": "18:30 hs",
-        "theme_id": "dato_curioso",
-        "theme_label": "Dato curioso de ferretería",
+        "theme_id": "paso_a_paso",
+        "theme_label": "Paso a paso de ferretería",
         "theme": {
-          "id": "dato_curioso",
-          "label": "Dato curioso de ferretería",
-          "hook_badge": "DATO CURIOSO",
-          "mood": "curious",
-          "needs_product": true,
-          "prompt_focus": "Contá un dato curioso real y sorprendente sobre el origen, diseño o truco escondido de herramientas/materiales de este rubro y conectalo con el producto de KALU."
+          "id": "paso_a_paso",
+          "label": "Paso a paso de ferretería",
+          "hook_badge": "PASO A PASO",
+          "visual_model": "tutorial_cards",
+          "mood": "upbeat",
+          "prompt_focus": "Explicá en 3 pasos claros, dinámicos y entretenidos cómo usar este elemento de ferretería para lograr un resultado profesional sin errores."
         },
-        "product_id": "lampara_led_candela_a60_15w",
+        "product_id": "web_6_658",
         "product": {
-          "id": "lampara_led_candela_a60_15w",
-          "brand": "CANDELA",
-          "title": "LÁMPARA LED CLÁSICA A60 15W",
-          "subtitle": "LUZ FRÍA 6500K • ROSCA E27",
+          "id": "web_6_658",
+          "brand": "FERRETERÍA KALU",
+          "title": "TARUGO C/TOPE NYLON 6MM",
+          "subtitle": "STOCK DISPONIBLE EN FERRETERIAKALU.COM.AR",
+          "cutout_path": "assets/shorts_cutouts/shorts_tarugo_nylon_8mm.png",
           "bullets": [
             {
-              "head": "ALTA POTENCIA",
-              "desc": "15W de potencia ideal para iluminar ambientes amplios."
+              "head": "STOCK EN WEB",
+              "desc": "ENCONTRALO EN FERRETERIAKALU.COM.AR"
             },
             {
-              "head": "AHORRO DE ENERGÍA",
-              "desc": "Reduce hasta un 90% el consumo respecto a lámparas clásicas."
+              "head": "USO PROFESIONAL",
+              "desc": "IDEAL PARA HOGAR, TALLER Y OBRA"
             },
             {
-              "head": "ENCENDIDO INSTANTÁNEO",
-              "desc": "Brillo total al instante sin parpadeos molestos."
-            },
-            {
-              "head": "FORMATO ESTÁNDAR",
-              "desc": "Rosca E27 lista para instalar en cualquier ambiente."
-            }
-          ],
-          "caption_ig": "💡 Buena luz y bajo consumo para toda la casa con la clásica LED Candela A60 de 15W.\n\n📲 Consultanos al WhatsApp 3751-345909, ¡tu consulta no molesta!\n🟠 Conseguila en Ferretería KALU (Eldorado, Misiones).",
-          "hashtags": [
-            "#FerreteriaKALU",
-            "#IluminacionLED",
-            "#Candela",
-            "#Ferreteria",
-            "#EldoradoMisiones"
-          ],
-          "cutout_path": "assets/cutouts/lampara_led_candela_a60_15w.png",
-          "source_drive_file_id": "1qCmIcvY8bIW1yB7HEN-m3uXrsGge3Imt",
-          "source_filename": "WhatsApp Image 2026-12-10 at 5.05.16 PM.jpeg",
-          "added_at": "2026-12-10T17:43:54.891871-03:00",
-          "times_used": 1,
-          "last_used_at": "2026-12-10T17:45:17.155719-03:00",
-          "last_variant": "C",
-          "reel_times_used": 1
-        },
-        "filename": "reel_01_dato_curioso_lampara_led_candela_a60_15w.mp4",
-        "cover_filename": "reel_01_dato_curioso_portada.jpg",
-        "script": {
-          "title": "EL SECRETO DE LA ROSCA E27",
-          "hook_badge": "DATO CURIOSO",
-          "mood": "curious",
-          "visual_model": "blueprint_curioso",
-          "caption_ig": "¿Sabías de dónde viene el nombre de la rosca E27? 💡 Un estándar histórico que hoy se combina con la mejor eficiencia moderna. La lámpara LED Candela de 15W y luz fría 6500K ofrece encendido instantáneo y hasta un 90% de ahorro energético para tu hogar o taller. Comunicate por WhatsApp al 3751-345909 para asesorarte con el mejor stock. ¡¡Te esperamos!!",
-          "hashtags": [
-            "#FerreteriaKALU",
-            "#EldoradoMisiones",
-            "#Misiones",
-            "#ReelsFerreteria",
-            "#Herramientas",
-            "#IluminacionLED",
-            "#CandelaLED"
-          ],
-          "scenes": [
-            {
-              "pose": "sorprendido",
-              "narration": "¿Sabe usted qué significa realmente la letra E en las lámparas de rosca común?",
-              "headline": "EL SECRETO DE LA ROSCA E27",
-              "sub_badge": "DATO CURIOSO DE ILUMINACION",
-              "show_product": false,
-              "sfx": "pop",
-              "camera": "push_in",
-              "vfx": "impact_glow",
-              "visual_cue": "wave_hook"
-            },
-            {
-              "pose": "explicando",
-              "narration": "Significa Edison, inventada hace más de un siglo y con veintisiete milímetros exactos de diámetro.",
-              "headline": "HOMENAJE A THOMAS EDISON",
-              "sub_badge": "ROSCA HISTORICA Y UNIVERSAL",
-              "show_product": false,
-              "sfx": "ding",
-              "camera": "pan_right",
-              "vfx": "none",
-              "visual_cue": "race_bars"
-            },
-            {
-              "pose": "mostrando",
-              "narration": "En el taller cortamos perfiles bajo una iluminación potente que garantiza máxima visibilidad y seguridad.",
-              "headline": "TRABAJO CON TOTAL CLARIDAD",
-              "sub_badge": "SEGURIDAD Y PRECISION",
-              "show_product": false,
-              "sfx": "grinder",
-              "camera": "action_shake",
-              "vfx": "sparks",
-              "visual_cue": "circuit_leak"
-            },
-            {
-              "pose": "mostrando",
-              "narration": "Esa rosca clásica sostiene esta lámpara Candela de quince watts y luz fría seis mil quinientos kelvin.",
-              "headline": "LED CANDELA QUINCE WATTS",
-              "sub_badge": "LUZ FRIA 6500K POTENTE",
-              "show_product": true,
-              "sfx": "whoosh",
-              "camera": "push_in",
-              "vfx": "motes",
-              "visual_cue": "callout_pin"
-            },
-            {
-              "pose": "explicando",
-              "narration": "Brinda encendido instantáneo sin parpadeos molestos, logrando hasta un noventa por ciento de ahorro energético.",
-              "headline": "AHORRO DEL NOVENTA POR CIENTO",
-              "sub_badge": "ENCENDIDO INSTANTANEO",
-              "show_product": true,
-              "sfx": "pop",
-              "camera": "pan_left",
-              "vfx": "impact_glow",
-              "visual_cue": "spec_cards"
-            },
-            {
-              "pose": "cta",
-              "narration": "Consiga este rendimiento para su hogar o taller enviando un mensaje al WhatsApp 3751-345909 en Ferretería KALU.",
-              "headline": "PEDILAS POR WHATSAPP",
-              "sub_badge": "FERRETERIA KALU ELDORADO",
-              "show_product": true,
-              "sfx": "ding",
-              "camera": "pull_back",
-              "vfx": "none",
-              "visual_cue": "cta_badge"
+              "head": "ASESORAMIENTO REAL",
+              "desc": "VISITÁ FERRETERIAKALU.COM.AR"
             }
           ]
         },
-        "duration_sec": 44.9,
-        "size_bytes": 4003803,
-        "tts_providers": [
-          "elevenlabs"
-        ],
-        "background_used": "default_store_1.jpg",
-        "drive_file_id": "1Bbw7v4j9FkbLLl48u4_nL5dHXBIzAt5J",
-        "drive_file_url": "https://drive.google.com/file/d/1Bbw7v4j9FkbLLl48u4_nL5dHXBIzAt5J/view",
-        "scheduled_date": "2026-12-14",
-        "scheduled_hour": "18:30 hs",
-        "deferred_to_next_week": false
-      },
-      {
-        "piece_number": 2,
-        "reel_number": 2,
-        "day_folder": "03_Miercoles",
-        "day_label": "Miércoles",
-        "date": "2026-12-16",
-        "suggested_hour": "18:30 hs",
-        "theme_id": "como_se_usa",
-        "theme_label": "Cómo se usa paso a paso",
-        "theme": {
-          "id": "como_se_usa",
-          "label": "Cómo se usa paso a paso",
-          "hook_badge": "PASO A PASO",
-          "mood": "upbeat",
-          "needs_product": true,
-          "prompt_focus": "Explicá en 3 pasos claros y seguros cómo usar este producto sin mandarse macanas, con tono amigable y consejo de ferretero."
-        },
-        "product_id": "detector_movimiento_sica_techo_360",
-        "product": {
-          "id": "detector_movimiento_sica_techo_360",
-          "brand": "SICA",
-          "title": "DETECTOR DE MOVIMIENTO 360°",
-          "subtitle": "MONTAJE EN TECHO • POTENCIA 1200W",
-          "bullets": [
-            {
-              "head": "COBERTURA 360°",
-              "desc": "Sensado omnidireccional ideal para pasillos y oficinas."
-            },
-            {
-              "head": "USO INTERIOR",
-              "desc": "Protección IP20 pensada para cielorrasos y techos."
-            },
-            {
-              "head": "ENCENDIDO AUTOMÁTICO",
-              "desc": "Activa luminarias al paso evitando consumos innecesarios."
-            },
-            {
-              "head": "FÁCIL APLICACIÓN",
-              "desc": "Diseñado para una instalación ágil y prolija."
-            }
-          ],
-          "caption_ig": "👀 ¿Querés ahorrar luz en el pasillo, la galería o el local sin andar tocando teclas a cada rato?\nEl detector de movimiento 360° SICA para techo prende y apaga solo apenas entrás o salís del ambiente. ¡Re práctico y de instalación sencilla!\n\n📲 Escribinos al WhatsApp 3751-345909, ¡tu consulta no molesta!\n🟠 Conseguilo en Ferretería KALU (Eldorado, Misiones).",
-          "hashtags": [
-            "#FerreteriaKALU",
-            "#Iluminacion",
-            "#AhorroDeEnergia",
-            "#SICA",
-            "#Eldorado"
-          ],
-          "cutout_path": "assets/cutouts/detector_movimiento_sica_techo_360.png",
-          "source_drive_file_id": "1qCmIcvY8bIW1yB7HEN-m3uXrsGge3Imt",
-          "source_filename": "WhatsApp Image 2026-12-10 at 5.05.16 PM.jpeg",
-          "added_at": "2026-12-10T17:43:54.891871-03:00",
-          "times_used": 1,
-          "last_used_at": "2026-12-10T17:45:17.155719-03:00",
-          "last_variant": "C",
-          "reel_times_used": 1
-        },
-        "filename": "reel_02_como_se_usa_detector_movimiento_sica_techo_360.mp4",
-        "cover_filename": "reel_02_como_se_usa_portada.jpg",
+        "filename": "reel_01_paso_a_paso_web_6_658.mp4",
+        "cover_filename": "reel_01_paso_a_paso_portada.jpg",
         "script": {
-          "title": "COMO INSTALAR DETECTOR SICA 360",
+          "title": "GUIA PASO A PASO TARUGOS 6MM",
           "hook_badge": "PASO A PASO",
           "mood": "upbeat",
           "visual_model": "tutorial_cards",
-          "caption_ig": "¡Ahorrá energía y automatizá tus espacios con el detector de movimiento SICA 360°! Ideal para oficinas, pasillos y cielorrasos residenciales. Te asesoramos con stock permanente en Ferretería KALU, Eldorado, Misiones. Comunicate por WhatsApp al 3751-345909. ¡¡Te esperamos!!",
+          "caption_ig": "🔧 Cómo Usar Tarugos con Tope en 3 Pasos Fáciles\n\nEncontrá tarugo c/tope nylon 6mm en nuestro local de Ferretería KALU (Eldorado, Misiones) o en https://ferreteriakalu.com.ar\n📲 Consultas por WhatsApp al 3751-345909. ¡¡Te esperamos!!",
           "hashtags": [
             "#FerreteriaKALU",
             "#EldoradoMisiones",
             "#Misiones",
             "#ReelsFerreteria",
-            "#Herramientas",
-            "#SICA"
+            "#Herramientas"
           ],
           "scenes": [
             {
-              "pose": "saludo",
-              "narration": "¿Quiere iluminar pasillos y oficinas automáticamente sin gastar de más? Hoy vemos cómo instalar este detector SICA.",
-              "headline": "DETECTOR SICA 360 GRADOS",
-              "sub_badge": "PASO A PASO SEGURO",
+              "pose": "mostrando",
+              "narration": "Lograr fijaciones firmes en tus paredes es muy sencillo usando el tarugo con tope adecuado.",
+              "headline": "FIJACIONES PERFECTAS",
+              "sub_badge": "TARUGO CON TOPE 6MM",
               "show_product": true,
-              "sfx": "pop",
+              "sfx": "whoosh",
               "camera": "push_in",
-              "vfx": "none",
+              "vfx": "impact_glow",
               "visual_cue": "intro_product"
             },
             {
               "pose": "explicando",
-              "narration": "Primer paso fundamental: interrumpa la energía eléctrica y elija una posición central en el cielo raso para cobertura total.",
-              "headline": "PASO UNO: UBICACION",
-              "sub_badge": "SEGURIDAD ELECTRICA",
+              "narration": "Paso uno: perforá la pared utilizando siempre una mecha de widia de seis milímetros exactos.",
+              "headline": "PASO 1 PERFORAR BIEN",
+              "sub_badge": "MECHA DE SEIS MILIMETROS",
               "show_product": true,
-              "sfx": "whoosh",
+              "sfx": "pop",
               "camera": "pan_right",
               "vfx": "none",
               "visual_cue": "angle_gauge"
             },
             {
               "pose": "mostrando",
-              "narration": "Segundo paso: conecte fase, neutro y retorno hacia la lámpara, fijando la base plástica con total firmeza.",
-              "headline": "PASO DOS: CONEXION",
-              "sub_badge": "MONTAJE AGIL Y PROLIJO",
+              "narration": "Paso dos: limpiá el polvo del orificio e insertá el tarugo hasta que haga tope.",
+              "headline": "PASO 2 LIMPIAR E INSERTAR",
+              "sub_badge": "EL TOPE EVITA QUE SE HUNDA",
               "show_product": true,
-              "sfx": "ding",
-              "camera": "action_shake",
-              "vfx": "impact_glow",
+              "sfx": "clank",
+              "camera": "push_in",
+              "vfx": "none",
               "visual_cue": "wall_pass"
             },
             {
               "pose": "explicando",
-              "narration": "Tercer paso: calibre el tiempo de encendido y la sensibilidad lumínica para que active únicamente cuando sea necesario.",
-              "headline": "PASO TRES: REGULACION",
-              "sub_badge": "CONTROL DE TIEMPO Y LUZ",
+              "narration": "Paso tres: colocá el tornillo correspondiente y ajustalo firmemente sin pasarte de fuerza.",
+              "headline": "PASO 3 ATORNILLAR",
+              "sub_badge": "AJUSTE FIRME Y SEGURO",
               "show_product": true,
-              "sfx": "whoosh",
+              "sfx": "ding",
               "camera": "pan_left",
               "vfx": "none",
               "visual_cue": "checklist_3"
             },
             {
               "pose": "sorprendido",
-              "narration": "Soporta hasta mil doscientos watts de potencia y garantiza durabilidad impecable en interiores, evitando consumos innecesarios.",
-              "headline": "MAXIMO RENDIMIENTO",
-              "sub_badge": "POTENCIA MIL DOSCIENTOS W",
+              "narration": "El nylon de alta calidad expande perfectamente dentro del muro garantizando un agarre duradero.",
+              "headline": "AGARRE RESISTENTE",
+              "sub_badge": "CALIDAD PROFESIONAL NYLON",
               "show_product": true,
-              "sfx": "ding",
-              "camera": "pull_back",
-              "vfx": "motes",
+              "sfx": "pop",
+              "camera": "push_in",
+              "vfx": "sparks",
               "visual_cue": "product_chips"
             },
             {
               "pose": "cta",
-              "narration": "Consiga este detector SICA en Ferretería KALU escribiendo al WhatsApp 3751-345909 para recibir asesoramiento técnico personalizado.",
-              "headline": "ASESORAMIENTO EN KALU",
-              "sub_badge": "WHATSAPP 3751 345909",
-              "show_product": true,
-              "sfx": "pop",
-              "camera": "push_in",
-              "vfx": "none",
+              "narration": "Conseguí tarugo c/tope nylon 6mm en nuestro local de Ferretería KALU, Eldorado, Misiones, en ferreteriakalu.com.ar o por WhatsApp al 3751-345909.",
+              "headline": "CONSEGUILO EN KALU",
+              "sub_badge": "WHATSAPP 3751-345909",
+              "show_product": false,
+              "sfx": "whoosh",
+              "camera": "pull_back",
+              "vfx": "motes",
               "visual_cue": "cta_editorial"
             }
-          ]
+          ],
+          "youtube_title": "Cómo Usar Tarugos con Tope en 3 Pasos Fáciles #Shorts",
+          "youtube_description": "Cómo Usar Tarugos con Tope en 3 Pasos Fáciles #Shorts\n\nTema: TARUGO C/TOPE NYLON 6MM\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
+          "platform": "instagram"
         },
-        "duration_sec": 53.63,
-        "size_bytes": 2794555,
+        "duration_sec": 48.2,
+        "size_bytes": 2536998,
         "tts_providers": [
           "elevenlabs"
         ],
-        "background_used": "default_store_2.jpg",
-        "drive_file_id": "109MM0_ugFJvcIockgXO3uv8lqOcFk3Yo",
-        "drive_file_url": "https://drive.google.com/file/d/109MM0_ugFJvcIockgXO3uv8lqOcFk3Yo/view",
-        "scheduled_date": "2026-12-16",
-        "scheduled_hour": "18:30 hs",
-        "deferred_to_next_week": false
+        "drive_file_id": "1Y1DCn2BRpOgZUZDrfqlvVAQMoN0xez-9",
+        "drive_file_url": "https://drive.google.com/file/d/1Y1DCn2BRpOgZUZDrfqlvVAQMoN0xez-9/view"
       },
       {
-        "piece_number": 3,
-        "reel_number": 3,
-        "day_folder": "05_Viernes",
-        "day_label": "Viernes",
-        "date": "2026-12-18",
+        "piece_number": 2,
+        "reel_number": 2,
+        "day_folder": "02_Martes",
+        "day_label": "Martes",
+        "date": "2026-12-15",
         "suggested_hour": "18:30 hs",
-        "theme_id": "mito_o_tip",
+        "theme_id": "mito_vs_realidad",
         "theme_label": "Mito vs Realidad",
         "theme": {
-          "id": "mito_o_tip",
+          "id": "mito_vs_realidad",
           "label": "Mito vs Realidad",
           "hook_badge": "MITO VS REALIDAD",
+          "visual_model": "mito_realidad",
           "mood": "curious",
-          "needs_product": true,
-          "prompt_focus": "Derribá un mito clásico de taller o dá un consejo profesional que ahorra plata y dolores de cabeza, recomendando hacerlo bien con herramientas de calidad en KALU."
+          "prompt_focus": "Derribá un mito muy común de taller o del hogar con un giro entretenido y explicá la realidad técnica con este producto."
         },
-        "product_id": "lampara_led_candela_a60_sensor_movimiento",
+        "product_id": "web_6_512",
         "product": {
-          "id": "lampara_led_candela_a60_sensor_movimiento",
-          "brand": "CANDELA",
-          "title": "LÁMPARA LED A60 CON SENSOR",
-          "subtitle": "12W • ROSCA E27 • LUZ FRÍA",
+          "id": "web_6_512",
+          "brand": "FERRETERÍA KALU",
+          "title": "REMACHE CABEZA ALOMADA 4X10",
+          "subtitle": "STOCK DISPONIBLE EN FERRETERIAKALU.COM.AR",
+          "cutout_path": "assets/shorts_cutouts/shorts_remache_pop_4x10.png",
           "bullets": [
             {
-              "head": "SENSOR INCORPORADO",
-              "desc": "Detecta movimiento en su área sin requerir cables extras."
+              "head": "STOCK EN WEB",
+              "desc": "ENCONTRALO EN FERRETERIAKALU.COM.AR"
             },
             {
-              "head": "FOTOCÉLULA DÍA/NOCHE",
-              "desc": "No se enciende si hay luz natural suficiente."
+              "head": "USO PROFESIONAL",
+              "desc": "IDEAL PARA HOGAR, TALLER Y OBRA"
             },
             {
-              "head": "ROSCA UNIVERSAL",
-              "desc": "Conector E27 compatible con portalámparas tradicionales."
-            },
-            {
-              "head": "ALTA EFICIENCIA",
-              "desc": "12W de potencia LED con excelente flujo lumínico."
+              "head": "ASESORAMIENTO REAL",
+              "desc": "VISITÁ FERRETERIAKALU.COM.AR"
             }
-          ],
-          "caption_ig": "💡 Ponela en el portalámparas común y listo: la LED Candela A60 con sensor se enciende sola cuando pasás.\n\n📲 Consultanos al WhatsApp 3751-345909, ¡tu consulta no molesta!\n🟠 Conseguila en Ferretería KALU (Eldorado, Misiones).",
-          "hashtags": [
-            "#FerreteriaKALU",
-            "#CandelaLED",
-            "#IluminacionLED",
-            "#HogarInteligente",
-            "#Misiones"
-          ],
-          "cutout_path": "assets/cutouts/lampara_led_candela_a60_sensor_movimiento.png",
-          "source_drive_file_id": "1qCmIcvY8bIW1yB7HEN-m3uXrsGge3Imt",
-          "source_filename": "WhatsApp Image 2026-12-10 at 5.05.16 PM.jpeg",
-          "added_at": "2026-12-10T17:43:54.891871-03:00",
-          "times_used": 1,
-          "last_used_at": "2026-12-10T17:45:17.155719-03:00",
-          "last_variant": "C",
-          "reel_times_used": 1
+          ]
         },
-        "filename": "reel_03_mito_o_tip_lampara_led_candela_a60_sensor_movimiento.mp4",
-        "cover_filename": "reel_03_mito_o_tip_portada.jpg",
+        "filename": "reel_02_mito_vs_realidad_web_6_512.mp4",
+        "cover_filename": "reel_02_mito_vs_realidad_portada.jpg",
         "script": {
-          "title": "ILUMINACION INTELIGENTE EN KALU",
+          "title": "MITO DE LAS FIJACIONES",
           "hook_badge": "MITO VS REALIDAD",
           "mood": "curious",
           "visual_model": "mito_realidad",
-          "caption_ig": "¡Derribamos mitos de taller en Ferretería KALU! 💡 Descubrí la practicidad de la lámpara LED Candela de doce watts con sensor integrado y fotocélula. Máxima eficiencia y seguridad para tus accesos o galpones. Escribinos por WhatsApp al 3751-345909. ¡¡Te esperamos!!",
+          "caption_ig": "🔧 ¿Tornillo o remache? La verdad sobre fijaciones\n\nEncontrá remache cabeza alomada 4x10 en nuestro local de Ferretería KALU (Eldorado, Misiones) o en https://ferreteriakalu.com.ar\n📲 Consultas por WhatsApp al 3751-345909. ¡¡Te esperamos!!",
           "hashtags": [
             "#FerreteriaKALU",
             "#EldoradoMisiones",
@@ -402,9 +206,9 @@
           "scenes": [
             {
               "pose": "sorprendido",
-              "narration": "Existe el mito de que instalar iluminación automática requiere romper paredes o colocar cableados muy costosos.",
-              "headline": "MITO DE INSTALACION",
-              "sub_badge": "CABLES Y ROTURAS DE PARED",
+              "narration": "¿Creer que un tornillo común siempre sujeta mejor que un remache? Cuidado, eso es falso.",
+              "headline": "EL GRAN MITO DEL TORNILLO",
+              "sub_badge": "NO SIEMPRE ES LA MEJOR OPCION",
               "show_product": false,
               "sfx": "whoosh",
               "camera": "push_in",
@@ -413,9 +217,277 @@
             },
             {
               "pose": "explicando",
-              "narration": "Muchos compran fotocélulas complicadas pensando que es la única opción para el ingreso del taller.",
-              "headline": "LA REALIDAD TECNICA",
-              "sub_badge": "COMPLICACIONES INNECESARIAS",
+              "narration": "Con vibraciones constantes, las roscas terminan cediendo y aflojando las uniones de tus chapas.",
+              "headline": "VIBRACIONES Y DESGASTE",
+              "sub_badge": "LAS ROSCAS SE AFLOJAN FACIL",
+              "show_product": false,
+              "sfx": "clank",
+              "camera": "action_shake",
+              "vfx": "sparks",
+              "visual_cue": "myth_stamp"
+            },
+            {
+              "pose": "mostrando",
+              "narration": "Para estos casos necesitás el remache de cabeza alomada cuatro por diez de Ferretería KALU.",
+              "headline": "REMACHE CABEZA ALOMADA",
+              "sub_badge": "MEDIDA CUATRO POR DIEZ",
+              "show_product": true,
+              "sfx": "pop",
+              "camera": "pan_right",
+              "vfx": "impact_glow",
+              "visual_cue": "radar_wipe"
+            },
+            {
+              "pose": "explicando",
+              "narration": "Su cabeza distribuye la presión de forma pareja, evitando deformaciones y bloqueando cualquier movimiento indeseado.",
+              "headline": "PRESION HOMOGENEA",
+              "sub_badge": "MAYOR SEGURIDAD ESTRUCTURAL",
+              "show_product": true,
+              "sfx": "ding",
+              "camera": "pull_back",
+              "vfx": "none",
+              "visual_cue": "savings_bars"
+            },
+            {
+              "pose": "mostrando",
+              "narration": "Es la solución profesional definitiva para fijaciones seguras y duraderas en tus proyectos de metal.",
+              "headline": "UNION INQUEBRANTABLE",
+              "sub_badge": "FIJACION RAPIDA Y SEGURA",
+              "show_product": true,
+              "sfx": "whoosh",
+              "camera": "pan_left",
+              "vfx": "motes",
+              "visual_cue": "bulb_spotlight"
+            },
+            {
+              "pose": "cta",
+              "narration": "Conseguí remache cabeza alomada 4x10 en nuestro local de Ferretería KALU, Eldorado, Misiones, en ferreteriakalu.com.ar o por WhatsApp al 3751-345909.",
+              "headline": "CONSEGUILO EN KALU",
+              "sub_badge": "WHATSAPP 3751-345909",
+              "show_product": false,
+              "sfx": "ding",
+              "camera": "push_in",
+              "vfx": "none",
+              "visual_cue": "cta_myth"
+            }
+          ],
+          "youtube_title": "¿Tornillo o remache? La verdad sobre fijaciones #Shorts",
+          "youtube_description": "¿Tornillo o remache? La verdad sobre fijaciones #Shorts\n\nTema: REMACHE CABEZA ALOMADA 4X10\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
+          "platform": "instagram"
+        },
+        "duration_sec": 47.97,
+        "size_bytes": 3314866,
+        "tts_providers": [
+          "elevenlabs"
+        ],
+        "drive_file_id": "1p3giREp6_hohCkbg8ppg_7HOodrDkdEm",
+        "drive_file_url": "https://drive.google.com/file/d/1p3giREp6_hohCkbg8ppg_7HOodrDkdEm/view"
+      },
+      {
+        "piece_number": 3,
+        "reel_number": 3,
+        "day_folder": "03_Miércoles",
+        "day_label": "Miércoles",
+        "date": "2026-12-16",
+        "suggested_hour": "18:30 hs",
+        "theme_id": "dato_curioso",
+        "theme_label": "Dato curioso de ferretería",
+        "theme": {
+          "id": "dato_curioso",
+          "label": "Dato curioso de ferretería",
+          "hook_badge": "DATO CURIOSO",
+          "visual_model": "blueprint_curioso",
+          "mood": "curious",
+          "prompt_focus": "Contá un dato curioso llamativo sobre por qué existe o cómo funciona este elemento de ferretería y sorprendé en los primeros 3 segundos."
+        },
+        "product_id": "web_6_1778",
+        "product": {
+          "id": "web_6_1778",
+          "brand": "FERRETERÍA KALU",
+          "title": "UNION DOBLE CON JUNTA 1/2\" PPN",
+          "subtitle": "STOCK DISPONIBLE EN FERRETERIAKALU.COM.AR",
+          "cutout_path": "assets/shorts_cutouts/shorts_union_doble_ppn.png",
+          "bullets": [
+            {
+              "head": "STOCK EN WEB",
+              "desc": "ENCONTRALO EN FERRETERIAKALU.COM.AR"
+            },
+            {
+              "head": "USO PROFESIONAL",
+              "desc": "IDEAL PARA HOGAR, TALLER Y OBRA"
+            },
+            {
+              "head": "ASESORAMIENTO REAL",
+              "desc": "VISITÁ FERRETERIAKALU.COM.AR"
+            }
+          ]
+        },
+        "filename": "reel_03_dato_curioso_web_6_1778.mp4",
+        "cover_filename": "reel_03_dato_curioso_portada.jpg",
+        "script": {
+          "title": "SECRETO DE LA UNION DOBLE",
+          "hook_badge": "DATO CURIOSO",
+          "mood": "curious",
+          "visual_model": "blueprint_curioso",
+          "caption_ig": "🔧 El secreto de la unión doble para plomería\n\nEncontrá union doble con junta 1/2\" ppn en nuestro local de Ferretería KALU (Eldorado, Misiones) o en https://ferreteriakalu.com.ar\n📲 Consultas por WhatsApp al 3751-345909. ¡¡Te esperamos!!",
+          "hashtags": [
+            "#FerreteriaKALU",
+            "#EldoradoMisiones",
+            "#Misiones",
+            "#ReelsFerreteria",
+            "#Herramientas"
+          ],
+          "scenes": [
+            {
+              "pose": "sorprendido",
+              "narration": "¿Sabía que una pequeña pieza plástica puede salvarlo de romper toda la cañería de agua?",
+              "headline": "EVITE ROMPER CAÑOS",
+              "sub_badge": "SOLUCION INTELIGENTE",
+              "show_product": true,
+              "sfx": "pop",
+              "camera": "push_in",
+              "vfx": "impact_glow",
+              "visual_cue": "wave_hook"
+            },
+            {
+              "pose": "explicando",
+              "narration": "Se llama unión doble con junta y su gran secreto radica en permitir desmontar tramos fácilmente.",
+              "headline": "UNION DOBLE PPN",
+              "sub_badge": "DESARME RAPIDO",
+              "show_product": true,
+              "sfx": "ding",
+              "camera": "pan_right",
+              "vfx": "none",
+              "visual_cue": "race_bars"
+            },
+            {
+              "pose": "mostrando",
+              "narration": "Su tuerca central separa las dos secciones sin girar los caños, evitando roturas muy costosas.",
+              "headline": "TUERCA DE DESACOPLE",
+              "sub_badge": "SIN FORZAR LA LINEA",
+              "show_product": true,
+              "sfx": "whoosh",
+              "camera": "push_in",
+              "vfx": "none",
+              "visual_cue": "circuit_leak"
+            },
+            {
+              "pose": "explicando",
+              "narration": "Además, la junta elástica incorporada asegura un cierre completamente hermético sin requerir selladores extras.",
+              "headline": "JUNTA ESTANCA",
+              "sub_badge": "SELLADO TOTAL",
+              "show_product": true,
+              "sfx": "clank",
+              "camera": "pan_left",
+              "vfx": "none",
+              "visual_cue": "callout_pin"
+            },
+            {
+              "pose": "mostrando",
+              "narration": "Resulta indispensable para instalar bombas centrífugas, filtros de agua y termotanques en cualquier hogar.",
+              "headline": "USO PROFESIONAL",
+              "sub_badge": "BOMBAS Y TERMOTANQUES",
+              "show_product": true,
+              "sfx": "ding",
+              "camera": "pull_back",
+              "vfx": "none",
+              "visual_cue": "spec_cards"
+            },
+            {
+              "pose": "cta",
+              "narration": "Conseguí union doble con junta 1/2\" ppn en nuestro local de Ferretería KALU, Eldorado, Misiones, en ferreteriakalu.com.ar o por WhatsApp al 3751-345909.",
+              "headline": "CONSEGUILO EN KALU",
+              "sub_badge": "WHATSAPP 3751-345909",
+              "show_product": true,
+              "sfx": "pop",
+              "camera": "push_in",
+              "vfx": "sparks",
+              "visual_cue": "cta_badge"
+            }
+          ],
+          "youtube_title": "El secreto de la unión doble para plomería #Shorts",
+          "youtube_description": "El secreto de la unión doble para plomería #Shorts\n\nTema: UNION DOBLE CON JUNTA 1/2\" PPN\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
+          "platform": "instagram"
+        },
+        "duration_sec": 50.89,
+        "size_bytes": 4139073,
+        "tts_providers": [
+          "elevenlabs"
+        ],
+        "drive_file_id": "10vKwcsJRL4py7n2XJhjVceknwYP3SGWD",
+        "drive_file_url": "https://drive.google.com/file/d/10vKwcsJRL4py7n2XJhjVceknwYP3SGWD/view"
+      },
+      {
+        "piece_number": 4,
+        "reel_number": 4,
+        "day_folder": "04_Jueves",
+        "day_label": "Jueves",
+        "date": "2026-12-17",
+        "suggested_hour": "18:30 hs",
+        "theme_id": "que_es_mejor",
+        "theme_label": "¿Qué es mejor para: esto o esto?",
+        "theme": {
+          "id": "que_es_mejor",
+          "label": "¿Qué es mejor para: esto o esto?",
+          "hook_badge": "ESTO O ESTO",
+          "visual_model": "mito_realidad",
+          "mood": "curious",
+          "prompt_focus": "Compará dos opciones típicas de ferretería (esto vs esto) explicando cuándo conviene cada una para no dañar materiales ni perder tiempo."
+        },
+        "product_id": "web_6_394",
+        "product": {
+          "id": "web_6_394",
+          "brand": "FERRETERÍA KALU",
+          "title": "CAÑO PVC 40 3,2 X 4M",
+          "subtitle": "STOCK DISPONIBLE EN FERRETERIAKALU.COM.AR",
+          "cutout_path": "assets/shorts_cutouts/shorts_union_doble_ppn.png",
+          "bullets": [
+            {
+              "head": "STOCK EN WEB",
+              "desc": "ENCONTRALO EN FERRETERIAKALU.COM.AR"
+            },
+            {
+              "head": "USO PROFESIONAL",
+              "desc": "IDEAL PARA HOGAR, TALLER Y OBRA"
+            },
+            {
+              "head": "ASESORAMIENTO REAL",
+              "desc": "VISITÁ FERRETERIAKALU.COM.AR"
+            }
+          ]
+        },
+        "filename": "reel_04_que_es_mejor_web_6_394.mp4",
+        "cover_filename": "reel_04_que_es_mejor_portada.jpg",
+        "script": {
+          "title": "CANO PVC LIVIANO VS REFORZADO",
+          "hook_badge": "ESTO O ESTO",
+          "mood": "curious",
+          "visual_model": "mito_realidad",
+          "caption_ig": "🔧 ¿Caño PVC Liviano o Reforzado 3.2? Descubrí cuál elegir\n\nEncontrá caño pvc 40 3,2 x 4m en nuestro local de Ferretería KALU (Eldorado, Misiones) o en https://ferreteriakalu.com.ar\n📲 Consultas por WhatsApp al 3751-345909. ¡¡Te esperamos!!",
+          "hashtags": [
+            "#FerreteriaKALU",
+            "#EldoradoMisiones",
+            "#Misiones",
+            "#ReelsFerreteria",
+            "#Herramientas"
+          ],
+          "scenes": [
+            {
+              "pose": "sorprendido",
+              "narration": "¿Caño de PVC liviano o caño reforzado de 3.2 milímetros? Te explicamos cuál conviene usar hoy.",
+              "headline": "LIVIANO VS REFORZADO",
+              "sub_badge": "ELEGIR BIEN EVITA PROBLEMAS",
+              "show_product": true,
+              "sfx": "whoosh",
+              "camera": "push_in",
+              "vfx": "none",
+              "visual_cue": "split_hook"
+            },
+            {
+              "pose": "explicando",
+              "narration": "El caño liviano funciona bien para desagües simples donde no hay presión ni riesgo de impactos.",
+              "headline": "USO DE CAÑO LIVIANO",
+              "sub_badge": "DESAGUES SECUNDARIOS",
               "show_product": false,
               "sfx": "pop",
               "camera": "pan_left",
@@ -424,64 +496,195 @@
             },
             {
               "pose": "mostrando",
-              "narration": "Al trabajar cortando perfiles metálicos en el taller, una buena iluminación automática brinda máxima seguridad.",
-              "headline": "SEGURIDAD EN TALLER",
-              "sub_badge": "TRABAJO CON PRECISION",
-              "show_product": false,
-              "sfx": "grinder",
-              "camera": "action_shake",
+              "narration": "Para descargas importantes, el caño de 40 milímetros con pared de 3.2 es la mejor opción.",
+              "headline": "CAÑO PVC 40 X 3.2 MM",
+              "sub_badge": "RESISTENCIA SUPERIOR",
+              "show_product": true,
+              "sfx": "clank",
+              "camera": "push_in",
               "vfx": "sparks",
               "visual_cue": "radar_wipe"
             },
             {
-              "pose": "mostrando",
-              "narration": "La lámpara Candela de doce watts incorpora sensor directo en su clásica rosca universal E veintisiete.",
-              "headline": "LAMPARA LED CANDELA",
-              "sub_badge": "SENSOR INTEGRADO E27",
-              "show_product": true,
+              "pose": "explicando",
+              "narration": "Su gran espesor soporta golpes, cambios de temperatura y evita roturas indeseadas en la instalación.",
+              "headline": "MAYOR DURABILIDAD",
+              "sub_badge": "EVITA RAJADURAS Y FUGAS",
+              "show_product": false,
               "sfx": "ding",
-              "camera": "push_in",
-              "vfx": "impact_glow",
+              "camera": "pan_right",
+              "vfx": "none",
               "visual_cue": "savings_bars"
             },
             {
-              "pose": "risa",
-              "narration": "Enciende únicamente de noche al detectar movimiento, evitando tropezar con las herramientas en la oscuridad.",
-              "headline": "DETECCION INTELIGENTE",
-              "sub_badge": "AHORRO Y COMODIDAD",
+              "pose": "mostrando",
+              "narration": "En Ferretería KALU recomendamos este material para lograr instalaciones duraderas, seguras y de calidad.",
+              "headline": "CALIDAD PROFESIONAL",
+              "sub_badge": "USO EN HOGAR Y OBRA",
               "show_product": true,
-              "sfx": "rimshot",
-              "camera": "pan_right",
-              "vfx": "none",
+              "sfx": "ding",
+              "camera": "pull_back",
+              "vfx": "impact_glow",
               "visual_cue": "bulb_spotlight"
             },
             {
               "pose": "cta",
-              "narration": "Encuentre esta solución práctica y el mejor asesoramiento escribiendo al WhatsApp 3751-345909 en Ferretería KALU.",
-              "headline": "WHATSAPP 3751-345909",
-              "sub_badge": "FERRETERIA KALU ELDORADO",
-              "show_product": true,
+              "narration": "Conseguí caño pvc 40 3,2 x 4m en nuestro local de Ferretería KALU, Eldorado, Misiones, en ferreteriakalu.com.ar o por WhatsApp al 3751-345909.",
+              "headline": "CONSEGUILO EN KALU",
+              "sub_badge": "WHATSAPP 3751-345909",
+              "show_product": false,
               "sfx": "pop",
-              "camera": "pull_back",
+              "camera": "push_in",
               "vfx": "motes",
               "visual_cue": "cta_myth"
             }
-          ]
+          ],
+          "youtube_title": "¿Caño PVC Liviano o Reforzado 3.2? Descubrí cuál elegir #Shorts",
+          "youtube_description": "¿Caño PVC Liviano o Reforzado 3.2? Descubrí cuál elegir #Shorts\n\nTema: CAÑO PVC 40 3,2 X 4M\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
+          "platform": "instagram"
         },
-        "duration_sec": 46.48,
-        "size_bytes": 3263429,
+        "duration_sec": 53.96,
+        "size_bytes": 3345707,
         "tts_providers": [
           "elevenlabs"
         ],
-        "background_used": "default_store_1.jpg",
-        "drive_file_id": "1B1Cn6CMjaOuBBvUFhykFZgxukUkXcT8_",
-        "drive_file_url": "https://drive.google.com/file/d/1B1Cn6CMjaOuBBvUFhykFZgxukUkXcT8_/view",
-        "scheduled_date": "2026-12-18",
-        "scheduled_hour": "18:30 hs",
-        "deferred_to_next_week": false
+        "drive_file_id": "1Mg-uIyJWgiMlb0ul4wKuFOyO_bj0hMP8",
+        "drive_file_url": "https://drive.google.com/file/d/1Mg-uIyJWgiMlb0ul4wKuFOyO_bj0hMP8/view"
+      },
+      {
+        "piece_number": 5,
+        "reel_number": 5,
+        "day_folder": "05_Viernes",
+        "day_label": "Viernes",
+        "date": "2026-12-18",
+        "suggested_hour": "18:30 hs",
+        "theme_id": "como_reparar",
+        "theme_label": "Cómo reparar cosas cotidianas",
+        "theme": {
+          "id": "como_reparar",
+          "label": "Cómo reparar cosas cotidianas",
+          "hook_badge": "CÓMO REPARAR",
+          "visual_model": "tutorial_cards",
+          "mood": "upbeat",
+          "prompt_focus": "Mostrá cómo resolver una reparación cotidiana del hogar (pérdidas de agua, fijaciones flojas, instalaciones) paso a paso de forma práctica."
+        },
+        "product_id": "web_6_1271",
+        "product": {
+          "id": "web_6_1271",
+          "brand": "FERRETERÍA KALU",
+          "title": "TORNILLO FIX DORADO 3.5X13",
+          "subtitle": "STOCK DISPONIBLE EN FERRETERIAKALU.COM.AR",
+          "cutout_path": "assets/shorts_cutouts/shorts_fix_vs_drywall.png",
+          "bullets": [
+            {
+              "head": "STOCK EN WEB",
+              "desc": "ENCONTRALO EN FERRETERIAKALU.COM.AR"
+            },
+            {
+              "head": "USO PROFESIONAL",
+              "desc": "IDEAL PARA HOGAR, TALLER Y OBRA"
+            },
+            {
+              "head": "ASESORAMIENTO REAL",
+              "desc": "VISITÁ FERRETERIAKALU.COM.AR"
+            }
+          ]
+        },
+        "filename": "reel_05_como_reparar_web_6_1271.mp4",
+        "cover_filename": "reel_05_como_reparar_portada.jpg",
+        "script": {
+          "title": "REPARA BISAGRAS EN SEGUNDOS",
+          "hook_badge": "CÓMO REPARAR",
+          "mood": "upbeat",
+          "visual_model": "tutorial_cards",
+          "caption_ig": "🔧 Cómo reparar bisagras flojas fácil con tornillos fix\n\nEncontrá tornillo fix dorado 3.5x13 en nuestro local de Ferretería KALU (Eldorado, Misiones) o en https://ferreteriakalu.com.ar\n📲 Consultas por WhatsApp al 3751-345909. ¡¡Te esperamos!!",
+          "hashtags": [
+            "#FerreteriaKALU",
+            "#EldoradoMisiones",
+            "#Misiones",
+            "#ReelsFerreteria",
+            "#Herramientas"
+          ],
+          "scenes": [
+            {
+              "pose": "explicando",
+              "narration": "¿Tiene una puerta de mueble desalineada o una bisagra que se mueve constantemente en su hogar?",
+              "headline": "PUERTA DE MUEBLE FLOJA",
+              "sub_badge": "REPARACION COTIDIANA",
+              "show_product": false,
+              "sfx": "clank",
+              "camera": "push_in",
+              "vfx": "none",
+              "visual_cue": "intro_product"
+            },
+            {
+              "pose": "sorprendido",
+              "narration": "El uso continuo suele falsear la madera y aflojar las fijaciones originales de sus muebles.",
+              "headline": "FIJACIONES SUELTAS",
+              "sub_badge": "DESGASTE HABITUAL",
+              "show_product": false,
+              "sfx": "whoosh",
+              "camera": "pan_left",
+              "vfx": "none",
+              "visual_cue": "angle_gauge"
+            },
+            {
+              "pose": "mostrando",
+              "narration": "La solución rápida y definitiva es utilizar este tornillo fix dorado tres punto cinco por trece.",
+              "headline": "TORNILLO FIX DORADO",
+              "sub_badge": "MEDIDA ESPECIFICA",
+              "show_product": true,
+              "sfx": "pop",
+              "camera": "push_in",
+              "vfx": "impact_glow",
+              "visual_cue": "wall_pass"
+            },
+            {
+              "pose": "explicando",
+              "narration": "Su rosca afilada genera un agarre perfecto en aglomerado sin necesidad de perforar previamente la placa.",
+              "headline": "AGARRE PERFECTO",
+              "sub_badge": "ROSCA AUTOPERFORANTE",
+              "show_product": true,
+              "sfx": "ding",
+              "camera": "pan_right",
+              "vfx": "motes",
+              "visual_cue": "checklist_3"
+            },
+            {
+              "pose": "risa",
+              "narration": "Ajuste firmemente con destornillador y recupere la estabilidad total de sus puertas en pocos segundos.",
+              "headline": "MUEBLE COMO NUEVO",
+              "sub_badge": "FIRMEZA GARANTIZADA",
+              "show_product": true,
+              "sfx": "ding",
+              "camera": "pull_back",
+              "vfx": "sparks",
+              "visual_cue": "product_chips"
+            },
+            {
+              "pose": "cta",
+              "narration": "Conseguí tornillo fix dorado 3.5x13 en nuestro local de Ferretería KALU, Eldorado, Misiones, en ferreteriakalu.com.ar o por WhatsApp al 3751-345909.",
+              "headline": "CONSEGUILO EN KALU",
+              "sub_badge": "WHATSAPP 3751-345909",
+              "show_product": false,
+              "sfx": "pop",
+              "camera": "action_shake",
+              "vfx": "none",
+              "visual_cue": "cta_editorial"
+            }
+          ],
+          "youtube_title": "Cómo reparar bisagras flojas fácil con tornillos fix #Shorts",
+          "youtube_description": "Cómo reparar bisagras flojas fácil con tornillos fix #Shorts\n\nTema: TORNILLO FIX DORADO 3.5X13\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
+          "platform": "instagram"
+        },
+        "duration_sec": 49.03,
+        "size_bytes": 2531575,
+        "tts_providers": [
+          "elevenlabs"
+        ],
+        "drive_file_id": "1jV5XaW8bLZISIMR-KWCK5tAYqHE7AdPo",
+        "drive_file_url": "https://drive.google.com/file/d/1jV5XaW8bLZISIMR-KWCK5tAYqHE7AdPo/view"
       }
     ]
-  },
-  "publish_not_before": "2026-12-14T10:30:00-03:00",
-  "reschedule_summary": "Confirmado a tiempo: arranca el Lunes 2026-12-14 a las 10:30 hs (calendario original)."
+  }
 }
