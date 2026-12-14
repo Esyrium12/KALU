@@ -1681,43 +1681,70 @@ def _draw_styled_outro(
 ) -> Image.Image:
     is_light = model_key == "tutorial_cards"
     is_yt = platform == "youtube_shorts"
-    bg_c = (245, 239, 230) if is_light else (20, 24, 34)
+    bg_c = (244, 239, 231) if is_light else (16, 18, 24)
+    panel_c = (255, 255, 255) if is_light else (26, 30, 42)
+    panel_border = (224, 216, 204) if is_light else (52, 60, 82)
     txt_c = (24, 27, 34) if is_light else (255, 255, 255)
+    sub_c = (95, 102, 118) if is_light else (196, 206, 224)
     acc = (220, 38, 38) if is_yt else {"blueprint_curioso": (56, 189, 248), "mito_realidad": (22, 163, 74)}.get(model_key, (255, 97, 0))
+
     card = Image.new("RGB", (VIDEO_W, VIDEO_H), bg_c)
     draw = ImageDraw.Draw(card)
+
+    # Subtle top header band + accent bars for depth
+    header_c = (234, 226, 214) if is_light else (24, 27, 38)
+    draw.rectangle([0, 0, VIDEO_W, 330], fill=header_c)
     draw.rectangle([0, 0, VIDEO_W, 18], fill=acc)
+    draw.rectangle([0, 326, VIDEO_W, 332], fill=(255, 97, 0))
     draw.rectangle([0, VIDEO_H - 18, VIDEO_W, VIDEO_H], fill=(255, 97, 0))
 
-    draw.ellipse([VIDEO_W // 2 - 96, 130, VIDEO_W // 2 + 96, 322], fill=(255, 255, 255), outline=acc, width=5)
+    # Top logo badge (y: 112..288)
+    draw.ellipse([VIDEO_W // 2 - 88, 112, VIDEO_W // 2 + 88, 288], fill=(255, 255, 255), outline=acc, width=6)
     if logo_large is not None:
-        card.paste(logo_large, (VIDEO_W // 2 - logo_large.width // 2, 226 - logo_large.height // 2), logo_large)
+        logo_fit = logo_large.copy()
+        logo_fit.thumbnail((132, 132), Image.Resampling.LANCZOS)
+        card.paste(logo_fit, (VIDEO_W // 2 - logo_fit.width // 2, 200 - logo_fit.height // 2), logo_fit)
 
+    # Soft spotlight circle behind mascot (y: 365..945) so mascot never touches logo or bottom card
+    halo_c = (255, 255, 255) if is_light else (28, 34, 48)
+    draw.ellipse([VIDEO_W // 2 - 275, 380, VIDEO_W // 2 + 275, 930], fill=halo_c, outline=panel_border, width=4)
     if mascot_cta is not None:
-        _paste_centered_scaled(card, mascot_cta, VIDEO_W // 2, 710, 0.88)
+        _paste_centered_scaled(card, mascot_cta, VIDEO_W // 2, 660, 0.68)
+
+    # Clean elevated CTA card below mascot (y: 970..1635) so text never overlaps mascot
+    draw.rounded_rectangle([76, 970, VIDEO_W - 76, 1635], radius=38, fill=panel_c, outline=panel_border, width=4)
+    draw.rounded_rectangle([76, 970, VIDEO_W - 76, 986], radius=8, fill=acc)
 
     if is_yt:
-        _draw_centered_wrapped(draw, "¡GRACIAS POR MIRAR!", _font(FONT_BLACK, 54), VIDEO_W // 2, 1100, 880, fill=txt_c, line_gap=18)
-        draw.rounded_rectangle([120, 1295, VIDEO_W - 120, 1415], radius=28, fill=(220, 38, 38))
+        _draw_centered_wrapped(draw, "¡GRACIAS POR MIRAR!", _font(FONT_BLACK, 54), VIDEO_W // 2, 1045, 860, fill=txt_c, line_gap=14)
+        draw.rounded_rectangle([VIDEO_W // 2 - 120, 1140, VIDEO_W // 2 + 120, 1147], radius=4, fill=(255, 97, 0))
+
+        draw.rounded_rectangle([130, 1190, VIDEO_W - 130, 1308], radius=28, fill=(220, 38, 38))
         f_web = _font(FONT_BLACK, 44)
         web_txt = "SUSCRIBITE · DALE LIKE"
         wb = draw.textbbox((0, 0), web_txt, font=f_web)
-        draw.text(((VIDEO_W - (wb[2] - wb[0])) // 2, 1330), web_txt, font=f_web, fill=(255, 255, 255))
+        draw.text(((VIDEO_W - (wb[2] - wb[0])) // 2, 1223), web_txt, font=f_web, fill=(255, 255, 255))
+
         if show_closing:
-            draw.rounded_rectangle([170, 1455, VIDEO_W - 170, 1545], radius=24, fill=(255, 97, 0))
-            _draw_centered_wrapped(draw, "COMPARTÍ Y SEGUINOS", _font(FONT_BLACK, 38), VIDEO_W // 2, 1478, 720, fill=(255, 255, 255))
-        _draw_centered_wrapped(draw, "Nuevo consejo de ferretería cada día", _font(FONT_BOLD, 26), VIDEO_W // 2, 1585, 860, fill=(95, 102, 118) if is_light else (200, 210, 224))
+            draw.rounded_rectangle([180, 1345, VIDEO_W - 180, 1445], radius=24, fill=(255, 97, 0))
+            _draw_centered_wrapped(draw, "COMPARTÍ Y SEGUINOS", _font(FONT_BLACK, 38), VIDEO_W // 2, 1372, 700, fill=(255, 255, 255))
+
+        _draw_centered_wrapped(draw, "Nuevo consejo de ferretería cada día", _font(FONT_BOLD, 27), VIDEO_W // 2, 1515, 840, fill=sub_c)
         return card
 
-    _draw_centered_wrapped(draw, "CONSEGUILO EN FERRETERÍA KALU", _font(FONT_BLACK, 54), VIDEO_W // 2, 1095, 880, fill=txt_c, line_gap=18)
-    draw.rounded_rectangle([140, 1300, VIDEO_W - 140, 1420], radius=28, fill=(255, 97, 0))
-    f_wa = _font(FONT_BLACK, 48)
+    _draw_centered_wrapped(draw, "CONSEGUILO EN FERRETERÍA KALU", _font(FONT_BLACK, 48), VIDEO_W // 2, 1025, 860, fill=txt_c, line_gap=12)
+    draw.rounded_rectangle([VIDEO_W // 2 - 120, 1165, VIDEO_W // 2 + 120, 1172], radius=4, fill=(255, 97, 0))
+
+    draw.rounded_rectangle([130, 1210, VIDEO_W - 130, 1326], radius=28, fill=(255, 97, 0))
+    f_wa = _font(FONT_BLACK, 46)
     wa_txt = "WHATSAPP  3751-345909"
     wb = draw.textbbox((0, 0), wa_txt, font=f_wa)
-    draw.text(((VIDEO_W - (wb[2] - wb[0])) // 2, 1330), wa_txt, font=f_wa, fill=(255, 255, 255))
+    draw.text(((VIDEO_W - (wb[2] - wb[0])) // 2, 1242), wa_txt, font=f_wa, fill=(255, 255, 255))
+
     if show_closing:
-        _draw_centered_wrapped(draw, CLOSING_OUTRO_DISPLAY, _font(FONT_BLACK, 50), VIDEO_W // 2, 1455, 860, fill=(210, 74, 0) if is_light else (250, 204, 21))
-    _draw_centered_wrapped(draw, "ferreteriakalu.com.ar · Eldorado, Misiones", _font(FONT_BOLD, 27), VIDEO_W // 2, 1545, 880, fill=(95, 102, 118) if is_light else (200, 210, 224))
+        _draw_centered_wrapped(draw, CLOSING_OUTRO_DISPLAY, _font(FONT_BLACK, 44), VIDEO_W // 2, 1365, 840, fill=(210, 74, 0) if is_light else (250, 204, 21))
+
+    _draw_centered_wrapped(draw, "ferreteriakalu.com.ar · Eldorado, Misiones", _font(FONT_BOLD, 27), VIDEO_W // 2, 1515, 840, fill=sub_c)
     return card
 
 
