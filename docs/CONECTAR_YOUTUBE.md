@@ -40,3 +40,9 @@ En tu repositorio `Esyrium12/KALU` → **Settings → Secrets and variables → 
 3. `YOUTUBE_REFRESH_TOKEN`
 
 ¡Listo! Cada **viernes a las 12:00 hs (ARG)** se generan los 5 Shorts (Lunes a Viernes) en `02_Pendientes/.../YouTube_Shorts` y, una vez confirmados (`status: CONFIRMED`), el publicador sube 1 por día automáticamente al canal.
+
+---
+
+## Próximas mejoras recomendadas (Monetización y variedad)
+- **Variar plantillas visuales:** alternar y sumar nuevos estilos visuales / layouts en los Shorts para evitar que YouTube los considere contenido repetitivo al evaluar monetización.
+- **Incorporar fotos y clips reales del local:** mezclar fotos/videos reales del mostrador, herramientas en mano y stock de Ferretería KALU (por ejemplo desde `04_Fotos_Local_Reels`) junto con los animados.
