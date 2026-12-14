@@ -137,9 +137,9 @@ def _fallback_short_script(theme: dict[str, Any], product: dict[str, Any]) -> di
             },
             {
                 "pose": "cta",
-                "narration": "Suscribite, dale like, compartí este consejo y seguinos para más trucos de ferretería.",
-                "headline": "SUSCRIBITE Y DALE LIKE",
-                "sub_badge": "COMPARTÍ Y SEGUINOS PARA MÁS",
+                "narration": "Con este paso a paso trabajás más rápido, evitás errores comunes y lográs un acabado profesional.",
+                "headline": "TRABAJO PROLIJO",
+                "sub_badge": "CONSEJO PRÁCTICO DE OBRA",
                 "visual_cue": "cta_editorial",
                 "sfx": "whoosh",
             },
@@ -189,9 +189,9 @@ def _fallback_short_script(theme: dict[str, Any], product: dict[str, Any]) -> di
             },
             {
                 "pose": "cta",
-                "narration": "Suscribite al canal, dale like, compartí este video y seguinos para más consejos.",
-                "headline": "SUSCRIBITE Y DALE LIKE",
-                "sub_badge": "COMPARTÍ Y SEGUINOS PARA MÁS",
+                "narration": "Elegir el material correcto desde el principio te ahorra tiempo, esfuerzo y reparaciones futuras.",
+                "headline": "ELEGÍ CON CRITERIO",
+                "sub_badge": "MITO DERRIBADO EN OBRA",
                 "visual_cue": "cta_myth",
                 "sfx": "whoosh",
             },
@@ -241,9 +241,9 @@ def _fallback_short_script(theme: dict[str, Any], product: dict[str, Any]) -> di
             },
             {
                 "pose": "cta",
-                "narration": "Si te sorprendió este dato, suscribite, dale like, compartí y seguinos para más.",
-                "headline": "SUSCRIBITE Y DALE LIKE",
-                "sub_badge": "COMPARTÍ Y SEGUINOS PARA MÁS",
+                "narration": "Cada detalle técnico de una herramienta está pensado para darte precisión y seguridad al trabajar.",
+                "headline": "PRECISIÓN TÉCNICA",
+                "sub_badge": "DATO CLAVE DE FERRETERÍA",
                 "visual_cue": "cta_badge",
                 "sfx": "whoosh",
             },
@@ -293,9 +293,9 @@ def _fallback_short_script(theme: dict[str, Any], product: dict[str, Any]) -> di
             },
             {
                 "pose": "cta",
-                "narration": "Dale like, suscribite, compartilo con quien esté armando algo y seguinos para más consejos.",
-                "headline": "SUSCRIBITE Y DALE LIKE",
-                "sub_badge": "COMPARTÍ Y SEGUINOS PARA MÁS",
+                "narration": "Usando la opción adecuada para cada superficie cuidás tus herramientas y asegurás una fijación firme.",
+                "headline": "LA ELECCIÓN JUSTA",
+                "sub_badge": "RENDIMIENTO Y DURABILIDAD",
                 "visual_cue": "cta_myth",
                 "sfx": "whoosh",
             },
@@ -345,9 +345,9 @@ def _fallback_short_script(theme: dict[str, Any], product: dict[str, Any]) -> di
             },
             {
                 "pose": "cta",
-                "narration": "Guardá esta solución, dale like, suscribite y compartilo para ayudar a más personas.",
-                "headline": "SUSCRIBITE Y DALE LIKE",
-                "sub_badge": "COMPARTÍ Y SEGUINOS PARA MÁS",
+                "narration": "Con estos ajustes simples resolvés el problema en pocos minutos y evitás que vuelva a fallar.",
+                "headline": "SOLUCIÓN DEFINITIVA",
+                "sub_badge": "REPARACIÓN PASO A PASO",
                 "visual_cue": "cta_editorial",
                 "sfx": "whoosh",
             },
@@ -394,9 +394,13 @@ def adapt_short_script_for_platform(
         return sc
 
     if plat == "youtube_shorts":
-        scenes[-1]["narration"] = "Suscribite, dale like, compartí este video y seguinos para más consejos."
-        scenes[-1]["headline"] = "SUSCRIBITE Y DALE LIKE"
-        scenes[-1]["sub_badge"] = "COMPARTÍ Y SEGUINOS PARA MÁS"
+        last_nar = str(scenes[-1].get("narration") or "").lower()
+        if "suscrib" in last_nar or "dale like" in last_nar:
+            scenes[-1]["narration"] = (
+                "Aplicando este consejo trabajás más rápido, seguro y con terminaciones de primera."
+            )
+            scenes[-1]["headline"] = "CONSEJO PRÁCTICO"
+            scenes[-1]["sub_badge"] = "FERRETERÍA KALU"
         return _apply_youtube_cleanup(sc)
 
     # Instagram Reel: includes local store, phone 3751-345909, location Eldorado Misiones, and ferreteriakalu.com.ar
@@ -466,7 +470,7 @@ REGLAS OBLIGATORIAS:
 1. Exactamente **6 escenas**, sumando entre **85 y 108 palabras** en total.
 2. Tono **profesional, comercial, entretenido y claro de ferretería/comercio**. **PROHIBIDO** usar muletillas informales como "che", "vos", "chamigo", "ey", "laburo", "una masa", "al pedo" o "posta".
 3. NUNCA menciones precios ni "$", NUNCA menciones números de teléfono ni WhatsApp, NUNCA menciones ubicación física, y NUNCA menciones páginas web.
-4. En la escena 6 cerrá invitando únicamente a suscribirse, darle like, compartir y seguir para más consejos."""
+4. En la escena 6 cerrá con la conclusión práctica del consejo o herramienta (NO digas "suscribite", "dale like" ni "compartí", porque eso ya lo dice el cierre automático del video una sola vez)."""
 
     try:
         parsed = call_gemini_json([{"text": prompt}], api_key=key)
