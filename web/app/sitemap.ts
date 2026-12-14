@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
-import { SITIO_URL } from "@/lib/config";
+
+const CANONICAL_URL = "https://ferreteriakalu.com.ar";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: SITIO_URL,
+      url: CANONICAL_URL,
       lastModified: new Date(),
       changeFrequency: "daily",
       priority: 1,

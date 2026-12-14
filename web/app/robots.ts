@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { SITIO_URL } from "@/lib/config";
+
+const CANONICAL_URL = "https://ferreteriakalu.com.ar";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -7,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: `${SITIO_URL}/sitemap.xml`,
+    sitemap: `${CANONICAL_URL}/sitemap.xml`,
   };
 }
