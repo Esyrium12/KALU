@@ -15,15 +15,15 @@ on:
         required: false
         default: 'false'
       count:
-        description: 'Cantidad de Reels a generar (por defecto 3: Lunes, Miércoles y Viernes)'
+        description: 'Cantidad de videos por semana (5: Lunes a Viernes)'
         required: false
-        default: '3'
+        default: '5'
       showcase_model:
         description: 'Opcional: renderizar muestras (ej. all o blueprint_curioso)'
         required: false
         default: ''
       re_render_current:
-        description: 'Re-renderizar los 3 Reels pendientes actuales sin cambiar productos'
+        description: 'Re-renderizar los Reels pendientes actuales sin cambiar productos'
         required: false
         default: 'false'
 
@@ -33,7 +33,7 @@ permissions:
 jobs:
   build-weekly-reels:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
 
     steps:
       - name: Checkout KALU repo
@@ -66,20 +66,29 @@ jobs:
           VEO_API_KEY: ${{ secrets.VEO_API_KEY }}
           SHOWCASE_MODEL: ${{ github.event.inputs.showcase_model }}
         run: |
-          EXTRA_ARGS=(--count "${{ github.event.inputs.count || '3' }}")
+          EXTRA_ARGS=()
           if [ "${{ github.event.inputs.force }}" = "true" ]; then
             EXTRA_ARGS+=(--force)
           fi
-          if [ "${{ github.event.inputs.re_render_current }}" = "true" ]; then
-            EXTRA_ARGS+=(--re-render-current)
-          fi
-          if [ -n "$SHOWCASE_MODEL" ]; then
-            EXTRA_ARGS+=(--showcase-model "$SHOWCASE_MODEL")
-          fi
-          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
-            python src/run_weekly_reels.py --dry-run "${EXTRA_ARGS[@]}"
+          if [ -n "$SHOWCASE_MODEL" ] || [ "${{ github.event.inputs.re_render_current }}" = "true" ]; then
+            EXTRA_ARGS+=(--count "${{ github.event.inputs.count || '5' }}")
+            if [ "${{ github.event.inputs.re_render_current }}" = "true" ]; then
+              EXTRA_ARGS+=(--re-render-current)
+            fi
+            if [ -n "$SHOWCASE_MODEL" ]; then
+              EXTRA_ARGS+=(--showcase-model "$SHOWCASE_MODEL")
+            fi
+            if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+              python src/run_weekly_reels.py --dry-run "${EXTRA_ARGS[@]}"
+            else
+              python src/run_weekly_reels.py --drive-mode api "${EXTRA_ARGS[@]}"
+            fi
           else
-            python src/run_weekly_reels.py --drive-mode api "${EXTRA_ARGS[@]}"
+            if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+              python src/run_weekly_shorts.py --dry-run --both-platforms "${EXTRA_ARGS[@]}"
+            else
+              python src/run_weekly_shorts.py --drive-mode api --both-platforms "${EXTRA_ARGS[@]}"
+            fi
           fi
 
       - name: Upload dry-run Reel artifact

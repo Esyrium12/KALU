@@ -310,6 +310,15 @@ def _process_reels_review(
         reels_rev["last_checked_message_id"] = newest_id
         _save_json(PENDING_REELS_PATH, reels_rev)
 
+        shorts_p = ROOT_DIR / "state" / "pending_shorts.json"
+        if shorts_p.exists():
+            shorts_rev = _load_json(shorts_p)
+            if shorts_rev.get("status") == "PENDING_REVIEW":
+                shorts_rev["status"] = "CONFIRMED"
+                shorts_rev["confirmed_at"] = conf_arg.isoformat()
+                shorts_rev["publish_not_before"] = resched["publish_not_before"]
+                _save_json(shorts_p, shorts_rev)
+
         marker = ROOT_DIR / "out_reels" / reels_rev["week_folder"] / "00_REELS_CONFIRMADOS.txt"
         marker.parent.mkdir(parents=True, exist_ok=True)
         sched_lines = [

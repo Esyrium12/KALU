@@ -1,9 +1,6 @@
-name: Generador Semanal YouTube Shorts KALU
+name: Generador Manual YouTube Shorts KALU
 
 on:
-  schedule:
-    # Todos los viernes 12:00 hs Argentina (UTC-3 -> 15:00 UTC)
-    - cron: '0 15 * * 5'
   workflow_dispatch:
     inputs:
       dry_run:

@@ -15,7 +15,8 @@ from weekly_planner import ARG_TZ, WEEKDAY_LABELS_ES, next_monday_arg
 
 _YT_FORBIDDEN_RE = re.compile(
     r"(?:por\s+|al\s+)?(?:whatsapp|cel(?:ular)?|tel[eé]fono)?[\s:]*3751[\s\-]*34[\s\-]*59[\s\-]*09"
-    r"|\b(?:eldorado|misiones|whatsapp)\b",
+    r"|\b(?:eldorado|misiones|whatsapp)\b"
+    r"|(?:https?://)?ferreteriakalu(?:\.com\.ar)?",
     re.IGNORECASE,
 )
 
@@ -128,17 +129,17 @@ def _fallback_short_script(theme: dict[str, Any], product: dict[str, Any]) -> di
             },
             {
                 "pose": "mostrando",
-                "narration": f"Conseguí el sistema completo en nuestra tienda online ferreteriakalu.com.ar: {b2.lower()}.",
-                "headline": "STOCK EN FERRETERIAKALU",
+                "narration": f"Lográ un acabado profesional en pisos y revestimientos: {b2.lower()}.",
+                "headline": "ACABADO PROFESIONAL",
                 "sub_badge": "PISOS Y REVESTIMIENTOS PRO",
                 "visual_cue": "product_chips",
                 "sfx": "pop",
             },
             {
                 "pose": "cta",
-                "narration": "Guardá este consejo útil, dale me gusta y descubrí todo el catálogo en ferreteriakalu.com.ar.",
-                "headline": "FERRETERIAKALU.COM.AR",
-                "sub_badge": "SUSCRIBITE PARA MÁS TIPS",
+                "narration": "Suscribite, dale like, compartí este consejo y seguinos para más trucos de ferretería.",
+                "headline": "SUSCRIBITE Y DALE LIKE",
+                "sub_badge": "COMPARTÍ Y SEGUINOS PARA MÁS",
                 "visual_cue": "cta_editorial",
                 "sfx": "whoosh",
             },
@@ -182,15 +183,15 @@ def _fallback_short_script(theme: dict[str, Any], product: dict[str, Any]) -> di
                 "pose": "mostrando",
                 "narration": f"Elegí siempre la mecha exacta de ocho milímetros y el tornillo correcto: {b2.lower()}.",
                 "headline": "MECHA Y TORNILLO EXACTOS",
-                "sub_badge": "DISPONIBLE EN LA WEB",
+                "sub_badge": "FIJACIÓN SEGURA",
                 "visual_cue": "bulb_spotlight",
                 "sfx": "ding",
             },
             {
                 "pose": "cta",
-                "narration": "Dejanos tu comentario si te sirvió y encontrá todas las medidas en ferreteriakalu.com.ar.",
-                "headline": "FERRETERIAKALU.COM.AR",
-                "sub_badge": "SUSCRIBITE AL CANAL",
+                "narration": "Suscribite al canal, dale like, compartí este video y seguinos para más consejos.",
+                "headline": "SUSCRIBITE Y DALE LIKE",
+                "sub_badge": "COMPARTÍ Y SEGUINOS PARA MÁS",
                 "visual_cue": "cta_myth",
                 "sfx": "whoosh",
             },
@@ -234,15 +235,15 @@ def _fallback_short_script(theme: dict[str, Any], product: dict[str, Any]) -> di
                 "pose": "mostrando",
                 "narration": f"Ideal para zinguería, portones y herrería liviana: {b1.lower()}.",
                 "headline": "ALUMINIO ANTICORROSIÓN",
-                "sub_badge": "STOCK EN FERRETERIAKALU",
+                "sub_badge": "UNIÓN FIRME Y DURADERA",
                 "visual_cue": "spec_cards",
                 "sfx": "pop",
             },
             {
                 "pose": "cta",
-                "narration": "Compartí este dato curioso y conseguí remaches y herramientas en ferreteriakalu.com.ar.",
-                "headline": "FERRETERIAKALU.COM.AR",
-                "sub_badge": "SUSCRIBITE PARA MÁS DATOS",
+                "narration": "Si te sorprendió este dato, suscribite, dale like, compartí y seguinos para más.",
+                "headline": "SUSCRIBITE Y DALE LIKE",
+                "sub_badge": "COMPARTÍ Y SEGUINOS PARA MÁS",
                 "visual_cue": "cta_badge",
                 "sfx": "whoosh",
             },
@@ -284,17 +285,17 @@ def _fallback_short_script(theme: dict[str, Any], product: dict[str, Any]) -> di
             },
             {
                 "pose": "mostrando",
-                "narration": f"En nuestra tienda online tenemos todas las medidas de ambos modelos: {b1.lower()}.",
-                "headline": "TODAS LAS MEDIDAS EN LA WEB",
-                "sub_badge": "FERRETERIAKALU.COM.AR",
+                "narration": f"Elegir el tornillo correcto evita roturas y asegura el proyecto: {b1.lower()}.",
+                "headline": "ELECCIÓN EXACTA",
+                "sub_badge": "CALIDAD EN CADA ROSCA",
                 "visual_cue": "bulb_spotlight",
                 "sfx": "ding",
             },
             {
                 "pose": "cta",
-                "narration": "Dale me gusta si te ayudó a elegir y visitá nuestro catálogo completo en ferreteriakalu.com.ar.",
-                "headline": "FERRETERIAKALU.COM.AR",
-                "sub_badge": "SUSCRIBITE AL CANAL",
+                "narration": "Dale like, suscribite, compartilo con quien esté armando algo y seguinos para más consejos.",
+                "headline": "SUSCRIBITE Y DALE LIKE",
+                "sub_badge": "COMPARTÍ Y SEGUINOS PARA MÁS",
                 "visual_cue": "cta_myth",
                 "sfx": "whoosh",
             },
@@ -338,15 +339,15 @@ def _fallback_short_script(theme: dict[str, Any], product: dict[str, Any]) -> di
                 "pose": "mostrando",
                 "narration": f"Además te permite desmontar la bomba cuando necesites servicio: {b1.lower()}.",
                 "headline": "POLIPROPILENO DE ALTA CALIDAD",
-                "sub_badge": "STOCK EN FERRETERIAKALU",
+                "sub_badge": "REPARACIÓN DURADERA",
                 "visual_cue": "product_chips",
                 "sfx": "pop",
             },
             {
                 "pose": "cta",
-                "narration": "Guardá esta solución práctica y conseguí accesorios sanitarios en ferreteriakalu.com.ar.",
-                "headline": "FERRETERIAKALU.COM.AR",
-                "sub_badge": "SUSCRIBITE PARA MÁS SOLUCIONES",
+                "narration": "Guardá esta solución, dale like, suscribite y compartilo para ayudar a más personas.",
+                "headline": "SUSCRIBITE Y DALE LIKE",
+                "sub_badge": "COMPARTÍ Y SEGUINOS PARA MÁS",
                 "visual_cue": "cta_editorial",
                 "sfx": "whoosh",
             },
@@ -359,10 +360,7 @@ def _fallback_short_script(theme: dict[str, Any], product: dict[str, Any]) -> di
             "hook_badge": theme["hook_badge"],
             "mood": theme["mood"],
             "visual_model": theme["visual_model"],
-            "caption_ig": (
-                f"{yt_title}\n\n"
-                "Encontrá herramientas, fijaciones y sanitarios en https://ferreteriakalu.com.ar"
-            ),
+            "caption_ig": yt_title,
             "hashtags": ["#Shorts", "#FerreteriaKALU", "#Herramientas", "#Bricolaje", "#Ferreteria"],
             "scenes": scenes,
         },
@@ -373,11 +371,50 @@ def _fallback_short_script(theme: dict[str, Any], product: dict[str, Any]) -> di
     script["youtube_title"] = _strip_youtube_forbidden(_strip_pillow_emojis(yt_title))[:95]
     script["youtube_description"] = _strip_youtube_forbidden(
         f"{yt_title}\n\n"
-        f"Producto destacado: {product.get('title')} ({product.get('brand', 'KALU')})\n"
-        "🛒 Tienda web: https://ferreteriakalu.com.ar\n\n"
+        f"Tema: {product.get('title')}\n\n"
+        "👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n"
         "#Shorts #FerreteriaKALU #Ferreteria #Herramientas #Consejos"
     )
     return _apply_youtube_cleanup(script)
+
+
+def adapt_short_script_for_platform(
+    base_script: dict[str, Any],
+    product: dict[str, Any],
+    platform: str,
+) -> dict[str, Any]:
+    """Adapt a shared 6-scene script for either YouTube Shorts (no location/contact/web) or Instagram Reels (full CTA)."""
+    import copy
+
+    sc = copy.deepcopy(base_script)
+    plat = (platform or "youtube_shorts").strip().lower()
+    sc["platform"] = plat
+    scenes = sc.get("scenes") or []
+    if not scenes:
+        return sc
+
+    if plat == "youtube_shorts":
+        scenes[-1]["narration"] = "Suscribite, dale like, compartí este video y seguinos para más consejos."
+        scenes[-1]["headline"] = "SUSCRIBITE Y DALE LIKE"
+        scenes[-1]["sub_badge"] = "COMPARTÍ Y SEGUINOS PARA MÁS"
+        return _apply_youtube_cleanup(sc)
+
+    # Instagram Reel: includes local store, phone 3751-345909, location Eldorado Misiones, and ferreteriakalu.com.ar
+    title_low = str(product.get("title") or "este producto").lower()
+    scenes[-1]["narration"] = (
+        f"Conseguí {title_low} en nuestro local de Ferretería KALU, Eldorado, Misiones, "
+        "en ferreteriakalu.com.ar o por WhatsApp al 3751-345909."
+    )
+    scenes[-1]["headline"] = "CONSEGUILO EN KALU"
+    scenes[-1]["sub_badge"] = "WHATSAPP 3751-345909"
+    yt_title = str(sc.get("youtube_title") or sc.get("title") or product.get("title") or "").replace("#Shorts", "").strip()
+    sc["caption_ig"] = _strip_reel_banned_phrases(
+        f"🔧 {yt_title}\n\n"
+        f"Encontrá {title_low} en nuestro local de Ferretería KALU (Eldorado, Misiones) o en https://ferreteriakalu.com.ar\n"
+        "📲 Consultas por WhatsApp al 3751-345909. ¡¡Te esperamos!!"
+    )
+    sc["hashtags"] = ["#FerreteriaKALU", "#EldoradoMisiones", "#Misiones", "#ReelsFerreteria", "#Herramientas"]
+    return sc
 
 
 def generate_short_script(
@@ -390,8 +427,8 @@ def generate_short_script(
     if not key:
         return _fallback_short_script(theme, product)
 
-    prompt = f"""Sos el guionista de **Ferretería KALU** (tienda online https://ferreteriakalu.com.ar) para **YouTube Shorts**.
-Creá el guion de un **YouTube Short animado de 32 a 42 segundos** (entre **85 y 108 palabras habladas en total**) que sea **llamativo, entretenido y útil**.
+    prompt = f"""Sos el guionista de **Ferretería KALU** para **YouTube Shorts**.
+Creá el guion de un **video animado de 32 a 42 segundos** (entre **85 y 108 palabras habladas en total**) que sea **llamativo, entretenido y útil**.
 
 TEMÁTICA DEL DÍA:
 - Tipo: {theme['label']}
@@ -409,7 +446,7 @@ Devolvé un JSON estricto:
   "title": "TITULO CORTO EN VIDEO (MAX 36 CHARS SIN EMOJIS)",
   "hook_badge": "{theme['hook_badge']}",
   "mood": "{theme['mood']}",
-  "caption_ig": "Descripción breve para YouTube Shorts mencionando ferreteriakalu.com.ar (sin precios, sin teléfono, sin ubicación).",
+  "caption_ig": "Descripción breve y entretenida del consejo (sin precios, sin teléfono, sin ubicación, sin web).",
   "hashtags": ["#Shorts", "#FerreteriaKALU", "#Herramientas", "#Bricolaje"],
   "scenes": [
     {{
@@ -428,8 +465,8 @@ Devolvé un JSON estricto:
 REGLAS OBLIGATORIAS:
 1. Exactamente **6 escenas**, sumando entre **85 y 108 palabras** en total.
 2. Tono **profesional, comercial, entretenido y claro de ferretería/comercio**. **PROHIBIDO** usar muletillas informales como "che", "vos", "chamigo", "ey", "laburo", "una masa", "al pedo" o "posta".
-3. NUNCA menciones precios ni "$", NUNCA menciones números de teléfono ni WhatsApp, y NUNCA menciones ubicación física (ni ciudad ni provincia).
-4. En la escena 6 cerrá invitando a darle like / suscribirse al canal y visitar únicamente la web `ferreteriakalu.com.ar`."""
+3. NUNCA menciones precios ni "$", NUNCA menciones números de teléfono ni WhatsApp, NUNCA menciones ubicación física, y NUNCA menciones páginas web.
+4. En la escena 6 cerrá invitando únicamente a suscribirse, darle like, compartir y seguir para más consejos."""
 
     try:
         parsed = call_gemini_json([{"text": prompt}], api_key=key)
@@ -445,8 +482,8 @@ REGLAS OBLIGATORIAS:
         norm["youtube_title"] = yt_title[:95]
         norm["youtube_description"] = _strip_youtube_forbidden(
             f"{yt_title}\n\n"
-            f"Producto: {product.get('title')} ({product.get('brand', 'KALU')})\n"
-            "🛒 Tienda web: https://ferreteriakalu.com.ar\n\n"
+            f"Tema: {product.get('title')}\n\n"
+            "👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n"
             + " ".join(norm.get("hashtags", ["#Shorts", "#FerreteriaKALU"]))
         )
         return _apply_youtube_cleanup(norm)

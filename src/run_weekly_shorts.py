@@ -18,6 +18,7 @@ from reel_models import render_styled_reel
 from renderer import load_brand_config
 from weekly_planner import ARG_TZ, next_monday_arg
 from youtube_shorts_planner import (
+    adapt_short_script_for_platform,
     build_five_sample_shorts_specs,
     generate_short_script,
     pick_weekly_shorts_slots,
@@ -25,6 +26,8 @@ from youtube_shorts_planner import (
 
 PENDING_SHORTS_PATH = ROOT_DIR / "state" / "pending_shorts.json"
 SHORTS_HISTORY_PATH = ROOT_DIR / "state" / "shorts_history.json"
+PENDING_REELS_PATH = ROOT_DIR / "state" / "pending_reels.json"
+REELS_HISTORY_PATH = ROOT_DIR / "state" / "reels_history.json"
 
 
 def _load_json(path: Path, default: Any) -> Any:
@@ -54,7 +57,7 @@ def _send_shorts_discord_notification(
         yt_title = sh.get("script", {}).get("youtube_title") or sh["product"]["title"]
         url = sh.get("drive_file_url") or folder_url
         lines.append(
-            f"• **Short #{sh['piece_number']} ({sh['day_label']} · {sh['theme_label']} · {sh['duration_sec']:.1f}s)**\n"
+            f"• **Video #{sh['piece_number']} ({sh['day_label']} · {sh['theme_label']} · {sh['duration_sec']:.1f}s)**\n"
             f"  {yt_title} · [▶️ Ver MP4 en Drive]({url})"
         )
     embed = {
@@ -62,9 +65,9 @@ def _send_shorts_discord_notification(
         "url": folder_url,
         "color": 0xFF0000,
         "description": (
-            "Se generaron **5 YouTube Shorts** (Lunes a Viernes, 1 por día) con productos de `ferreteriakalu.com.ar`:\n\n"
+            "Se generaron **5 YouTube Shorts** (Lunes a Viernes, 1 por día):\n\n"
             + "\n".join(lines)
-            + f"\n\n[📂 Abrir carpeta en Drive]({folder_url})"
+            + f"\n\n[📂 Abrir YouTube_Shorts en Drive]({folder_url})"
         )[:3950],
         "footer": {"text": "Ferretería KALU · YouTube Shorts (1080x1920)"},
     }
@@ -88,8 +91,10 @@ def run_shorts_pipeline(
     force: bool = False,
     samples_only: bool = False,
     sample_index: int = 0,
+    both_platforms: bool = False,
 ) -> dict[str, Any]:
     target_monday = next_monday_arg()
+    target_week_ig = f"Semana_{target_monday.isoformat()}_al_{(target_monday + dt.timedelta(days=4)).isoformat()}"
     target_week = (
         "Muestras_YouTube_Shorts"
         if samples_only
@@ -107,7 +112,7 @@ def run_shorts_pipeline(
                 "skipped": True,
                 "week_folder": target_week,
                 "existing_status": existing.get("status"),
-                "reason": f"Los Shorts de {target_week} ya existen en estado {existing.get('status')}.",
+                "reason": f"Los videos de {target_week} ya existen en estado {existing.get('status')}.",
             }
 
     brand_cfg = load_brand_config()
@@ -134,13 +139,16 @@ def run_shorts_pipeline(
     out_root = ROOT_DIR / ("out_dry_run_shorts" if dry_run else "out_shorts") / shorts_plan["week_folder"]
     out_root.mkdir(parents=True, exist_ok=True)
 
+    base_scripts: list[dict[str, Any]] = []
     for sh in shorts_plan["shorts"]:
-        script = sh.get("script") if samples_only else generate_short_script(sh["theme"], sh["product"])
+        raw_sc = sh.get("script") if samples_only else generate_short_script(sh["theme"], sh["product"])
+        base_scripts.append(raw_sc)
+        yt_script = adapt_short_script_for_platform(raw_sc, sh["product"], "youtube_shorts")
         out_mp4 = out_root / sh["filename"]
         out_cover = out_root / sh["cover_filename"]
 
         res = render_styled_reel(
-            script=script,
+            script=yt_script,
             product=sh["product"],
             output_mp4=out_mp4,
             cover_jpg=out_cover,
@@ -148,14 +156,13 @@ def run_shorts_pipeline(
         if float(res["duration_sec"]) < 30.0:
             raise RuntimeError(f"Short #{sh['piece_number']} quedó debajo de 30s ({res['duration_sec']}s)")
 
-        sh["script"] = script
+        sh["script"] = yt_script
         sh["mp4_path"] = str(out_mp4)
         sh["cover_path"] = str(out_cover)
         sh["duration_sec"] = res["duration_sec"]
         sh["size_bytes"] = res["size_bytes"]
         sh["tts_providers"] = res.get("tts_providers", [])
 
-    # Build summary text & collage
     lines_md = [f"# Ferretería KALU — {shorts_plan['week_folder']}\n"]
     for sh in shorts_plan["shorts"]:
         sc = sh["script"]
@@ -169,7 +176,9 @@ def run_shorts_pipeline(
     preview_path = build_reels_preview_collage(shorts_plan["shorts"], out_root / "preview_shorts_semana.png")
 
     folder_url = folders_cfg["folders"]["02_Pendientes"]["url"]
+    ig_folder_url = folder_url
     notify_meta: dict[str, Any] = {"sent": [], "discord_message_id": None, "discord_channel_id": None}
+    ig_summary: list[dict[str, Any]] = []
 
     if not dry_run:
         backend = get_backend(drive_mode)
@@ -177,7 +186,7 @@ def run_shorts_pipeline(
         if samples_only:
             shorts_folder_id = backend.ensure_subfolder(pending_parent_id, "Muestras_YouTube_Shorts")
         else:
-            week_fid = backend.ensure_subfolder(pending_parent_id, shorts_plan["week_folder"])
+            week_fid = backend.ensure_subfolder(pending_parent_id, target_week_ig)
             shorts_folder_id = backend.ensure_subfolder(week_fid, "YouTube_Shorts")
         folder_url = backend.get_web_url(shorts_folder_id)
 
@@ -233,10 +242,132 @@ def run_shorts_pipeline(
                 },
             )
 
+        # Adapted Instagram Reels (same 5 videos/genres, with local store + phone + location + website CTA)
+        if both_platforms:
+            from notifier import send_reels_notifications
+            from reel_planner import format_reels_plan_documents
+
+            ig_out_root = ROOT_DIR / "out_reels" / target_week_ig
+            ig_out_root.mkdir(parents=True, exist_ok=True)
+            ig_reels: list[dict[str, Any]] = []
+            for sh, base_sc in zip(shorts_plan["shorts"], base_scripts):
+                ig_sc = adapt_short_script_for_platform(base_sc, sh["product"], "instagram")
+                ig_fname = f"reel_{sh['piece_number']:02d}_{sh['theme_id']}_{sh['product_id']}.mp4"
+                ig_cov = f"reel_{sh['piece_number']:02d}_{sh['theme_id']}_portada.jpg"
+                ig_mp4 = ig_out_root / ig_fname
+                ig_cover_p = ig_out_root / ig_cov
+                ig_res = render_styled_reel(
+                    script=ig_sc,
+                    product=sh["product"],
+                    output_mp4=ig_mp4,
+                    cover_jpg=ig_cover_p,
+                )
+                ig_reels.append(
+                    {
+                        "piece_number": sh["piece_number"],
+                        "reel_number": sh["piece_number"],
+                        "day_folder": f"{sh['piece_number']:02d}_{sh['day_label']}",
+                        "day_label": sh["day_label"],
+                        "date": sh["date"],
+                        "suggested_hour": "18:30 hs",
+                        "theme_id": sh["theme_id"],
+                        "theme_label": sh["theme_label"],
+                        "theme": sh["theme"],
+                        "product_id": sh["product_id"],
+                        "product": sh["product"],
+                        "filename": ig_fname,
+                        "cover_filename": ig_cov,
+                        "script": ig_sc,
+                        "mp4_path": str(ig_mp4),
+                        "cover_path": str(ig_cover_p),
+                        "duration_sec": ig_res["duration_sec"],
+                        "size_bytes": ig_res["size_bytes"],
+                        "tts_providers": ig_res.get("tts_providers", []),
+                    }
+                )
+
+            ig_plan = {
+                "week_folder": target_week_ig,
+                "monday": shorts_plan["monday"],
+                "friday": shorts_plan["friday"],
+                "total_pieces": len(ig_reels),
+                "reels": ig_reels,
+            }
+            md_doc, txt_doc = format_reels_plan_documents(ig_plan, brand_cfg)
+            (ig_out_root / "reels_guiones_semana.md").write_text(md_doc, encoding="utf-8")
+            (ig_out_root / "reels_guiones_semana.txt").write_text(txt_doc, encoding="utf-8")
+            ig_preview = build_reels_preview_collage(ig_reels, ig_out_root / "preview_reels_semana.png")
+
+            ig_week_fid = backend.ensure_subfolder(pending_parent_id, target_week_ig)
+            ig_reels_fid = backend.ensure_subfolder(ig_week_fid, "Reels_Animados")
+            ig_folder_url = backend.get_web_url(ig_reels_fid)
+
+            ig_keep = {
+                "reels_guiones_semana.md",
+                "reels_guiones_semana.txt",
+                "preview_reels_semana.png",
+                *[r["filename"] for r in ig_reels],
+                *[r["cover_filename"] for r in ig_reels],
+            }
+            try:
+                for item in backend.list_files(ig_reels_fid):
+                    ename = str(item.get("name") or "")
+                    if (ename.startswith("reel_") and (ename.endswith(".mp4") or ename.endswith("_portada.jpg"))) and ename not in ig_keep:
+                        backend.delete_file(str(item.get("id") or ""))
+            except Exception as exc:
+                print(f"Aviso limpieza previa Reels_Animados ({exc})")
+
+            backend.upload_file(ig_out_root / "reels_guiones_semana.md", ig_reels_fid)
+            backend.upload_file(ig_out_root / "reels_guiones_semana.txt", ig_reels_fid)
+            backend.upload_file(ig_preview, ig_reels_fid)
+
+            for r in ig_reels:
+                rfid = backend.upload_file(Path(r["mp4_path"]), ig_reels_fid)
+                r["drive_file_id"] = rfid
+                r["drive_file_url"] = f"https://drive.google.com/file/d/{rfid}/view"
+                backend.upload_file(Path(r["cover_path"]), ig_reels_fid)
+                ig_summary.append(
+                    {
+                        "piece_number": r["piece_number"],
+                        "day": r["day_label"],
+                        "theme": r["theme_label"],
+                        "duration_sec": r["duration_sec"],
+                        "drive_file_url": r["drive_file_url"],
+                    }
+                )
+
+            ig_notify = {"sent": [], "discord_message_id": None, "discord_channel_id": None}
+            if not skip_notify:
+                ig_notify = send_reels_notifications(ig_plan, ig_folder_url, ig_preview)
+
+            for r in ig_reels:
+                r.pop("mp4_path", None)
+                r.pop("cover_path", None)
+
+            if not samples_only:
+                now_iso = dt.datetime.now(ARG_TZ).isoformat()
+                _save_json(
+                    PENDING_REELS_PATH,
+                    {
+                        "status": "PENDING_REVIEW",
+                        "created_at": now_iso,
+                        "confirmed_at": None,
+                        "week_folder": target_week_ig,
+                        "week_folder_id": ig_week_fid,
+                        "reels_folder_id": ig_reels_fid,
+                        "pending_url": ig_folder_url,
+                        "review_message_id": ig_notify.get("discord_message_id"),
+                        "last_checked_message_id": ig_notify.get("discord_message_id"),
+                        "discord_channel_id": ig_notify.get("discord_channel_id"),
+                        "plan": ig_plan,
+                    },
+                )
+
     return {
         "week_folder": shorts_plan["week_folder"],
         "total_pieces": shorts_plan["total_pieces"],
         "folder_url": folder_url,
+        "ig_folder_url": ig_folder_url if both_platforms else None,
         "shorts": [
             {
                 "piece_number": sh["piece_number"],
@@ -249,6 +380,7 @@ def run_shorts_pipeline(
             }
             for sh in shorts_plan["shorts"]
         ],
+        "instagram_reels": ig_summary if both_platforms else None,
     }
 
 
@@ -260,6 +392,7 @@ def main() -> None:
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--samples", action="store_true")
     parser.add_argument("--sample-index", type=int, default=0)
+    parser.add_argument("--both-platforms", action="store_true")
     args = parser.parse_args()
     res = run_shorts_pipeline(
         drive_mode=args.drive_mode,
@@ -268,6 +401,7 @@ def main() -> None:
         force=args.force,
         samples_only=args.samples,
         sample_index=args.sample_index,
+        both_platforms=args.both_platforms,
     )
     print(json.dumps(res, indent=2, ensure_ascii=False))
 

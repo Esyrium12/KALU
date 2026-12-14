@@ -395,7 +395,7 @@ def _draw_hud_header(
     if logo_small is not None:
         frame.paste(logo_small, (66 + (72 - logo_small.width) // 2, 126 + (72 - logo_small.height) // 2), logo_small)
     draw.text((152, 132), "FERRETERÍA", font=_font(FONT_EXTRABOLD, 23), fill=title_col)
-    sub_txt = "FERRETERIAKALU.COM.AR" if platform == "youtube_shorts" else "KALU · ELDORADO"
+    sub_txt = "CONSEJOS DE FERRETERÍA" if platform == "youtube_shorts" else "KALU · ELDORADO"
     draw.text((152, 161), sub_txt, font=_font(FONT_SEMIBOLD, 16 if platform == "youtube_shorts" else 18), fill=sub_col)
 
     # Top-right hook badge pill (safely <= x=980)
@@ -542,18 +542,18 @@ def _draw_cta_banner_box(
     pill_bg = (220, 38, 38) if platform == "youtube_shorts" else (255, 97, 0)
     draw.rounded_rectangle([bx0, by0, bx0 + bw, by0 + 108], radius=28, fill=pill_bg)
     f_wa = _font(FONT_BLACK, 38 if platform == "youtube_shorts" else 42)
-    wa_txt = "FERRETERIAKALU.COM.AR" if platform == "youtube_shorts" else "WHATSAPP  3751-345909"
+    wa_txt = "SUSCRIBITE · DALE LIKE" if platform == "youtube_shorts" else "WHATSAPP  3751-345909"
     wb = draw.textbbox((0, 0), wa_txt, font=f_wa)
     draw.text((520 - (wb[2] - wb[0]) // 2, by0 + 32), wa_txt, font=f_wa, fill=(255, 255, 255))
 
-    foot_txt = "SUSCRIBITE PARA MÁS CONSEJOS" if platform == "youtube_shorts" else "FERRETERÍA KALU · ELDORADO, MISIONES"
+    foot_txt = "COMPARTÍ Y SEGUINOS PARA MÁS" if platform == "youtube_shorts" else "FERRETERIAKALU.COM.AR · ELDORADO, MISIONES"
     _draw_centered_wrapped(
         draw,
         foot_txt,
-        _font(FONT_SEMIBOLD, 24),
+        _font(FONT_SEMIBOLD, 23 if platform != "youtube_shorts" else 24),
         520,
         by0 + 132,
-        820,
+        840,
         fill=(185, 198, 218) if dark_mode else (95, 102, 118),
     )
 
@@ -1669,7 +1669,7 @@ def render_model_frame(
     return _FRAME_FNS[model_key](ctx, active_sc, active_idx, t, sc_elapsed, seg_d)
 
 
-YT_CLOSING_SPOKEN = "¡Suscribite al canal y visitá ferreteriakalu.com.ar!"
+YT_CLOSING_SPOKEN = "¡Suscribite, dale like, compartí y seguinos para más consejos!"
 
 
 def _draw_styled_outro(
@@ -1697,27 +1697,27 @@ def _draw_styled_outro(
         _paste_centered_scaled(card, mascot_cta, VIDEO_W // 2, 710, 0.88)
 
     if is_yt:
-        _draw_centered_wrapped(draw, "ENCONTRÁ TODO EN NUESTRA WEB", _font(FONT_BLACK, 52), VIDEO_W // 2, 1100, 880, fill=txt_c, line_gap=18)
+        _draw_centered_wrapped(draw, "¡GRACIAS POR MIRAR!", _font(FONT_BLACK, 54), VIDEO_W // 2, 1100, 880, fill=txt_c, line_gap=18)
         draw.rounded_rectangle([120, 1295, VIDEO_W - 120, 1415], radius=28, fill=(220, 38, 38))
-        f_web = _font(FONT_BLACK, 42)
-        web_txt = "FERRETERIAKALU.COM.AR"
+        f_web = _font(FONT_BLACK, 44)
+        web_txt = "SUSCRIBITE · DALE LIKE"
         wb = draw.textbbox((0, 0), web_txt, font=f_web)
         draw.text(((VIDEO_W - (wb[2] - wb[0])) // 2, 1330), web_txt, font=f_web, fill=(255, 255, 255))
         if show_closing:
-            draw.rounded_rectangle([200, 1455, VIDEO_W - 200, 1545], radius=24, fill=(255, 97, 0))
-            _draw_centered_wrapped(draw, "SUSCRIBITE · DALE LIKE", _font(FONT_BLACK, 38), VIDEO_W // 2, 1478, 660, fill=(255, 255, 255))
-        _draw_centered_wrapped(draw, "Un nuevo consejo práctico cada día en Ferretería KALU", _font(FONT_BOLD, 26), VIDEO_W // 2, 1585, 860, fill=(95, 102, 118) if is_light else (200, 210, 224))
+            draw.rounded_rectangle([170, 1455, VIDEO_W - 170, 1545], radius=24, fill=(255, 97, 0))
+            _draw_centered_wrapped(draw, "COMPARTÍ Y SEGUINOS", _font(FONT_BLACK, 38), VIDEO_W // 2, 1478, 720, fill=(255, 255, 255))
+        _draw_centered_wrapped(draw, "Nuevo consejo de ferretería cada día", _font(FONT_BOLD, 26), VIDEO_W // 2, 1585, 860, fill=(95, 102, 118) if is_light else (200, 210, 224))
         return card
 
-    _draw_centered_wrapped(draw, "CONSEGUILO EN FERRETERÍA KALU", _font(FONT_BLACK, 56), VIDEO_W // 2, 1110, 880, fill=txt_c, line_gap=20)
-    draw.rounded_rectangle([140, 1335, VIDEO_W - 140, 1455], radius=28, fill=(255, 97, 0))
+    _draw_centered_wrapped(draw, "CONSEGUILO EN FERRETERÍA KALU", _font(FONT_BLACK, 54), VIDEO_W // 2, 1095, 880, fill=txt_c, line_gap=18)
+    draw.rounded_rectangle([140, 1300, VIDEO_W - 140, 1420], radius=28, fill=(255, 97, 0))
     f_wa = _font(FONT_BLACK, 48)
     wa_txt = "WHATSAPP  3751-345909"
     wb = draw.textbbox((0, 0), wa_txt, font=f_wa)
-    draw.text(((VIDEO_W - (wb[2] - wb[0])) // 2, 1364), wa_txt, font=f_wa, fill=(255, 255, 255))
+    draw.text(((VIDEO_W - (wb[2] - wb[0])) // 2, 1330), wa_txt, font=f_wa, fill=(255, 255, 255))
     if show_closing:
-        _draw_centered_wrapped(draw, CLOSING_OUTRO_DISPLAY, _font(FONT_BLACK, 50), VIDEO_W // 2, 1492, 860, fill=(210, 74, 0) if is_light else (250, 204, 21))
-    _draw_centered_wrapped(draw, "Eldorado, Misiones · Seguinos para más tips", _font(FONT_BOLD, 28), VIDEO_W // 2, 1572, 860, fill=(95, 102, 118) if is_light else (200, 210, 224))
+        _draw_centered_wrapped(draw, CLOSING_OUTRO_DISPLAY, _font(FONT_BLACK, 50), VIDEO_W // 2, 1455, 860, fill=(210, 74, 0) if is_light else (250, 204, 21))
+    _draw_centered_wrapped(draw, "ferreteriakalu.com.ar · Eldorado, Misiones", _font(FONT_BOLD, 27), VIDEO_W // 2, 1545, 880, fill=(95, 102, 118) if is_light else (200, 210, 224))
     return card
 
 
