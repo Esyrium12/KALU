@@ -1741,10 +1741,7 @@ def _draw_styled_outro(
     wb = draw.textbbox((0, 0), wa_txt, font=f_wa)
     draw.text(((VIDEO_W - (wb[2] - wb[0])) // 2, 1242), wa_txt, font=f_wa, fill=(255, 255, 255))
 
-    if show_closing:
-        _draw_centered_wrapped(draw, CLOSING_OUTRO_DISPLAY, _font(FONT_BLACK, 44), VIDEO_W // 2, 1365, 840, fill=(210, 74, 0) if is_light else (250, 204, 21))
-
-    _draw_centered_wrapped(draw, "ferreteriakalu.com.ar · Eldorado, Misiones", _font(FONT_BOLD, 27), VIDEO_W // 2, 1515, 840, fill=sub_c)
+    _draw_centered_wrapped(draw, "ferreteriakalu.com.ar · Eldorado, Misiones", _font(FONT_BOLD, 27), VIDEO_W // 2, 1430, 840, fill=sub_c)
     return card
 
 
@@ -1782,16 +1779,24 @@ def render_styled_reel(
             scene_synth.append(res)
             tts_providers.add(str(res.get("provider", "edge_tts")))
 
-        spoken_closing = YT_CLOSING_SPOKEN if platform == "youtube_shorts" else CLOSING_OUTRO_SPOKEN
-        closing_res = synthesize_speech(spoken_closing, tmp_dir / "closing_outro.wav", speaker="kalu")
-        tts_providers.add(str(closing_res.get("provider", "edge_tts")))
-
         intro_silence = 0.25
         base_inter = [0.16 for _ in range(max(0, len(scenes) - 1))]
-        closing_pause = 0.7 if platform == "youtube_shorts" else CLOSING_PAUSE_SEC
-        closing_tail = 1.1
+        if platform == "youtube_shorts":
+            closing_res = synthesize_speech(YT_CLOSING_SPOKEN, tmp_dir / "closing_outro.wav", speaker="kalu")
+            tts_providers.add(str(closing_res.get("provider", "edge_tts")))
+            closing_pause = 0.7
+            closing_tail = 1.1
+            spoken_sum = sum(r["duration"] for r in scene_synth) + float(closing_res["duration"])
+            voice_segs = [*scene_wavs, closing_res["wav_path"]]
+            inter_gaps = [*base_inter, closing_pause]
+        else:
+            # Instagram Reels end cleanly after Scene 6 without "¡Te esperamos!"
+            closing_pause = 0.0
+            closing_tail = 1.8
+            spoken_sum = sum(r["duration"] for r in scene_synth)
+            voice_segs = list(scene_wavs)
+            inter_gaps = list(base_inter)
 
-        spoken_sum = sum(r["duration"] for r in scene_synth) + float(closing_res["duration"])
         raw_total = intro_silence + spoken_sum + sum(base_inter) + closing_pause + closing_tail
         if raw_total < MIN_DURATION_SEC:
             deficit = MIN_DURATION_SEC - raw_total
@@ -1800,12 +1805,13 @@ def render_styled_reel(
             if rem > 0 and base_inter:
                 add_g = rem / float(len(base_inter))
                 base_inter = [g + add_g for g in base_inter]
+                inter_gaps = [*base_inter, closing_pause] if platform == "youtube_shorts" else list(base_inter)
 
         voice_merged = tmp_dir / "voice_merged.wav"
         total_dur = _concat_voice_segments(
-            [*scene_wavs, closing_res["wav_path"]],
+            voice_segs,
             intro_silence,
-            [*base_inter, closing_pause],
+            inter_gaps,
             closing_tail,
             voice_merged,
         )
