@@ -4,6 +4,7 @@ from __future__ import annotations
 import datetime as dt
 import os
 import random
+import re
 from pathlib import Path
 from typing import Any
 
@@ -11,6 +12,22 @@ from kalu_web_catalog import CURATED_WEB_SHORTS_ITEMS, fetch_web_products
 from reel_planner import _normalize_script, _short_phrase, _strip_pillow_emojis, _strip_reel_banned_phrases
 from vision_extractor import _strip_forbidden, call_gemini_json
 from weekly_planner import ARG_TZ, WEEKDAY_LABELS_ES, next_monday_arg
+
+_YT_FORBIDDEN_RE = re.compile(
+    r"(?:por\s+|al\s+)?(?:whatsapp|cel(?:ular)?|tel[eé]fono)?[\s:]*3751[\s\-]*34[\s\-]*59[\s\-]*09"
+    r"|\b(?:eldorado|misiones|whatsapp)\b",
+    re.IGNORECASE,
+)
+
+
+def _strip_youtube_forbidden(text: str) -> str:
+    out = _strip_reel_banned_phrases(str(text or ""), strip_trailing_esperamos=True)
+    out = _YT_FORBIDDEN_RE.sub("", out)
+    out = re.sub(r"[ \t]*[,·;:\-]+(?=[.!?\n]|$)", "", out)
+    out = re.sub(r"[ \t]{2,}", " ", out)
+    out = re.sub(r"\s+([.,!?])", r"\1", out)
+    return out.strip()
+
 
 SHORTS_THEMES: list[dict[str, Any]] = [
     {
@@ -59,10 +76,18 @@ SHORTS_WEEKDAYS = [0, 1, 2, 3, 4]  # Lunes a Viernes (1 Short por día = 5 por s
 SHORTS_SUGGESTED_HOUR = "19:00 hs"
 
 
+def _apply_youtube_cleanup(script: dict[str, Any]) -> dict[str, Any]:
+    script["platform"] = "youtube_shorts"
+    for sc in script.get("scenes", []):
+        sc["narration"] = _strip_youtube_forbidden(sc.get("narration", ""))
+        sc["headline"] = _strip_youtube_forbidden(sc.get("headline", ""))[:38]
+        sc["sub_badge"] = _strip_youtube_forbidden(sc.get("sub_badge", ""))[:42]
+    return script
+
+
 def _fallback_short_script(theme: dict[str, Any], product: dict[str, Any]) -> dict[str, Any]:
     tid = theme["id"]
     title = _short_phrase(product.get("title", "HERRAMIENTA DE FERRETERÍA"), 42)
-    brand = _short_phrase(product.get("brand", "KALU"), 22)
     bullets = product.get("bullets") or []
     b1 = _short_phrase(bullets[0]["desc"] if len(bullets) > 0 else "Rendimiento firme y terminación pareja", 56)
     b2 = _short_phrase(bullets[1]["desc"] if len(bullets) > 1 else "Material resistente para uso intensivo", 52)
@@ -103,7 +128,7 @@ def _fallback_short_script(theme: dict[str, Any], product: dict[str, Any]) -> di
             },
             {
                 "pose": "mostrando",
-                "narration": f"Conseguí el sistema completo en nuestra web ferreteriakalu.com.ar: {b2.lower()}.",
+                "narration": f"Conseguí el sistema completo en nuestra tienda online ferreteriakalu.com.ar: {b2.lower()}.",
                 "headline": "STOCK EN FERRETERIAKALU",
                 "sub_badge": "PISOS Y REVESTIMIENTOS PRO",
                 "visual_cue": "product_chips",
@@ -111,9 +136,9 @@ def _fallback_short_script(theme: dict[str, Any], product: dict[str, Any]) -> di
             },
             {
                 "pose": "cta",
-                "narration": "Consultá por WhatsApp al 3751-345909 o en ferreteriakalu.com.ar en Eldorado, Misiones.",
+                "narration": "Guardá este consejo útil, dale me gusta y descubrí todo el catálogo en ferreteriakalu.com.ar.",
                 "headline": "FERRETERIAKALU.COM.AR",
-                "sub_badge": "WHATSAPP 3751-345909",
+                "sub_badge": "SUSCRIBITE PARA MÁS TIPS",
                 "visual_cue": "cta_editorial",
                 "sfx": "whoosh",
             },
@@ -157,15 +182,15 @@ def _fallback_short_script(theme: dict[str, Any], product: dict[str, Any]) -> di
                 "pose": "mostrando",
                 "narration": f"Elegí siempre la mecha exacta de ocho milímetros y el tornillo correcto: {b2.lower()}.",
                 "headline": "MECHA Y TORNILLO EXACTOS",
-                "sub_badge": "DISPONIBLE EN KALU",
+                "sub_badge": "DISPONIBLE EN LA WEB",
                 "visual_cue": "bulb_spotlight",
                 "sfx": "ding",
             },
             {
                 "pose": "cta",
-                "narration": "Encontrá todas las medidas en ferreteriakalu.com.ar o por WhatsApp al 3751-345909 en Eldorado.",
-                "headline": "WHATSAPP 3751-345909",
-                "sub_badge": "FERRETERÍA KALU · MISIONES",
+                "narration": "Dejanos tu comentario si te sirvió y encontrá todas las medidas en ferreteriakalu.com.ar.",
+                "headline": "FERRETERIAKALU.COM.AR",
+                "sub_badge": "SUSCRIBITE AL CANAL",
                 "visual_cue": "cta_myth",
                 "sfx": "whoosh",
             },
@@ -199,7 +224,7 @@ def _fallback_short_script(theme: dict[str, Any], product: dict[str, Any]) -> di
             },
             {
                 "pose": "explicando",
-                "narration": f"Al accionar la pinza, el clavo interno tracciona, deforma el aluminio y se corta al punto exacto.",
+                "narration": "Al accionar la pinza, el clavo interno tracciona, deforma el aluminio y se corta al punto exacto.",
                 "headline": "CORTE EN EL PUNTO EXACTO",
                 "sub_badge": "MEDIDA 4X10 MILÍMETROS",
                 "visual_cue": "callout_pin",
@@ -215,9 +240,9 @@ def _fallback_short_script(theme: dict[str, Any], product: dict[str, Any]) -> di
             },
             {
                 "pose": "cta",
-                "narration": "Conseguí remaches y remachadoras en ferreteriakalu.com.ar o por WhatsApp al 3751-345909.",
+                "narration": "Compartí este dato curioso y conseguí remaches y herramientas en ferreteriakalu.com.ar.",
                 "headline": "FERRETERIAKALU.COM.AR",
-                "sub_badge": "WHATSAPP 3751-345909",
+                "sub_badge": "SUSCRIBITE PARA MÁS DATOS",
                 "visual_cue": "cta_badge",
                 "sfx": "whoosh",
             },
@@ -259,17 +284,17 @@ def _fallback_short_script(theme: dict[str, Any], product: dict[str, Any]) -> di
             },
             {
                 "pose": "mostrando",
-                "narration": f"En Ferretería KALU tenemos todas las medidas de ambos modelos: {b1.lower()}.",
-                "headline": "TODAS LAS MEDIDAS EN KALU",
+                "narration": f"En nuestra tienda online tenemos todas las medidas de ambos modelos: {b1.lower()}.",
+                "headline": "TODAS LAS MEDIDAS EN LA WEB",
                 "sub_badge": "FERRETERIAKALU.COM.AR",
                 "visual_cue": "bulb_spotlight",
                 "sfx": "ding",
             },
             {
                 "pose": "cta",
-                "narration": "Consultá por medidas y cajas al WhatsApp 3751-345909 o en ferreteriakalu.com.ar, Eldorado.",
-                "headline": "WHATSAPP 3751-345909",
-                "sub_badge": "FERRETERÍA KALU · ELDORADO",
+                "narration": "Dale me gusta si te ayudó a elegir y visitá nuestro catálogo completo en ferreteriakalu.com.ar.",
+                "headline": "FERRETERIAKALU.COM.AR",
+                "sub_badge": "SUSCRIBITE AL CANAL",
                 "visual_cue": "cta_myth",
                 "sfx": "whoosh",
             },
@@ -319,9 +344,9 @@ def _fallback_short_script(theme: dict[str, Any], product: dict[str, Any]) -> di
             },
             {
                 "pose": "cta",
-                "narration": "Conseguí accesorios sanitarios en ferreteriakalu.com.ar o por WhatsApp al 3751-345909.",
+                "narration": "Guardá esta solución práctica y conseguí accesorios sanitarios en ferreteriakalu.com.ar.",
                 "headline": "FERRETERIAKALU.COM.AR",
-                "sub_badge": "WHATSAPP 3751-345909",
+                "sub_badge": "SUSCRIBITE PARA MÁS SOLUCIONES",
                 "visual_cue": "cta_editorial",
                 "sfx": "whoosh",
             },
@@ -336,25 +361,23 @@ def _fallback_short_script(theme: dict[str, Any], product: dict[str, Any]) -> di
             "visual_model": theme["visual_model"],
             "caption_ig": (
                 f"{yt_title}\n\n"
-                "Encontrá herramientas, fijaciones y sanitarios en https://ferreteriakalu.com.ar\n"
-                "📲 WhatsApp: 3751-345909 · Eldorado, Misiones. ¡¡Te esperamos!!"
+                "Encontrá herramientas, fijaciones y sanitarios en https://ferreteriakalu.com.ar"
             ),
-            "hashtags": ["#Shorts", "#FerreteriaKALU", "#Herramientas", "#EldoradoMisiones", "#Bricolaje"],
+            "hashtags": ["#Shorts", "#FerreteriaKALU", "#Herramientas", "#Bricolaje", "#Ferreteria"],
             "scenes": scenes,
         },
         {"id": tid, "label": theme["label"], "hook_badge": theme["hook_badge"], "mood": theme["mood"]},
         product,
     )
     script["visual_model"] = theme["visual_model"]
-    script["youtube_title"] = _strip_reel_banned_phrases(_strip_pillow_emojis(yt_title))[:95]
-    script["youtube_description"] = _strip_reel_banned_phrases(
+    script["youtube_title"] = _strip_youtube_forbidden(_strip_pillow_emojis(yt_title))[:95]
+    script["youtube_description"] = _strip_youtube_forbidden(
         f"{yt_title}\n\n"
         f"Producto destacado: {product.get('title')} ({product.get('brand', 'KALU')})\n"
-        "🛒 Tienda web: https://ferreteriakalu.com.ar\n"
-        "📲 Consultas por WhatsApp: 3751-345909 · Eldorado, Misiones.\n\n"
-        "#Shorts #FerreteriaKALU #Ferreteria #Herramientas #Misiones"
+        "🛒 Tienda web: https://ferreteriakalu.com.ar\n\n"
+        "#Shorts #FerreteriaKALU #Ferreteria #Herramientas #Consejos"
     )
-    return script
+    return _apply_youtube_cleanup(script)
 
 
 def generate_short_script(
@@ -367,7 +390,7 @@ def generate_short_script(
     if not key:
         return _fallback_short_script(theme, product)
 
-    prompt = f"""Sos el guionista de **Ferretería KALU** (Eldorado, Misiones, Argentina · web ferreteriakalu.com.ar) para **YouTube Shorts**.
+    prompt = f"""Sos el guionista de **Ferretería KALU** (tienda online https://ferreteriakalu.com.ar) para **YouTube Shorts**.
 Creá el guion de un **YouTube Short animado de 32 a 42 segundos** (entre **85 y 108 palabras habladas en total**) que sea **llamativo, entretenido y útil**.
 
 TEMÁTICA DEL DÍA:
@@ -386,8 +409,8 @@ Devolvé un JSON estricto:
   "title": "TITULO CORTO EN VIDEO (MAX 36 CHARS SIN EMOJIS)",
   "hook_badge": "{theme['hook_badge']}",
   "mood": "{theme['mood']}",
-  "caption_ig": "Descripción breve para YouTube Shorts mencionando ferreteriakalu.com.ar y WhatsApp 3751-345909 (sin precios).",
-  "hashtags": ["#Shorts", "#FerreteriaKALU", "#Herramientas", "#EldoradoMisiones"],
+  "caption_ig": "Descripción breve para YouTube Shorts mencionando ferreteriakalu.com.ar (sin precios, sin teléfono, sin ubicación).",
+  "hashtags": ["#Shorts", "#FerreteriaKALU", "#Herramientas", "#Bricolaje"],
   "scenes": [
     {{
       "pose": "saludo | explicando | sorprendido | risa | mostrando | cta",
@@ -405,8 +428,8 @@ Devolvé un JSON estricto:
 REGLAS OBLIGATORIAS:
 1. Exactamente **6 escenas**, sumando entre **85 y 108 palabras** en total.
 2. Tono **profesional, comercial, entretenido y claro de ferretería/comercio**. **PROHIBIDO** usar muletillas informales como "che", "vos", "chamigo", "ey", "laburo", "una masa", "al pedo" o "posta".
-3. NUNCA menciones precios ni "$". Tampoco digas "te esperamos" al final porque el sistema lo agrega automáticamente tras 1 segundo de pausa.
-4. En la escena 6 cierra invitando a visitar `ferreteriakalu.com.ar` o escribir al WhatsApp `3751-345909`."""
+3. NUNCA menciones precios ni "$", NUNCA menciones números de teléfono ni WhatsApp, y NUNCA menciones ubicación física (ni ciudad ni provincia).
+4. En la escena 6 cerrá invitando a darle like / suscribirse al canal y visitar únicamente la web `ferreteriakalu.com.ar`."""
 
     try:
         parsed = call_gemini_json([{"text": prompt}], api_key=key)
@@ -416,18 +439,17 @@ REGLAS OBLIGATORIAS:
             product,
         )
         norm["visual_model"] = theme["visual_model"]
-        yt_title = _strip_reel_banned_phrases(_strip_pillow_emojis(_strip_forbidden(str(parsed.get("youtube_title") or product.get("title")))))
+        yt_title = _strip_youtube_forbidden(_strip_pillow_emojis(_strip_forbidden(str(parsed.get("youtube_title") or product.get("title")))))
         if "#shorts" not in yt_title.lower():
             yt_title = f"{yt_title[:85]} #Shorts".strip()
         norm["youtube_title"] = yt_title[:95]
-        norm["youtube_description"] = _strip_reel_banned_phrases(
+        norm["youtube_description"] = _strip_youtube_forbidden(
             f"{yt_title}\n\n"
             f"Producto: {product.get('title')} ({product.get('brand', 'KALU')})\n"
-            "🛒 Tienda web: https://ferreteriakalu.com.ar\n"
-            "📲 WhatsApp: 3751-345909 · Eldorado, Misiones.\n\n"
+            "🛒 Tienda web: https://ferreteriakalu.com.ar\n\n"
             + " ".join(norm.get("hashtags", ["#Shorts", "#FerreteriaKALU"]))
         )
-        return norm
+        return _apply_youtube_cleanup(norm)
     except Exception as exc:
         print(f"Aviso Gemini script Short ({exc}); usando guion respaldo KALU.")
         return _fallback_short_script(theme, product)
@@ -477,7 +499,7 @@ def pick_weekly_shorts_slots(
                     "bullets": [
                         {"head": "STOCK EN WEB", "desc": "ENCONTRALO EN FERRETERIAKALU.COM.AR"},
                         {"head": "USO PROFESIONAL", "desc": "IDEAL PARA HOGAR, TALLER Y OBRA"},
-                        {"head": "ASESORAMIENTO REAL", "desc": "WHATSAPP 3751-345909 · ELDORADO"},
+                        {"head": "ASESORAMIENTO REAL", "desc": "VISITÁ FERRETERIAKALU.COM.AR"},
                     ],
                 }
             )

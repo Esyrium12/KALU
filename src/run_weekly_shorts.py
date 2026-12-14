@@ -87,6 +87,7 @@ def run_shorts_pipeline(
     skip_notify: bool = False,
     force: bool = False,
     samples_only: bool = False,
+    sample_index: int = 0,
 ) -> dict[str, Any]:
     target_monday = next_monday_arg()
     target_week = (
@@ -115,6 +116,8 @@ def run_shorts_pipeline(
 
     if samples_only:
         specs = build_five_sample_shorts_specs()
+        if 1 <= sample_index <= len(specs):
+            specs = [specs[sample_index - 1]]
         shorts_plan = {
             "week_folder": "Muestras_YouTube_Shorts",
             "monday": target_monday.isoformat(),
@@ -182,13 +185,14 @@ def run_shorts_pipeline(
         for sh in shorts_plan["shorts"]:
             keep_names.add(Path(sh["mp4_path"]).name)
             keep_names.add(Path(sh["cover_path"]).name)
-        try:
-            for item in backend.list_files(shorts_folder_id):
-                ename = str(item.get("name") or "")
-                if (ename.startswith("short_") or ename.startswith("muestra_short_")) and ename not in keep_names:
-                    backend.delete_file(str(item.get("id") or ""))
-        except Exception as exc:
-            print(f"Aviso limpieza previa YouTube_Shorts ({exc})")
+        if sample_index == 0:
+            try:
+                for item in backend.list_files(shorts_folder_id):
+                    ename = str(item.get("name") or "")
+                    if (ename.startswith("short_") or ename.startswith("muestra_short_")) and ename not in keep_names:
+                        backend.delete_file(str(item.get("id") or ""))
+            except Exception as exc:
+                print(f"Aviso limpieza previa YouTube_Shorts ({exc})")
 
         backend.upload_file(out_root / "shorts_guiones_semana.md", shorts_folder_id)
         backend.upload_file(preview_path, shorts_folder_id)
@@ -255,6 +259,7 @@ def main() -> None:
     parser.add_argument("--skip-notify", action="store_true")
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--samples", action="store_true")
+    parser.add_argument("--sample-index", type=int, default=0)
     args = parser.parse_args()
     res = run_shorts_pipeline(
         drive_mode=args.drive_mode,
@@ -262,6 +267,7 @@ def main() -> None:
         skip_notify=args.skip_notify,
         force=args.force,
         samples_only=args.samples,
+        sample_index=args.sample_index,
     )
     print(json.dumps(res, indent=2, ensure_ascii=False))
 

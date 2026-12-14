@@ -18,6 +18,10 @@ on:
         description: 'Generar las 5 muestras temáticas (Paso a paso, Mito, Dato curioso, Qué es mejor, Cómo reparar)'
         required: false
         default: 'false'
+      sample_index:
+        description: 'Opcional: 1-5 para generar solo una muestra puntual'
+        required: false
+        default: '0'
 
 permissions:
   contents: write
@@ -58,6 +62,9 @@ jobs:
           fi
           if [ "${{ github.event.inputs.samples_only }}" = "true" ]; then
             EXTRA_ARGS+=(--samples)
+          fi
+          if [ "${{ github.event.inputs.sample_index }}" != "" ] && [ "${{ github.event.inputs.sample_index }}" != "0" ]; then
+            EXTRA_ARGS+=(--sample-index "${{ github.event.inputs.sample_index }}")
           fi
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
             python src/run_weekly_shorts.py --dry-run "${EXTRA_ARGS[@]}"

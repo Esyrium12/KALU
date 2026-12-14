@@ -380,6 +380,7 @@ def _draw_hud_header(
     total_dur: float,
     accent: tuple[int, int, int],
     light_mode: bool = False,
+    platform: str = "instagram",
 ) -> None:
     track_col = (224, 214, 198) if light_mode else (32, 38, 52)
     draw.rectangle([0, 0, VIDEO_W, 10], fill=track_col)
@@ -394,7 +395,8 @@ def _draw_hud_header(
     if logo_small is not None:
         frame.paste(logo_small, (66 + (72 - logo_small.width) // 2, 126 + (72 - logo_small.height) // 2), logo_small)
     draw.text((152, 132), "FERRETERÍA", font=_font(FONT_EXTRABOLD, 23), fill=title_col)
-    draw.text((152, 161), "KALU · ELDORADO", font=_font(FONT_SEMIBOLD, 18), fill=sub_col)
+    sub_txt = "FERRETERIAKALU.COM.AR" if platform == "youtube_shorts" else "KALU · ELDORADO"
+    draw.text((152, 161), sub_txt, font=_font(FONT_SEMIBOLD, 16 if platform == "youtube_shorts" else 18), fill=sub_col)
 
     # Top-right hook badge pill (safely <= x=980)
     badge = _safe_text(hook_badge).upper()[:24]
@@ -491,6 +493,7 @@ def _draw_cta_banner_box(
     dark_mode: bool = True,
     accent: tuple[int, int, int] = (255, 97, 0),
     t: float = 0.0,
+    platform: str = "instagram",
 ) -> None:
     p = _ease_out_back(sc_elapsed / 0.45)
     card_fill = (21, 31, 52) if dark_mode else (255, 255, 255)
@@ -532,20 +535,21 @@ def _draw_cta_banner_box(
         max_lines=2,
     )
 
-    # Animated glowing WhatsApp CTA pill
     pulse = 1.0 + 0.03 * math.sin(t * 6.0)
     bw = int(round(720 * min(1.05, pulse)))
     bx0 = 520 - bw // 2
     by0 = max(1055 + cy_shift, y_after_sub + 30)
-    draw.rounded_rectangle([bx0, by0, bx0 + bw, by0 + 108], radius=28, fill=(255, 97, 0))
-    f_wa = _font(FONT_BLACK, 42)
-    wa_txt = "WHATSAPP  3751-345909"
+    pill_bg = (220, 38, 38) if platform == "youtube_shorts" else (255, 97, 0)
+    draw.rounded_rectangle([bx0, by0, bx0 + bw, by0 + 108], radius=28, fill=pill_bg)
+    f_wa = _font(FONT_BLACK, 38 if platform == "youtube_shorts" else 42)
+    wa_txt = "FERRETERIAKALU.COM.AR" if platform == "youtube_shorts" else "WHATSAPP  3751-345909"
     wb = draw.textbbox((0, 0), wa_txt, font=f_wa)
-    draw.text((520 - (wb[2] - wb[0]) // 2, by0 + 30), wa_txt, font=f_wa, fill=(255, 255, 255))
+    draw.text((520 - (wb[2] - wb[0]) // 2, by0 + 32), wa_txt, font=f_wa, fill=(255, 255, 255))
 
+    foot_txt = "SUSCRIBITE PARA MÁS CONSEJOS" if platform == "youtube_shorts" else "FERRETERÍA KALU · ELDORADO, MISIONES"
     _draw_centered_wrapped(
         draw,
-        "FERRETERÍA KALU · ELDORADO, MISIONES",
+        foot_txt,
         _font(FONT_SEMIBOLD, 24),
         520,
         by0 + 132,
@@ -722,11 +726,11 @@ def _render_blueprint_frame(ctx: dict[str, Any], active_sc: dict[str, Any], acti
     green = (34, 197, 94)
     amber = (245, 158, 11)
 
-    _draw_hud_header(frame, draw, ctx["logo"], ctx["hook_badge"], t, ctx["total_dur"], cyan, light_mode=False)
+    _draw_hud_header(frame, draw, ctx["logo"], ctx["hook_badge"], t, ctx["total_dur"], cyan, light_mode=False, platform=str(ctx.get("platform") or "instagram"))
 
     if cue == "cta_badge":
         _draw_scene_title_block(draw, active_sc["headline"], active_sc.get("sub_badge", ""), sc_elapsed, pill_bg=cyan, pill_fg=(10, 18, 32))
-        _draw_cta_banner_box(frame, draw, cutout, mascot_cta, sc_elapsed, info["full_title"], info["subtitle"], dark_mode=True, accent=cyan, t=t)
+        _draw_cta_banner_box(frame, draw, cutout, mascot_cta, sc_elapsed, info["full_title"], info["subtitle"], dark_mode=True, accent=cyan, t=t, platform=str(ctx.get("platform") or "instagram"))
         return frame
 
     y_after = _draw_scene_title_block(draw, active_sc["headline"], active_sc.get("sub_badge", ""), sc_elapsed, pill_bg=cyan, pill_fg=(10, 18, 32))
@@ -941,7 +945,7 @@ def _render_tutorial_frame(ctx: dict[str, Any], active_sc: dict[str, Any], activ
     charcoal = (28, 32, 42)
     green = (22, 163, 74)
 
-    _draw_hud_header(frame, draw, ctx["logo"], ctx["hook_badge"], t, ctx["total_dur"], orange, light_mode=True)
+    _draw_hud_header(frame, draw, ctx["logo"], ctx["hook_badge"], t, ctx["total_dur"], orange, light_mode=True, platform=str(ctx.get("platform") or "instagram"))
 
     # Persistent Top Step Progress Tracker (y=222..292)
     active_step = {
@@ -973,7 +977,7 @@ def _render_tutorial_frame(ctx: dict[str, Any], active_sc: dict[str, Any], activ
 
     if cue == "cta_editorial":
         _draw_scene_title_block(draw, active_sc["headline"], "", sc_elapsed, y_top=314, title_col=charcoal, stroke_w=0, pill_bg=orange, pill_fg=(255, 255, 255))
-        _draw_cta_banner_box(frame, draw, cutout, mascot_cta, sc_elapsed, info["full_title"], info["subtitle"], dark_mode=False, accent=orange, t=t)
+        _draw_cta_banner_box(frame, draw, cutout, mascot_cta, sc_elapsed, info["full_title"], info["subtitle"], dark_mode=False, accent=orange, t=t, platform=str(ctx.get("platform") or "instagram"))
         return frame
 
     y_after = _draw_scene_title_block(draw, active_sc["headline"], active_sc.get("sub_badge", ""), sc_elapsed, y_top=322, title_col=charcoal, stroke_w=0, pill_bg=orange, pill_fg=(255, 255, 255))
@@ -1438,11 +1442,11 @@ def _render_mito_frame(ctx: dict[str, Any], active_sc: dict[str, Any], active_id
     orange = (255, 97, 0)
 
     head_acc = crimson if cue in ("split_hook", "myth_stamp") else emerald
-    _draw_hud_header(frame, draw, ctx["logo"], ctx["hook_badge"], t, ctx["total_dur"], head_acc, light_mode=False)
+    _draw_hud_header(frame, draw, ctx["logo"], ctx["hook_badge"], t, ctx["total_dur"], head_acc, light_mode=False, platform=str(ctx.get("platform") or "instagram"))
 
     if cue == "cta_myth":
         _draw_scene_title_block(draw, active_sc["headline"], active_sc.get("sub_badge", ""), sc_elapsed, pill_bg=emerald, pill_fg=(255, 255, 255))
-        _draw_cta_banner_box(frame, draw, cutout, mascot_cta, sc_elapsed, info["full_title"], info["subtitle"], dark_mode=True, accent=emerald, t=t)
+        _draw_cta_banner_box(frame, draw, cutout, mascot_cta, sc_elapsed, info["full_title"], info["subtitle"], dark_mode=True, accent=emerald, t=t, platform=str(ctx.get("platform") or "instagram"))
         return frame
 
     y_after = _draw_scene_title_block(draw, active_sc["headline"], active_sc.get("sub_badge", ""), sc_elapsed, pill_bg=head_acc, pill_fg=(255, 255, 255))
@@ -1650,6 +1654,7 @@ def render_model_frame(
         "logo": _load_logo(60),
         "cutout": _load_cutout(product, (460, 460)),
         "product": dict(product or {}),
+        "platform": str(script.get("platform") or "instagram").strip().lower(),
         "mascots": _load_mascot_dict(),
         "gold_glow": _bake_radial_glow(420, (250, 204, 21), max_alpha=155),
         "hook_badge": str(script.get("hook_badge") or "FERRETERÍA KALU"),
@@ -1664,16 +1669,21 @@ def render_model_frame(
     return _FRAME_FNS[model_key](ctx, active_sc, active_idx, t, sc_elapsed, seg_d)
 
 
+YT_CLOSING_SPOKEN = "¡Suscribite al canal y visitá ferreteriakalu.com.ar!"
+
+
 def _draw_styled_outro(
     model_key: str,
     mascot_cta: Image.Image | None,
     logo_large: Image.Image | None,
     show_closing: bool = True,
+    platform: str = "instagram",
 ) -> Image.Image:
     is_light = model_key == "tutorial_cards"
+    is_yt = platform == "youtube_shorts"
     bg_c = (245, 239, 230) if is_light else (20, 24, 34)
     txt_c = (24, 27, 34) if is_light else (255, 255, 255)
-    acc = {"blueprint_curioso": (56, 189, 248), "mito_realidad": (22, 163, 74)}.get(model_key, (255, 97, 0))
+    acc = (220, 38, 38) if is_yt else {"blueprint_curioso": (56, 189, 248), "mito_realidad": (22, 163, 74)}.get(model_key, (255, 97, 0))
     card = Image.new("RGB", (VIDEO_W, VIDEO_H), bg_c)
     draw = ImageDraw.Draw(card)
     draw.rectangle([0, 0, VIDEO_W, 18], fill=acc)
@@ -1685,6 +1695,19 @@ def _draw_styled_outro(
 
     if mascot_cta is not None:
         _paste_centered_scaled(card, mascot_cta, VIDEO_W // 2, 710, 0.88)
+
+    if is_yt:
+        _draw_centered_wrapped(draw, "ENCONTRÁ TODO EN NUESTRA WEB", _font(FONT_BLACK, 52), VIDEO_W // 2, 1100, 880, fill=txt_c, line_gap=18)
+        draw.rounded_rectangle([120, 1295, VIDEO_W - 120, 1415], radius=28, fill=(220, 38, 38))
+        f_web = _font(FONT_BLACK, 42)
+        web_txt = "FERRETERIAKALU.COM.AR"
+        wb = draw.textbbox((0, 0), web_txt, font=f_web)
+        draw.text(((VIDEO_W - (wb[2] - wb[0])) // 2, 1330), web_txt, font=f_web, fill=(255, 255, 255))
+        if show_closing:
+            draw.rounded_rectangle([200, 1455, VIDEO_W - 200, 1545], radius=24, fill=(255, 97, 0))
+            _draw_centered_wrapped(draw, "SUSCRIBITE · DALE LIKE", _font(FONT_BLACK, 38), VIDEO_W // 2, 1478, 660, fill=(255, 255, 255))
+        _draw_centered_wrapped(draw, "Un nuevo consejo práctico cada día en Ferretería KALU", _font(FONT_BOLD, 26), VIDEO_W // 2, 1585, 860, fill=(95, 102, 118) if is_light else (200, 210, 224))
+        return card
 
     _draw_centered_wrapped(draw, "CONSEGUILO EN FERRETERÍA KALU", _font(FONT_BLACK, 56), VIDEO_W // 2, 1110, 880, fill=txt_c, line_gap=20)
     draw.rounded_rectangle([140, 1335, VIDEO_W - 140, 1455], radius=28, fill=(255, 97, 0))
@@ -1711,6 +1734,7 @@ def render_styled_reel(
     scenes = list(script.get("scenes") or [])
     if not scenes:
         raise ValueError("El guion no tiene escenas.")
+    platform = str(script.get("platform") or "instagram").strip().lower()
 
     output_mp4 = Path(output_mp4)
     output_mp4.parent.mkdir(parents=True, exist_ok=True)
@@ -1731,12 +1755,13 @@ def render_styled_reel(
             scene_synth.append(res)
             tts_providers.add(str(res.get("provider", "edge_tts")))
 
-        closing_res = synthesize_speech(CLOSING_OUTRO_SPOKEN, tmp_dir / "closing_outro.wav", speaker="kalu")
+        spoken_closing = YT_CLOSING_SPOKEN if platform == "youtube_shorts" else CLOSING_OUTRO_SPOKEN
+        closing_res = synthesize_speech(spoken_closing, tmp_dir / "closing_outro.wav", speaker="kalu")
         tts_providers.add(str(closing_res.get("provider", "edge_tts")))
 
         intro_silence = 0.25
         base_inter = [0.16 for _ in range(max(0, len(scenes) - 1))]
-        closing_pause = CLOSING_PAUSE_SEC
+        closing_pause = 0.7 if platform == "youtube_shorts" else CLOSING_PAUSE_SEC
         closing_tail = 1.1
 
         spoken_sum = sum(r["duration"] for r in scene_synth) + float(closing_res["duration"])
@@ -1807,14 +1832,15 @@ def render_styled_reel(
         mascots = _load_mascot_dict()
         logo_small = _load_logo(60)
         logo_large = _load_logo(152)
-        outro_card_wait = _draw_styled_outro(model_key, mascots.get("cta"), logo_large, show_closing=False)
-        outro_card_final = _draw_styled_outro(model_key, mascots.get("cta"), logo_large, show_closing=True)
+        outro_card_wait = _draw_styled_outro(model_key, mascots.get("cta"), logo_large, show_closing=False, platform=platform)
+        outro_card_final = _draw_styled_outro(model_key, mascots.get("cta"), logo_large, show_closing=True, platform=platform)
 
         ctx = {
             "bg": bg,
             "logo": logo_small,
             "cutout": _load_cutout(product, (460, 460)),
             "product": dict(product or {}),
+            "platform": platform,
             "mascots": mascots,
             "gold_glow": _bake_radial_glow(420, (250, 204, 21), max_alpha=155),
             "hook_badge": str(script.get("hook_badge") or "FERRETERÍA KALU"),
