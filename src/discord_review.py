@@ -33,10 +33,27 @@ from weekly_planner import (
 STATE_PATH = ROOT_DIR / "state" / "catalog.json"
 PENDING_REVIEW_PATH = ROOT_DIR / "state" / "pending_review.json"
 PENDING_REELS_PATH = ROOT_DIR / "state" / "pending_reels.json"
+PENDING_SHORTS_PATH = ROOT_DIR / "state" / "pending_shorts.json"
 DISCORD_API = "https://discord.com/api/v10"
 
 APPROVE_RE = re.compile(
-    r"^\s*(?:✅|aprobar|aprobado|confirmar|confirmado|ok|listo|dale|si|sí)\b",
+    r"(?:^|\b)(?:✅|aprobar|aprobado|apruebo|arpuebo|confirmar|confirmado|confirmo|ok|listo|dale|si|sí)\b",
+    re.IGNORECASE,
+)
+APPROVE_REELS_CMD_RE = re.compile(
+    r"(?:^|[\s,;])a/r(?=$|[\s,;])|\b(?:apruebo|arpuebo|aprobar|confirmar|confirmo)\s+reels?\b",
+    re.IGNORECASE,
+)
+APPROVE_SHORTS_CMD_RE = re.compile(
+    r"(?:^|[\s,;])a/s(?=$|[\s,;])|\b(?:apruebo|arpuebo|aprobar|confirmar|confirmo)\s+shor(?:t|ts)?\b",
+    re.IGNORECASE,
+)
+APPROVE_POSTS_CMD_RE = re.compile(
+    r"(?:^|[\s,;])a/p(?=$|[\s,;])|\b(?:apruebo|arpuebo|aprobar|confirmar|confirmo)\s+posts?\b",
+    re.IGNORECASE,
+)
+APPROVE_STORIES_CMD_RE = re.compile(
+    r"(?:^|[\s,;])a/h(?=$|[\s,;])|\b(?:apruebo|arpuebo|aprobar|confirmar|confirmo)\s+(?:historias?|historys?)\b",
     re.IGNORECASE,
 )
 
@@ -463,6 +480,93 @@ def _process_reels_review(
     return "MODIFY_REEL"
 
 
+def _approve_shorts_only(
+    shorts_rev: dict[str, Any],
+    approval_dt: dt.datetime,
+    newest_id: str | None,
+    token: str,
+    channel_id: str,
+) -> None:
+    conf_arg = approval_dt.astimezone(ARG_TZ)
+    shorts = shorts_rev.get("plan", {}).get("shorts", [])
+    compat_plan = {
+        "monday": shorts_rev["plan"]["monday"],
+        "friday": shorts_rev["plan"]["friday"],
+        "days": [{"date": s["date"], "items": [s]} for s in shorts],
+    }
+    resched = reschedule_plan_for_confirmation(compat_plan, conf_arg)
+    shorts_rev["status"] = "CONFIRMED"
+    shorts_rev["confirmed_at"] = conf_arg.isoformat()
+    shorts_rev["publish_not_before"] = resched["publish_not_before"]
+    shorts_rev["reschedule_summary"] = resched["summary"]
+    if newest_id:
+        shorts_rev["last_checked_message_id"] = newest_id
+    _save_json(PENDING_SHORTS_PATH, shorts_rev)
+
+    post_discord_bot_message(
+        channel_id,
+        {
+            "title": "✅ YouTube Shorts confirmados — Listos para publicar",
+            "url": shorts_rev.get("pending_url", ""),
+            "color": 0x22C55E,
+            "description": (
+                f"Confirmados los **{len(shorts)} YouTube Shorts** de la semana **{shorts_rev.get('week_folder', '')}**.\n\n"
+                f"🗓️ {resched['summary']}"
+            )[:4000],
+            "footer": {"text": "Ferretería KALU · Shorts aprobados"},
+        },
+        bot_token=token,
+    )
+
+
+def _approve_posts_or_stories(
+    review: dict[str, Any],
+    approve_posts: bool,
+    approve_stories: bool,
+    approval_dt: dt.datetime,
+    newest_id: str | None,
+    token: str,
+    channel_id: str,
+    drive_mode: str,
+) -> None:
+    conf_arg = approval_dt.astimezone(ARG_TZ)
+    if not review.get("publish_not_before"):
+        resched = reschedule_plan_for_confirmation(review["plan"], conf_arg)
+        review["publish_not_before"] = resched["publish_not_before"]
+        review["reschedule_summary"] = resched["summary"]
+
+    if approve_posts:
+        review["posts_status"] = "CONFIRMED"
+    if approve_stories:
+        review["stories_status"] = "CONFIRMED"
+
+    if review.get("posts_status") == "CONFIRMED" and review.get("stories_status") == "CONFIRMED":
+        review["status"] = "CONFIRMED"
+    review["confirmed_at"] = conf_arg.isoformat()
+    if newest_id:
+        review["last_checked_message_id"] = newest_id
+    _save_json(PENDING_REVIEW_PATH, review)
+
+    labels = []
+    if approve_posts:
+        labels.append("Posts")
+    if approve_stories:
+        labels.append("Historias")
+    post_discord_bot_message(
+        channel_id,
+        {
+            "title": f"✅ {' y '.join(labels)} confirmados — Listos para Instagram",
+            "url": review.get("pending_url", ""),
+            "color": 0x22C55E,
+            "description": (
+                f"Quedaron confirmados: **{' y '.join(labels)}** de la semana **{review.get('week_folder', '')}**."
+            ),
+            "footer": {"text": "Ferretería KALU · Aprobación parcial/total registrada"},
+        },
+        bot_token=token,
+    )
+
+
 def process_review(check_only: bool = False, drive_mode: str = "api") -> str:
     has_posts = False
     posts_rev: dict[str, Any] = {}
@@ -476,18 +580,78 @@ def process_review(check_only: bool = False, drive_mode: str = "api") -> str:
         reels_rev = _load_json(PENDING_REELS_PATH)
         has_reels = reels_rev.get("status") == "PENDING_REVIEW"
 
-    if not has_posts and not has_reels:
+    has_shorts = False
+    shorts_rev: dict[str, Any] = {}
+    if PENDING_SHORTS_PATH.exists():
+        shorts_rev = _load_json(PENDING_SHORTS_PATH)
+        has_shorts = shorts_rev.get("status") == "PENDING_REVIEW"
+
+    if not has_posts and not has_reels and not has_shorts:
         print("NO_PENDING_REVIEW")
         return "NONE"
 
     token = os.environ.get("DISCORD_BOT_TOKEN", "").strip()
     channel_id = (
         os.environ.get("DISCORD_CHANNEL_ID", "").strip()
-        or str((posts_rev if has_posts else reels_rev).get("discord_channel_id") or "")
+        or str((posts_rev if has_posts else (reels_rev if has_reels else shorts_rev)).get("discord_channel_id") or "")
     ).strip()
     if not token or not channel_id:
         print("BOT_TOKEN_NOT_CONFIGURED")
         return "NONE"
+
+    # Explicit shorthand / category approvals (A/R, A/S, A/P, A/H or "apruebo reels/shorts/posts/historias")
+    # Fetch recent human messages once from the earliest unread cursor across pending states.
+    cursors = [
+        str(d.get("last_checked_message_id") or d.get("review_message_id") or "")
+        for ok, d in ((has_posts, posts_rev), (has_reels, reels_rev), (has_shorts, shorts_rev))
+        if ok
+    ]
+    cursors = [c for c in cursors if c.isdigit()]
+    min_cursor = str(min(int(c) for c in cursors)) if cursors else None
+    all_humans = _fetch_human_messages(channel_id, min_cursor, token)
+    newest_global_id = all_humans[-1]["id"] if all_humans else min_cursor
+
+    explicit_actions: list[str] = []
+    if all_humans:
+        combined_all = "\n".join(str(m.get("content", "")).strip() for m in all_humans)
+        low_all = combined_all.lower()
+        if "corregir" not in low_all and "cambiar" not in low_all:
+            if has_reels and APPROVE_REELS_CMD_RE.search(combined_all):
+                explicit_actions.append("APPROVE_REEL")
+            if has_shorts and APPROVE_SHORTS_CMD_RE.search(combined_all):
+                explicit_actions.append("APPROVE_SHORTS")
+            if has_posts and APPROVE_POSTS_CMD_RE.search(combined_all):
+                explicit_actions.append("APPROVE_POSTS")
+            if has_posts and APPROVE_STORIES_CMD_RE.search(combined_all):
+                explicit_actions.append("APPROVE_STORIES")
+
+    if not explicit_actions and has_shorts:
+        s_msg_id = shorts_rev.get("review_message_id")
+        if s_msg_id and _has_approve_reaction(channel_id, s_msg_id, token):
+            explicit_actions.append("APPROVE_SHORTS")
+
+    if explicit_actions:
+        if check_only:
+            print(f"ACTION={explicit_actions[0]}")
+            return explicit_actions[0]
+        approval_dt = _parse_discord_approval_time(all_humans)
+        if "APPROVE_REEL" in explicit_actions and has_reels:
+            _process_reels_review(reels_rev, "APPROVE_REEL", all_humans, newest_global_id, token, channel_id, drive_mode)
+        if "APPROVE_SHORTS" in explicit_actions and has_shorts:
+            _approve_shorts_only(shorts_rev, approval_dt, newest_global_id, token, channel_id)
+        if ("APPROVE_POSTS" in explicit_actions or "APPROVE_STORIES" in explicit_actions) and has_posts:
+            _approve_posts_or_stories(
+                posts_rev,
+                approve_posts="APPROVE_POSTS" in explicit_actions,
+                approve_stories="APPROVE_STORIES" in explicit_actions,
+                approval_dt=approval_dt,
+                newest_id=newest_global_id,
+                token=token,
+                channel_id=channel_id,
+                drive_mode=drive_mode,
+            )
+        print(f"ACTION={explicit_actions[0]}_DONE")
+        return explicit_actions[0]
 
     if has_reels:
         r_action, r_msgs, r_newest = _decide_reels_action(reels_rev, token, channel_id, has_posts_pending=has_posts)

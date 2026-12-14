@@ -701,5 +701,7 @@
     ]
   },
   "publish_not_before": "2026-12-14T10:30:00-03:00",
-  "reschedule_summary": "Confirmado a tiempo: arranca el Lunes 2026-12-14 a las 10:30 hs (calendario original)."
+  "reschedule_summary": "Confirmado a tiempo: arranca el Lunes 2026-12-14 a las 10:30 hs (calendario original).",
+  "posts_status": "CONFIRMED",
+  "stories_status": "CONFIRMED"
 }

@@ -2,8 +2,8 @@ name: Revisión y Correcciones por Discord KALU
 
 on:
   schedule:
-    # Revisa cada 20 minutos si hay confirmación (APROBAR/✅) o pedido de cambio en Discord
-    - cron: '*/20 * * * *'
+    # Revisa cada 5 minutos si hay confirmación (APROBAR/A/R/A/S/A/P/A/H/✅) o pedido de cambio en Discord
+    - cron: '*/5 * * * *'
   workflow_dispatch:
     inputs:
       send_captions_preview:
@@ -54,7 +54,7 @@ jobs:
           python src/discord_review.py --send-captions-review
 
       - name: Install Drive deps for APPROVE
-        if: steps.gate.outputs.action == 'APPROVE' || steps.gate.outputs.action == 'APPROVE_REEL'
+        if: startsWith(steps.gate.outputs.action, 'APPROVE')
         run: |
           pip install --quiet google-api-python-client google-auth requests
 
@@ -71,7 +71,7 @@ jobs:
           python -m playwright install chromium --with-deps
 
       - name: Apply Discord review action
-        if: steps.gate.outputs.action == 'APPROVE' || steps.gate.outputs.action == 'MODIFY' || steps.gate.outputs.action == 'APPROVE_REEL' || steps.gate.outputs.action == 'MODIFY_REEL'
+        if: steps.gate.outputs.action != 'NONE' && github.event.inputs.send_captions_preview != 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
@@ -86,7 +86,7 @@ jobs:
           python src/discord_review.py
 
       - name: Commit updated review state
-        if: steps.gate.outputs.action == 'APPROVE' || steps.gate.outputs.action == 'MODIFY' || steps.gate.outputs.action == 'APPROVE_REEL' || steps.gate.outputs.action == 'MODIFY_REEL' || github.event.inputs.send_captions_preview == 'true'
+        if: (steps.gate.outputs.action != 'NONE' && steps.gate.outputs.action != '') || github.event.inputs.send_captions_preview == 'true'
         run: |
           git config user.name "KALU Bot"
           git config user.email "actions@users.noreply.github.com"

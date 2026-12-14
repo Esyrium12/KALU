@@ -1,7 +1,7 @@
 {
-  "status": "PENDING_REVIEW",
+  "status": "CONFIRMED",
   "created_at": "2026-12-14T00:46:22.085059-03:00",
-  "confirmed_at": null,
+  "confirmed_at": "2026-12-14T15:04:13.623868-03:00",
   "week_folder": "Semana_2026-12-14_al_2026-12-18",
   "week_folder_id": "161CdeEmm2EIAYGzuE1hVQS1ZbHwKQqgy",
   "reels_folder_id": "1jGSDr2ciirfXSmMdJdEosb2pS0WyV-za",
@@ -147,7 +147,10 @@
           "elevenlabs"
         ],
         "drive_file_id": "1Y1DCn2BRpOgZUZDrfqlvVAQMoN0xez-9",
-        "drive_file_url": "https://drive.google.com/file/d/1Y1DCn2BRpOgZUZDrfqlvVAQMoN0xez-9/view"
+        "drive_file_url": "https://drive.google.com/file/d/1Y1DCn2BRpOgZUZDrfqlvVAQMoN0xez-9/view",
+        "scheduled_date": "2026-12-14",
+        "scheduled_hour": "14:00 hs",
+        "deferred_to_next_week": false
       },
       {
         "piece_number": 2,
@@ -281,7 +284,10 @@
           "elevenlabs"
         ],
         "drive_file_id": "1p3giREp6_hohCkbg8ppg_7HOodrDkdEm",
-        "drive_file_url": "https://drive.google.com/file/d/1p3giREp6_hohCkbg8ppg_7HOodrDkdEm/view"
+        "drive_file_url": "https://drive.google.com/file/d/1p3giREp6_hohCkbg8ppg_7HOodrDkdEm/view",
+        "scheduled_date": "2026-12-15",
+        "scheduled_hour": "18:30 hs",
+        "deferred_to_next_week": false
       },
       {
         "piece_number": 3,
@@ -415,7 +421,10 @@
           "elevenlabs"
         ],
         "drive_file_id": "10vKwcsJRL4py7n2XJhjVceknwYP3SGWD",
-        "drive_file_url": "https://drive.google.com/file/d/10vKwcsJRL4py7n2XJhjVceknwYP3SGWD/view"
+        "drive_file_url": "https://drive.google.com/file/d/10vKwcsJRL4py7n2XJhjVceknwYP3SGWD/view",
+        "scheduled_date": "2026-12-16",
+        "scheduled_hour": "18:30 hs",
+        "deferred_to_next_week": false
       },
       {
         "piece_number": 4,
@@ -549,7 +558,10 @@
           "elevenlabs"
         ],
         "drive_file_id": "1Mg-uIyJWgiMlb0ul4wKuFOyO_bj0hMP8",
-        "drive_file_url": "https://drive.google.com/file/d/1Mg-uIyJWgiMlb0ul4wKuFOyO_bj0hMP8/view"
+        "drive_file_url": "https://drive.google.com/file/d/1Mg-uIyJWgiMlb0ul4wKuFOyO_bj0hMP8/view",
+        "scheduled_date": "2026-12-17",
+        "scheduled_hour": "18:30 hs",
+        "deferred_to_next_week": false
       },
       {
         "piece_number": 5,
@@ -683,8 +695,13 @@
           "elevenlabs"
         ],
         "drive_file_id": "1jV5XaW8bLZISIMR-KWCK5tAYqHE7AdPo",
-        "drive_file_url": "https://drive.google.com/file/d/1jV5XaW8bLZISIMR-KWCK5tAYqHE7AdPo/view"
+        "drive_file_url": "https://drive.google.com/file/d/1jV5XaW8bLZISIMR-KWCK5tAYqHE7AdPo/view",
+        "scheduled_date": "2026-12-18",
+        "scheduled_hour": "18:30 hs",
+        "deferred_to_next_week": false
       }
     ]
-  }
+  },
+  "publish_not_before": "2026-12-14T10:30:00-03:00",
+  "reschedule_summary": "Aprobado manualmente: publicación inmediata para hoy Lunes 14/12 y Lun-Vie."
 }

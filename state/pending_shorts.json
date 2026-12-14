@@ -1,5 +1,5 @@
 {
-  "status": "PENDING_REVIEW",
+  "status": "CONFIRMED",
   "created_at": "2026-12-14T00:42:14.928290-03:00",
   "week_folder": "Shorts_2026-12-14_al_2026-12-18",
   "shorts_folder_id": "17B5Ae4MhGskZCa5w99aSMMhKxvYtCWWA",
@@ -142,7 +142,10 @@
           "elevenlabs"
         ],
         "drive_file_id": "1LY_rvpUagRlpDY2HZxnNEOyx0mKJpwBR",
-        "drive_file_url": "https://drive.google.com/file/d/1LY_rvpUagRlpDY2HZxnNEOyx0mKJpwBR/view"
+        "drive_file_url": "https://drive.google.com/file/d/1LY_rvpUagRlpDY2HZxnNEOyx0mKJpwBR/view",
+        "scheduled_date": "2026-12-14",
+        "scheduled_hour": "14:00 hs",
+        "deferred_to_next_week": false
       },
       {
         "piece_number": 2,
@@ -274,7 +277,10 @@
           "elevenlabs"
         ],
         "drive_file_id": "1Mxab5pHoLbQqdjaxG0ksrU89jVFVszOr",
-        "drive_file_url": "https://drive.google.com/file/d/1Mxab5pHoLbQqdjaxG0ksrU89jVFVszOr/view"
+        "drive_file_url": "https://drive.google.com/file/d/1Mxab5pHoLbQqdjaxG0ksrU89jVFVszOr/view",
+        "scheduled_date": "2026-12-15",
+        "scheduled_hour": "19:00 hs",
+        "deferred_to_next_week": false
       },
       {
         "piece_number": 3,
@@ -406,7 +412,10 @@
           "elevenlabs"
         ],
         "drive_file_id": "1TCaJqEwn_9keB6IvAvgOK0Tn58d2qW3t",
-        "drive_file_url": "https://drive.google.com/file/d/1TCaJqEwn_9keB6IvAvgOK0Tn58d2qW3t/view"
+        "drive_file_url": "https://drive.google.com/file/d/1TCaJqEwn_9keB6IvAvgOK0Tn58d2qW3t/view",
+        "scheduled_date": "2026-12-16",
+        "scheduled_hour": "19:00 hs",
+        "deferred_to_next_week": false
       },
       {
         "piece_number": 4,
@@ -538,7 +547,10 @@
           "elevenlabs"
         ],
         "drive_file_id": "1mUmGMpxPP8IEQCUGK1G_z3yAm2JEMUsv",
-        "drive_file_url": "https://drive.google.com/file/d/1mUmGMpxPP8IEQCUGK1G_z3yAm2JEMUsv/view"
+        "drive_file_url": "https://drive.google.com/file/d/1mUmGMpxPP8IEQCUGK1G_z3yAm2JEMUsv/view",
+        "scheduled_date": "2026-12-17",
+        "scheduled_hour": "19:00 hs",
+        "deferred_to_next_week": false
       },
       {
         "piece_number": 5,
@@ -670,8 +682,14 @@
           "elevenlabs"
         ],
         "drive_file_id": "1TuofWdPqvWmi0zxOh9lS3ddP8sQvd_6Q",
-        "drive_file_url": "https://drive.google.com/file/d/1TuofWdPqvWmi0zxOh9lS3ddP8sQvd_6Q/view"
+        "drive_file_url": "https://drive.google.com/file/d/1TuofWdPqvWmi0zxOh9lS3ddP8sQvd_6Q/view",
+        "scheduled_date": "2026-12-18",
+        "scheduled_hour": "19:00 hs",
+        "deferred_to_next_week": false
       }
     ]
-  }
+  },
+  "confirmed_at": "2026-12-14T15:04:13.623868-03:00",
+  "publish_not_before": "2026-12-14T10:30:00-03:00",
+  "reschedule_summary": "Aprobado manualmente: listo para publicar en YouTube apenas se carguen los Secrets."
 }

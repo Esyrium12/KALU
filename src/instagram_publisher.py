@@ -234,12 +234,31 @@ def parse_scheduled_datetime(day_date_str: str, suggested_hour: str) -> dt.datet
     return dt.datetime(d.year, d.month, d.day, hour, minute, tzinfo=ARG_TZ)
 
 
+def _is_item_approved(review: dict[str, Any], item: dict[str, Any]) -> bool:
+    if review.get("status") == "CONFIRMED":
+        return True
+    fmt = item.get("format", "post")
+    if fmt == "post" and review.get("posts_status") == "CONFIRMED":
+        return True
+    if fmt == "story" and review.get("stories_status") == "CONFIRMED":
+        return True
+    return False
+
+
+def _has_any_approval(review: dict[str, Any]) -> bool:
+    return (
+        review.get("status") == "CONFIRMED"
+        or review.get("posts_status") == "CONFIRMED"
+        or review.get("stories_status") == "CONFIRMED"
+    )
+
+
 def find_due_items(
     review: dict[str, Any],
     now: dt.datetime | None = None,
 ) -> list[tuple[dict[str, Any], dict[str, Any], dt.datetime]]:
-    """Return due unpublished items strictly only if review status is CONFIRMED."""
-    if review.get("status") != "CONFIRMED":
+    """Return due unpublished items strictly only if approved (status, posts_status, or stories_status == CONFIRMED)."""
+    if not _has_any_approval(review):
         return []
 
     now_arg = (now or dt.datetime.now(ARG_TZ)).astimezone(ARG_TZ)
@@ -258,6 +277,8 @@ def find_due_items(
     for day in review.get("plan", {}).get("days", []):
         fallback_date = str(day.get("date", ""))
         for item in day.get("items", []):
+            if not _is_item_approved(review, item):
+                continue
             if item.get("published_at") or item.get("publish_failed") or item.get("deferred_to_next_week"):
                 continue
             eff_date = str(item.get("scheduled_date") or fallback_date)
@@ -740,7 +761,7 @@ def run_check_only() -> str:
     posts_due = False
     if PENDING_REVIEW_PATH.exists():
         review = _load_json(PENDING_REVIEW_PATH)
-        if review.get("status") == "CONFIRMED" and find_due_items(review):
+        if _has_any_approval(review) and find_due_items(review):
             posts_due = True
 
     reels_due = False
@@ -824,7 +845,7 @@ def publish_items(
             print(f"La pieza #{piece_number} ya fue publicada el {targets[0][1]['published_at']}.")
             return 0
     else:
-        if status != "CONFIRMED":
+        if not _has_any_approval(review):
             print(f"Semana en estado '{status}' (requiere CONFIRMED). Sin publicaciones.")
             return 0
         targets = find_due_items(review)[:MAX_ITEMS_PER_RUN]
