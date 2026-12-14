@@ -1,10 +1,10 @@
 {
   "status": "PENDING_REVIEW",
-  "created_at": "2026-12-13T23:44:15.610841-03:00",
+  "created_at": "2026-12-14T00:42:14.928290-03:00",
   "week_folder": "Shorts_2026-12-14_al_2026-12-18",
   "shorts_folder_id": "17B5Ae4MhGskZCa5w99aSMMhKxvYtCWWA",
   "pending_url": "https://drive.google.com/drive/folders/17B5Ae4MhGskZCa5w99aSMMhKxvYtCWWA",
-  "review_message_id": "1581864368021311510",
+  "review_message_id": "1581878962114658396",
   "discord_channel_id": "1580676254846156830",
   "plan": {
     "week_folder": "Shorts_2026-12-14_al_2026-12-18",
@@ -136,8 +136,8 @@
           "youtube_description": "Cómo Usar Tarugos con Tope en 3 Pasos Fáciles #Shorts\n\nTema: TARUGO C/TOPE NYLON 6MM\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
           "platform": "youtube_shorts"
         },
-        "duration_sec": 40.56,
-        "size_bytes": 2177189,
+        "duration_sec": 40.05,
+        "size_bytes": 2192229,
         "tts_providers": [
           "elevenlabs"
         ],
@@ -268,8 +268,8 @@
           "youtube_description": "¿Tornillo o remache? La verdad sobre fijaciones #Shorts\n\nTema: REMACHE CABEZA ALOMADA 4X10\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
           "platform": "youtube_shorts"
         },
-        "duration_sec": 39.63,
-        "size_bytes": 2867591,
+        "duration_sec": 41.3,
+        "size_bytes": 3000341,
         "tts_providers": [
           "elevenlabs"
         ],
@@ -400,8 +400,8 @@
           "youtube_description": "El secreto de la unión doble para plomería #Shorts\n\nTema: UNION DOBLE CON JUNTA 1/2\" PPN\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
           "platform": "youtube_shorts"
         },
-        "duration_sec": 42.23,
-        "size_bytes": 3767043,
+        "duration_sec": 41.12,
+        "size_bytes": 3771112,
         "tts_providers": [
           "elevenlabs"
         ],
@@ -532,8 +532,8 @@
           "youtube_description": "¿Caño PVC Liviano o Reforzado 3.2? Descubrí cuál elegir #Shorts\n\nTema: CAÑO PVC 40 3,2 X 4M\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
           "platform": "youtube_shorts"
         },
-        "duration_sec": 42.7,
-        "size_bytes": 2896233,
+        "duration_sec": 42.97,
+        "size_bytes": 2881532,
         "tts_providers": [
           "elevenlabs"
         ],
@@ -664,8 +664,8 @@
           "youtube_description": "Cómo reparar bisagras flojas fácil con tornillos fix #Shorts\n\nTema: TORNILLO FIX DORADO 3.5X13\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
           "platform": "youtube_shorts"
         },
-        "duration_sec": 41.95,
-        "size_bytes": 2187456,
+        "duration_sec": 41.44,
+        "size_bytes": 2227498,
         "tts_providers": [
           "elevenlabs"
         ],
