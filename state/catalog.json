@@ -595,7 +595,8 @@
       "times_used": 1,
       "last_used_at": "2026-12-10T17:45:17.155719-03:00",
       "last_variant": "C",
-      "reel_times_used": 1
+      "reel_times_used": 1,
+      "needs_better_photo": true
     },
     {
       "id": "disyuntor_diferencial_bipolar_sica",
@@ -635,7 +636,8 @@
       "times_used": 1,
       "last_used_at": "2026-12-10T17:45:17.155719-03:00",
       "last_variant": "C",
-      "reel_times_used": 1
+      "reel_times_used": 1,
+      "needs_better_photo": true
     },
     {
       "id": "detector_movimiento_sica_techo_360",
@@ -794,7 +796,8 @@
       "added_at": "2026-12-10T17:43:54.891871-03:00",
       "times_used": 1,
       "last_used_at": "2026-12-10T17:45:17.155719-03:00",
-      "last_variant": "C"
+      "last_variant": "C",
+      "needs_better_photo": true
     }
   ],
   "detected_shelf_backlog": [
