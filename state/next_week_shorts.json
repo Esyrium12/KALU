@@ -1,0 +1,680 @@
+{
+  "status": "PENDING_REVIEW",
+  "created_at": "2026-12-15T14:11:30.816872-03:00",
+  "week_folder": "Shorts_2026-12-21_al_2026-12-25",
+  "shorts_folder_id": "1pMM6p6OSV38pkRvsrYM5NKmjtEuO5RTi",
+  "pending_url": "https://drive.google.com/drive/folders/1pMM6p6OSV38pkRvsrYM5NKmjtEuO5RTi",
+  "review_message_id": "1582445008257024040",
+  "discord_channel_id": "1580676254846156830",
+  "plan": {
+    "week_folder": "Shorts_2026-12-21_al_2026-12-25",
+    "monday": "2026-12-21",
+    "friday": "2026-12-25",
+    "total_pieces": 5,
+    "shorts": [
+      {
+        "piece_number": 1,
+        "short_number": 1,
+        "day_label": "Lunes",
+        "date": "2026-12-21",
+        "suggested_hour": "12:30 hs",
+        "theme_id": "paso_a_paso",
+        "theme_label": "Paso a paso de ferretería",
+        "theme": {
+          "id": "paso_a_paso",
+          "label": "Paso a paso de ferretería",
+          "hook_badge": "PASO A PASO",
+          "visual_model": "tutorial_cards",
+          "mood": "upbeat",
+          "prompt_focus": "Explicá en 3 pasos claros, dinámicos y entretenidos cómo usar este elemento de ferretería para lograr un resultado profesional sin errores."
+        },
+        "product_id": "shorts_remache_pop_4x10",
+        "product": {
+          "id": "shorts_remache_pop_4x10",
+          "brand": "KALU BULONERÍA",
+          "title": "REMACHE CABEZA ALOMADA 4X10 Y REMACHADORA",
+          "subtitle": "UNIÓN FIRME EN CHAPA, ALUMINIO Y PERFILES EN SEGUNDOS",
+          "cutout_path": "assets/shorts_cutouts/shorts_remache_pop_4x10.png",
+          "bullets": [
+            {
+              "head": "NO SE AFLOJA",
+              "desc": "RESISTE VIBRACIONES DONDE EL TORNILLO FALLA"
+            },
+            {
+              "head": "DESDE UN SOLO LADO",
+              "desc": "FIJA PERFILES CIEGOS SIN ACCESO TRASERO"
+            },
+            {
+              "head": "ALUMINIO 4X10MM",
+              "desc": "TERMINACIÓN PROLIJA Y RESISTENTE A ÓXIDO"
+            }
+          ]
+        },
+        "filename": "short_01_paso_a_paso.mp4",
+        "cover_filename": "short_01_paso_a_paso_portada.jpg",
+        "script": {
+          "title": "REMACHE POP 4X10 PASO A PASO",
+          "hook_badge": "PASO A PASO",
+          "mood": "upbeat",
+          "visual_model": "tutorial_cards",
+          "caption_ig": "Conseguí un acabado profesional en tus paredes siguiendo este proceso simple con los tornillos adecuados para una fijación firme y segura.",
+          "hashtags": [
+            "#Shorts",
+            "#FerreteriaKALU",
+            "#Herramientas",
+            "#Bricolaje"
+          ],
+          "scenes": [
+            {
+              "pose": "saludo",
+              "narration": "Bienvenidos a Ferretería KALU. Hoy instalaremos placas de yeso utilizando tornillos drywall de rosca gruesa correctamente.",
+              "headline": "FIJACION DE DRYWALL",
+              "sub_badge": "RESULTADO PROFESIONAL",
+              "show_product": false,
+              "sfx": "pop",
+              "camera": "push_in",
+              "vfx": "none",
+              "visual_cue": "intro_product"
+            },
+            {
+              "pose": "mostrando",
+              "narration": "Paso uno: posicione la placa sobre los perfiles de madera asegurándose de que quede perfectamente alineada siempre.",
+              "headline": "POSICIONAR LA PLACA",
+              "sub_badge": "ALINEACION PRECISA",
+              "show_product": false,
+              "sfx": "none",
+              "camera": "pan_right",
+              "vfx": "none",
+              "visual_cue": "angle_gauge"
+            },
+            {
+              "pose": "explicando",
+              "narration": "Paso dos: utilice el tornillo ocho por uno y cuarto manteniendo una profundidad de atornillado constante y firme.",
+              "headline": "ATORNILLADO CORRECTO",
+              "sub_badge": "PROFUNDIDAD ADECUADA",
+              "show_product": true,
+              "sfx": "grinder",
+              "camera": "action_shake",
+              "vfx": "motes",
+              "visual_cue": "wall_pass"
+            },
+            {
+              "pose": "mostrando",
+              "narration": "Paso tres: verifique que la cabeza del tornillo quede apenas debajo de la superficie del papel de placa.",
+              "headline": "AJUSTE FINAL",
+              "sub_badge": "SIN DAÑAR EL PAPEL",
+              "show_product": true,
+              "sfx": "ding",
+              "camera": "push_in",
+              "vfx": "impact_glow",
+              "visual_cue": "checklist_3"
+            },
+            {
+              "pose": "explicando",
+              "narration": "Esta técnica evita errores comunes y garantiza que la estructura soporte el peso sin fisuras ni desprendimientos molestos.",
+              "headline": "EVITA ERRORES",
+              "sub_badge": "ESTRUCTURA SEGURA",
+              "show_product": false,
+              "sfx": "none",
+              "camera": "pull_back",
+              "vfx": "none",
+              "visual_cue": "product_chips"
+            },
+            {
+              "pose": "cta",
+              "narration": "Logre terminaciones impecables en su obra aplicando estos consejos técnicos. Encuentre los mejores insumos para sus proyectos aquí.",
+              "headline": "TERMINACION IMPECABLE",
+              "sub_badge": "CALIDAD GARANTIZADA",
+              "show_product": true,
+              "sfx": "clank",
+              "camera": "pan_left",
+              "vfx": "none",
+              "visual_cue": "cta_editorial"
+            }
+          ],
+          "youtube_title": "Cómo usar remaches pop 4x10 sin que se aflojen #Shorts",
+          "youtube_description": "Instala Drywall como un profesional: 3 pasos clave #Shorts\n\nTema: TORNILLO DRYWAL P/GRUESO 8X1 1/4\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
+          "platform": "youtube_shorts"
+        },
+        "duration_sec": 49.43,
+        "size_bytes": 2556712,
+        "tts_providers": [
+          "elevenlabs"
+        ],
+        "drive_file_id": "1fOGJZKRXk95Hyapeg6Z4rLpJhyM1lAac",
+        "drive_file_url": "https://drive.google.com/file/d/1fOGJZKRXk95Hyapeg6Z4rLpJhyM1lAac/view"
+      },
+      {
+        "piece_number": 2,
+        "short_number": 2,
+        "day_label": "Martes",
+        "date": "2026-12-22",
+        "suggested_hour": "12:30 hs",
+        "theme_id": "mito_vs_realidad",
+        "theme_label": "Mito vs Realidad",
+        "theme": {
+          "id": "mito_vs_realidad",
+          "label": "Mito vs Realidad",
+          "hook_badge": "MITO VS REALIDAD",
+          "visual_model": "mito_realidad",
+          "mood": "curious",
+          "prompt_focus": "Derribá un mito muy común de taller o del hogar con un giro entretenido y explicá la realidad técnica con este producto."
+        },
+        "product_id": "web_6_658",
+        "product": {
+          "id": "web_6_658",
+          "brand": "FERRETERÍA KALU",
+          "title": "TARUGO C/TOPE NYLON 6MM",
+          "subtitle": "STOCK DISPONIBLE EN FERRETERIAKALU.COM.AR",
+          "cutout_path": "assets/shorts_cutouts/shorts_tarugo_nylon_8mm.png",
+          "image_url": "https://yctrltmofneubvxbroqw.supabase.co/storage/v1/object/public/productos/9d391b50-7549-4989-bb01-4c7a1175544e/01a19e98-29c4-7774-af7e-6febaf6e9fcb/01a217c5-5e32-7110-a6ff-56fd11a772d7_m.webp",
+          "bullets": [
+            {
+              "head": "STOCK EN WEB",
+              "desc": "ENCONTRALO EN FERRETERIAKALU.COM.AR"
+            },
+            {
+              "head": "USO PROFESIONAL",
+              "desc": "IDEAL PARA HOGAR, TALLER Y OBRA"
+            },
+            {
+              "head": "ASESORAMIENTO REAL",
+              "desc": "VISITÁ FERRETERIAKALU.COM.AR"
+            }
+          ]
+        },
+        "filename": "short_02_mito_vs_realidad.mp4",
+        "cover_filename": "short_02_mito_vs_realidad_portada.jpg",
+        "script": {
+          "title": "MITO Y REALIDAD EN FIJACIONES",
+          "hook_badge": "MITO VS REALIDAD",
+          "mood": "curious",
+          "visual_model": "mito_realidad",
+          "caption_ig": "Descubrí la importancia de utilizar el tarugo de nylon de 6mm con tope para lograr fijaciones firmes, seguras y profesionales en cada proyecto.",
+          "hashtags": [
+            "#Shorts",
+            "#FerreteriaKALU",
+            "#Herramientas",
+            "#Bricolaje"
+          ],
+          "scenes": [
+            {
+              "pose": "sorprendido",
+              "narration": "¿Pensás que cualquier tarugo plástico sirve para colgar estantes pesados en la pared? ¡Eso es un gran mito!",
+              "headline": "EL MITO DEL TARUGO",
+              "sub_badge": "NO TODOS SIRVEN IGUAL",
+              "show_product": false,
+              "sfx": "whoosh",
+              "camera": "push_in",
+              "vfx": "none",
+              "visual_cue": "split_hook"
+            },
+            {
+              "pose": "explicando",
+              "narration": "Usar accesorios inadecuados provoca que la fijación ceda, arruinando tu trabajo y dañando la estructura completamente.",
+              "headline": "EL RIESGO DE ELEGIR MAL",
+              "sub_badge": "FIJACIONES INESTABLES",
+              "show_product": false,
+              "sfx": "clank",
+              "camera": "pan_right",
+              "vfx": "none",
+              "visual_cue": "myth_stamp"
+            },
+            {
+              "pose": "mostrando",
+              "narration": "La realidad es que el tarugo de nylon de seis milímetros con tope marca la diferencia.",
+              "headline": "LA SOLUCIÓN REAL",
+              "sub_badge": "TARUGO NYLON 6MM CON TOPE",
+              "show_product": true,
+              "sfx": "ding",
+              "camera": "push_in",
+              "vfx": "impact_glow",
+              "visual_cue": "radar_wipe"
+            },
+            {
+              "pose": "explicando",
+              "narration": "Su tope inteligente impide que se hunda en la perforación, asegurando una expansión uniforme y resistente.",
+              "headline": "VENTAJA TÉCNICA",
+              "sub_badge": "EXPANSIÓN UNIFORME Y SEGURA",
+              "show_product": true,
+              "sfx": "pop",
+              "camera": "pan_left",
+              "vfx": "sparks",
+              "visual_cue": "savings_bars"
+            },
+            {
+              "pose": "explicando",
+              "narration": "Es una solución profesional ideal tanto para proyectos del hogar como para exigencias en el taller.",
+              "headline": "USO MULTIPROPÓSITO",
+              "sub_badge": "PARA HOGAR Y TALLER",
+              "show_product": true,
+              "sfx": "whoosh",
+              "camera": "pull_back",
+              "vfx": "motes",
+              "visual_cue": "bulb_spotlight"
+            },
+            {
+              "pose": "cta",
+              "narration": "Asegurá tus instalaciones con la calidad recomendada para lograr fijaciones firmes, precisas y duraderas siempre.",
+              "headline": "FIJACIÓN PERFECCIONADA",
+              "sub_badge": "RESULTADOS RESISTENTES",
+              "show_product": true,
+              "sfx": "ding",
+              "camera": "push_in",
+              "vfx": "impact_glow",
+              "visual_cue": "cta_myth"
+            }
+          ],
+          "youtube_title": "¿Cualquier tarugo sirve? ¡Desmentimos este mito! #Shorts",
+          "youtube_description": "¿Cualquier tarugo sirve? ¡Desmentimos este mito! #Shorts\n\nTema: TARUGO C/TOPE NYLON 6MM\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
+          "platform": "youtube_shorts"
+        },
+        "duration_sec": 43.81,
+        "size_bytes": 2854686,
+        "tts_providers": [
+          "elevenlabs"
+        ],
+        "drive_file_id": "171nmNsCWFtHWRx9JQEFeS3E-7EHgSXCh",
+        "drive_file_url": "https://drive.google.com/file/d/171nmNsCWFtHWRx9JQEFeS3E-7EHgSXCh/view"
+      },
+      {
+        "piece_number": 3,
+        "short_number": 3,
+        "day_label": "Miércoles",
+        "date": "2026-12-23",
+        "suggested_hour": "12:30 hs",
+        "theme_id": "dato_curioso",
+        "theme_label": "Dato curioso de ferretería",
+        "theme": {
+          "id": "dato_curioso",
+          "label": "Dato curioso de ferretería",
+          "hook_badge": "DATO CURIOSO",
+          "visual_model": "blueprint_curioso",
+          "mood": "curious",
+          "prompt_focus": "Contá un dato curioso llamativo sobre por qué existe o cómo funciona este elemento de ferretería y sorprendé en los primeros 3 segundos."
+        },
+        "product_id": "web_6_1517",
+        "product": {
+          "id": "web_6_1517",
+          "brand": "FERRETERÍA KALU",
+          "title": "CUÑAS P/ARCO ELEVADOR P/CERAMICOS",
+          "subtitle": "STOCK DISPONIBLE EN FERRETERIAKALU.COM.AR",
+          "cutout_path": "assets/shorts_cutouts/shorts_arco_ceramicos.png",
+          "image_url": "https://yctrltmofneubvxbroqw.supabase.co/storage/v1/object/public/productos/9d391b50-7549-4989-bb01-4c7a1175544e/01a19e98-1760-71fe-b42c-d1b5d7ef0bd9/01a217cd-a884-75da-8da7-858dd0072c78_m.webp",
+          "bullets": [
+            {
+              "head": "STOCK EN WEB",
+              "desc": "ENCONTRALO EN FERRETERIAKALU.COM.AR"
+            },
+            {
+              "head": "USO PROFESIONAL",
+              "desc": "IDEAL PARA HOGAR, TALLER Y OBRA"
+            },
+            {
+              "head": "ASESORAMIENTO REAL",
+              "desc": "VISITÁ FERRETERIAKALU.COM.AR"
+            }
+          ]
+        },
+        "filename": "short_03_dato_curioso.mp4",
+        "cover_filename": "short_03_dato_curioso_portada.jpg",
+        "script": {
+          "title": "EL SECRETO DEL PISO PERFECTO",
+          "hook_badge": "DATO CURIOSO",
+          "mood": "curious",
+          "visual_model": "blueprint_curioso",
+          "caption_ig": "Descubrí cómo las cuñas niveladoras de arco elevador previenen desnivelaciones al secarse el pegamento en cerámicos y porcelanatos.",
+          "hashtags": [
+            "#Shorts",
+            "#FerreteriaKALU",
+            "#Herramientas",
+            "#Bricolaje"
+          ],
+          "scenes": [
+            {
+              "pose": "sorprendido",
+              "narration": "¿Sabías por qué los cerámicos recién colocados a veces quedan desparejos al secarse el pegamento?",
+              "headline": "SECRETOS DE LA CERAMICA",
+              "sub_badge": "EVITA DIENTES Y DESNIVELES",
+              "show_product": false,
+              "sfx": "pop",
+              "camera": "push_in",
+              "vfx": "impact_glow",
+              "visual_cue": "wave_hook"
+            },
+            {
+              "pose": "explicando",
+              "narration": "El adhesivo pierde humedad durante el fraguado, lo que genera tensiones que mueven las piezas.",
+              "headline": "TENSION EN EL FRAGUADO",
+              "sub_badge": "EL PEGAMENTO SE ENCOGE",
+              "show_product": false,
+              "sfx": "whoosh",
+              "camera": "pan_right",
+              "vfx": "none",
+              "visual_cue": "race_bars"
+            },
+            {
+              "pose": "mostrando",
+              "narration": "Para solucionar esto existen las cuñas para arco elevador, un sistema técnico de nivelación profesional.",
+              "headline": "CUÑAS NIVELADORAS",
+              "sub_badge": "SISTEMA DE ARCO ELEVADOR",
+              "show_product": true,
+              "sfx": "clank",
+              "camera": "push_in",
+              "vfx": "sparks",
+              "visual_cue": "circuit_leak"
+            },
+            {
+              "pose": "explicando",
+              "narration": "Su función principal es aplicar una presión uniforme constante sobre bordes contiguos mientras todo seca.",
+              "headline": "PRESION CONSTANTE",
+              "sub_badge": "SUPERFICIE TOTALMENTE PLANA",
+              "show_product": true,
+              "sfx": "ding",
+              "camera": "pan_left",
+              "vfx": "none",
+              "visual_cue": "callout_pin"
+            },
+            {
+              "pose": "mostrando",
+              "narration": "Al mantener la alineación exacta, evitan escalones molestos en pisos de hogar, taller u obra.",
+              "headline": "RESULTADO PROFESIONAL",
+              "sub_badge": "APTO PARA TODO TIPO DE OBRA",
+              "show_product": true,
+              "sfx": "whoosh",
+              "camera": "push_in",
+              "vfx": "motes",
+              "visual_cue": "spec_cards"
+            },
+            {
+              "pose": "cta",
+              "narration": "Utilizar el sistema de nivelación adecuado garantiza terminaciones impecables y duraderas en cada proyecto.",
+              "headline": "TERMINACION PERFECTA",
+              "sub_badge": "CALIDAD EN TU PROYECTO",
+              "show_product": true,
+              "sfx": "ding",
+              "camera": "pull_back",
+              "vfx": "impact_glow",
+              "visual_cue": "cta_badge"
+            }
+          ],
+          "youtube_title": "Por qué los cerámicos quedan desparejos al secar #Shorts",
+          "youtube_description": "Por qué los cerámicos quedan desparejos al secar #Shorts\n\nTema: CUÑAS P/ARCO ELEVADOR P/CERAMICOS\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
+          "platform": "youtube_shorts"
+        },
+        "duration_sec": 43.3,
+        "size_bytes": 3930148,
+        "tts_providers": [
+          "elevenlabs"
+        ],
+        "drive_file_id": "1OpcORUPoKhtV9Qoydtbz8OvPJsFS_RIh",
+        "drive_file_url": "https://drive.google.com/file/d/1OpcORUPoKhtV9Qoydtbz8OvPJsFS_RIh/view"
+      },
+      {
+        "piece_number": 4,
+        "short_number": 4,
+        "day_label": "Jueves",
+        "date": "2026-12-24",
+        "suggested_hour": "12:30 hs",
+        "theme_id": "que_es_mejor",
+        "theme_label": "¿Qué es mejor para: esto o esto?",
+        "theme": {
+          "id": "que_es_mejor",
+          "label": "¿Qué es mejor para: esto o esto?",
+          "hook_badge": "ESTO O ESTO",
+          "visual_model": "mito_realidad",
+          "mood": "curious",
+          "prompt_focus": "Compará dos opciones típicas de ferretería (esto vs esto) explicando cuándo conviene cada una para no dañar materiales ni perder tiempo."
+        },
+        "product_id": "web_6_80",
+        "product": {
+          "id": "web_6_80",
+          "brand": "FERRETERÍA KALU",
+          "title": "TORNILLO FIX MADERA 5X50",
+          "subtitle": "STOCK DISPONIBLE EN FERRETERIAKALU.COM.AR",
+          "cutout_path": "assets/shorts_cutouts/shorts_fix_vs_drywall.png",
+          "image_url": "https://yctrltmofneubvxbroqw.supabase.co/storage/v1/object/public/productos/9d391b50-7549-4989-bb01-4c7a1175544e/01a19e98-07e3-71f7-a69b-8fecf1c9e061/01a217c6-3940-719a-9473-e35138629a7e_m.webp",
+          "bullets": [
+            {
+              "head": "STOCK EN WEB",
+              "desc": "ENCONTRALO EN FERRETERIAKALU.COM.AR"
+            },
+            {
+              "head": "USO PROFESIONAL",
+              "desc": "IDEAL PARA HOGAR, TALLER Y OBRA"
+            },
+            {
+              "head": "ASESORAMIENTO REAL",
+              "desc": "VISITÁ FERRETERIAKALU.COM.AR"
+            }
+          ]
+        },
+        "filename": "short_04_que_es_mejor.mp4",
+        "cover_filename": "short_04_que_es_mejor_portada.jpg",
+        "script": {
+          "title": "FIX VS DRYWALL PARA MADERA",
+          "hook_badge": "FIX VS DRYWALL",
+          "mood": "curious",
+          "visual_model": "mito_realidad",
+          "caption_ig": "Conocé cuándo usar tornillos Fix 5x50 y cuándo de placa de yeso para cuidar tus materiales y lograr un armado perfecto.",
+          "hashtags": [
+            "#Shorts",
+            "#FerreteriaKALU",
+            "#Herramientas",
+            "#Bricolaje"
+          ],
+          "scenes": [
+            {
+              "pose": "sorprendido",
+              "narration": "¿Tornillo Fix o Drywall para tus muebles de madera? Usar el equivocado puede arruinar la placa.",
+              "headline": "FIX VS DRYWALL EN MADERA",
+              "sub_badge": "ELEGIR BIEN EVITA DAÑOS",
+              "show_product": false,
+              "sfx": "whoosh",
+              "camera": "push_in",
+              "vfx": "none",
+              "visual_cue": "split_hook"
+            },
+            {
+              "pose": "explicando",
+              "narration": "El tornillo para placa de yeso abre la madera y puede terminar rajando todo el mueble.",
+              "headline": "TORNILLO DRYWALL",
+              "sub_badge": "SOLO PARA PLACAS DE YESO",
+              "show_product": false,
+              "sfx": "clank",
+              "camera": "pan_left",
+              "vfx": "none",
+              "visual_cue": "myth_stamp"
+            },
+            {
+              "pose": "mostrando",
+              "narration": "El tornillo Fix de 5 por 50 tiene una rosca autoperforante que penetra suavemente sin romper.",
+              "headline": "TORNILLO FIX 5X50",
+              "sub_badge": "ROSCA AUTOPERFORANTE",
+              "show_product": true,
+              "sfx": "ding",
+              "camera": "push_in",
+              "vfx": "impact_glow",
+              "visual_cue": "radar_wipe"
+            },
+            {
+              "pose": "explicando",
+              "narration": "Es la opción ideal para maderas aglomeradas, melaminas, MDF y tirantes de pino en general.",
+              "headline": "IDEAL MDF Y AGLOMERADO",
+              "sub_badge": "SIN ASTILLAR LA SUPERFICIE",
+              "show_product": true,
+              "sfx": "pop",
+              "camera": "pan_right",
+              "vfx": "motes",
+              "visual_cue": "savings_bars"
+            },
+            {
+              "pose": "explicando",
+              "narration": "Reservá el tornillo Drywall para construcción en seco y elegí siempre el Fix para carpintería.",
+              "headline": "USO CORRECTO DE CADA UNO",
+              "sub_badge": "MADERA VS CONSTRUCCION EN SECO",
+              "show_product": false,
+              "sfx": "whoosh",
+              "camera": "pull_back",
+              "vfx": "none",
+              "visual_cue": "bulb_spotlight"
+            },
+            {
+              "pose": "cta",
+              "narration": "Elegir la fijación adecuada asegura una estructura firme, ahorra tiempo y logra un acabado profesional.",
+              "headline": "RESULTADOS PROFESIONALES",
+              "sub_badge": "CALIDAD Y SEGURIDAD",
+              "show_product": true,
+              "sfx": "ding",
+              "camera": "push_in",
+              "vfx": "sparks",
+              "visual_cue": "cta_myth"
+            }
+          ],
+          "youtube_title": "¿Tornillo Fix o Drywall en Madera? Comparativa de Ferretería #Shorts",
+          "youtube_description": "¿Tornillo Fix o Drywall en Madera? Comparativa de Ferretería #Shorts\n\nTema: TORNILLO FIX MADERA 5X50\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
+          "platform": "youtube_shorts"
+        },
+        "duration_sec": 42.09,
+        "size_bytes": 3043488,
+        "tts_providers": [
+          "elevenlabs"
+        ],
+        "drive_file_id": "1NKCvinA5II1Et0rca5quRJZSbWPuhyAX",
+        "drive_file_url": "https://drive.google.com/file/d/1NKCvinA5II1Et0rca5quRJZSbWPuhyAX/view"
+      },
+      {
+        "piece_number": 5,
+        "short_number": 5,
+        "day_label": "Viernes",
+        "date": "2026-12-25",
+        "suggested_hour": "12:30 hs",
+        "theme_id": "como_reparar",
+        "theme_label": "Cómo reparar cosas cotidianas",
+        "theme": {
+          "id": "como_reparar",
+          "label": "Cómo reparar cosas cotidianas",
+          "hook_badge": "CÓMO REPARAR",
+          "visual_model": "tutorial_cards",
+          "mood": "upbeat",
+          "prompt_focus": "Mostrá cómo resolver una reparación cotidiana del hogar (pérdidas de agua, fijaciones flojas, instalaciones) paso a paso de forma práctica."
+        },
+        "product_id": "shorts_fix_vs_drywall",
+        "product": {
+          "id": "shorts_fix_vs_drywall",
+          "brand": "KALU TORNILLERÍA",
+          "title": "TORNILLO FIX MADERA VS TORNILLO DRYWALL",
+          "subtitle": "¿CUÁL ELEGIR PARA CADA TRABAJO SIN QUE SE QUIEBRE?",
+          "cutout_path": "assets/shorts_cutouts/shorts_fix_vs_drywall.png",
+          "bullets": [
+            {
+              "head": "FIX DORADO",
+              "desc": "PARA MADERA, MELAMINA Y TARUGOS CON MAYOR TORQUE"
+            },
+            {
+              "head": "DRYWALL NEGRO",
+              "desc": "PUNTA AGUJA IDEAL PARA PLACAS DE YESO Y PERFILES"
+            },
+            {
+              "head": "ELECCIÓN EXACTA",
+              "desc": "EVITA QUEBRAR CABEZAS O BARRER ROSCAS"
+            }
+          ]
+        },
+        "filename": "short_05_como_reparar.mp4",
+        "cover_filename": "short_05_como_reparar_portada.jpg",
+        "script": {
+          "title": "FIX VS DRYWALL: TORNILLO IDEAL",
+          "hook_badge": "CÓMO REPARAR",
+          "mood": "upbeat",
+          "visual_model": "tutorial_cards",
+          "caption_ig": "Aprenda a elegir el tornillo correcto entre Fix dorado y Drywall negro para evitar roturas y roscas barridas en sus reparaciones del hogar.",
+          "hashtags": [
+            "#Shorts",
+            "#FerreteriaKALU",
+            "#Herramientas",
+            "#Bricolaje"
+          ],
+          "scenes": [
+            {
+              "pose": "sorprendido",
+              "narration": "¿Se le quebró la cabeza de un tornillo al reparar un mueble? El error común es usar el equivocado.",
+              "headline": "EVITA QUEBRAR TORNILLOS",
+              "sub_badge": "REPARACIONES EN EL HOGAR",
+              "show_product": false,
+              "sfx": "clank",
+              "camera": "push_in",
+              "vfx": "impact_glow",
+              "visual_cue": "intro_product"
+            },
+            {
+              "pose": "mostrando",
+              "narration": "Para reparar maderas, melaminas y fijar tarugos, el tornillo Fix dorado es la opción ideal y resistente.",
+              "headline": "TORNILLO FIX DORADO",
+              "sub_badge": "MADERA MELAMINA Y TARUGOS",
+              "show_product": true,
+              "sfx": "ding",
+              "camera": "pan_right",
+              "vfx": "sparks",
+              "visual_cue": "angle_gauge"
+            },
+            {
+              "pose": "explicando",
+              "narration": "Su rosca profunda soporta mayor torque sin barrerse ni dañar el material durante la instalación.",
+              "headline": "MAYOR TORQUE Y ROSCA",
+              "sub_badge": "RESISTENCIA EN CADA FIJACION",
+              "show_product": true,
+              "sfx": "whoosh",
+              "camera": "push_in",
+              "vfx": "none",
+              "visual_cue": "wall_pass"
+            },
+            {
+              "pose": "mostrando",
+              "narration": "En cambio, para placas de yeso y perfiles metálicos, utilice siempre el tornillo Drywall negro.",
+              "headline": "TORNILLO DRYWALL NEGRO",
+              "sub_badge": "PLACAS DE YESO Y PERFILES",
+              "show_product": true,
+              "sfx": "pop",
+              "camera": "pan_left",
+              "vfx": "none",
+              "visual_cue": "checklist_3"
+            },
+            {
+              "pose": "explicando",
+              "narration": "Su punta aguja atraviesa la placa y el metal con precisión, evitando roturas o rajaduras indeseadas.",
+              "headline": "PUNTA AGUJA PRECISA",
+              "sub_badge": "SIN PERFORAR DE MAS",
+              "show_product": true,
+              "sfx": "whoosh",
+              "camera": "action_shake",
+              "vfx": "sparks",
+              "visual_cue": "product_chips"
+            },
+            {
+              "pose": "cta",
+              "narration": "Elegir el tornillo correcto según el trabajo garantiza reparaciones impecables y sin dolores de cabeza.",
+              "headline": "ELECCION EXACTA Y EFECTIVA",
+              "sub_badge": "RESULTADOS PROFESIONALES",
+              "show_product": false,
+              "sfx": "ding",
+              "camera": "pull_back",
+              "vfx": "motes",
+              "visual_cue": "cta_editorial"
+            }
+          ],
+          "youtube_title": "Tornillo Fix vs Drywall: ¿Cuál elegir sin que se quiebre? #Shorts",
+          "youtube_description": "Tornillo Fix vs Drywall: ¿Cuál elegir sin que se quiebre? #Shorts\n\nTema: TORNILLO FIX MADERA VS TORNILLO DRYWALL\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
+          "platform": "youtube_shorts"
+        },
+        "duration_sec": 42.7,
+        "size_bytes": 2277258,
+        "tts_providers": [
+          "elevenlabs"
+        ],
+        "drive_file_id": "1kh7xAdk07VweifX3CFRpZO8ajDaTeUD_",
+        "drive_file_url": "https://drive.google.com/file/d/1kh7xAdk07VweifX3CFRpZO8ajDaTeUD_/view"
+      }
+    ]
+  }
+}

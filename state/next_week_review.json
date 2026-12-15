@@ -1,0 +1,609 @@
+{
+  "status": "CONFIRMED",
+  "created_at": "2026-12-15T13:42:24.073240-03:00",
+  "confirmed_at": "2026-12-15T13:47:00.014000-03:00",
+  "week_folder": "Semana_2026-12-21_al_2026-12-25",
+  "week_folder_id": "1woC6uvv0bw6fU0YIqWIFzzG1itl_zSZ5",
+  "pending_url": "https://drive.google.com/drive/folders/1woC6uvv0bw6fU0YIqWIFzzG1itl_zSZ5",
+  "day_folder_ids": {
+    "01_Lunes": "17MTwfTepWcFVl5FnkOkLNzKWUT7qccPX",
+    "02_Martes": "1_q4Zc7Ly5tvWRUjHF6-zxZLUJRt1gZeZ",
+    "03_Miercoles": "1ksephQ0dFJZ-8UWr7-HSsrUcvppz2rAd",
+    "04_Jueves": "1Fgo01Bmg_m8Cp_-fEMrWQM2ULa6Jmf-r",
+    "05_Viernes": "1RJn4-3YpIDkipAobm1Aks6uVfOCo_onz"
+  },
+  "review_message_id": "1582437684947980443",
+  "last_checked_message_id": "1582438841116270713",
+  "discord_channel_id": "1580676254846156830",
+  "plan": {
+    "week_folder": "Semana_2026-12-21_al_2026-12-25",
+    "monday": "2026-12-21",
+    "friday": "2026-12-25",
+    "total_pieces": 10,
+    "days": [
+      {
+        "day_folder": "01_Lunes",
+        "day_label": "Lunes",
+        "date": "2026-12-21",
+        "items": [
+          {
+            "piece_number": 1,
+            "slot": 1,
+            "product_id": "amoladora_dogo_720w",
+            "product": {
+              "id": "amoladora_dogo_720w",
+              "brand": "DOGO PROFESSIONAL",
+              "title": "AMOLADORA ANGULAR",
+              "subtitle": "720W • DISCO 115 MM (4½\") • 11.000 RPM",
+              "bullets": [
+                {
+                  "head": "MOTOR 720W",
+                  "desc": "Ideal para corte y desbaste en metal y mampostería"
+                },
+                {
+                  "head": "11.000 RPM",
+                  "desc": "Velocidad constante y excelente torque de trabajo"
+                },
+                {
+                  "head": "EMPUÑADURA LATERAL",
+                  "desc": "Mayor control, precisión y menos fatiga"
+                },
+                {
+                  "head": "PROTECTOR + BLOQUEO DE EJE",
+                  "desc": "Seguridad y cambio de disco rápido"
+                },
+                {
+                  "head": "DISCO VERSÁTIL 115 MM",
+                  "desc": "Medida estándar 4½\" para taller y obra"
+                }
+              ],
+              "caption_ig": "⚡ ¿Arrancando un laburo en casa o en el taller acá en Misiones? ¡Esta amoladora es una masa!\nLa DOGO Professional de 720W (disco de 115 mm / 4½\") llega a 11.000 RPM con empuñadura lateral y traba de eje para que cortes metal o mampostería cómodo, seguro y al toque.\n\n📲 Escribinos al WhatsApp 3751-345909, ¡tu consulta no molesta!\n🟠 Conseguila en Ferretería KALU (Eldorado, Misiones).",
+              "hashtags": [
+                "#FerreteriaKALU",
+                "#Amoladora",
+                "#DogoProfessional",
+                "#HerramientasElectricas",
+                "#Taller",
+                "#EldoradoMisiones"
+              ],
+              "cutout_path": "assets/cutouts/amoladora_dogo_720w.png",
+              "canva_design_id": "DAHZYrSe6Pc",
+              "canva_page": 1,
+              "added_at": "2026-12-10T10:50:00-03:00",
+              "times_used": 3,
+              "last_used_at": "2026-12-15T13:42:24.073240-03:00",
+              "last_variant": "C"
+            },
+            "format": "post",
+            "variant": "C",
+            "origin": "RECICLADO",
+            "suggested_hour": "08:00 hs",
+            "filename": "01_post_amoladora_dogo_720w_varC.png",
+            "drive_file_id": "1l5yoQqw40HxyaDRTJtT-YjYmaQNVlrFp",
+            "scheduled_date": "2026-12-21",
+            "scheduled_hour": "08:00 hs",
+            "deferred_to_next_week": false
+          }
+        ]
+      },
+      {
+        "day_folder": "02_Martes",
+        "day_label": "Martes",
+        "date": "2026-12-22",
+        "items": [
+          {
+            "piece_number": 2,
+            "slot": 1,
+            "product_id": "disco_sinpar_180mm",
+            "product": {
+              "id": "disco_sinpar_180mm",
+              "brand": "SIN PAR",
+              "title": "DISCO DE CORTE 2 EN 1",
+              "subtitle": "180 × 1,80 × 22,2 MM (7\") • ACERO + INOX",
+              "bullets": [
+                {
+                  "head": "CORTE 2 EN 1",
+                  "desc": "Apto para acero al carbono y acero inoxidable"
+                },
+                {
+                  "head": "DIÁMETRO 180 MM (7\")",
+                  "desc": "Espesor fino de 1,80 mm para cortes rápidos y limpios"
+                },
+                {
+                  "head": "HASTA 8.600 RPM",
+                  "desc": "Velocidad máxima 80 m/s bajo norma EN 12413"
+                },
+                {
+                  "head": "USO PROFESIONAL",
+                  "desc": "Menor desgaste y máxima estabilidad en obra y herrería"
+                }
+              ],
+              "caption_ig": "🔥 Si laburás en herrería o estás metiendo mano con metal, ¡este disco 2 en 1 no te deja a gamba!\nEl disco SIN PAR de 180 mm (7\") y espesor fino de 1,80 mm te da cortes limpios y rápidos tanto en acero al carbono como en acero inoxidable.\n\n📲 Escribinos al WhatsApp 3751-345909, ¡tu consulta no molesta!\n🟠 Conseguilo en Ferretería KALU (Eldorado, Misiones).",
+              "hashtags": [
+                "#FerreteriaKALU",
+                "#SinPar",
+                "#DiscoDeCorte",
+                "#Herreria",
+                "#AceroInoxidable",
+                "#EldoradoMisiones"
+              ],
+              "cutout_path": "assets/cutouts/disco_sinpar_180mm.png",
+              "source_filename": "WhatsApp Image 2026-12-10 at 3.49.15 PM (1).jpeg",
+              "added_at": "2026-12-10T10:55:00-03:00",
+              "times_used": 2,
+              "last_used_at": "2026-12-15T13:42:24.073240-03:00",
+              "last_variant": "C"
+            },
+            "format": "story",
+            "variant": "C",
+            "origin": "RECICLADO",
+            "suggested_hour": "08:00 hs",
+            "filename": "01_story_disco_sinpar_180mm_varC.png",
+            "drive_file_id": "13QoCEiH4efceFLdHi3JmMJqYgaif6VMo",
+            "scheduled_date": "2026-12-22",
+            "scheduled_hour": "08:00 hs",
+            "deferred_to_next_week": false
+          }
+        ]
+      },
+      {
+        "day_folder": "03_Miercoles",
+        "day_label": "Miércoles",
+        "date": "2026-12-23",
+        "items": [
+          {
+            "piece_number": 3,
+            "slot": 1,
+            "product_id": "discos_tigerlion_flap",
+            "product": {
+              "id": "discos_tigerlion_flap",
+              "brand": "TIGERLION",
+              "title": "DISCO FLAP CURVO",
+              "subtitle": "4,5\" (115 MM) • MADERA Y ACERO • GRANOS 40 A 120",
+              "bullets": [
+                {
+                  "head": "MADERA Y ACERO",
+                  "desc": "Versátil para desbaste, pulido y terminación de soldaduras"
+                },
+                {
+                  "head": "CENTRO DEPRIMIDO 4,5\"",
+                  "desc": "Compatible con amoladoras chicas de 115 mm"
+                },
+                {
+                  "head": "VARIOS GRANOS DISPONIBLES",
+                  "desc": "Granos 40, 60, 80 y 120 según tu nivel de terminación"
+                },
+                {
+                  "head": "HASTA 13.300 RPM",
+                  "desc": "Láminas abrasivas de larga duración (80 m/seg)"
+                }
+              ],
+              "caption_ig": "✨ Para dejar las soldaduras y la madera joya, ¡los Discos Flap Curvos TIGERLION son re prácticos!\nVan en tu amoladora de 4,5\" (115 mm) y tenemos granos 40, 60, 80 y 120 para que elijas justo la terminación que necesita tu laburo.\n\n📲 Mandanos un mensajito al WhatsApp 3751-345909, ¡tu consulta no molesta!\n🟠 Conseguilos en Ferretería KALU (Eldorado, Misiones).",
+              "hashtags": [
+                "#FerreteriaKALU",
+                "#Tigerlion",
+                "#DiscoFlap",
+                "#Abrasivos",
+                "#Carpinteria",
+                "#Herreria"
+              ],
+              "cutout_path": "assets/cutouts/discos_tigerlion_flap.png",
+              "source_filename": "WhatsApp Image 2026-12-10 at 3.49.19 PM.jpeg",
+              "added_at": "2026-12-10T10:55:00-03:00",
+              "times_used": 2,
+              "last_used_at": "2026-12-15T13:42:24.073240-03:00",
+              "last_variant": "C"
+            },
+            "format": "post",
+            "variant": "C",
+            "origin": "RECICLADO",
+            "suggested_hour": "08:00 hs",
+            "filename": "01_post_discos_tigerlion_flap_varC.png",
+            "drive_file_id": "1DozWWXR1f5E7OoWrHMTi8BTEGTAIMEKB",
+            "scheduled_date": "2026-12-23",
+            "scheduled_hour": "08:00 hs",
+            "deferred_to_next_week": false
+          },
+          {
+            "piece_number": 4,
+            "slot": 2,
+            "product_id": "espatulas_bremen_madera",
+            "product": {
+              "id": "espatulas_bremen_madera",
+              "brand": "BREMEN",
+              "title": "ESPÁTULA MANGO MADERA",
+              "subtitle": "ACERO #50 • USO PROFESIONAL • VARIAS MEDIDAS",
+              "bullets": [
+                {
+                  "head": "HOJA ACERO #50",
+                  "desc": "Flexibilidad justa y alta resistencia al desgaste"
+                },
+                {
+                  "head": "MANGO DE MADERA",
+                  "desc": "Agarre cómodo y firme con ojal metálico para colgar"
+                },
+                {
+                  "head": "VARIAS MEDIDAS EN STOCK",
+                  "desc": "Disponibles desde 2\" hasta 4\" para cada superficie"
+                },
+                {
+                  "head": "USO PROFESIONAL",
+                  "desc": "Ideal para enduido, masilla, pintura y raspado"
+                }
+              ],
+              "caption_ig": "🎨 ¿Pintando o arreglando paredes en casa? Con las espátulas BREMEN el laburo queda de primera.\nHoja de acero templado con la flexibilidad justa y mango de madera bien cómodo para aplicar enduido o raspar pintura sin cansarte.\n\n📲 Consultanos al WhatsApp 3751-345909, ¡tu consulta no molesta!\n🟠 Conseguilas en Ferretería KALU (Eldorado, Misiones).",
+              "hashtags": [
+                "#FerreteriaKALU",
+                "#Bremen",
+                "#Espatulas",
+                "#Pintura",
+                "#Durlock",
+                "#HerramientasManuales"
+              ],
+              "cutout_path": "assets/cutouts/espatulas_bremen_madera.png",
+              "source_filename": "WhatsApp Image 2026-12-10 at 3.49.15 PM.jpeg",
+              "added_at": "2026-12-10T10:55:00-03:00",
+              "times_used": 2,
+              "last_used_at": "2026-12-15T13:42:24.073240-03:00",
+              "last_variant": "C",
+              "reel_times_used": 1
+            },
+            "format": "post",
+            "variant": "C",
+            "origin": "RECICLADO",
+            "suggested_hour": "08:00 hs",
+            "filename": "02_post_espatulas_bremen_madera_varC.png",
+            "drive_file_id": "1unOQnjkegduWKXKPYJQiDQ9jZfC_l93t",
+            "scheduled_date": "2026-12-23",
+            "scheduled_hour": "08:00 hs",
+            "deferred_to_next_week": false
+          },
+          {
+            "piece_number": 5,
+            "slot": 3,
+            "product_id": "pinza_universal_biassoni_8_2",
+            "product": {
+              "id": "pinza_universal_biassoni_8_2",
+              "brand": "BIASSONI",
+              "title": "PINZA UNIVERSAL 8 PULGADAS",
+              "subtitle": "ACERO CR-V • USO PROFESIONAL",
+              "bullets": [
+                {
+                  "head": "ACERO CROMO VANADIO",
+                  "desc": "Material Cr-V de alta durabilidad y resistencia al desgaste"
+                },
+                {
+                  "head": "MANGO ERGONOMICO",
+                  "desc": "Grip bimaterial antideslizante para mayor confort y palanca"
+                },
+                {
+                  "head": "FILO TEMPLADO",
+                  "desc": "Zona de corte reforzada para alambres y cables diversos"
+                },
+                {
+                  "head": "MEDIDA 8 PULGADAS",
+                  "desc": "Largo de 200 mm, tamaño estándar versátil para todo trabajo"
+                }
+              ],
+              "caption_ig": "🔧 Si te estás armando la caja de herramientas, ¡esta pinza Biassoni de 8\" es una fija que no puede faltar!\nViene en acero cromo vanadio de alta resistencia, filo templado para cortar cables o alambres al toque y mango ergonómico antideslizante para agarrar firme cualquier laburo.\n\n📲 Escribinos al WhatsApp 3751-345909, ¡tu consulta no molesta!\n🟠 Conseguila en Ferretería KALU (Eldorado, Misiones).",
+              "hashtags": [
+                "#FerreteriaKALU",
+                "#Biassoni",
+                "#Herramientas",
+                "#EldoradoMisiones",
+                "#Ferreteria"
+              ],
+              "cutout_path": "assets/cutouts/pinza_universal_biassoni_8_2.png",
+              "source_drive_file_id": "1XJx9XmIpJBW-CRUdU63GBQe7hgQYSOtb",
+              "source_filename": "WhatsApp Image 2026-12-10 at 5.05.16 PM (1).jpeg",
+              "added_at": "2026-12-10T17:41:46.358274-03:00",
+              "times_used": 2,
+              "last_used_at": "2026-12-15T13:42:24.073240-03:00",
+              "last_variant": "C",
+              "reel_times_used": 1
+            },
+            "format": "story",
+            "variant": "C",
+            "origin": "RECICLADO",
+            "suggested_hour": "08:00 hs",
+            "filename": "03_story_pinza_universal_biassoni_8_2_varC.png",
+            "drive_file_id": "1knuLqf-YQBPniMFpGWcWz3Hrr5hlR9Iz",
+            "scheduled_date": "2026-12-23",
+            "scheduled_hour": "08:00 hs",
+            "deferred_to_next_week": false
+          }
+        ]
+      },
+      {
+        "day_folder": "04_Jueves",
+        "day_label": "Jueves",
+        "date": "2026-12-24",
+        "items": [
+          {
+            "piece_number": 6,
+            "slot": 1,
+            "product_id": "alicate_corte_diagonal_biassoni_6",
+            "product": {
+              "id": "alicate_corte_diagonal_biassoni_6",
+              "brand": "BIASSONI",
+              "title": "ALICATE CORTE DIAGONAL 6 PULGADAS",
+              "subtitle": "ACERO CR-V • CORTE PRECISO",
+              "bullets": [
+                {
+                  "head": "CORTE LIMPIO",
+                  "desc": "Cuchillas alineadas con tratamiento térmico para cortes netos"
+                },
+                {
+                  "head": "ACERO CR-V",
+                  "desc": "Forjado en aleación resistente para máxima vida útil"
+                },
+                {
+                  "head": "MANGO CONFORTABLE",
+                  "desc": "Cubierta bimaterial ergonómica que reduce la fatiga"
+                },
+                {
+                  "head": "TAMANO COMPACTO",
+                  "desc": "Largo de 6 pulgadas (150 mm), ideal para espacios reducidos"
+                }
+              ],
+              "caption_ig": "✂️ Para cortes limpios y precisos sin pelearte con el cable, ¡este alicate Biassoni de 6\" es re práctico!\nForjado en acero Cr-V con mango bimaterial re cómodo para llegar fácil a cualquier rincón de tu tablero o instalación.\n\n📲 Consultanos al WhatsApp 3751-345909, ¡tu consulta no molesta!\n🟠 Conseguilo en Ferretería KALU (Eldorado, Misiones).",
+              "hashtags": [
+                "#FerreteriaKALU",
+                "#Biassoni",
+                "#Electricidad",
+                "#HerramientasDeMano",
+                "#Misiones"
+              ],
+              "cutout_path": "assets/cutouts/alicate_corte_diagonal_biassoni_6.png",
+              "source_drive_file_id": "1XJx9XmIpJBW-CRUdU63GBQe7hgQYSOtb",
+              "source_filename": "WhatsApp Image 2026-12-10 at 5.05.16 PM (1).jpeg",
+              "added_at": "2026-12-10T17:41:46.358274-03:00",
+              "times_used": 2,
+              "last_used_at": "2026-12-15T13:42:24.073240-03:00",
+              "last_variant": "C",
+              "reel_times_used": 1
+            },
+            "format": "story",
+            "variant": "C",
+            "origin": "RECICLADO",
+            "suggested_hour": "08:00 hs",
+            "filename": "01_story_alicate_corte_diagonal_biassoni_6_varC.png",
+            "drive_file_id": "1iCTHuYZLF6JLPHD90_9Fy2aAUj0JJDEZ",
+            "scheduled_date": "2026-12-24",
+            "scheduled_hour": "08:00 hs",
+            "deferred_to_next_week": false
+          },
+          {
+            "piece_number": 7,
+            "slot": 2,
+            "product_id": "detector_movimiento_sica_techo_360",
+            "product": {
+              "id": "detector_movimiento_sica_techo_360",
+              "brand": "SICA",
+              "title": "DETECTOR DE MOVIMIENTO 360°",
+              "subtitle": "MONTAJE EN TECHO • POTENCIA 1200W",
+              "bullets": [
+                {
+                  "head": "COBERTURA 360°",
+                  "desc": "Sensado omnidireccional ideal para pasillos y oficinas."
+                },
+                {
+                  "head": "USO INTERIOR",
+                  "desc": "Protección IP20 pensada para cielorrasos y techos."
+                },
+                {
+                  "head": "ENCENDIDO AUTOMÁTICO",
+                  "desc": "Activa luminarias al paso evitando consumos innecesarios."
+                },
+                {
+                  "head": "FÁCIL APLICACIÓN",
+                  "desc": "Diseñado para una instalación ágil y prolija."
+                }
+              ],
+              "caption_ig": "👀 ¿Querés ahorrar luz en el pasillo, la galería o el local sin andar tocando teclas a cada rato?\nEl detector de movimiento 360° SICA para techo prende y apaga solo apenas entrás o salís del ambiente. ¡Re práctico y de instalación sencilla!\n\n📲 Escribinos al WhatsApp 3751-345909, ¡tu consulta no molesta!\n🟠 Conseguilo en Ferretería KALU (Eldorado, Misiones).",
+              "hashtags": [
+                "#FerreteriaKALU",
+                "#Iluminacion",
+                "#AhorroDeEnergia",
+                "#SICA",
+                "#Eldorado"
+              ],
+              "cutout_path": "assets/cutouts/detector_movimiento_sica_techo_360.png",
+              "source_drive_file_id": "1qCmIcvY8bIW1yB7HEN-m3uXrsGge3Imt",
+              "source_filename": "WhatsApp Image 2026-12-10 at 5.05.16 PM.jpeg",
+              "added_at": "2026-12-10T17:43:54.891871-03:00",
+              "times_used": 2,
+              "last_used_at": "2026-12-15T13:42:24.073240-03:00",
+              "last_variant": "C",
+              "reel_times_used": 2
+            },
+            "format": "post",
+            "variant": "C",
+            "origin": "RECICLADO",
+            "suggested_hour": "08:00 hs",
+            "filename": "02_post_detector_movimiento_sica_techo_360_varC.png",
+            "drive_file_id": "1vqyeBPl-2XnionIUA6z52uLcfVhOWyfh",
+            "scheduled_date": "2026-12-24",
+            "scheduled_hour": "08:00 hs",
+            "deferred_to_next_week": false
+          }
+        ]
+      },
+      {
+        "day_folder": "05_Viernes",
+        "day_label": "Viernes",
+        "date": "2026-12-25",
+        "items": [
+          {
+            "piece_number": 8,
+            "slot": 1,
+            "product_id": "lampara_led_candela_a60_sensor_movimiento",
+            "product": {
+              "id": "lampara_led_candela_a60_sensor_movimiento",
+              "brand": "CANDELA",
+              "title": "LÁMPARA LED A60 CON SENSOR",
+              "subtitle": "12W • ROSCA E27 • LUZ FRÍA",
+              "bullets": [
+                {
+                  "head": "SENSOR INCORPORADO",
+                  "desc": "Detecta movimiento en su área sin requerir cables extras."
+                },
+                {
+                  "head": "FOTOCÉLULA DÍA/NOCHE",
+                  "desc": "No se enciende si hay luz natural suficiente."
+                },
+                {
+                  "head": "ROSCA UNIVERSAL",
+                  "desc": "Conector E27 compatible con portalámparas tradicionales."
+                },
+                {
+                  "head": "ALTA EFICIENCIA",
+                  "desc": "12W de potencia LED con excelente flujo lumínico."
+                }
+              ],
+              "caption_ig": "💡 Ponela en el portalámparas común y listo: la LED Candela A60 con sensor se enciende sola cuando pasás.\n\n📲 Consultanos al WhatsApp 3751-345909, ¡tu consulta no molesta!\n🟠 Conseguila en Ferretería KALU (Eldorado, Misiones).",
+              "hashtags": [
+                "#FerreteriaKALU",
+                "#CandelaLED",
+                "#IluminacionLED",
+                "#HogarInteligente",
+                "#Misiones"
+              ],
+              "cutout_path": "assets/cutouts/lampara_led_candela_a60_sensor_movimiento.png",
+              "source_drive_file_id": "1qCmIcvY8bIW1yB7HEN-m3uXrsGge3Imt",
+              "source_filename": "WhatsApp Image 2026-12-10 at 5.05.16 PM.jpeg",
+              "added_at": "2026-12-10T17:43:54.891871-03:00",
+              "times_used": 2,
+              "last_used_at": "2026-12-15T13:42:24.073240-03:00",
+              "last_variant": "C",
+              "reel_times_used": 2
+            },
+            "format": "post",
+            "variant": "C",
+            "origin": "RECICLADO",
+            "suggested_hour": "08:00 hs",
+            "filename": "01_post_lampara_led_candela_a60_sensor_movimiento_varC.png",
+            "drive_file_id": "1gxlirc0slWa2C1KaO_a5Q7Nkk7V6UgGZ",
+            "scheduled_date": "2026-12-25",
+            "scheduled_hour": "08:00 hs",
+            "deferred_to_next_week": false
+          },
+          {
+            "piece_number": 9,
+            "slot": 2,
+            "product_id": "lampara_led_candela_a60_15w",
+            "product": {
+              "id": "lampara_led_candela_a60_15w",
+              "brand": "CANDELA",
+              "title": "LÁMPARA LED CLÁSICA A60 15W",
+              "subtitle": "LUZ FRÍA 6500K • ROSCA E27",
+              "bullets": [
+                {
+                  "head": "ALTA POTENCIA",
+                  "desc": "15W de potencia ideal para iluminar ambientes amplios."
+                },
+                {
+                  "head": "AHORRO DE ENERGÍA",
+                  "desc": "Reduce hasta un 90% el consumo respecto a lámparas clásicas."
+                },
+                {
+                  "head": "ENCENDIDO INSTANTÁNEO",
+                  "desc": "Brillo total al instante sin parpadeos molestos."
+                },
+                {
+                  "head": "FORMATO ESTÁNDAR",
+                  "desc": "Rosca E27 lista para instalar en cualquier ambiente."
+                }
+              ],
+              "caption_ig": "💡 Buena luz y bajo consumo para toda la casa con la clásica LED Candela A60 de 15W.\n\n📲 Consultanos al WhatsApp 3751-345909, ¡tu consulta no molesta!\n🟠 Conseguila en Ferretería KALU (Eldorado, Misiones).",
+              "hashtags": [
+                "#FerreteriaKALU",
+                "#IluminacionLED",
+                "#Candela",
+                "#Ferreteria",
+                "#EldoradoMisiones"
+              ],
+              "cutout_path": "assets/cutouts/lampara_led_candela_a60_15w.png",
+              "source_drive_file_id": "1qCmIcvY8bIW1yB7HEN-m3uXrsGge3Imt",
+              "source_filename": "WhatsApp Image 2026-12-10 at 5.05.16 PM.jpeg",
+              "added_at": "2026-12-10T17:43:54.891871-03:00",
+              "times_used": 2,
+              "last_used_at": "2026-12-15T13:42:24.073240-03:00",
+              "last_variant": "C",
+              "reel_times_used": 2
+            },
+            "format": "post",
+            "variant": "C",
+            "origin": "RECICLADO",
+            "suggested_hour": "08:00 hs",
+            "filename": "02_post_lampara_led_candela_a60_15w_varC.png",
+            "drive_file_id": "1VBLfHCGrKvNNMkHpqRFIWT1Qw7tmkXu9",
+            "scheduled_date": "2026-12-25",
+            "scheduled_hour": "08:00 hs",
+            "deferred_to_next_week": false
+          },
+          {
+            "piece_number": 10,
+            "slot": 3,
+            "product_id": "amoladora_dogo_720w",
+            "product": {
+              "id": "amoladora_dogo_720w",
+              "brand": "DOGO PROFESSIONAL",
+              "title": "AMOLADORA ANGULAR",
+              "subtitle": "720W • DISCO 115 MM (4½\") • 11.000 RPM",
+              "bullets": [
+                {
+                  "head": "MOTOR 720W",
+                  "desc": "Ideal para corte y desbaste en metal y mampostería"
+                },
+                {
+                  "head": "11.000 RPM",
+                  "desc": "Velocidad constante y excelente torque de trabajo"
+                },
+                {
+                  "head": "EMPUÑADURA LATERAL",
+                  "desc": "Mayor control, precisión y menos fatiga"
+                },
+                {
+                  "head": "PROTECTOR + BLOQUEO DE EJE",
+                  "desc": "Seguridad y cambio de disco rápido"
+                },
+                {
+                  "head": "DISCO VERSÁTIL 115 MM",
+                  "desc": "Medida estándar 4½\" para taller y obra"
+                }
+              ],
+              "caption_ig": "⚡ ¿Arrancando un laburo en casa o en el taller acá en Misiones? ¡Esta amoladora es una masa!\nLa DOGO Professional de 720W (disco de 115 mm / 4½\") llega a 11.000 RPM con empuñadura lateral y traba de eje para que cortes metal o mampostería cómodo, seguro y al toque.\n\n📲 Escribinos al WhatsApp 3751-345909, ¡tu consulta no molesta!\n🟠 Conseguila en Ferretería KALU (Eldorado, Misiones).",
+              "hashtags": [
+                "#FerreteriaKALU",
+                "#Amoladora",
+                "#DogoProfessional",
+                "#HerramientasElectricas",
+                "#Taller",
+                "#EldoradoMisiones"
+              ],
+              "cutout_path": "assets/cutouts/amoladora_dogo_720w.png",
+              "canva_design_id": "DAHZYrSe6Pc",
+              "canva_page": 1,
+              "added_at": "2026-12-10T10:50:00-03:00",
+              "times_used": 3,
+              "last_used_at": "2026-12-15T13:42:24.073240-03:00",
+              "last_variant": "C"
+            },
+            "format": "story",
+            "variant": "C",
+            "origin": "RECICLADO",
+            "suggested_hour": "08:00 hs",
+            "filename": "03_story_amoladora_dogo_720w_varC.png",
+            "drive_file_id": "1IEak9CuP20y2tr5KMU7St1mkSfRzaInB",
+            "scheduled_date": "2026-12-25",
+            "scheduled_hour": "08:00 hs",
+            "deferred_to_next_week": false
+          }
+        ]
+      }
+    ]
+  },
+  "publish_not_before": "2026-12-21T08:00:00-03:00",
+  "reschedule_summary": "Confirmado a tiempo: arranca el Lunes 2026-12-21 a las 08:00 hs (calendario original)."
+}
