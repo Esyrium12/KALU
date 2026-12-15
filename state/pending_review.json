@@ -257,7 +257,10 @@
             "drive_file_id": "1EJ4nl0Xk4dvDnfy31BnbEkYx8oppRDCq",
             "scheduled_date": "2026-12-15",
             "scheduled_hour": "08:00 hs",
-            "deferred_to_next_week": false
+            "deferred_to_next_week": false,
+            "published_at": "2026-12-15T11:54:32.490081-03:00",
+            "ig_media_id": "18176234305464239",
+            "ig_permalink": "https://www.instagram.com/stories/ferreteria.kalu/4052758267813629534"
           },
           {
             "piece_number": 5,
@@ -310,7 +313,10 @@
             "drive_file_id": "1rW_oUJBW7ibo-Z34EyLN5DyufBpxhpeK",
             "scheduled_date": "2026-12-15",
             "scheduled_hour": "08:00 hs",
-            "deferred_to_next_week": false
+            "deferred_to_next_week": false,
+            "published_at": "2026-12-15T11:54:53.496072-03:00",
+            "ig_media_id": "18185498821430870",
+            "ig_permalink": "https://www.instagram.com/p/Dg-Slr3D-0F/"
           }
         ]
       },
