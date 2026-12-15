@@ -1,7 +1,7 @@
 {
-  "status": "PENDING_REVIEW",
+  "status": "CONFIRMED",
   "created_at": "2026-12-15T13:42:24.073240-03:00",
-  "confirmed_at": null,
+  "confirmed_at": "2026-12-15T13:47:00.014000-03:00",
   "week_folder": "Semana_2026-12-21_al_2026-12-25",
   "week_folder_id": "1woC6uvv0bw6fU0YIqWIFzzG1itl_zSZ5",
   "pending_url": "https://drive.google.com/drive/folders/1woC6uvv0bw6fU0YIqWIFzzG1itl_zSZ5",
@@ -13,7 +13,7 @@
     "05_Viernes": "1RJn4-3YpIDkipAobm1Aks6uVfOCo_onz"
   },
   "review_message_id": "1582437684947980443",
-  "last_checked_message_id": "1582437684947980443",
+  "last_checked_message_id": "1582438841116270713",
   "discord_channel_id": "1580676254846156830",
   "plan": {
     "week_folder": "Semana_2026-12-21_al_2026-12-25",
@@ -79,7 +79,10 @@
             "origin": "RECICLADO",
             "suggested_hour": "08:00 hs",
             "filename": "01_post_amoladora_dogo_720w_varC.png",
-            "drive_file_id": "1l5yoQqw40HxyaDRTJtT-YjYmaQNVlrFp"
+            "drive_file_id": "1l5yoQqw40HxyaDRTJtT-YjYmaQNVlrFp",
+            "scheduled_date": "2026-12-21",
+            "scheduled_hour": "08:00 hs",
+            "deferred_to_next_week": false
           }
         ]
       },
@@ -136,7 +139,10 @@
             "origin": "RECICLADO",
             "suggested_hour": "08:00 hs",
             "filename": "01_story_disco_sinpar_180mm_varC.png",
-            "drive_file_id": "13QoCEiH4efceFLdHi3JmMJqYgaif6VMo"
+            "drive_file_id": "13QoCEiH4efceFLdHi3JmMJqYgaif6VMo",
+            "scheduled_date": "2026-12-22",
+            "scheduled_hour": "08:00 hs",
+            "deferred_to_next_week": false
           }
         ]
       },
@@ -193,7 +199,10 @@
             "origin": "RECICLADO",
             "suggested_hour": "08:00 hs",
             "filename": "01_post_discos_tigerlion_flap_varC.png",
-            "drive_file_id": "1DozWWXR1f5E7OoWrHMTi8BTEGTAIMEKB"
+            "drive_file_id": "1DozWWXR1f5E7OoWrHMTi8BTEGTAIMEKB",
+            "scheduled_date": "2026-12-23",
+            "scheduled_hour": "08:00 hs",
+            "deferred_to_next_week": false
           },
           {
             "piece_number": 4,
@@ -244,7 +253,10 @@
             "origin": "RECICLADO",
             "suggested_hour": "08:00 hs",
             "filename": "02_post_espatulas_bremen_madera_varC.png",
-            "drive_file_id": "1unOQnjkegduWKXKPYJQiDQ9jZfC_l93t"
+            "drive_file_id": "1unOQnjkegduWKXKPYJQiDQ9jZfC_l93t",
+            "scheduled_date": "2026-12-23",
+            "scheduled_hour": "08:00 hs",
+            "deferred_to_next_week": false
           },
           {
             "piece_number": 5,
@@ -295,7 +307,10 @@
             "origin": "RECICLADO",
             "suggested_hour": "08:00 hs",
             "filename": "03_story_pinza_universal_biassoni_8_2_varC.png",
-            "drive_file_id": "1knuLqf-YQBPniMFpGWcWz3Hrr5hlR9Iz"
+            "drive_file_id": "1knuLqf-YQBPniMFpGWcWz3Hrr5hlR9Iz",
+            "scheduled_date": "2026-12-23",
+            "scheduled_hour": "08:00 hs",
+            "deferred_to_next_week": false
           }
         ]
       },
@@ -353,7 +368,10 @@
             "origin": "RECICLADO",
             "suggested_hour": "08:00 hs",
             "filename": "01_story_alicate_corte_diagonal_biassoni_6_varC.png",
-            "drive_file_id": "1iCTHuYZLF6JLPHD90_9Fy2aAUj0JJDEZ"
+            "drive_file_id": "1iCTHuYZLF6JLPHD90_9Fy2aAUj0JJDEZ",
+            "scheduled_date": "2026-12-24",
+            "scheduled_hour": "08:00 hs",
+            "deferred_to_next_week": false
           },
           {
             "piece_number": 7,
@@ -404,7 +422,10 @@
             "origin": "RECICLADO",
             "suggested_hour": "08:00 hs",
             "filename": "02_post_detector_movimiento_sica_techo_360_varC.png",
-            "drive_file_id": "1vqyeBPl-2XnionIUA6z52uLcfVhOWyfh"
+            "drive_file_id": "1vqyeBPl-2XnionIUA6z52uLcfVhOWyfh",
+            "scheduled_date": "2026-12-24",
+            "scheduled_hour": "08:00 hs",
+            "deferred_to_next_week": false
           }
         ]
       },
@@ -462,7 +483,10 @@
             "origin": "RECICLADO",
             "suggested_hour": "08:00 hs",
             "filename": "01_post_lampara_led_candela_a60_sensor_movimiento_varC.png",
-            "drive_file_id": "1gxlirc0slWa2C1KaO_a5Q7Nkk7V6UgGZ"
+            "drive_file_id": "1gxlirc0slWa2C1KaO_a5Q7Nkk7V6UgGZ",
+            "scheduled_date": "2026-12-25",
+            "scheduled_hour": "08:00 hs",
+            "deferred_to_next_week": false
           },
           {
             "piece_number": 9,
@@ -513,7 +537,10 @@
             "origin": "RECICLADO",
             "suggested_hour": "08:00 hs",
             "filename": "02_post_lampara_led_candela_a60_15w_varC.png",
-            "drive_file_id": "1VBLfHCGrKvNNMkHpqRFIWT1Qw7tmkXu9"
+            "drive_file_id": "1VBLfHCGrKvNNMkHpqRFIWT1Qw7tmkXu9",
+            "scheduled_date": "2026-12-25",
+            "scheduled_hour": "08:00 hs",
+            "deferred_to_next_week": false
           },
           {
             "piece_number": 10,
@@ -568,10 +595,15 @@
             "origin": "RECICLADO",
             "suggested_hour": "08:00 hs",
             "filename": "03_story_amoladora_dogo_720w_varC.png",
-            "drive_file_id": "1IEak9CuP20y2tr5KMU7St1mkSfRzaInB"
+            "drive_file_id": "1IEak9CuP20y2tr5KMU7St1mkSfRzaInB",
+            "scheduled_date": "2026-12-25",
+            "scheduled_hour": "08:00 hs",
+            "deferred_to_next_week": false
           }
         ]
       }
     ]
-  }
+  },
+  "publish_not_before": "2026-12-21T08:00:00-03:00",
+  "reschedule_summary": "Confirmado a tiempo: arranca el Lunes 2026-12-21 a las 08:00 hs (calendario original)."
 }
