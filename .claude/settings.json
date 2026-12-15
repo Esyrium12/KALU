@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 src/run_weekly.py --dry-run*)",
+      "Bash(python3 src/run_weekly_reels.py --dry-run*)",
+      "Bash(python3 src/run_weekly_shorts.py --dry-run*)",
+      "Bash(git status)",
+      "Bash(git status *)",
+      "Bash(git diff)",
+      "Bash(git diff *)",
+      "Bash(git log *)"
+    ],
+    "deny": [
+      "Read(./.env*)",
+      "Read(./**/.env*)",
+      "Read(./.dev.vars*)",
+      "Bash(cat .env*)"
+    ]
+  }
+}
