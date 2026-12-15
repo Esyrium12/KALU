@@ -287,9 +287,9 @@
         "scheduled_date": "2026-12-15",
         "scheduled_hour": "12:30 hs",
         "deferred_to_next_week": false,
-        "published_youtube_id": null,
-        "published_youtube_url": null,
-        "published_at": null
+        "published_youtube_id": "e2Xp5Z8JP-A",
+        "published_youtube_url": "https://youtube.com/shorts/e2Xp5Z8JP-A",
+        "published_at": "2026-12-15T14:26:48.168659-03:00"
       },
       {
         "piece_number": 3,
