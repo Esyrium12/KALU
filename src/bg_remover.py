@@ -72,10 +72,62 @@ def _get_rembg_session(model_name: str):
     return _REMBG_SESSIONS[model_name]
 
 
+def validate_cutout_quality(
+    cutout_rgba: Image.Image,
+    product_hint: str = "",
+    api_key: str | None = None,
+) -> tuple[bool, str]:
+    """Use Gemini Vision to verify the cutout is near-perfect without background/hook/tag artifacts."""
+    import base64
+    import io
+    import json
+    import os
+    import requests
+
+    key = (api_key or os.environ.get("GEMINI_API_KEY", "")).strip()
+    if not key:
+        return True, "no_gemini_key"
+
+    # Composite onto neutral gray so white halos, tags, and leftover background stand out
+    bg = Image.new("RGB", cutout_rgba.size, (226, 230, 236))
+    rgba = cutout_rgba.convert("RGBA")
+    bg.paste(rgba, mask=rgba.split()[3])
+    buf = io.BytesIO()
+    bg.save(buf, format="JPEG", quality=90)
+    b64 = base64.b64encode(buf.getvalue()).decode("ascii")
+
+    hint = f" ({product_hint.strip()})" if product_hint.strip() else ""
+    prompt = (
+        f"Inspect this hardware product cutout{hint} on a gray background. "
+        "Is the cutout clean and near-perfect? Reject (clean=false) if there are ANY leftover background pieces, "
+        "pegboard hooks, zip-ties, hanging cardboard/price tags, floating fragments, or severe jagged/ruined edges. "
+        'Reply strictly in JSON: {"clean": true, "reason": "short reason"}.'
+    )
+    url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
+    try:
+        resp = requests.post(
+            url,
+            params={"key": key},
+            json={
+                "contents": [{"parts": [{"inline_data": {"mime_type": "image/jpeg", "data": b64}}, {"text": prompt}]}],
+                "generationConfig": {"responseMimeType": "application/json", "temperature": 0.1},
+            },
+            timeout=30,
+        )
+        if resp.status_code != 200:
+            return True, f"http_{resp.status_code}"
+        text = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
+        parsed = json.loads(text)
+        return bool(parsed.get("clean", True)), str(parsed.get("reason", ""))
+    except Exception as exc:
+        return True, f"err_{exc}"
+
+
 def recreate_studio_product_photo(
     cropped_image: Image.Image,
     product_hint: str = "",
     api_key: str | None = None,
+    strict_clean: bool = False,
 ) -> Image.Image:
     """Optionally recreate a raw product photo as clean studio e-commerce photography via Gemini Image."""
     import base64
@@ -92,11 +144,18 @@ def recreate_studio_product_photo(
     cropped_image.convert("RGB").save(buf, format="JPEG", quality=92)
     b64 = base64.b64encode(buf.getvalue()).decode("ascii")
     hint = f" ({product_hint.strip()})" if product_hint.strip() else ""
+    extra = (
+        " Generate a brand-new, completely clean standalone product shot with ZERO straps, zip-ties, hooks, "
+        "cardboard tags, or leftover background."
+        if strict_clean
+        else ""
+    )
     prompt = (
         f"Recreate this hardware store product{hint} as clean studio e-commerce product photography "
         "on a pure solid white background (#FFFFFF). Remove any handwritten marker numbers, price tags, "
-        "pegboard hooks, glare, torn packaging, or extra stacked boxes behind it. Keep the exact product, "
-        "colors, and legible brand/model text crisp, front-facing, and photorealistic."
+        "pegboard hooks, zip-ties, hanging tags, glare, torn packaging, or extra stacked boxes behind it. "
+        "Keep the exact product, colors, and legible brand/model text crisp, front-facing, and photorealistic."
+        + extra
     )
     url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent"
     try:
@@ -123,6 +182,17 @@ def recreate_studio_product_photo(
     return cropped_image
 
 
+def _run_rembg(img: Image.Image, model_name: str) -> Image.Image:
+    import rembg
+
+    try:
+        session = _get_rembg_session(model_name)
+        cut = rembg.remove(img, session=session, post_process_mask=True)
+    except Exception:
+        cut = rembg.remove(img, post_process_mask=True)
+    return polish_product_cutout(trim_alpha(cut, pad=10))
+
+
 def remove_background_from_file(
     source_path: Path | str,
     output_path: Path | str,
@@ -131,21 +201,19 @@ def remove_background_from_file(
     studio_recreate: bool = False,
     product_hint: str = "",
 ) -> Path:
-    """Crop (if bbox provided), optionally studio-recreate, strip background with rembg, trim, and save RGBA PNG."""
-    import rembg
-
+    """Crop (if bbox provided), optionally studio-recreate, strip background with rembg, validate quality, and save RGBA PNG."""
     src_img = Image.open(source_path).convert("RGB")
     cropped = crop_normalized_bbox(src_img, bbox)
-    if studio_recreate:
-        cropped = recreate_studio_product_photo(cropped, product_hint=product_hint)
-    try:
-        session = _get_rembg_session(model_name)
-        cut = rembg.remove(cropped, session=session, post_process_mask=True)
-    except Exception:
-        cut = rembg.remove(cropped, post_process_mask=True)
+    work_img = recreate_studio_product_photo(cropped, product_hint=product_hint) if studio_recreate else cropped
+    cut = _run_rembg(work_img, model_name)
 
-    cut = trim_alpha(cut, pad=10)
-    cut = polish_product_cutout(cut)
+    is_clean, reason = validate_cutout_quality(cut, product_hint=product_hint)
+    if not is_clean:
+        print(f"[bg_remover] Recorte imperfecto ({reason}); regenerando foto limpia de estudio...")
+        clean_studio = recreate_studio_product_photo(cropped, product_hint=product_hint, strict_clean=True)
+        cut_retry = _run_rembg(clean_studio, model_name)
+        cut = cut_retry
+
     out = Path(output_path)
     out.parent.mkdir(parents=True, exist_ok=True)
     cut.save(out, format="PNG")

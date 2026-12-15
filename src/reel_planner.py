@@ -88,7 +88,7 @@ REEL_THEMES: list[dict[str, Any]] = [
 ]
 
 REEL_WEEKDAYS = [0, 2, 4]  # Lunes, Miércoles y Viernes -> 3 Reels/semana
-REEL_SUGGESTED_HOUR = "18:30 hs"
+REEL_SUGGESTED_HOUR = "12:30 hs"
 VALID_POSES = {"saludo", "explicando", "sorprendido", "risa", "mostrando", "cta"}
 VALID_SFX = {"none", "whoosh", "pop", "ding", "rimshot", "grinder", "clank", "zap", "stamp", "msg", "boing"}
 VALID_CAMERAS = {"push_in", "pan_right", "pan_left", "action_shake", "pull_back"}

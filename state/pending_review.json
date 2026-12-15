@@ -191,14 +191,14 @@
             "format": "story",
             "variant": "C",
             "origin": "NUEVO",
-            "suggested_hour": "10:30 hs",
+            "suggested_hour": "08:00 hs",
             "filename": "01_story_llave_ajustable_con_grip_biassoni_8_varC.png",
-            "drive_file_id": "1Q_0sISHrBFCLXHmoHfkUFS9QUkd8hggo",
+            "drive_file_id": null,
             "scheduled_date": "2026-12-15",
-            "scheduled_hour": "10:30 hs",
+            "scheduled_hour": "08:00 hs",
             "deferred_to_next_week": false,
-            "published_at": "2026-12-15T11:26:13.780609-03:00",
-            "ig_media_id": "18109986470369018",
+            "published_at": null,
+            "ig_media_id": null,
             "ig_permalink": "https://www.instagram.com/stories/ferreteria.kalu/4052744062846874260"
           },
           {
@@ -247,11 +247,11 @@
             "format": "story",
             "variant": "C",
             "origin": "NUEVO",
-            "suggested_hour": "15:30 hs",
+            "suggested_hour": "08:00 hs",
             "filename": "02_story_detector_movimiento_sica_orientable_varC.png",
             "drive_file_id": "1EJ4nl0Xk4dvDnfy31BnbEkYx8oppRDCq",
             "scheduled_date": "2026-12-15",
-            "scheduled_hour": "15:30 hs",
+            "scheduled_hour": "08:00 hs",
             "deferred_to_next_week": false
           },
           {
@@ -300,11 +300,11 @@
             "format": "post",
             "variant": "C",
             "origin": "NUEVO",
-            "suggested_hour": "19:30 hs",
+            "suggested_hour": "08:00 hs",
             "filename": "03_post_disyuntor_diferencial_bipolar_sica_varC.png",
             "drive_file_id": "1rW_oUJBW7ibo-Z34EyLN5DyufBpxhpeK",
             "scheduled_date": "2026-12-15",
-            "scheduled_hour": "19:30 hs",
+            "scheduled_hour": "08:00 hs",
             "deferred_to_next_week": false
           }
         ]
@@ -360,11 +360,11 @@
             "format": "post",
             "variant": "C",
             "origin": "NUEVO",
-            "suggested_hour": "10:30 hs",
+            "suggested_hour": "08:00 hs",
             "filename": "01_post_detector_movimiento_sica_techo_360_varC.png",
             "drive_file_id": "1aAYFRl75TsCYmsn3DCRQUvcvowPPLvsZ",
             "scheduled_date": "2026-12-16",
-            "scheduled_hour": "10:30 hs",
+            "scheduled_hour": "08:00 hs",
             "deferred_to_next_week": false
           },
           {
@@ -413,11 +413,11 @@
             "format": "story",
             "variant": "C",
             "origin": "NUEVO",
-            "suggested_hour": "15:30 hs",
+            "suggested_hour": "08:00 hs",
             "filename": "02_story_lampara_led_candela_a60_sensor_movimiento_varC.png",
             "drive_file_id": "1dSC2lopJZJdALA-l4s3LbVVZQiQ1hsEB",
             "scheduled_date": "2026-12-16",
-            "scheduled_hour": "15:30 hs",
+            "scheduled_hour": "08:00 hs",
             "deferred_to_next_week": false
           }
         ]
@@ -473,11 +473,11 @@
             "format": "story",
             "variant": "C",
             "origin": "NUEVO",
-            "suggested_hour": "10:30 hs",
+            "suggested_hour": "08:00 hs",
             "filename": "01_story_lampara_led_candela_a60_15w_varC.png",
             "drive_file_id": "12vAa3uZsfsSjb8rbPi7SvLilqeRNkSRV",
             "scheduled_date": "2026-12-17",
-            "scheduled_hour": "10:30 hs",
+            "scheduled_hour": "08:00 hs",
             "deferred_to_next_week": false
           },
           {
@@ -526,11 +526,11 @@
             "format": "post",
             "variant": "C",
             "origin": "NUEVO",
-            "suggested_hour": "15:30 hs",
+            "suggested_hour": "08:00 hs",
             "filename": "02_post_lampara_led_candela_gota_5w_varC.png",
             "drive_file_id": "1VghvuyWU9oCLFOdsvLHr2nPN8QsL4YZ1",
             "scheduled_date": "2026-12-17",
-            "scheduled_hour": "15:30 hs",
+            "scheduled_hour": "08:00 hs",
             "deferred_to_next_week": false
           }
         ]
@@ -586,11 +586,11 @@
             "format": "post",
             "variant": "C",
             "origin": "EN COLA",
-            "suggested_hour": "10:30 hs",
+            "suggested_hour": "08:00 hs",
             "filename": "01_post_disco_sinpar_180mm_varC.png",
             "drive_file_id": "1WNs5amcGWImFuF0t2L5EDmT4mHKmp-yK",
             "scheduled_date": "2026-12-18",
-            "scheduled_hour": "10:30 hs",
+            "scheduled_hour": "08:00 hs",
             "deferred_to_next_week": false
           },
           {
@@ -639,11 +639,11 @@
             "format": "post",
             "variant": "C",
             "origin": "EN COLA",
-            "suggested_hour": "15:30 hs",
+            "suggested_hour": "08:00 hs",
             "filename": "02_post_discos_tigerlion_flap_varC.png",
             "drive_file_id": "1NK_rJKk9_KOn-hWkdY3odo85CSx_k6k2",
             "scheduled_date": "2026-12-18",
-            "scheduled_hour": "15:30 hs",
+            "scheduled_hour": "08:00 hs",
             "deferred_to_next_week": false
           },
           {
@@ -692,18 +692,18 @@
             "format": "story",
             "variant": "C",
             "origin": "EN COLA",
-            "suggested_hour": "19:30 hs",
+            "suggested_hour": "08:00 hs",
             "filename": "03_story_espatulas_bremen_madera_varC.png",
             "drive_file_id": "1xVOOdDduwsfoHIT69SxMVjzuYSyRVA5x",
             "scheduled_date": "2026-12-18",
-            "scheduled_hour": "19:30 hs",
+            "scheduled_hour": "08:00 hs",
             "deferred_to_next_week": false
           }
         ]
       }
     ]
   },
-  "publish_not_before": "2026-12-14T10:30:00-03:00",
+  "publish_not_before": "2026-12-14T08:00:00-03:00",
   "reschedule_summary": "Confirmado a tiempo: arranca el Lunes 2026-12-14 a las 10:30 hs (calendario original).",
   "posts_status": "CONFIRMED",
   "stories_status": "CONFIRMED"

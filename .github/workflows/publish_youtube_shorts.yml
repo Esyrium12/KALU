@@ -2,8 +2,8 @@ name: Publicador Diario YouTube Shorts KALU
 
 on:
   schedule:
-    # Lunes a Viernes 19:00 hs Argentina (UTC-3 -> 22:00 UTC)
-    - cron: '5 22 * * 1-5'
+    # Lunes a Viernes 12:35 hs Argentina (UTC-3 -> 15:35 UTC)
+    - cron: '35 15 * * 1-5'
   workflow_dispatch:
 
 permissions:

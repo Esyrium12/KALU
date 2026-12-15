@@ -284,7 +284,7 @@ def find_due_items(
             eff_date = str(item.get("scheduled_date") or fallback_date)
             if not eff_date:
                 continue
-            eff_hour = str(item.get("scheduled_hour") or item.get("suggested_hour", "10:30 hs"))
+            eff_hour = str(item.get("scheduled_hour") or item.get("suggested_hour", "08:00 hs"))
             sched = parse_scheduled_datetime(eff_date, eff_hour)
             if cutoff <= sched <= now_arg:
                 due.append((day, item, sched))
@@ -744,7 +744,7 @@ def find_due_reels(
         eff_date = str(reel.get("scheduled_date") or reel.get("date", ""))
         if not eff_date:
             continue
-        eff_hour = str(reel.get("scheduled_hour") or reel.get("suggested_hour", "18:30 hs"))
+        eff_hour = str(reel.get("scheduled_hour") or reel.get("suggested_hour", "12:30 hs"))
         sched = parse_scheduled_datetime(eff_date, eff_hour)
         if cutoff <= sched <= now_arg:
             due.append((reel, sched))
@@ -837,7 +837,7 @@ def publish_items(
         for day in review.get("plan", {}).get("days", []):
             for it in day.get("items", []):
                 if int(it.get("piece_number", 0)) == int(piece_number):
-                    sched = parse_scheduled_datetime(day["date"], str(it.get("suggested_hour", "10:30 hs")))
+                    sched = parse_scheduled_datetime(day["date"], str(it.get("suggested_hour", "08:00 hs")))
                     targets.append((day, it, sched))
         if not targets:
             raise SystemExit(f"No se encontró la pieza #{piece_number} en la semana actual.")

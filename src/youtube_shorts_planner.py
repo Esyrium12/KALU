@@ -74,7 +74,7 @@ SHORTS_THEMES: list[dict[str, Any]] = [
 ]
 
 SHORTS_WEEKDAYS = [0, 1, 2, 3, 4]  # Lunes a Viernes (1 Short por día = 5 por semana)
-SHORTS_SUGGESTED_HOUR = "19:00 hs"
+SHORTS_SUGGESTED_HOUR = "12:30 hs"
 
 
 def _apply_youtube_cleanup(script: dict[str, Any]) -> dict[str, Any]:

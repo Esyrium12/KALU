@@ -276,7 +276,7 @@ def run_shorts_pipeline(
                         "day_folder": f"{sh['piece_number']:02d}_{sh['day_label']}",
                         "day_label": sh["day_label"],
                         "date": sh["date"],
-                        "suggested_hour": "18:30 hs",
+                        "suggested_hour": "12:30 hs",
                         "theme_id": sh["theme_id"],
                         "theme_label": sh["theme_label"],
                         "theme": sh["theme"],

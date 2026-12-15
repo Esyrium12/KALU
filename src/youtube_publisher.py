@@ -121,7 +121,7 @@ def find_due_shorts(pending: dict[str, Any], now_arg: dt.datetime | None = None)
         if sh.get("published_youtube_id"):
             continue
         date_str = sh.get("scheduled_date") or sh.get("date")
-        hour_str = str(sh.get("scheduled_hour") or sh.get("suggested_hour") or "19:00 hs").replace("hs", "").strip()
+        hour_str = str(sh.get("scheduled_hour") or sh.get("suggested_hour") or "12:30 hs").replace("hs", "").strip()
         hh, mm = [int(x) for x in hour_str.split(":")]
         slot_dt = dt.datetime.combine(dt.date.fromisoformat(date_str), dt.time(hh, mm), tzinfo=ARG_TZ)
         if now_arg >= slot_dt:

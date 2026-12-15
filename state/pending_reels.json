@@ -161,7 +161,7 @@
         "day_folder": "02_Martes",
         "day_label": "Martes",
         "date": "2026-12-15",
-        "suggested_hour": "18:30 hs",
+        "suggested_hour": "12:30 hs",
         "theme_id": "mito_vs_realidad",
         "theme_label": "Mito vs Realidad",
         "theme": {
@@ -290,7 +290,7 @@
         "drive_file_id": "1d-PJMne4XnGG_deFtz82-t0BmWl9dkqW",
         "drive_file_url": "https://drive.google.com/file/d/1d-PJMne4XnGG_deFtz82-t0BmWl9dkqW/view",
         "scheduled_date": "2026-12-15",
-        "scheduled_hour": "18:30 hs",
+        "scheduled_hour": "12:30 hs",
         "deferred_to_next_week": false
       },
       {
@@ -299,7 +299,7 @@
         "day_folder": "03_Miércoles",
         "day_label": "Miércoles",
         "date": "2026-12-16",
-        "suggested_hour": "18:30 hs",
+        "suggested_hour": "12:30 hs",
         "theme_id": "dato_curioso",
         "theme_label": "Dato curioso de ferretería",
         "theme": {
@@ -428,7 +428,7 @@
         "drive_file_id": "1ysHwfXH5_hQNEr_fiLgckocEjbRliEc7",
         "drive_file_url": "https://drive.google.com/file/d/1ysHwfXH5_hQNEr_fiLgckocEjbRliEc7/view",
         "scheduled_date": "2026-12-16",
-        "scheduled_hour": "18:30 hs",
+        "scheduled_hour": "12:30 hs",
         "deferred_to_next_week": false
       },
       {
@@ -437,7 +437,7 @@
         "day_folder": "04_Jueves",
         "day_label": "Jueves",
         "date": "2026-12-17",
-        "suggested_hour": "18:30 hs",
+        "suggested_hour": "12:30 hs",
         "theme_id": "que_es_mejor",
         "theme_label": "¿Qué es mejor para: esto o esto?",
         "theme": {
@@ -566,7 +566,7 @@
         "drive_file_id": "117pJrkLvwyZZcIVOw9_pz1xpvbv9b62y",
         "drive_file_url": "https://drive.google.com/file/d/117pJrkLvwyZZcIVOw9_pz1xpvbv9b62y/view",
         "scheduled_date": "2026-12-17",
-        "scheduled_hour": "18:30 hs",
+        "scheduled_hour": "12:30 hs",
         "deferred_to_next_week": false
       },
       {
@@ -575,7 +575,7 @@
         "day_folder": "05_Viernes",
         "day_label": "Viernes",
         "date": "2026-12-18",
-        "suggested_hour": "18:30 hs",
+        "suggested_hour": "12:30 hs",
         "theme_id": "como_reparar",
         "theme_label": "Cómo reparar cosas cotidianas",
         "theme": {
@@ -704,7 +704,7 @@
         "drive_file_id": "1b2odVmLLAmyok1qaEm-L78zEuRHEAETU",
         "drive_file_url": "https://drive.google.com/file/d/1b2odVmLLAmyok1qaEm-L78zEuRHEAETU/view",
         "scheduled_date": "2026-12-18",
-        "scheduled_hour": "18:30 hs",
+        "scheduled_hour": "12:30 hs",
         "deferred_to_next_week": false
       }
     ]

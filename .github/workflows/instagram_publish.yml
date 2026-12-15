@@ -2,8 +2,8 @@ name: Publicador Automático Instagram KALU
 
 on:
   schedule:
-    # Lunes a Viernes cada 30 min entre 10:00 y 20:30 hs Argentina (13:00-23:30 UTC)
-    - cron: '0,30 13-23 * * 1-5'
+    # Lunes a Viernes cada 30 min entre 08:00 y 20:30 hs Argentina (11:00-23:30 UTC)
+    - cron: '0,30 11-23 * * 1-5'
   workflow_dispatch:
     inputs:
       mode:
@@ -70,6 +70,12 @@ jobs:
         if: steps.gate.outputs.should_run == 'true'
         run: |
           pip install --quiet requests pillow google-api-python-client google-auth
+
+      - name: Install Playwright for publish_piece re-render fallback
+        if: steps.gate.outputs.should_run == 'true' && github.event.inputs.mode == 'publish_piece'
+        run: |
+          pip install --quiet playwright
+          python -m playwright install chromium --with-deps
 
       - name: Run Instagram publisher
         if: steps.gate.outputs.should_run == 'true'

@@ -17,8 +17,8 @@ DAY_LABELS = [
     ("05_Viernes", "Viernes"),
 ]
 
-POST_SUGGESTED_HOURS = ["10:30 hs", "15:30 hs", "19:30 hs"]
-NORMAL_DAY_HOURS = ["10:30 hs", "15:30 hs", "19:30 hs"]
+POST_SUGGESTED_HOURS = ["08:00 hs", "08:00 hs", "08:00 hs"]
+NORMAL_DAY_HOURS = ["08:00 hs", "08:00 hs", "08:00 hs"]
 AFTERNOON_RESCHEDULE_HOURS: dict[int, list[str]] = {
     1: ["14:30 hs"],
     2: ["14:30 hs", "19:00 hs"],
@@ -207,17 +207,17 @@ def reschedule_plan_for_confirmation(plan: dict[str, Any], confirmed_dt: dt.date
         for day in plan.get("days", []):
             for item in day.get("items", []):
                 item["scheduled_date"] = day["date"]
-                item["scheduled_hour"] = item.get("suggested_hour", "10:30 hs")
+                item["scheduled_hour"] = item.get("suggested_hour", "08:00 hs")
                 item["deferred_to_next_week"] = False
         publish_not_before = dt.datetime(
-            plan_monday.year, plan_monday.month, plan_monday.day, 10, 30, tzinfo=ARG_TZ
+            plan_monday.year, plan_monday.month, plan_monday.day, 8, 0, tzinfo=ARG_TZ
         ).isoformat()
         return {
             "rescheduled": False,
             "start_date": plan_monday.isoformat(),
-            "start_hour": "10:30 hs",
+            "start_hour": "08:00 hs",
             "publish_not_before": publish_not_before,
-            "summary": f"Confirmado a tiempo: arranca el Lunes {plan_monday.isoformat()} a las 10:30 hs (calendario original).",
+            "summary": f"Confirmado a tiempo: arranca el Lunes {plan_monday.isoformat()} a las 08:00 hs (calendario original).",
             "schedule_lines": _build_schedule_lines(plan),
             "deferred_product_ids": [],
         }
