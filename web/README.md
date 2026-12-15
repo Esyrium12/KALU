@@ -39,3 +39,12 @@ pnpm lint && pnpm typecheck && pnpm test && pnpm build
 3. En SELLARA → Tienda web: dirección `kalu`, marcar **Publicada**.
 
 Colores, logo, fuentes (Montserrat) y Dieguito salen de `brand/` y `assets/mascot/` de este repo.
+
+## Cookies, privacidad y términos
+
+- Aviso abajo con **Aceptar / Rechazar / Configurar** (mismo peso). Hasta decidir no se guarda nada ni se cargan
+  estadísticas; la tienda se ve igual.
+- Categorías: Necesarias (siempre), Estadísticas (Vercel Analytics + contador «Más buscado»), Asistente con IA.
+- La elección vive en `localStorage` (`kalu-consentimiento`), vence a los 12 meses o al subir `VERSION_CONSENTIMIENTO`
+  en `lib/consentimiento.ts` (subila si cambian las categorías o los proveedores).
+- Páginas: `/terminos`, `/privacidad`, `/cookies`. Datos del responsable en `lib/legal.ts`.

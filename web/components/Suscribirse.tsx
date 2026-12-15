@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { API_TIENDA } from "@/lib/config";
 
 /** Novedades por correo: deja el correo y le llega un mail para confirmar (doble confirmación en SELLARA). */
@@ -80,7 +81,11 @@ export function Suscribirse() {
       ) : (
         <p className="text-xs text-white/60">
           Te llega un correo para confirmar. Te podés dar de baja cuando
-          quieras.
+          quieras. Al suscribirte aceptás la{" "}
+          <Link href="/privacidad#correo" className="underline underline-offset-2 hover:text-white">
+            Política de privacidad
+          </Link>
+          .
         </p>
       )}
     </form>

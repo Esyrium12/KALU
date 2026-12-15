@@ -10,5 +10,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "daily",
       priority: 1,
     },
+    ...["/terminos", "/privacidad", "/cookies"].map((ruta) => ({
+      url: `${CANONICAL_URL}${ruta}`,
+      lastModified: new Date("2026-12-15"),
+      changeFrequency: "yearly" as const,
+      priority: 0.2,
+    })),
   ];
 }

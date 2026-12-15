@@ -49,3 +49,60 @@ dialog::backdrop {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Páginas legales (Términos, Privacidad, Cookies). */
+.legal {
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+.legal h2 {
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  scroll-margin-top: 1rem;
+}
+.legal h3 {
+  margin-top: 1.25rem;
+  margin-bottom: 0.25rem;
+  font-weight: 800;
+  scroll-margin-top: 1rem;
+}
+.legal p,
+.legal ul {
+  margin-top: 0.5rem;
+}
+.legal ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.legal a {
+  color: var(--color-naranja);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.legal table {
+  width: 100%;
+  margin-top: 0.75rem;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.legal th,
+.legal td {
+  border: 1px solid var(--color-borde);
+  padding: 0.5rem;
+  text-align: left;
+  vertical-align: top;
+}
+.legal th {
+  background: var(--color-fondo);
+  font-weight: 800;
+}
+.legal .destacado {
+  margin-top: 1rem;
+  border-left: 4px solid var(--color-naranja);
+  background: var(--color-naranja-suave);
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+}

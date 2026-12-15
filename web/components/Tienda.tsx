@@ -1,6 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { Suscribirse } from "./Suscribirse";
+import { BotonConfigurarCookies } from "./AvisoCookies";
+import { DEFENSA_CONSUMIDOR_URL } from "@/lib/legal";
 import {
   useCallback,
   useDeferredValue,
@@ -671,6 +674,24 @@ function Pie({
           </p>
         </div>
       </div>
+      <nav aria-label="Legales" className="border-t border-white/10">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 text-xs">
+          <span>© {new Date(actualizado).getFullYear()} {MARCA.brand_name}</span>
+          <Link href="/terminos" className="underline-offset-2 hover:text-white hover:underline">
+            Términos y condiciones
+          </Link>
+          <Link href="/privacidad" className="underline-offset-2 hover:text-white hover:underline">
+            Privacidad
+          </Link>
+          <Link href="/cookies" className="underline-offset-2 hover:text-white hover:underline">
+            Cookies
+          </Link>
+          <BotonConfigurarCookies className="hover:text-white" />
+          <a href={DEFENSA_CONSUMIDOR_URL} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:text-white hover:underline">
+            Defensa de las y los consumidores. Para reclamos ingrese aquí
+          </a>
+        </div>
+      </nav>
       <PromoSellara />
     </footer>
   );

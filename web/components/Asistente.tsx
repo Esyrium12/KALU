@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { API_TIENDA } from "@/lib/config";
+import { guardarConsentimiento, useConsentimiento } from "@/lib/consentimiento";
 import { pesos, precioFinal } from "@/lib/filtros";
 import type { ProductoTienda, RespuestaAsistente } from "@/lib/tipos";
 import { Foto } from "./Foto";
@@ -35,6 +37,8 @@ export function Asistente({
   const [texto, setTexto] = useState("");
   const [esperando, setEsperando] = useState(false);
   const lista = useRef<HTMLDivElement>(null);
+  const consentimiento = useConsentimiento();
+  const permitido = consentimiento?.asistente === true;
 
   useEffect(() => {
     lista.current?.scrollTo({ top: lista.current.scrollHeight, behavior: "smooth" });
@@ -42,7 +46,7 @@ export function Asistente({
 
   const enviar = async (consulta: string) => {
     const t = consulta.trim();
-    if (!t || esperando) return;
+    if (!t || esperando || !permitido) return;
     const nuevos: Mensaje[] = [...mensajes, { rol: "user", texto: t.slice(0, 500) }];
     setMensajes(nuevos);
     setTexto("");
@@ -98,6 +102,26 @@ export function Asistente({
               <IconoCerrar />
             </button>
           </header>
+          {!permitido ? (
+            <div className="bg-fondo flex flex-1 flex-col justify-center gap-3 overflow-y-auto p-5 text-sm">
+              <p className="font-extrabold">Para usar a {nombre} necesitamos tu permiso</p>
+              <p className="text-gris">
+                Lo que le escribas se envía a nuestro sistema y a un proveedor de inteligencia artificial para responderte.
+                No guardamos la conversación. No escribas datos personales.
+              </p>
+              <button
+                type="button"
+                onClick={() => guardarConsentimiento({ estadisticas: consentimiento?.estadisticas ?? false, asistente: true })}
+                className="bg-naranja rounded-full px-4 py-2.5 font-extrabold text-white"
+              >
+                Activar asistente
+              </button>
+              <Link href="/privacidad#asistente" className="text-naranja text-center text-xs font-bold underline underline-offset-2">
+                Cómo usamos tus datos
+              </Link>
+            </div>
+          ) : (
+          <>
           <div ref={lista} className="bg-fondo flex-1 space-y-3 overflow-y-auto p-4" aria-live="polite">
             {mensajes.map((m, i) => (
               <div key={i} className={`flex flex-col gap-2 ${m.rol === "user" ? "items-end" : "items-start"}`}>
@@ -177,6 +201,8 @@ export function Asistente({
               <IconoEnviar className="size-4" />
             </button>
           </form>
+          </>
+          )}
         </section>
       ) : null}
     </>

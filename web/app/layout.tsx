@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { Analytics } from "@vercel/analytics/next";
+import { AvisoCookies } from "@/components/AvisoCookies";
 import { MARCA, SITIO_URL } from "@/lib/config";
 import "./globals.css";
 
@@ -47,7 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="es-AR" className={montserrat.variable}>
       <body className="min-h-dvh font-sans">
         {children}
-        <Analytics />
+        <AvisoCookies />
       </body>
     </html>
   );

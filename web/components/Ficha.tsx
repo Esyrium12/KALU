@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { API_TIENDA } from "@/lib/config";
+import { useConsentimiento } from "@/lib/consentimiento";
 import { enlaceWhatsapp, mensajeProducto, normalizar } from "@/lib/filtros";
 import type { GrupoTienda, ProductoTienda, StockModo } from "@/lib/tipos";
 import { Foto } from "./Foto";
@@ -9,7 +10,7 @@ import { IconoCerrar, IconoWhatsapp } from "./Iconos";
 import { Insignia } from "./Insignias";
 import { FormasDeVenta, Precio, Stock } from "./Precio";
 
-/** Ficha del producto (diálogo). Suma una vista en SELLARA para «más buscado». */
+/** Ficha del producto (diálogo). Con permiso de estadísticas, suma una vista en SELLARA para «más buscado». */
 export function Ficha({
   producto,
   grupos,
@@ -26,22 +27,30 @@ export function Ficha({
   alCerrar: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const estadisticas = useConsentimiento()?.estadisticas === true;
+  const contada = useRef<string | null>(null);
 
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
     if (producto) {
       if (!d.open) d.showModal();
-      void fetch(`${API_TIENDA}/vista`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ productoId: producto.id }),
-        keepalive: true,
-      }).catch(() => undefined);
-    } else if (d.open) {
-      d.close();
+    } else {
+      contada.current = null;
+      if (d.open) d.close();
     }
   }, [producto]);
+
+  useEffect(() => {
+    if (!producto || !estadisticas || contada.current === producto.id) return;
+    contada.current = producto.id;
+    void fetch(`${API_TIENDA}/vista`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ productoId: producto.id }),
+      keepalive: true,
+    }).catch(() => undefined);
+  }, [producto, estadisticas]);
 
   const p = producto;
   const rubro = p?.rubroId ? grupos.get(p.rubroId)?.nombre : null;
