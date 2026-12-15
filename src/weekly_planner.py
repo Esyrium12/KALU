@@ -43,7 +43,8 @@ def next_monday_arg(now: dt.datetime | None = None) -> dt.date:
     days_ahead = (7 - current.weekday()) % 7
     if days_ahead == 0:
         days_ahead = 7 if (now and now.astimezone(ARG_TZ).hour >= 15) else 0
-    return current + dt.timedelta(days=days_ahead)
+    # Always target 1 full week ahead (+7 days) so there is a full week for review/changes.
+    return current + dt.timedelta(days=days_ahead + 7)
 
 
 def _daily_counts_for_week(monday: dt.date) -> list[int]:
