@@ -126,8 +126,8 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add state/
           if ! git diff --staged --quiet; then
-            git pull --rebase origin main || true
             git commit -m "chore: registro publicación Instagram KALU"
+            git pull --rebase origin main
             git push
           else
             echo "Sin cambios en estado de publicación."
