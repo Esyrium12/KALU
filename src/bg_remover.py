@@ -182,6 +182,10 @@ def recreate_studio_product_photo(
     return cropped_image
 
 
+class CutoutQualityError(RuntimeError):
+    """Raised when background removal leaves defects/artifacts that ruin the real product photo."""
+
+
 def _run_rembg(img: Image.Image, model_name: str) -> Image.Image:
     import rembg
 
@@ -201,18 +205,21 @@ def remove_background_from_file(
     studio_recreate: bool = False,
     product_hint: str = "",
 ) -> Path:
-    """Crop (if bbox provided), optionally studio-recreate, strip background with rembg, validate quality, and save RGBA PNG."""
+    """Crop (if bbox provided), strip background from the real photo with rembg, validate quality, and save RGBA PNG.
+
+    Never invents or replaces the real product with an AI-generated one: if the cutout has defects,
+    raises CutoutQualityError so the caller can skip the item and request a better photo.
+    """
     src_img = Image.open(source_path).convert("RGB")
     cropped = crop_normalized_bbox(src_img, bbox)
-    work_img = recreate_studio_product_photo(cropped, product_hint=product_hint) if studio_recreate else cropped
-    cut = _run_rembg(work_img, model_name)
+    cut = _run_rembg(cropped, model_name)
 
     is_clean, reason = validate_cutout_quality(cut, product_hint=product_hint)
     if not is_clean:
-        print(f"[bg_remover] Recorte imperfecto ({reason}); regenerando foto limpia de estudio...")
-        clean_studio = recreate_studio_product_photo(cropped, product_hint=product_hint, strict_clean=True)
-        cut_retry = _run_rembg(clean_studio, model_name)
-        cut = cut_retry
+        out = Path(output_path)
+        if out.exists():
+            out.unlink()
+        raise CutoutQualityError(reason or "El recorte de fondo dejó desperfectos visibles.")
 
     out = Path(output_path)
     out.parent.mkdir(parents=True, exist_ok=True)

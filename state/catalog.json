@@ -547,14 +547,15 @@
         "#Plomeria",
         "#Herramientas"
       ],
-      "cutout_path": "assets/cutouts/llave_ajustable_con_grip_biassoni_8.png",
+      "cutout_path": null,
       "source_drive_file_id": "1XJx9XmIpJBW-CRUdU63GBQe7hgQYSOtb",
       "source_filename": "WhatsApp Image 2026-12-10 at 5.05.16 PM (1).jpeg",
       "added_at": "2026-12-10T17:41:46.358274-03:00",
       "times_used": 1,
       "last_used_at": "2026-12-10T17:45:17.155719-03:00",
       "last_variant": "C",
-      "reel_times_used": 1
+      "reel_times_used": 1,
+      "needs_better_photo": true
     },
     {
       "id": "detector_movimiento_sica_orientable",

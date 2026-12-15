@@ -79,7 +79,7 @@ def build_weekly_plan(
     seed = int(target_monday.strftime("%Y%W"))
     rng = random.Random(seed + 17)
 
-    eligible = [p for p in catalog if p.get("cutout_path")]
+    eligible = [p for p in catalog if p.get("cutout_path") and not p.get("needs_better_photo")]
     if not eligible:
         raise RuntimeError("El catálogo no tiene productos con imagen recortada disponible.")
 

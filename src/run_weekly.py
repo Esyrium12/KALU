@@ -12,9 +12,9 @@ from typing import Any
 ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR / "src"))
 
-from bg_remover import remove_background_from_file
+from bg_remover import CutoutQualityError, remove_background_from_file
 from drive_sync import get_backend, is_image_item, load_drive_folders
-from notifier import build_preview_collage, send_notifications
+from notifier import build_preview_collage, post_discord_bot_message, send_notifications
 from renderer import load_brand_config, render_batch
 from vision_extractor import extract_products_from_image
 from weekly_planner import ARG_TZ, build_weekly_plan, format_plan_documents, next_monday_arg
@@ -101,13 +101,26 @@ def ingest_new_drive_photos(
             pid = unique_product_id(prod["id"], existing_prod_ids)
             cutout_rel = Path("assets/cutouts") / f"{pid}.png"
             cutout_abs = ROOT_DIR / cutout_rel
-            remove_background_from_file(
-                local_orig,
-                cutout_abs,
-                bbox=prod.get("bbox"),
-                studio_recreate=True,
-                product_hint=f"{prod.get('brand', '')} {prod.get('title', '')}".strip(),
-            )
+            try:
+                remove_background_from_file(
+                    local_orig,
+                    cutout_abs,
+                    bbox=prod.get("bbox"),
+                    studio_recreate=False,
+                    product_hint=f"{prod.get('brand', '')} {prod.get('title', '')}".strip(),
+                )
+            except CutoutQualityError as q_exc:
+                state.setdefault("needs_better_photo", []).append(
+                    {
+                        "id": pid,
+                        "brand": prod.get("brand", ""),
+                        "title": prod.get("title", ""),
+                        "source_filename": fname,
+                        "reason": str(q_exc),
+                        "flagged_at": now_iso,
+                    }
+                )
+                continue
 
             state["products"].append(
                 {
@@ -170,7 +183,32 @@ def run_pipeline(drive_mode: str, dry_run: bool, skip_notify: bool, force: bool 
 
     if not dry_run:
         backend = get_backend(drive_mode)
+        prev_bad_count = len(state.get("needs_better_photo", []))
         newly_added, files_to_archive = ingest_new_drive_photos(backend, folders_cfg, state)
+        new_bad = state.get("needs_better_photo", [])[prev_bad_count:]
+        if new_bad and not skip_notify:
+            import os
+            tok = os.environ.get("DISCORD_BOT_TOKEN", "").strip()
+            ch = os.environ.get("DISCORD_CHANNEL_ID", "").strip()
+            if tok and ch:
+                lines = [
+                    f"• **{b.get('brand', '')} — {b.get('title', '')}** (`{b.get('source_filename', '')}`): {b.get('reason', 'recorte imperfecto')}"
+                    for b in new_bad
+                ]
+                post_discord_bot_message(
+                    ch,
+                    {
+                        "title": "📸 Productos saltados — Necesitan una foto mejor",
+                        "color": 0xF5C518,
+                        "description": (
+                            "Estos productos quedaron con desperfectos al quitar el fondo, así que los salté "
+                            "para no inventar otro producto ni arruinar la imagen. Sacales una foto más limpia "
+                            "(sin ganchos, precintos ni objetos detrás) y subilas a `01_Nuevos_Productos`:\n\n"
+                            + "\n".join(lines)
+                        )[:4000],
+                    },
+                    bot_token=tok,
+                )
 
     plan = build_weekly_plan(state["products"], new_product_ids=newly_added)
     md_doc, txt_doc = format_plan_documents(plan, brand_cfg)
