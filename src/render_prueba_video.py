@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT_DIR / "src"))
 from drive_sync import get_backend, load_drive_folders
 from notifier import post_discord_bot_message
 from reel_models import _font
-from reel_renderer import FONT_BLACK, FONT_BOLD, VIDEO_H, VIDEO_W, _draw_kinetic_subtitles
+from reel_renderer import FONT_BLACK, FONT_BOLD, VIDEO_H, VIDEO_W, _draw_karaoke_subtitles
 VIDEO_FPS = 24
 from scene_generator import _generate_scene_with_gemini, MASCOT_REF, LOGO_REF
 from sfx_music import mix_reel_audio
@@ -314,7 +314,7 @@ def render_immersive_prueba(output_mp4: Path) -> dict[str, Any]:
 
             _draw_vfx_layer(cur_bg, str(sc.get("vfx", "motes")), t, sc_elapsed)
             _draw_story_hud(cur_bg, sc, active_idx, len(timeline), t, total_dur, sc_elapsed, logo)
-            _draw_kinetic_subtitles(cur_bg, sc["chunks"], t)
+            _draw_karaoke_subtitles(cur_bg, sc["chunks"], t)
             proc.stdin.write(cur_bg.tobytes())
 
         proc.stdin.close()
