@@ -45,4 +45,5 @@ En tu repositorio `Esyrium12/KALU` → **Settings → Secrets and variables → 
 
 ## Próximas mejoras recomendadas (Monetización y variedad)
 - **Variar plantillas visuales:** alternar y sumar nuevos estilos visuales / layouts en los Shorts para evitar que YouTube los considere contenido repetitivo al evaluar monetización.
+- **Formato inmersivo opcional (máx. 1 o 2 videos/semana):** usar el formato de simulación animada en tiempo real (`render_prueba_video.py`) solo cuando cuadre mejor con el tema (máximo 1–2 por semana, no como modelo predeterminado).
 - **Incorporar fotos y clips reales del local:** mezclar fotos/videos reales del mostrador, herramientas en mano y stock de Ferretería KALU (por ejemplo desde `04_Fotos_Local_Reels`) junto con los animados.

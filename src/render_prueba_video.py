@@ -432,7 +432,68 @@ def render_immersive_prueba(output_mp4: Path) -> dict[str, Any]:
     return {"duration_sec": round(total_dur, 2), "tts_providers": sorted(tts_providers)}
 
 
+def publish_existing_drive_video(drive_file_id: str) -> None:
+    """Download an already-rendered MP4 from Drive and publish it to Instagram Reels and YouTube Shorts."""
+    from instagram_publisher import TempPublicMediaStage, publish_reel_to_instagram, resolve_instagram_account
+    from youtube_publisher import get_youtube_access_token, upload_short_to_youtube
+
+    mp4_path = ROOT_DIR / "out_prueba" / "prueba_cobalto_tiempo_real.mp4"
+    mp4_path.parent.mkdir(parents=True, exist_ok=True)
+    backend = get_backend("api")
+    backend.download_file(drive_file_id, mp4_path)
+
+    # 1. Publish to Instagram Reels
+    ig_token = os.environ.get("IG_ACCESS_TOKEN", "").strip()
+    if ig_token:
+        acct = resolve_instagram_account(ig_token)
+        caption = (
+            "🔩 ¿Por qué una mecha común patina en acero y la de cobalto 5% lo corta como manteca?\n\n"
+            "💡 Tip de taller: usá bajas RPM y aceite de corte para que tus mechas duren 10 veces más.\n"
+            "📲 Consultanos por WhatsApp al 3751-345909 (Eldorado, Misiones) o en https://ferreteriakalu.com.ar\n\n"
+            "#FerreteriaKALU #Herramientas #Taller #Bricolaje #ConsejosDeFerreteria"
+        )
+        with TempPublicMediaStage(mp4_path, label="prueba_cobalto") as public_url:
+            ig_res = publish_reel_to_instagram(
+                acct["api_base"],
+                acct["ig_user_id"],
+                ig_token,
+                public_url,
+                caption=caption,
+            )
+        print(f"IG_REEL_PUBLISHED: {ig_res}")
+
+    # 2. Publish to YouTube Shorts
+    cid = os.environ.get("YOUTUBE_CLIENT_ID", "").strip()
+    csec = os.environ.get("YOUTUBE_CLIENT_SECRET", "").strip()
+    rtok = os.environ.get("YOUTUBE_REFRESH_TOKEN", "").strip()
+    if cid and csec and rtok:
+        yt_tok = get_youtube_access_token(cid, csec, rtok)
+        yt_desc = (
+            "¿Alguna vez viste qué pasa en cámara lenta cuando una mecha común intenta perforar acero grueso "
+            "vs una mecha con aleación de cobalto al 5%?\n\n"
+            "Usá siempre pocas revoluciones y aceite de corte para multiplicar la vida útil de tus mechas.\n\n"
+            "👍 Dale like, suscribite al canal y compartilo para más consejos de ferretería."
+        )
+        vid = upload_short_to_youtube(
+            mp4_path,
+            title="Acero vs mecha común vs mecha de cobalto 5% #Shorts",
+            description=yt_desc,
+            tags=["Shorts", "FerreteriaKALU", "Herramientas", "Cobalto", "Taller"],
+            access_token=yt_tok,
+        )
+        print(f"YT_SHORT_PUBLISHED: https://youtube.com/shorts/{vid}")
+
+
 def main() -> None:
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--publish-drive-id", default="", help="Publish an existing Drive MP4 ID to IG + YT")
+    args = parser.parse_args()
+    if args.publish_drive_id.strip():
+        publish_existing_drive_video(args.publish_drive_id.strip())
+        return
+
     out_mp4 = ROOT_DIR / "out_prueba" / "prueba_cobalto_tiempo_real.mp4"
     res = render_immersive_prueba(out_mp4)
     print(f"RENDER_OK: {out_mp4} ({res})")

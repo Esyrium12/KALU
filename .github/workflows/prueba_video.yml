@@ -2,6 +2,14 @@ name: Video de Prueba Inmersivo KALU
 
 on:
   workflow_dispatch:
+    inputs:
+      publish_drive_id:
+        description: 'Opcional: ID de Drive del MP4 de prueba para publicar directo en IG y YouTube'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
 
 jobs:
   render-prueba:
@@ -32,5 +40,15 @@ jobs:
           GDRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           DISCORD_CHANNEL_ID: ${{ secrets.DISCORD_CHANNEL_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python src/render_prueba_video.py
+          if [ -n "${{ github.event.inputs.publish_drive_id }}" ]; then
+            python src/render_prueba_video.py --publish-drive-id "${{ github.event.inputs.publish_drive_id }}"
+          else
+            python src/render_prueba_video.py
+          fi
