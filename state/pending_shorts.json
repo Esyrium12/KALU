@@ -1,10 +1,10 @@
 {
-  "status": "CONFIRMED",
-  "created_at": "2026-12-14T17:19:41.058893-03:00",
+  "status": "PENDING_REVIEW",
+  "created_at": "2026-12-16T13:17:30.658247-03:00",
   "week_folder": "Shorts_2026-12-14_al_2026-12-18",
-  "shorts_folder_id": "17B5Ae4MhGskZCa5w99aSMMhKxvYtCWWA",
-  "pending_url": "https://drive.google.com/drive/folders/17B5Ae4MhGskZCa5w99aSMMhKxvYtCWWA",
-  "review_message_id": "1582129975186686014",
+  "shorts_folder_id": "1LSUCl3HEW9w-PHipfcwgX80VmiIGcuZZ",
+  "pending_url": "https://drive.google.com/drive/folders/1LSUCl3HEW9w-PHipfcwgX80VmiIGcuZZ",
+  "review_message_id": "1582793801041449020",
   "discord_channel_id": "1580676254846156830",
   "plan": {
     "week_folder": "Shorts_2026-12-14_al_2026-12-18",
@@ -137,13 +137,13 @@
           "youtube_description": "Cómo usar tornillos fix para madera como un profesional #Shorts\n\nTema: TORNILLO FIX MADERA 5X60\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
           "platform": "youtube_shorts"
         },
-        "duration_sec": 45.3,
-        "size_bytes": 2342274,
+        "duration_sec": 44.6,
+        "size_bytes": 2307227,
         "tts_providers": [
           "elevenlabs"
         ],
-        "drive_file_id": "1LY_rvpUagRlpDY2HZxnNEOyx0mKJpwBR",
-        "drive_file_url": "https://drive.google.com/file/d/1LY_rvpUagRlpDY2HZxnNEOyx0mKJpwBR/view",
+        "drive_file_id": "1panD1PxX2o6Tw4lwY3uoXc9TKnqcF3Vh",
+        "drive_file_url": "https://drive.google.com/file/d/1panD1PxX2o6Tw4lwY3uoXc9TKnqcF3Vh/view",
         "scheduled_date": "2026-12-14",
         "scheduled_hour": "19:00 hs",
         "deferred_to_next_week": false,
@@ -277,13 +277,13 @@
           "youtube_description": "El mito de colocar cerámicos pesados a mano #Shorts\n\nTema: ARCO ELEVADOR PARA CERAMICOS\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje #Construccion",
           "platform": "youtube_shorts"
         },
-        "duration_sec": 45.62,
-        "size_bytes": 3027015,
+        "duration_sec": 50.27,
+        "size_bytes": 3378900,
         "tts_providers": [
-          "edge_tts"
+          "elevenlabs"
         ],
-        "drive_file_id": "1Mxab5pHoLbQqdjaxG0ksrU89jVFVszOr",
-        "drive_file_url": "https://drive.google.com/file/d/1Mxab5pHoLbQqdjaxG0ksrU89jVFVszOr/view",
+        "drive_file_id": "1MglGWqx1luwdxwYp8hjE28DmVKXN6_rq",
+        "drive_file_url": "https://drive.google.com/file/d/1MglGWqx1luwdxwYp8hjE28DmVKXN6_rq/view",
         "scheduled_date": "2026-12-15",
         "scheduled_hour": "12:30 hs",
         "deferred_to_next_week": false,
@@ -417,13 +417,13 @@
           "youtube_description": "El secreto del tornillo punta aguja para madera #Shorts\n\nTema: TORNILLO DRYWALL MADERA PUNTA AGUJA - 8X1 1/\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje #Carpinteria",
           "platform": "youtube_shorts"
         },
-        "duration_sec": 43.53,
-        "size_bytes": 3800740,
+        "duration_sec": 45.76,
+        "size_bytes": 4030268,
         "tts_providers": [
-          "edge_tts"
+          "elevenlabs"
         ],
-        "drive_file_id": "1TCaJqEwn_9keB6IvAvgOK0Tn58d2qW3t",
-        "drive_file_url": "https://drive.google.com/file/d/1TCaJqEwn_9keB6IvAvgOK0Tn58d2qW3t/view",
+        "drive_file_id": "1IbWAidRvq8b94TjlRvqh9Z9A4HSB8M3_",
+        "drive_file_url": "https://drive.google.com/file/d/1IbWAidRvq8b94TjlRvqh9Z9A4HSB8M3_/view",
         "scheduled_date": "2026-12-16",
         "scheduled_hour": "12:30 hs",
         "deferred_to_next_week": false,
@@ -556,13 +556,13 @@
           "youtube_description": "¿Tornillo o Tirafondo? Elegí bien para no romper nada #Shorts\n\nTema: TIRAFONDO 5/16 X 2 1/2\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
           "platform": "youtube_shorts"
         },
-        "duration_sec": 41.83,
-        "size_bytes": 2988632,
+        "duration_sec": 44.09,
+        "size_bytes": 3077976,
         "tts_providers": [
-          "edge_tts"
+          "elevenlabs"
         ],
-        "drive_file_id": "1mUmGMpxPP8IEQCUGK1G_z3yAm2JEMUsv",
-        "drive_file_url": "https://drive.google.com/file/d/1mUmGMpxPP8IEQCUGK1G_z3yAm2JEMUsv/view",
+        "drive_file_id": "1BBIwebkfD8JE9Ttq086Km2hcVctg2b4e",
+        "drive_file_url": "https://drive.google.com/file/d/1BBIwebkfD8JE9Ttq086Km2hcVctg2b4e/view",
         "scheduled_date": "2026-12-17",
         "scheduled_hour": "12:30 hs",
         "deferred_to_next_week": false
@@ -692,20 +692,17 @@
           "youtube_description": "Cómo Fijar Perfiles Metálicos Fácil y Rápido #Shorts\n\nTema: TORNILLO TANQUE PUNTA MECHA - 8X3/4\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
           "platform": "youtube_shorts"
         },
-        "duration_sec": 39.93,
-        "size_bytes": 2159519,
+        "duration_sec": 43.11,
+        "size_bytes": 2293789,
         "tts_providers": [
-          "edge_tts"
+          "elevenlabs"
         ],
-        "drive_file_id": "1TuofWdPqvWmi0zxOh9lS3ddP8sQvd_6Q",
-        "drive_file_url": "https://drive.google.com/file/d/1TuofWdPqvWmi0zxOh9lS3ddP8sQvd_6Q/view",
+        "drive_file_id": "1N0rIFim-rd5mkNH_NzZq1hK3FkHSL1UU",
+        "drive_file_url": "https://drive.google.com/file/d/1N0rIFim-rd5mkNH_NzZq1hK3FkHSL1UU/view",
         "scheduled_date": "2026-12-18",
         "scheduled_hour": "12:30 hs",
         "deferred_to_next_week": false
       }
     ]
-  },
-  "confirmed_at": "2026-12-14T17:24:29.719095-03:00",
-  "publish_not_before": "2026-12-14T10:30:00-03:00",
-  "reschedule_summary": "Shorts confirmados con nuevo cierre; #1 ya publicado hoy, Mar-Vie a las 19:00 hs."
+  }
 }
