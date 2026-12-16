@@ -14,7 +14,6 @@ from reel_models import (
     _concat_voice_segments,
     _draw_styled_outro,
     _font,
-    _load_brand_logo,
     _load_mascot_poses,
 )
 from reel_renderer import FONT_BLACK, FONT_BOLD, VIDEO_H, VIDEO_W, _draw_karaoke_subtitles
@@ -338,7 +337,9 @@ def render_immersive_video(
     family = _pick_simulation_family(script, product)
 
     logo = Image.open(LOGO_REF).convert("RGBA") if LOGO_REF.exists() else None
-    logo_large = _load_brand_logo(140)
+    logo_large = logo.copy() if logo is not None else None
+    if logo_large is not None:
+        logo_large.thumbnail((140, 140), Image.Resampling.LANCZOS)
     mascots = _load_mascot_poses()
 
     product_cutout: Image.Image | None = None
