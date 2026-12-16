@@ -44,7 +44,19 @@ def render_reel_with_provider(
     seed: int = 0,
     provider: str | None = None,
 ) -> dict[str, Any]:
-    chosen = (provider or os.environ.get("VIDEO_PROVIDER", "animated_storyboard")).strip().lower()
+    chosen = (provider or os.environ.get("VIDEO_PROVIDER", "immersive")).strip().lower()
+
+    if chosen in ("immersive", "animated_storyboard", ""):
+        from immersive_video import render_immersive_video
+
+        res = render_immersive_video(
+            script=script,
+            product=product,
+            output_mp4=output_mp4,
+            cover_jpg=cover_jpg,
+        )
+        res["video_provider"] = "immersive_24fps"
+        return res
 
     if chosen == "gemini_omni":
         omni_key = (os.environ.get("VEO_API_KEY") or os.environ.get("GEMINI_API_KEY") or "").strip()
