@@ -19,7 +19,8 @@ sys.path.insert(0, str(ROOT_DIR / "src"))
 from drive_sync import get_backend, load_drive_folders
 from notifier import post_discord_bot_message
 from reel_models import _font
-from reel_renderer import FONT_BLACK, FONT_BOLD, VIDEO_FPS, VIDEO_H, VIDEO_W, _draw_kinetic_subtitles
+from reel_renderer import FONT_BLACK, FONT_BOLD, VIDEO_H, VIDEO_W, _draw_kinetic_subtitles
+VIDEO_FPS = 24
 from scene_generator import _generate_scene_with_gemini, MASCOT_REF, LOGO_REF
 from sfx_music import mix_reel_audio
 from tts_engine import synthesize_speech
