@@ -1,13 +1,13 @@
 {
   "status": "PENDING_REVIEW",
-  "created_at": "2026-12-16T13:20:39.143822-03:00",
+  "created_at": "2026-12-16T14:02:12.997142-03:00",
   "confirmed_at": null,
   "week_folder": "Semana_2026-12-28_al_2027-01-01",
   "week_folder_id": "14-1pSC_BAnenTw6om4KWoGmm7vIJyPEr",
   "reels_folder_id": "1wz6YT5H-zy57NXUAQxN1h-HqaX0XQvtb",
   "pending_url": "https://drive.google.com/drive/folders/1wz6YT5H-zy57NXUAQxN1h-HqaX0XQvtb",
-  "review_message_id": "1582794595220197477",
-  "last_checked_message_id": "1582794595220197477",
+  "review_message_id": "1582805056661618711",
+  "last_checked_message_id": "1582805056661618711",
   "discord_channel_id": "1580676254846156830",
   "plan": {
     "week_folder": "Semana_2026-12-28_al_2027-01-01",
@@ -128,9 +128,9 @@
             },
             {
               "pose": "cta",
-              "narration": "Conseguí tornillo fix madera 5x60 en nuestro local de Ferretería KALU, Eldorado, Misiones, en ferreteriakalu.com.ar o por WhatsApp al 3751-345909.",
+              "narration": "Con estos tres pasos asegurás terminaciones impecables en todos tus proyectos de carpintería y armado.",
               "headline": "CONSEGUILO EN KALU",
-              "sub_badge": "WHATSAPP 3751-345909",
+              "sub_badge": "WHATSAPP · WEB OFICIAL",
               "show_product": true,
               "sfx": "ding",
               "camera": "pull_back",
@@ -142,15 +142,13 @@
           "youtube_description": "Cómo usar tornillos fix para madera como un profesional #Shorts\n\nTema: TORNILLO FIX MADERA 5X60\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
           "platform": "instagram"
         },
-        "duration_sec": 50.92,
-        "size_bytes": 2592230,
+        "duration_sec": 47.92,
+        "size_bytes": 2984104,
         "tts_providers": [
           "elevenlabs"
         ],
         "drive_file_id": "1U7J5bugAr33YvmmpWzyKctSpKW0eKEhZ",
-        "drive_file_url": "https://drive.google.com/file/d/1U7J5bugAr33YvmmpWzyKctSpKW0eKEhZ/view",
-        "published_at": "2026-12-14T15:05:57.374956-03:00",
-        "ig_media_id": "17930578437204784"
+        "drive_file_url": "https://drive.google.com/file/d/1U7J5bugAr33YvmmpWzyKctSpKW0eKEhZ/view"
       },
       {
         "piece_number": 2,
@@ -265,9 +263,9 @@
             },
             {
               "pose": "cta",
-              "narration": "Conseguí arco elevador para ceramicos en nuestro local de Ferretería KALU, Eldorado, Misiones, en ferreteriakalu.com.ar o por WhatsApp al 3751-345909.",
+              "narration": "Trabajar con herramientas correctas ahorra tiempo, evita desperdicios y asegura terminaciones impecables en cada colocación.",
               "headline": "CONSEGUILO EN KALU",
-              "sub_badge": "WHATSAPP 3751-345909",
+              "sub_badge": "WHATSAPP · WEB OFICIAL",
               "show_product": true,
               "sfx": "ding",
               "camera": "pull_back",
@@ -279,15 +277,13 @@
           "youtube_description": "El mito de colocar cerámicos pesados a mano #Shorts\n\nTema: ARCO ELEVADOR PARA CERAMICOS\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje #Construccion",
           "platform": "instagram"
         },
-        "duration_sec": 51.89,
-        "size_bytes": 3378748,
+        "duration_sec": 53.22,
+        "size_bytes": 3616603,
         "tts_providers": [
           "elevenlabs"
         ],
         "drive_file_id": "1UZmqmGcp-Vs8zvf6DSM1DG63my_XwN7c",
-        "drive_file_url": "https://drive.google.com/file/d/1UZmqmGcp-Vs8zvf6DSM1DG63my_XwN7c/view",
-        "published_at": "2026-12-15T14:29:23.111732-03:00",
-        "ig_media_id": null
+        "drive_file_url": "https://drive.google.com/file/d/1UZmqmGcp-Vs8zvf6DSM1DG63my_XwN7c/view"
       },
       {
         "piece_number": 3,
@@ -402,9 +398,9 @@
             },
             {
               "pose": "saludo",
-              "narration": "Conseguí tornillo drywall madera punta aguja - 8x1 1/ en nuestro local de Ferretería KALU, Eldorado, Misiones, en ferreteriakalu.com.ar o por WhatsApp al 3751-345909.",
+              "narration": "Una solución inteligente y rápida que asegura fijaciones impecables y profesionales en cada uno de sus proyectos.",
               "headline": "CONSEGUILO EN KALU",
-              "sub_badge": "WHATSAPP 3751-345909",
+              "sub_badge": "WHATSAPP · WEB OFICIAL",
               "show_product": true,
               "sfx": "ding",
               "camera": "pull_back",
@@ -416,15 +412,13 @@
           "youtube_description": "El secreto del tornillo punta aguja para madera #Shorts\n\nTema: TORNILLO DRYWALL MADERA PUNTA AGUJA - 8X1 1/\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje #Carpinteria",
           "platform": "instagram"
         },
-        "duration_sec": 51.98,
-        "size_bytes": 4379642,
+        "duration_sec": 50.43,
+        "size_bytes": 3439478,
         "tts_providers": [
           "elevenlabs"
         ],
         "drive_file_id": "1Dp3PL06LcKMHmls1Rc4GH7LOqgbkGcQM",
-        "drive_file_url": "https://drive.google.com/file/d/1Dp3PL06LcKMHmls1Rc4GH7LOqgbkGcQM/view",
-        "published_at": "2026-12-16T12:32:20.932333-03:00",
-        "ig_media_id": "18049319720829461"
+        "drive_file_url": "https://drive.google.com/file/d/1Dp3PL06LcKMHmls1Rc4GH7LOqgbkGcQM/view"
       },
       {
         "piece_number": 4,
@@ -469,11 +463,11 @@
         "filename": "reel_04_que_es_mejor_web_6_97.mp4",
         "cover_filename": "reel_04_que_es_mejor_portada.jpg",
         "script": {
-          "title": "TIRAFONDO O TORNILLO COMUN",
+          "title": "TIRAFONDO O TORNILLO",
           "hook_badge": "ESTO O ESTO",
           "mood": "curious",
           "visual_model": "mito_realidad",
-          "caption_ig": "🔧 ¿Tornillo o Tirafondo? Elegí bien para no romper nada\n\nEncontrá tirafondo 5/16 x 2 1/2 en nuestro local de Ferretería KALU (Eldorado, Misiones) o en https://ferreteriakalu.com.ar\n📲 Consultas por WhatsApp al 3751-345909. ¡¡Te esperamos!!",
+          "caption_ig": "🔧 Tirafondo vs Tornillo común: ¿Cuál elegir?\n\nEncontrá tirafondo 5/16 x 2 1/2 en nuestro local de Ferretería KALU (Eldorado, Misiones) o en https://ferreteriakalu.com.ar\n📲 Consultas por WhatsApp al 3751-345909. ¡¡Te esperamos!!",
           "hashtags": [
             "#FerreteriaKALU",
             "#EldoradoMisiones",
@@ -483,78 +477,78 @@
           ],
           "scenes": [
             {
-              "pose": "saludo",
-              "narration": "¿Tornillo estándar o tirafondo para maderas pesadas? Descubran la opción correcta para cada trabajo diario.",
-              "headline": "QUE FIJACION ELEGIR",
-              "sub_badge": "COMPARATIVA CLAVE DE TORNILLOS",
+              "pose": "sorprendido",
+              "narration": "¿Sabías que elegir mal un tornillo puede arruinar por completo tu estructura y hacerte perder tiempo?",
+              "headline": "¿ROTURAS EN TUS INSTALACIONES?",
+              "sub_badge": "EVITA ERRORES COMUNES",
               "show_product": false,
-              "sfx": "pop",
+              "sfx": "whoosh",
               "camera": "push_in",
-              "vfx": "none",
+              "vfx": "impact_glow",
               "visual_cue": "split_hook"
             },
             {
               "pose": "explicando",
-              "narration": "El tornillo tradicional funciona muy bien en uniones ligeras, pero falla con cargas de gran peso.",
-              "headline": "TORNILLO TRADICIONAL",
-              "sub_badge": "IDEAL PARA CARGAS LIVIANAS",
+              "narration": "Para uniones ligeras en madera o durlock, el tornillo común es suficiente y rápido de colocar.",
+              "headline": "TORNILLO COMUN",
+              "sub_badge": "PARA SUPERFICIES LIVIANAS",
               "show_product": false,
-              "sfx": "whoosh",
+              "sfx": "pop",
               "camera": "pan_right",
               "vfx": "none",
               "visual_cue": "myth_stamp"
             },
             {
-              "pose": "sorprendido",
-              "narration": "Forzar una fijación inadecuada puede rajar la madera o provocar desprendimientos peligrosos en su estructura.",
-              "headline": "CUIDADO CON EL PESO",
-              "sub_badge": "EVITA DANAR TUS MATERIALES",
-              "show_product": false,
-              "sfx": "clank",
-              "camera": "action_shake",
-              "vfx": "none",
-              "visual_cue": "radar_wipe"
-            },
-            {
               "pose": "mostrando",
-              "narration": "El tirafondo de cinco dieciseis por dos y media ofrece la fuerza mecánica exacta requerida.",
-              "headline": "TIRAFONDO REFORZADO",
-              "sub_badge": "MEDIDA 5/16 X 2 1/2",
+              "narration": "Pero cuando necesitas soporte de máxima carga en madera dura o tarugos, requieres potencia absoluta.",
+              "headline": "MAXIMA RESISTENCIA",
+              "sub_badge": "ESTRUCTURAS PESADAS",
               "show_product": true,
               "sfx": "ding",
               "camera": "push_in",
-              "vfx": "impact_glow",
-              "visual_cue": "savings_bars"
+              "vfx": "sparks",
+              "visual_cue": "radar_wipe"
             },
             {
               "pose": "explicando",
-              "narration": "Su cabeza hexagonal permite un ajuste firme y profundo en tirantes, postes o tarugos reforzados.",
-              "headline": "AGARRE SUPERIOR",
-              "sub_badge": "CABEZA HEXAGONAL RESISTENTE",
+              "narration": "Aquí es donde entra el tirafondo de cinco dieciséis por dos pulgadas y media.",
+              "headline": "TIRAFONDO 5/16 X 2 1/2",
+              "sub_badge": "POTENCIA SUPERIOR",
               "show_product": true,
-              "sfx": "whoosh",
+              "sfx": "clank",
               "camera": "pan_left",
+              "vfx": "none",
+              "visual_cue": "savings_bars"
+            },
+            {
+              "pose": "mostrando",
+              "narration": "Su rosca robusta garantiza un agarre firme y profesional ideal para obras exigentes y talleres.",
+              "headline": "AGARRE PROFESIONAL",
+              "sub_badge": "FIJACION SEGURA",
+              "show_product": true,
+              "sfx": "ding",
+              "camera": "pull_back",
               "vfx": "motes",
               "visual_cue": "bulb_spotlight"
             },
             {
               "pose": "cta",
-              "narration": "Conseguí tirafondo 5/16 x 2 1/2 en nuestro local de Ferretería KALU, Eldorado, Misiones, en ferreteriakalu.com.ar o por WhatsApp al 3751-345909.",
+              "narration": "Utiliza tirafondos para proyectos que exigen resistencia extrema y asegura durabilidad total en cada montaje.",
               "headline": "CONSEGUILO EN KALU",
-              "sub_badge": "WHATSAPP 3751-345909",
+              "sub_badge": "WHATSAPP · WEB OFICIAL",
               "show_product": true,
               "sfx": "pop",
-              "camera": "pull_back",
-              "vfx": "sparks",
+              "camera": "push_in",
+              "vfx": "impact_glow",
               "visual_cue": "cta_myth"
             }
           ],
-          "youtube_title": "¿Tornillo o Tirafondo? Elegí bien para no romper nada #Shorts",
-          "youtube_description": "¿Tornillo o Tirafondo? Elegí bien para no romper nada #Shorts\n\nTema: TIRAFONDO 5/16 X 2 1/2\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
+          "youtube_title": "Tirafondo vs Tornillo común: ¿Cuál elegir? #Shorts",
+          "youtube_description": "Tirafondo vs Tornillo común: ¿Cuál elegir? #Shorts\n\nTema: TIRAFONDO 5/16 X 2 1/2\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
           "platform": "instagram"
         },
-        "duration_sec": 49.34,
-        "size_bytes": 3260424,
+        "duration_sec": 46.02,
+        "size_bytes": 2736817,
         "tts_providers": [
           "elevenlabs"
         ],
@@ -604,11 +598,11 @@
         "filename": "reel_05_como_reparar_web_6_49.mp4",
         "cover_filename": "reel_05_como_reparar_portada.jpg",
         "script": {
-          "title": "COMO FIJAR METALES FACIL",
+          "title": "FIJACIONES FIRMES EN METAL",
           "hook_badge": "CÓMO REPARAR",
           "mood": "upbeat",
           "visual_model": "tutorial_cards",
-          "caption_ig": "🔧 Cómo Fijar Perfiles Metálicos Fácil y Rápido\n\nEncontrá tornillo tanque punta mecha - 8x3/4 en nuestro local de Ferretería KALU (Eldorado, Misiones) o en https://ferreteriakalu.com.ar\n📲 Consultas por WhatsApp al 3751-345909. ¡¡Te esperamos!!",
+          "caption_ig": "🔧 Cómo Fijar Metales Fácil con Tornillo Punta Mecha | Ferretería KALU\n\nEncontrá tornillo tanque punta mecha - 8x3/4 en nuestro local de Ferretería KALU (Eldorado, Misiones) o en https://ferreteriakalu.com.ar\n📲 Consultas por WhatsApp al 3751-345909. ¡¡Te esperamos!!",
           "hashtags": [
             "#FerreteriaKALU",
             "#EldoradoMisiones",
@@ -619,77 +613,77 @@
           "scenes": [
             {
               "pose": "sorprendido",
-              "narration": "¿Tiene una chapa o perfil metálico suelto que vibra todo el día en su casa?",
-              "headline": "CHAPA O PERFIL SUELTO",
-              "sub_badge": "SOLUCION INMEDIATA",
+              "narration": "¿Cansado de que las chapas o perfiles metálicos queden flojos y hagan ruidos molestos?",
+              "headline": "¿CHAPAS O PERFILES FLOJOS?",
+              "sub_badge": "REPARACIÓN RÁPIDA EN CASA",
               "show_product": false,
-              "sfx": "clank",
+              "sfx": "whoosh",
               "camera": "push_in",
-              "vfx": "impact_glow",
+              "vfx": "none",
               "visual_cue": "intro_product"
             },
             {
-              "pose": "mostrando",
-              "narration": "La solución rápida y definitiva es el tornillo cabeza tanque con punta mecha de ocho por tres cuartos.",
-              "headline": "TORNILLO PUNTA MECHA",
-              "sub_badge": "MEDIDA OCHO POR TRES CUARTOS",
-              "show_product": true,
-              "sfx": "pop",
-              "camera": "pan_right",
+              "pose": "explicando",
+              "narration": "Olvídese de perforar previamente con mechas complicadas y perder tiempo en arreglos simples del hogar.",
+              "headline": "SIN PERFORAR PREVIAMENTE",
+              "sub_badge": "AHORRE TIEMPO Y TRABAJO",
+              "show_product": false,
+              "sfx": "clank",
+              "camera": "pan_left",
               "vfx": "none",
               "visual_cue": "angle_gauge"
             },
             {
-              "pose": "explicando",
-              "narration": "Su punta perfora directamente el metal sin necesidad de hacer agujeros previos con mecha de taladro.",
-              "headline": "PERFORA SIN PREPARACION",
-              "sub_badge": "SIN TALADRO PREVIO",
+              "pose": "mostrando",
+              "narration": "El tornillo tanque punta mecha ocho por tres cuartos perfora y fija en un solo paso.",
+              "headline": "PUNTA MECHA 8X3/4",
+              "sub_badge": "PERFORA Y SUJETA A LA VEZ",
               "show_product": true,
-              "sfx": "ding",
+              "sfx": "pop",
               "camera": "push_in",
-              "vfx": "sparks",
+              "vfx": "impact_glow",
               "visual_cue": "wall_pass"
             },
             {
               "pose": "explicando",
-              "narration": "Coloque el tornillo en la atornilladora y presione de forma perpendicular a velocidad media constante.",
-              "headline": "APLICACION CORRECTA",
-              "sub_badge": "PRESION CONSTANTE Y PRECISA",
+              "narration": "Su cabeza tanque ofrece un agarre plano impecable que no deforma la superficie de trabajo.",
+              "headline": "CABEZA TANQUE RESISTENTE",
+              "sub_badge": "AGARRE PLANO Y UNIFORME",
               "show_product": true,
-              "sfx": "whoosh",
-              "camera": "pan_left",
+              "sfx": "ding",
+              "camera": "pan_right",
               "vfx": "none",
               "visual_cue": "checklist_3"
             },
             {
               "pose": "mostrando",
-              "narration": "La cabeza tanque brinda una excelente superficie de apoyo, asegurando una fijación firme y duradera.",
-              "headline": "MAXIMA SUPERFICIE",
-              "sub_badge": "CABEZA TANQUE RESISTENTE",
+              "narration": "Es ideal tanto para reparaciones rápidas de casa como para exigencias de obra y taller.",
+              "headline": "HOGAR, TALLER Y OBRA",
+              "sub_badge": "MÁXIMA RESISTENCIA",
               "show_product": true,
-              "sfx": "ding",
+              "sfx": "whoosh",
               "camera": "push_in",
-              "vfx": "motes",
+              "vfx": "sparks",
               "visual_cue": "product_chips"
             },
             {
               "pose": "cta",
-              "narration": "Conseguí tornillo tanque punta mecha - 8x3/4 en nuestro local de Ferretería KALU, Eldorado, Misiones, en ferreteriakalu.com.ar o por WhatsApp al 3751-345909.",
+              "narration": "Logre uniones firmes, seguras y duraderas en segundos usando la fijación adecuada para cada necesidad.",
               "headline": "CONSEGUILO EN KALU",
-              "sub_badge": "WHATSAPP 3751-345909",
-              "show_product": false,
-              "sfx": "pop",
+              "sub_badge": "WHATSAPP · WEB OFICIAL",
+              "show_product": true,
+              "sfx": "ding",
               "camera": "pull_back",
               "vfx": "impact_glow",
               "visual_cue": "cta_editorial"
             }
           ],
-          "youtube_title": "Cómo Fijar Perfiles Metálicos Fácil y Rápido #Shorts",
-          "youtube_description": "Cómo Fijar Perfiles Metálicos Fácil y Rápido #Shorts\n\nTema: TORNILLO TANQUE PUNTA MECHA - 8X3/4\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
+          "youtube_title": "Cómo Fijar Metales Fácil con Tornillo Punta Mecha | Ferretería KALU #Shorts",
+          "youtube_description": "Cómo Fijar Metales Fácil con Tornillo Punta Mecha | Ferretería KALU #Shorts\n\nTema: TORNILLO TANQUE PUNTA MECHA - 8X3/4\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
           "platform": "instagram"
         },
-        "duration_sec": 47.8,
-        "size_bytes": 2533585,
+        "duration_sec": 43.37,
+        "size_bytes": 2698718,
         "tts_providers": [
           "elevenlabs"
         ],

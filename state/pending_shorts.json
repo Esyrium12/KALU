@@ -1,10 +1,10 @@
 {
   "status": "PENDING_REVIEW",
-  "created_at": "2026-12-16T13:17:30.658247-03:00",
+  "created_at": "2026-12-16T13:56:42.093021-03:00",
   "week_folder": "Shorts_2026-12-14_al_2026-12-18",
   "shorts_folder_id": "1LSUCl3HEW9w-PHipfcwgX80VmiIGcuZZ",
   "pending_url": "https://drive.google.com/drive/folders/1LSUCl3HEW9w-PHipfcwgX80VmiIGcuZZ",
-  "review_message_id": "1582793801041449020",
+  "review_message_id": "1582803664702275765",
   "discord_channel_id": "1580676254846156830",
   "plan": {
     "week_folder": "Shorts_2026-12-14_al_2026-12-18",
@@ -137,8 +137,8 @@
           "youtube_description": "Cómo usar tornillos fix para madera como un profesional #Shorts\n\nTema: TORNILLO FIX MADERA 5X60\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
           "platform": "youtube_shorts"
         },
-        "duration_sec": 44.6,
-        "size_bytes": 2307227,
+        "duration_sec": 44.9,
+        "size_bytes": 2893994,
         "tts_providers": [
           "elevenlabs"
         ],
@@ -277,8 +277,8 @@
           "youtube_description": "El mito de colocar cerámicos pesados a mano #Shorts\n\nTema: ARCO ELEVADOR PARA CERAMICOS\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje #Construccion",
           "platform": "youtube_shorts"
         },
-        "duration_sec": 50.27,
-        "size_bytes": 3378900,
+        "duration_sec": 50.1,
+        "size_bytes": 3561104,
         "tts_providers": [
           "elevenlabs"
         ],
@@ -417,8 +417,8 @@
           "youtube_description": "El secreto del tornillo punta aguja para madera #Shorts\n\nTema: TORNILLO DRYWALL MADERA PUNTA AGUJA - 8X1 1/\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje #Carpinteria",
           "platform": "youtube_shorts"
         },
-        "duration_sec": 45.76,
-        "size_bytes": 4030268,
+        "duration_sec": 45.83,
+        "size_bytes": 3314402,
         "tts_providers": [
           "elevenlabs"
         ],
@@ -472,9 +472,92 @@
         },
         "filename": "short_04_que_es_mejor.mp4",
         "cover_filename": "short_04_que_es_mejor_portada.jpg",
-        "script": null,
-        "duration_sec": 44.09,
-        "size_bytes": 3077976,
+        "script": {
+          "title": "TIRAFONDO O TORNILLO",
+          "hook_badge": "ESTO O ESTO",
+          "mood": "curious",
+          "visual_model": "mito_realidad",
+          "caption_ig": "Elegir el fijador correcto evita daños graves en tus estructuras. Descubrí cuándo usar cada uno para lograr trabajos perfectos y duraderos en tu hogar o taller.",
+          "hashtags": [
+            "#Shorts",
+            "#FerreteriaKALU",
+            "#Herramientas",
+            "#Bricolaje"
+          ],
+          "scenes": [
+            {
+              "pose": "sorprendido",
+              "narration": "¿Sabías que elegir mal un tornillo puede arruinar por completo tu estructura y hacerte perder tiempo?",
+              "headline": "¿ROTURAS EN TUS INSTALACIONES?",
+              "sub_badge": "EVITA ERRORES COMUNES",
+              "show_product": false,
+              "sfx": "whoosh",
+              "camera": "push_in",
+              "vfx": "impact_glow",
+              "visual_cue": "split_hook"
+            },
+            {
+              "pose": "explicando",
+              "narration": "Para uniones ligeras en madera o durlock, el tornillo común es suficiente y rápido de colocar.",
+              "headline": "TORNILLO COMUN",
+              "sub_badge": "PARA SUPERFICIES LIVIANAS",
+              "show_product": false,
+              "sfx": "pop",
+              "camera": "pan_right",
+              "vfx": "none",
+              "visual_cue": "myth_stamp"
+            },
+            {
+              "pose": "mostrando",
+              "narration": "Pero cuando necesitas soporte de máxima carga en madera dura o tarugos, requieres potencia absoluta.",
+              "headline": "MAXIMA RESISTENCIA",
+              "sub_badge": "ESTRUCTURAS PESADAS",
+              "show_product": true,
+              "sfx": "ding",
+              "camera": "push_in",
+              "vfx": "sparks",
+              "visual_cue": "radar_wipe"
+            },
+            {
+              "pose": "explicando",
+              "narration": "Aquí es donde entra el tirafondo de cinco dieciséis por dos pulgadas y media.",
+              "headline": "TIRAFONDO 5/16 X 2 1/2",
+              "sub_badge": "POTENCIA SUPERIOR",
+              "show_product": true,
+              "sfx": "clank",
+              "camera": "pan_left",
+              "vfx": "none",
+              "visual_cue": "savings_bars"
+            },
+            {
+              "pose": "mostrando",
+              "narration": "Su rosca robusta garantiza un agarre firme y profesional ideal para obras exigentes y talleres.",
+              "headline": "AGARRE PROFESIONAL",
+              "sub_badge": "FIJACION SEGURA",
+              "show_product": true,
+              "sfx": "ding",
+              "camera": "pull_back",
+              "vfx": "motes",
+              "visual_cue": "bulb_spotlight"
+            },
+            {
+              "pose": "cta",
+              "narration": "Utiliza tirafondos para proyectos que exigen resistencia extrema y asegura durabilidad total en cada montaje.",
+              "headline": "TRABAJO PERFECTO",
+              "sub_badge": "STOCK DISPONIBLE",
+              "show_product": true,
+              "sfx": "pop",
+              "camera": "push_in",
+              "vfx": "impact_glow",
+              "visual_cue": "cta_myth"
+            }
+          ],
+          "youtube_title": "Tirafondo vs Tornillo común: ¿Cuál elegir? #Shorts",
+          "youtube_description": "Tirafondo vs Tornillo común: ¿Cuál elegir? #Shorts\n\nTema: TIRAFONDO 5/16 X 2 1/2\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
+          "platform": "youtube_shorts"
+        },
+        "duration_sec": 42.53,
+        "size_bytes": 2684054,
         "tts_providers": [
           "elevenlabs"
         ],
@@ -525,9 +608,92 @@
         },
         "filename": "short_05_como_reparar.mp4",
         "cover_filename": "short_05_como_reparar_portada.jpg",
-        "script": null,
-        "duration_sec": 43.11,
-        "size_bytes": 2293789,
+        "script": {
+          "title": "FIJACIONES FIRMES EN METAL",
+          "hook_badge": "CÓMO REPARAR",
+          "mood": "upbeat",
+          "visual_model": "tutorial_cards",
+          "caption_ig": "Aprenda a reparar y fijar estructuras metálicas en el hogar sin necesidad de perforar antes. Una solución rápida y profesional.",
+          "hashtags": [
+            "#Shorts",
+            "#FerreteriaKALU",
+            "#Herramientas",
+            "#Bricolaje"
+          ],
+          "scenes": [
+            {
+              "pose": "sorprendido",
+              "narration": "¿Cansado de que las chapas o perfiles metálicos queden flojos y hagan ruidos molestos?",
+              "headline": "¿CHAPAS O PERFILES FLOJOS?",
+              "sub_badge": "REPARACIÓN RÁPIDA EN CASA",
+              "show_product": false,
+              "sfx": "whoosh",
+              "camera": "push_in",
+              "vfx": "none",
+              "visual_cue": "intro_product"
+            },
+            {
+              "pose": "explicando",
+              "narration": "Olvídese de perforar previamente con mechas complicadas y perder tiempo en arreglos simples del hogar.",
+              "headline": "SIN PERFORAR PREVIAMENTE",
+              "sub_badge": "AHORRE TIEMPO Y TRABAJO",
+              "show_product": false,
+              "sfx": "clank",
+              "camera": "pan_left",
+              "vfx": "none",
+              "visual_cue": "angle_gauge"
+            },
+            {
+              "pose": "mostrando",
+              "narration": "El tornillo tanque punta mecha ocho por tres cuartos perfora y fija en un solo paso.",
+              "headline": "PUNTA MECHA 8X3/4",
+              "sub_badge": "PERFORA Y SUJETA A LA VEZ",
+              "show_product": true,
+              "sfx": "pop",
+              "camera": "push_in",
+              "vfx": "impact_glow",
+              "visual_cue": "wall_pass"
+            },
+            {
+              "pose": "explicando",
+              "narration": "Su cabeza tanque ofrece un agarre plano impecable que no deforma la superficie de trabajo.",
+              "headline": "CABEZA TANQUE RESISTENTE",
+              "sub_badge": "AGARRE PLANO Y UNIFORME",
+              "show_product": true,
+              "sfx": "ding",
+              "camera": "pan_right",
+              "vfx": "none",
+              "visual_cue": "checklist_3"
+            },
+            {
+              "pose": "mostrando",
+              "narration": "Es ideal tanto para reparaciones rápidas de casa como para exigencias de obra y taller.",
+              "headline": "HOGAR, TALLER Y OBRA",
+              "sub_badge": "MÁXIMA RESISTENCIA",
+              "show_product": true,
+              "sfx": "whoosh",
+              "camera": "push_in",
+              "vfx": "sparks",
+              "visual_cue": "product_chips"
+            },
+            {
+              "pose": "cta",
+              "narration": "Logre uniones firmes, seguras y duraderas en segundos usando la fijación adecuada para cada necesidad.",
+              "headline": "FIJACIONES DURADERAS",
+              "sub_badge": "RESULTADOS PROFESIONALES",
+              "show_product": true,
+              "sfx": "ding",
+              "camera": "pull_back",
+              "vfx": "impact_glow",
+              "visual_cue": "cta_editorial"
+            }
+          ],
+          "youtube_title": "Cómo Fijar Metales Fácil con Tornillo Punta Mecha | Ferretería KALU #Shorts",
+          "youtube_description": "Cómo Fijar Metales Fácil con Tornillo Punta Mecha | Ferretería KALU #Shorts\n\nTema: TORNILLO TANQUE PUNTA MECHA - 8X3/4\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
+          "platform": "youtube_shorts"
+        },
+        "duration_sec": 39.42,
+        "size_bytes": 2601183,
         "tts_providers": [
           "elevenlabs"
         ],
