@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT_DIR / "src"))
 
 from drive_sync import get_backend, load_drive_folders
 from notifier import post_discord_bot_message
-from reel_models import _draw_vfx_layer, _font, _load_brand_logo
+from reel_models import _font, _load_brand_logo
 from reel_renderer import FONT_BLACK, FONT_BOLD, VIDEO_FPS, VIDEO_H, VIDEO_W, _draw_kinetic_subtitles
 from scene_generator import _generate_scene_with_gemini, MASCOT_REF, LOGO_REF
 from sfx_music import mix_reel_audio
@@ -109,6 +109,36 @@ PRUEBA_SCRIPT: dict[str, Any] = {
         },
     ],
 }
+
+
+def _draw_vfx_layer(frame: Image.Image, vfx_kind: str, t: float, sc_elapsed: float) -> None:
+    kind = (vfx_kind or "motes").strip().lower()
+    if kind == "none":
+        return
+    ov = Image.new("RGBA", (VIDEO_W, VIDEO_H), (0, 0, 0, 0))
+    od = ImageDraw.Draw(ov)
+    if kind == "sparks":
+        for i in range(28):
+            ang = (i * 0.47 + t * 2.4) % (2 * math.pi)
+            spd = 180 + (i % 5) * 90
+            dist = (sc_elapsed * spd + i * 29) % 520
+            cx = int(VIDEO_W // 2 + math.cos(ang) * dist)
+            cy = int(VIDEO_H // 2 + math.sin(ang) * dist * 1.15 + (dist * dist) * 0.0005)
+            dx = int(math.cos(ang) * 18)
+            dy = int(math.sin(ang) * 18)
+            alpha = max(30, int(230 * (1.0 - dist / 520.0)))
+            od.line([(cx, cy), (cx + dx, cy + dy)], fill=(255, 190, 70, alpha), width=4)
+    elif kind == "impact_glow" and sc_elapsed < 0.7:
+        r = int(80 + sc_elapsed * 680)
+        alpha = max(0, int(170 * (1.0 - sc_elapsed / 0.7)))
+        od.ellipse([VIDEO_W // 2 - r, VIDEO_H // 2 - r, VIDEO_W // 2 + r, VIDEO_H // 2 + r], outline=(255, 130, 30, alpha), width=8)
+    else:
+        for i in range(18):
+            x = int((i * 137 + t * (28 + (i % 4) * 12)) % VIDEO_W)
+            y = int((i * 251 - t * (35 + (i % 3) * 18)) % VIDEO_H)
+            r = 3 + (i % 4)
+            od.ellipse([x - r, y - r, x + r, y + r], fill=(255, 195, 110, 95))
+    frame.paste(Image.alpha_composite(frame.convert("RGBA"), ov).convert("RGB"))
 
 
 def _slide_compose(prev_img: Image.Image, cur_img: Image.Image, prog: float, mode: str) -> Image.Image:
