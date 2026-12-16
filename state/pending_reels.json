@@ -431,7 +431,10 @@
         "drive_file_url": "https://drive.google.com/file/d/1ysHwfXH5_hQNEr_fiLgckocEjbRliEc7/view",
         "scheduled_date": "2026-12-16",
         "scheduled_hour": "12:30 hs",
-        "deferred_to_next_week": false
+        "deferred_to_next_week": false,
+        "published_at": "2026-12-16T12:32:20.932333-03:00",
+        "ig_media_id": "18049319720829461",
+        "ig_permalink": "https://www.instagram.com/reel/DhA7mC1BIFt/"
       },
       {
         "piece_number": 4,
