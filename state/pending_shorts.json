@@ -426,7 +426,10 @@
         "drive_file_url": "https://drive.google.com/file/d/1TCaJqEwn_9keB6IvAvgOK0Tn58d2qW3t/view",
         "scheduled_date": "2026-12-16",
         "scheduled_hour": "12:30 hs",
-        "deferred_to_next_week": false
+        "deferred_to_next_week": false,
+        "published_youtube_id": "p5qEvGGafq8",
+        "published_youtube_url": "https://youtube.com/shorts/p5qEvGGafq8",
+        "published_at": "2026-12-16T12:31:16.339437-03:00"
       },
       {
         "piece_number": 4,
