@@ -452,7 +452,7 @@ def publish_existing_drive_video(drive_file_id: str) -> None:
             "📲 Consultanos por WhatsApp al 3751-345909 (Eldorado, Misiones) o en https://ferreteriakalu.com.ar\n\n"
             "#FerreteriaKALU #Herramientas #Taller #Bricolaje #ConsejosDeFerreteria"
         )
-        with TempPublicMediaStage(mp4_path, label="prueba_cobalto") as public_url:
+        with TempPublicMediaStage(mp4_path) as public_url:
             ig_res = publish_reel_to_instagram(
                 acct["api_base"],
                 acct["ig_user_id"],
