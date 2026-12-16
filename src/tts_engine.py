@@ -377,7 +377,8 @@ def synthesize_speech(
     speaker_key = (speaker or "kalu").strip().lower()
     prof = SPEAKER_EDGE_PROFILES.get(speaker_key, SPEAKER_EDGE_PROFILES["kalu"])
 
-    eleven_key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
+    force_free = os.environ.get("TTS_FORCE_FREE", "").strip().lower() in ("1", "true", "yes")
+    eleven_key = "" if force_free else os.environ.get("ELEVENLABS_API_KEY", "").strip()
     eleven_voice = (voice_id or os.environ.get("ELEVENLABS_VOICE_ID", "").strip() or DEFAULT_ELEVEN_VOICE_ID)
 
     if eleven_key and speaker_key in ("kalu", "narrador"):

@@ -3,6 +3,11 @@ name: Video de Prueba Inmersivo KALU
 on:
   workflow_dispatch:
     inputs:
+      use_elevenlabs:
+        description: 'Usar ElevenLabs (dejar false en fase de prueba para usar edge_tts gratis)'
+        required: false
+        type: boolean
+        default: false
       publish_drive_id:
         description: 'Opcional: ID de Drive del MP4 de prueba para publicar directo en IG y YouTube'
         required: false
@@ -34,6 +39,7 @@ jobs:
       - name: Render & upload immersive test video to Drive 'prueba'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TTS_FORCE_FREE: ${{ github.event.inputs.use_elevenlabs == 'true' && 'false' || 'true' }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
           GDRIVE_OAUTH_JSON: ${{ secrets.GDRIVE_OAUTH_JSON }}
