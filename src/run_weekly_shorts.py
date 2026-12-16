@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT_DIR / "src"))
 
 from drive_sync import get_backend, load_drive_folders
 from notifier import build_reels_preview_collage, post_discord_bot_message
-from reel_models import render_styled_reel
+from immersive_video import render_immersive_video
 from renderer import load_brand_config
 from weekly_planner import ARG_TZ, next_monday_arg
 from youtube_shorts_planner import (
@@ -154,7 +154,7 @@ def run_shorts_pipeline(
         out_mp4 = out_root / sh["filename"]
         out_cover = out_root / sh["cover_filename"]
 
-        res = render_styled_reel(
+        res = render_immersive_video(
             script=yt_script,
             product=sh["product"],
             output_mp4=out_mp4,
@@ -263,7 +263,7 @@ def run_shorts_pipeline(
                 ig_cov = f"reel_{sh['piece_number']:02d}_{sh['theme_id']}_portada.jpg"
                 ig_mp4 = ig_out_root / ig_fname
                 ig_cover_p = ig_out_root / ig_cov
-                ig_res = render_styled_reel(
+                ig_res = render_immersive_video(
                     script=ig_sc,
                     product=sh["product"],
                     output_mp4=ig_mp4,

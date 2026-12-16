@@ -369,15 +369,27 @@ def render_immersive_video(
         intro_silence = 0.2
         base_inter = [0.14 for _ in range(max(0, len(scenes) - 1))]
         if platform == "youtube_shorts":
-            closing_res = synthesize_speech("¡Suscribite, dale like, compartí y seguinos para más consejos!", tmp_dir / "closing.wav", speaker="kalu")
-            tts_providers.add(str(closing_res.get("provider", "edge_tts")))
-            voice_segs = [*scene_wavs, closing_res["wav_path"]]
-            inter_gaps = [*base_inter, 0.5]
-            tail = 1.0
+            closing_spoken = "¡Suscribite, dale like, compartí y seguinos para más consejos!"
         else:
-            voice_segs = list(scene_wavs)
-            inter_gaps = list(base_inter)
-            tail = 1.6
+            closing_spoken = (
+                "Seguinos para conocer más datos como este, y conocé todos nuestros productos "
+                "consultando por WhatsApp o mirando nuestra página web."
+            )
+        closing_res = synthesize_speech(closing_spoken, tmp_dir / "closing.wav", speaker="kalu")
+        tts_providers.add(str(closing_res.get("provider", "edge_tts")))
+        voice_segs = [*scene_wavs, closing_res["wav_path"]]
+        closing_pause = 0.45
+        tail = 1.2
+        spoken_sum = sum(float(r["duration"]) for r in scene_synth) + float(closing_res["duration"])
+        raw_total = intro_silence + spoken_sum + sum(base_inter) + closing_pause + tail
+        if raw_total < 31.2:
+            deficit = 31.2 - raw_total
+            tail += min(1.2, deficit * 0.45)
+            rem = 31.2 - (intro_silence + spoken_sum + sum(base_inter) + closing_pause + tail)
+            if rem > 0 and base_inter:
+                add_g = rem / float(len(base_inter))
+                base_inter = [g + add_g for g in base_inter]
+        inter_gaps = [*base_inter, closing_pause]
 
         voice_merged = tmp_dir / "voice_merged.wav"
         total_dur = _concat_voice_segments(voice_segs, intro_silence, inter_gaps, tail, voice_merged)

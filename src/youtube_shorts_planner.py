@@ -403,14 +403,15 @@ def adapt_short_script_for_platform(
             scenes[-1]["sub_badge"] = "FERRETERÍA KALU"
         return _apply_youtube_cleanup(sc)
 
-    # Instagram Reel: includes local store, phone 3751-345909, location Eldorado Misiones, and ferreteriakalu.com.ar
+    # Instagram / TikTok: do NOT speak phone or website URL in Scene 6 (closing card shows them on screen)
     title_low = str(product.get("title") or "este producto").lower()
-    scenes[-1]["narration"] = (
-        f"Conseguí {title_low} en nuestro local de Ferretería KALU, Eldorado, Misiones, "
-        "en ferreteriakalu.com.ar o por WhatsApp al 3751-345909."
-    )
+    last_nar = str(scenes[-1].get("narration") or "").lower()
+    if "3751" in last_nar or "ferreteriakalu" in last_nar or "suscrib" in last_nar:
+        scenes[-1]["narration"] = (
+            f"Con {title_low} lográs un trabajo más firme, rápido y con terminación profesional."
+        )
     scenes[-1]["headline"] = "CONSEGUILO EN KALU"
-    scenes[-1]["sub_badge"] = "WHATSAPP 3751-345909"
+    scenes[-1]["sub_badge"] = "WHATSAPP · WEB OFICIAL"
     yt_title = str(sc.get("youtube_title") or sc.get("title") or product.get("title") or "").replace("#Shorts", "").strip()
     sc["caption_ig"] = _strip_reel_banned_phrases(
         f"🔧 {yt_title}\n\n"
@@ -468,9 +469,10 @@ Devolvé un JSON estricto:
 
 REGLAS OBLIGATORIAS:
 1. Exactamente **6 escenas**, sumando entre **85 y 108 palabras** en total.
-2. Tono **profesional, comercial, entretenido y claro de ferretería/comercio**. **PROHIBIDO** usar muletillas informales como "che", "vos", "chamigo", "ey", "laburo", "una masa", "al pedo" o "posta".
-3. NUNCA menciones precios ni "$", NUNCA menciones números de teléfono ni WhatsApp, NUNCA menciones ubicación física, y NUNCA menciones páginas web.
-4. En la escena 6 cerrá con la conclusión práctica del consejo o herramienta (NO digas "suscribite", "dale like" ni "compartí", porque eso ya lo dice el cierre automático del video una sola vez)."""
+2. **Gancho en los primeros 3 segundos (regla 24h de algoritmo):** la Escena 1 debe arrancar con una pregunta o dato visual impactante que atrape en los primeros 3 segundos para maximizar retención.
+3. Tono **profesional, comercial, entretenido y claro de ferretería/comercio**. **PROHIBIDO** usar muletillas informales como "che", "vos", "chamigo", "ey", "laburo", "una masa", "al pedo" o "posta".
+4. NUNCA menciones precios ni "$", NUNCA menciones números de teléfono ni WhatsApp hablados, NUNCA menciones ubicación física, y NUNCA menciones páginas web habladas.
+5. En la escena 6 cerrá con la conclusión práctica del consejo o herramienta (NO digas "suscribite", "dale like", "compartí", teléfono ni web, porque el cierre automático lo agrega una sola vez)."""
 
     try:
         parsed = call_gemini_json([{"text": prompt}], api_key=key)
