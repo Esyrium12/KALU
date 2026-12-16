@@ -373,7 +373,7 @@ def render_immersive_prueba(output_mp4: Path) -> dict[str, Any]:
             cursor = sc_end + gap
 
         final_audio = tmp_dir / "final_audio.wav"
-        mix_reel_audio(voice_merged, total_dur, sfx_events, mood="upbeat", out_wav=final_audio)
+        mix_reel_audio(voice_merged, total_dur, sfx_events, mood="upbeat", output_wav=final_audio)
 
         raw_video = tmp_dir / "raw_video.mp4"
         n_frames = max(1, int(math.ceil(total_dur * VIDEO_FPS)))
