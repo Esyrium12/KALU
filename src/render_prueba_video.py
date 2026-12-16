@@ -408,7 +408,9 @@ def render_immersive_prueba(output_mp4: Path) -> dict[str, Any]:
 
             _draw_vfx_layer(cur_bg, str(sc.get("vfx", "motes")), t, sc_elapsed)
             _draw_story_hud(cur_bg, sc, t, total_dur, sc_elapsed, logo)
-            _draw_karaoke_subtitles(cur_bg, sc["chunks"], t)
+            active_chunk = next((c for c in sc["chunks"] if c["start"] <= t <= c["end"]), None)
+            if active_chunk is not None:
+                _draw_karaoke_subtitles(cur_bg, active_chunk, t, _font(FONT_BLACK, 52))
             proc.stdin.write(cur_bg.tobytes())
 
         proc.stdin.close()
