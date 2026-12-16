@@ -1,4 +1,4 @@
-"""Render a bespoke 24fps real-time animated prueba video (Hollow Brick vs Nylon Anchor) to Drive 'prueba'."""
+"""Render a high-polish 2.5D shaded 24fps animated prueba video (Hollow Brick vs Nylon Anchor) to Drive 'prueba'."""
 from __future__ import annotations
 
 import math
@@ -9,7 +9,7 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR / "src"))
@@ -81,131 +81,257 @@ PRUEBA_SCRIPT: dict[str, Any] = {
 }
 
 
-def _draw_hollow_brick(draw: ImageDraw.ImageDraw, crack: float = 0.0) -> tuple[int, int]:
-    """Draw a cross-section of a hollow ceramic brick wall on the left side (x: 0..430, y: 420..1460)."""
-    wall_x = 430
-    outer_t = 76
-    # Outer plaster + ceramic front shell
-    draw.rectangle([0, 420, wall_x, 1460], fill=(168, 86, 58))
-    draw.rectangle([wall_x - 24, 420, wall_x, 1460], fill=(215, 206, 194))
-    # Hollow internal cells (dark voids inside the brick)
-    for cy0 in (460, 740, 1020, 1280):
-        cy1 = min(1420, cy0 + 210)
-        draw.rounded_rectangle([60, cy0, wall_x - outer_t, cy1], radius=18, fill=(22, 24, 32), outline=(120, 56, 36), width=5)
-    # Drilled bore hole centered at y=845 (right through the middle hollow cell)
-    hy = 845
-    draw.rectangle([wall_x - outer_t - 4, hy - 34, wall_x + 2, hy + 34], fill=(22, 24, 32))
-    if crack > 0.05:
-        for dy, dx in ((-42, -52), (44, -48), (-22, -68), (28, -60)):
-            draw.line([(wall_x - 24, hy + dy // 2), (wall_x - 24 + int(dx * crack), hy + dy)], fill=(239, 68, 68), width=6)
-    return wall_x, hy
+def _ease_out(x: float) -> float:
+    x = max(0.0, min(1.0, x))
+    return 1.0 - (1.0 - x) ** 3
 
 
-def _draw_scene_frame(scene_idx: int, t: float, sc_elapsed: float, sc_dur: float) -> Image.Image:
-    p = max(0.0, min(1.0, sc_elapsed / max(0.2, sc_dur)))
-    bg = Image.new("RGB", (VIDEO_W, VIDEO_H), (16, 20, 28))
+def _build_base_bg() -> Image.Image:
+    """Pre-render crisp radial workshop background with subtle architectural grid."""
+    bg = Image.new("RGB", (VIDEO_W, VIDEO_H), (14, 17, 24))
     draw = ImageDraw.Draw(bg)
-    for gx in range(0, VIDEO_W, 90):
-        draw.line([(gx, 0), (gx, VIDEO_H)], fill=(24, 29, 40), width=1)
-    for gy in range(0, VIDEO_H, 90):
-        draw.line([(0, gy), (VIDEO_W, gy)], fill=(24, 29, 40), width=1)
+    # Soft radial spotlight behind the brick/anchor focal zone
+    glow = Image.new("RGBA", (VIDEO_W, VIDEO_H), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    for r, a in ((560, 14), (420, 18), (280, 22), (160, 24)):
+        gd.ellipse([540 - r, 860 - r, 540 + r, 860 + r], fill=(255, 110, 35, a))
+    bg = Image.alpha_composite(bg.convert("RGBA"), glow).convert("RGB")
+    draw = ImageDraw.Draw(bg)
+    for gx in range(0, VIDEO_W, 80):
+        draw.line([(gx, 0), (gx, VIDEO_H)], fill=(23, 28, 38), width=1)
+    for gy in range(0, VIDEO_H, 80):
+        draw.line([(0, gy), (VIDEO_W, gy)], fill=(23, 28, 38), width=1)
+    return bg
 
-    wall_x, hy = _draw_hollow_brick(draw, crack=min(1.0, p * 1.4) if scene_idx == 1 else (0.6 if scene_idx == 0 and p > 0.6 else 0.0))
 
-    if scene_idx == 0:
-        # Plain gray plug enters and falls/spins loosely into hollow cell
-        sink = int(min(1.0, p * 1.3) * 260)
-        drop_y = int(max(0.0, p - 0.55) * 140)
-        wobble = int(math.sin(t * 18.0) * 10)
-        px0 = wall_x + 120 - sink
-        cy = hy + drop_y + wobble
-        draw.rounded_rectangle([px0, cy - 26, px0 + 210, cy + 26], radius=10, fill=(160, 168, 180), outline=(45, 50, 60), width=3)
-        # Screw spinning inside
-        draw.rectangle([px0 + 90, cy - 12, px0 + 290, cy + 12], fill=(205, 212, 224))
-        draw.rectangle([px0 + 290, cy - 28, px0 + 314, cy + 28], fill=(175, 182, 195))
+def _build_hollow_brick_layer() -> Image.Image:
+    """Pre-render 2x supersampled hollow ceramic brick cross-section with plaster, bevels & cavities."""
+    S = 2
+    w, h = 480 * S, 1080 * S
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
 
-    elif scene_idx == 1:
-        # Broken brick wall + grip meter dropping to 15%
-        px0 = wall_x - 210
-        cy = hy + 28
-        draw.rounded_rectangle([px0, cy - 26, px0 + 210, cy + 26], radius=10, fill=(150, 158, 170), outline=(239, 68, 68), width=4)
-        # Grip meter on right
-        mx0, my0, mx1, my1 = 620, 560, 980, 630
-        draw.text((mx0, 500), "AGARRE EN PARED", font=_font(FONT_BLACK, 32), fill=(220, 226, 236))
-        draw.rounded_rectangle([mx0, my0, mx1, my1], radius=18, fill=(28, 34, 46), outline=(239, 68, 68), width=4)
-        pct = max(0.15, 0.55 - p * 0.40)
-        draw.rounded_rectangle([mx0 + 8, my0 + 8, mx0 + 8 + int(344 * pct), my1 - 8], radius=12, fill=(239, 68, 68))
-        draw.text((mx0, 650), f"{int(pct * 100)}% — SE ZAFÓ", font=_font(FONT_BLACK, 36), fill=(239, 68, 68))
+    wall_x = 430 * S
+    outer_t = 78 * S
+    # Drop shadow right of plaster wall
+    for off, a in ((18, 40), (10, 65), (4, 90)):
+        d.rectangle([wall_x, 20 * S, wall_x + off * S, h - 20 * S], fill=(0, 0, 0, a))
 
-    elif scene_idx == 2:
-        # Nylon anchor with anti-rotation collar enters cleanly and stops flush
-        adv = min(1.0, p * 1.25)
-        px0 = wall_x + 180 - int(adv * 390)
-        px0 = max(wall_x - 210, px0)
-        draw.rounded_rectangle([px0, hy - 28, px0 + 210, hy + 28], radius=12, fill=(255, 97, 0), outline=(255, 220, 180), width=3)
-        # Anti-rotation collar at wall_x
-        draw.rounded_rectangle([px0 + 196, hy - 44, px0 + 218, hy + 44], radius=6, fill=(245, 197, 24))
-        # Lateral wings
-        draw.polygon([(px0 + 110, hy - 28), (px0 + 150, hy - 48), (px0 + 165, hy - 28)], fill=(255, 130, 40))
-        draw.polygon([(px0 + 110, hy + 28), (px0 + 150, hy + 48), (px0 + 165, hy + 28)], fill=(255, 130, 40))
-        if adv > 0.85:
-            draw.rounded_rectangle([540, 520, 1000, 610], radius=20, fill=(20, 34, 52), outline=(56, 189, 248), width=4)
-            draw.text((575, 545), "TOPE ANTIRROTACIÓN", font=_font(FONT_BLACK, 32), fill=(56, 189, 248))
+    # Terracotta brick body with horizontal shading
+    d.rounded_rectangle([0, 20 * S, wall_x - 22 * S, h - 20 * S], radius=10 * S, fill=(176, 84, 52))
+    for i in range(0, h, 14 * S):
+        col = (188, 92, 58) if (i // (14 * S)) % 2 == 0 else (164, 76, 46)
+        d.line([(0, i), (wall_x - 24 * S, i)], fill=col, width=4 * S)
 
-    elif scene_idx == 3:
-        # Screw drives in and nylon knots/expands tightly behind the brick shell
-        knot = min(1.0, p * 1.2)
-        px0 = wall_x - 210
-        exp = int(knot * 54)
-        # Expanded/knotted nylon behind outer shell
-        draw.polygon(
+    # Mortar joints between brick rows
+    for my in (290 * S, 640 * S, 960 * S):
+        d.rectangle([0, my - 10 * S, wall_x - 22 * S, my + 10 * S], fill=(138, 134, 128))
+
+    # Hollow internal cavities with dark inner bevels
+    for cy0, cy1 in ((60, 265), (320, 615), (670, 935)):
+        y0, y1 = cy0 * S, cy1 * S
+        x0, x1 = 56 * S, wall_x - outer_t
+        d.rounded_rectangle([x0, y0, x1, y1], radius=22 * S, fill=(18, 20, 28), outline=(125, 56, 34), width=6 * S)
+        # Inner bevel highlight on right inner shell
+        d.line([(x1 - 4 * S, y0 + 18 * S), (x1 - 4 * S, y1 - 18 * S)], fill=(198, 108, 72), width=4 * S)
+
+    # Plaster layer (revoque) on right face
+    d.rectangle([wall_x - 26 * S, 20 * S, wall_x, h - 20 * S], fill=(214, 208, 198))
+    d.line([(wall_x - 26 * S, 20 * S), (wall_x - 26 * S, h - 20 * S)], fill=(165, 158, 148), width=3 * S)
+    d.line([(wall_x - 2 * S, 20 * S), (wall_x - 2 * S, h - 20 * S)], fill=(238, 234, 226), width=3 * S)
+
+    # Drilled bore hole centered at local y = 445 * S (passes right into middle cavity)
+    hy = 445 * S
+    d.rectangle([wall_x - outer_t - 4 * S, hy - 32 * S, wall_x + 2 * S, hy + 32 * S], fill=(18, 20, 28))
+    d.line([(wall_x - outer_t, hy - 32 * S), (wall_x, hy - 32 * S)], fill=(95, 45, 30), width=3 * S)
+    d.line([(wall_x - outer_t, hy + 32 * S), (wall_x, hy + 32 * S)], fill=(210, 120, 85), width=3 * S)
+
+    return im.resize((480, 1080), Image.Resampling.LANCZOS)
+
+
+def _make_screw_sprite(gold: bool = True, length: int = 270) -> Image.Image:
+    """2x supersampled metallic screw with helical threads and chamfered head."""
+    S = 2
+    w, h = (length + 40) * S, 80 * S
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    cy = h // 2
+    r = 12 * S
+
+    c_dark = (140, 102, 28) if gold else (105, 114, 128)
+    c_mid = (224, 178, 66) if gold else (178, 186, 198)
+    c_hi = (255, 236, 155) if gold else (238, 244, 252)
+
+    # Tapered point on left -> shaft -> head on right
+    x_tip = 12 * S
+    x_head = length * S
+    d.polygon([(x_tip, cy), (x_tip + 36 * S, cy - r), (x_head, cy - r), (x_head, cy + r), (x_tip + 36 * S, cy + r)], fill=c_mid)
+    d.line([(x_tip + 36 * S, cy - r + 4 * S), (x_head, cy - r + 4 * S)], fill=c_hi, width=5 * S)
+    d.line([(x_tip + 36 * S, cy + r - 3 * S), (x_head, cy + r - 3 * S)], fill=c_dark, width=4 * S)
+
+    # Helical screw threads
+    for tx in range(x_tip + 26 * S, x_head - 18 * S, 16 * S):
+        d.line([(tx, cy - r - 4 * S), (tx + 7 * S, cy + r + 4 * S)], fill=c_dark, width=5 * S)
+        d.line([(tx + 4 * S, cy - r - 4 * S), (tx + 11 * S, cy + r + 4 * S)], fill=c_hi, width=2 * S)
+
+    # Chamfered hex/Phillips screw head
+    d.polygon(
+        [(x_head - 10 * S, cy - r), (x_head + 16 * S, cy - 26 * S), (x_head + 32 * S, cy - 26 * S), (x_head + 32 * S, cy + 26 * S), (x_head + 16 * S, cy + 26 * S), (x_head - 10 * S, cy + r)],
+        fill=c_mid,
+        outline=c_dark,
+    )
+    d.rectangle([x_head + 16 * S, cy - 22 * S, x_head + 24 * S, cy - 6 * S], fill=c_hi)
+    return im.resize((length + 40, 80), Image.Resampling.LANCZOS)
+
+
+def _make_nylon_anchor_sprite(knot_amount: float = 0.0) -> Image.Image:
+    """2x supersampled ribbed orange nylon anchor with anti-rotation collar, fins, and dynamic knot."""
+    S = 2
+    w, h = 290 * S, 210 * S
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    cy = h // 2
+    x0 = 26 * S
+    x_collar = 248 * S
+    exp = int(max(0.0, min(1.0, knot_amount)) * 62 * S)
+
+    # Knotting/expanding nylon petals behind brick shell
+    if exp > 4:
+        d.polygon(
             [
-                (px0 + 125, hy - 26),
-                (px0 + 70, hy - 26 - exp),
-                (px0 + 15, hy - 24),
-                (px0 + 15, hy + 24),
-                (px0 + 70, hy + 26 + exp),
-                (px0 + 125, hy + 26),
+                (x_collar - 95 * S, cy - 26 * S),
+                (x_collar - 140 * S, cy - 26 * S - exp),
+                (x_collar - 185 * S, cy - 20 * S),
+                (x_collar - 185 * S, cy + 20 * S),
+                (x_collar - 140 * S, cy + 26 * S + exp),
+                (x_collar - 95 * S, cy + 26 * S),
             ],
             fill=(255, 97, 0),
-            outline=(255, 220, 180),
+            outline=(180, 58, 0),
         )
-        draw.rectangle([px0 + 125, hy - 26, wall_x, hy + 26], fill=(255, 97, 0))
-        draw.rounded_rectangle([wall_x - 16, hy - 44, wall_x + 8, hy + 44], radius=6, fill=(245, 197, 24))
-        # Screw advancing
-        sx = wall_x + 190 - int(knot * 180)
-        draw.rectangle([sx - 230, hy - 14, sx, hy + 14], fill=(230, 185, 70), outline=(40, 44, 52), width=3)
-        draw.rectangle([sx, hy - 32, sx + 28, hy + 32], fill=(210, 165, 55))
+        # Inner folded highlight
+        d.polygon(
+            [(x_collar - 105 * S, cy - 18 * S), (x_collar - 140 * S, cy - 18 * S - int(exp * 0.7)), (x_collar - 170 * S, cy - 12 * S)],
+            fill=(255, 165, 80),
+        )
+
+    # Tapered tip + main body
+    d.polygon(
+        [(x0, cy - 14 * S), (x0 + 26 * S, cy - 26 * S), (x_collar, cy - 26 * S), (x_collar, cy + 26 * S), (x0 + 26 * S, cy + 26 * S), (x0, cy + 14 * S)],
+        fill=(255, 97, 0),
+        outline=(180, 58, 0),
+    )
+    d.line([(x0 + 28 * S, cy - 18 * S), (x_collar - 4 * S, cy - 18 * S)], fill=(255, 170, 95), width=6 * S)
+
+    # Anti-rotation locking fins
+    for fx in (x_collar - 65 * S, x_collar - 105 * S):
+        d.polygon([(fx, cy - 26 * S), (fx + 22 * S, cy - 42 * S), (fx + 32 * S, cy - 26 * S)], fill=(255, 130, 35))
+        d.polygon([(fx, cy + 26 * S), (fx + 22 * S, cy + 42 * S), (fx + 32 * S, cy + 26 * S)], fill=(255, 130, 35))
+
+    # Gold anti-rotation collar
+    d.rounded_rectangle([x_collar - 12 * S, cy - 44 * S, x_collar + 10 * S, cy + 44 * S], radius=7 * S, fill=(245, 197, 24), outline=(170, 120, 10), width=3 * S)
+    return im.resize((290, 210), Image.Resampling.LANCZOS)
+
+
+def _make_plain_plug_sprite() -> Image.Image:
+    """2x supersampled plain smooth gray plastic wall plug."""
+    S = 2
+    w, h = 240 * S, 90 * S
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    cy = h // 2
+    d.polygon([(14 * S, cy - 14 * S), (38 * S, cy - 24 * S), (226 * S, cy - 24 * S), (226 * S, cy + 24 * S), (38 * S, cy + 24 * S), (14 * S, cy + 14 * S)], fill=(148, 156, 170), outline=(85, 92, 105))
+    d.line([(40 * S, cy - 15 * S), (222 * S, cy - 15 * S)], fill=(205, 212, 224), width=5 * S)
+    return im.resize((240, 90), Image.Resampling.LANCZOS)
+
+
+def _draw_gauge(draw: ImageDraw.ImageDraw, x0: int, y0: int, label: str, pct: float, col: tuple[int, int, int], status: str) -> None:
+    w, h = 420, 62
+    draw.text((x0, y0 - 48), label, font=_font(FONT_BLACK, 30), fill=(225, 232, 244))
+    draw.rounded_rectangle([x0, y0, x0 + w, y0 + h], radius=18, fill=(22, 26, 36), outline=col, width=4)
+    fw = max(24, int((w - 16) * max(0.0, min(1.0, pct))))
+    draw.rounded_rectangle([x0 + 8, y0 + 8, x0 + 8 + fw, y0 + h - 8], radius=12, fill=col)
+    draw.text((x0, y0 + h + 16), status, font=_font(FONT_BLACK, 34), fill=col)
+
+
+def _draw_scene_frame(
+    scene_idx: int,
+    t: float,
+    sc_elapsed: float,
+    sc_dur: float,
+    base_bg: Image.Image,
+    brick_layer: Image.Image,
+    screw_gold: Image.Image,
+    screw_steel: Image.Image,
+    plain_plug: Image.Image,
+) -> Image.Image:
+    p = max(0.0, min(1.0, sc_elapsed / max(0.2, sc_dur)))
+    e = _ease_out(p)
+    frame = base_bg.copy().convert("RGBA")
+    brick_y0 = 400
+    wall_x = 430
+    hy = brick_y0 + 445
+
+    frame.paste(brick_layer, (0, brick_y0), brick_layer)
+    draw = ImageDraw.Draw(frame)
+
+    if scene_idx == 0:
+        # Plain plug slips inside hollow cell and wobbles loosely
+        px = int(490 - _ease_out(min(1.0, p * 1.35)) * 280)
+        drop = int(max(0.0, p - 0.5) * 90)
+        wob = int(math.sin(t * 18.0) * 8)
+        plug_rot = plain_plug.rotate(wob * 0.9, resample=Image.Resampling.BICUBIC, expand=True)
+        frame.paste(plug_rot, (px, hy - plug_rot.height // 2 + drop), plug_rot)
+        frame.paste(screw_steel, (px + 85, hy - screw_steel.height // 2 + drop), screw_steel)
+
+    elif scene_idx == 1:
+        # Cracked brick shell + plug fallen + gauge dropping to 15%
+        for dx, dy in ((-48, -36), (-62, 22), (-40, 44)):
+            draw.line([(wall_x - 24, hy + dy // 2), (wall_x - 24 + dx, hy + dy)], fill=(239, 68, 68), width=6)
+        plug_rot = plain_plug.rotate(-14, resample=Image.Resampling.BICUBIC, expand=True)
+        frame.paste(plug_rot, (195, hy - 10), plug_rot)
+        frame.paste(screw_steel, (275, hy - 8), screw_steel)
+        pct = max(0.15, 0.62 - e * 0.47)
+        _draw_gauge(draw, 560, 560, "AGARRE EN LADRILLO", pct, (239, 68, 68), f"{int(pct * 100)}% — SE ZAFÓ")
+
+    elif scene_idx == 2:
+        # Nylon anchor with anti-rotation collar slides cleanly flush into the brick
+        adv = _ease_out(min(1.0, p * 1.25))
+        ax = int(520 - adv * 320)
+        anchor = _make_nylon_anchor_sprite(0.0)
+        frame.paste(anchor, (ax, hy - anchor.height // 2), anchor)
+        if adv > 0.8:
+            draw.rounded_rectangle([530, 520, 1005, 620], radius=22, fill=(18, 32, 48), outline=(56, 189, 248), width=4)
+            draw.text((570, 550), "TOPE ANTIRROTACIÓN", font=_font(FONT_BLACK, 32), fill=(56, 189, 248))
+
+    elif scene_idx == 3:
+        # Screw drives in smoothly and nylon knots/expands tightly behind the brick shell
+        knot = _ease_out(min(1.0, p * 1.2))
+        anchor = _make_nylon_anchor_sprite(knot)
+        frame.paste(anchor, (196, hy - anchor.height // 2), anchor)
+        sx = int(420 - knot * 225)
+        frame.paste(screw_gold, (sx, hy - screw_gold.height // 2), screw_gold)
 
     elif scene_idx == 4:
-        # Fully knotted nylon anchor + downward load arrow (+45 KG) + 100% green meter
-        px0 = wall_x - 210
-        draw.polygon([(px0 + 125, hy - 26), (px0 + 70, hy - 80), (px0 + 15, hy - 24), (px0 + 15, hy + 24), (px0 + 70, hy + 80), (px0 + 125, hy + 26)], fill=(255, 97, 0), outline=(255, 220, 180))
-        draw.rectangle([px0 + 125, hy - 26, wall_x, hy + 26], fill=(255, 97, 0))
-        draw.rounded_rectangle([wall_x - 16, hy - 44, wall_x + 8, hy + 44], radius=6, fill=(245, 197, 24))
-        draw.rectangle([px0 + 10, hy - 14, wall_x + 42, hy + 14], fill=(230, 185, 70))
-        # Load arrow pulling down
-        ay = hy + 60 + int(math.sin(t * 8) * 10)
-        draw.line([(wall_x + 30, hy + 20), (wall_x + 30, ay + 140)], fill=(245, 197, 24), width=12)
-        draw.polygon([(wall_x + 30, ay + 175), (wall_x - 4, ay + 125), (wall_x + 64, ay + 125)], fill=(245, 197, 24))
-        draw.text((wall_x + 76, ay + 95), "+45 KG", font=_font(FONT_BLACK, 44), fill=(245, 197, 24))
-        # 100% green meter
-        mx0, my0, mx1, my1 = 580, 520, 990, 595
-        draw.rounded_rectangle([mx0, my0, mx1, my1], radius=18, fill=(28, 34, 46), outline=(22, 163, 74), width=4)
-        pct = min(1.0, 0.45 + p * 0.55)
-        draw.rounded_rectangle([mx0 + 8, my0 + 8, mx0 + 8 + int(394 * pct), my1 - 8], radius=12, fill=(22, 163, 74))
-        draw.text((mx0, 615), f"{int(pct * 100)}% FIJACIÓN FIRME", font=_font(FONT_BLACK, 34), fill=(22, 163, 74))
+        # Fully knotted anchor + heavy downward load (+45 KG) + 100% green gauge
+        anchor = _make_nylon_anchor_sprite(1.0)
+        frame.paste(anchor, (196, hy - anchor.height // 2), anchor)
+        frame.paste(screw_gold, (195, hy - screw_gold.height // 2), screw_gold)
+        ay = hy + 65 + int(math.sin(t * 7.5) * 9)
+        draw.line([(wall_x + 36, hy + 20), (wall_x + 36, ay + 145)], fill=(245, 197, 24), width=12)
+        draw.polygon([(wall_x + 36, ay + 180), (wall_x + 2, ay + 128), (wall_x + 70, ay + 128)], fill=(245, 197, 24))
+        draw.text((wall_x + 84, ay + 100), "+45 KG", font=_font(FONT_BLACK, 46), fill=(245, 197, 24))
+        pct = min(1.0, 0.45 + e * 0.55)
+        _draw_gauge(draw, 560, 540, "CAPACIDAD DE CARGA", pct, (22, 163, 74), f"{int(pct * 100)}% FIJACIÓN FIRME")
 
     else:
-        # Clean side-by-side exact match: 8mm drill bit + 8mm nylon anchor
-        px0 = wall_x - 210
-        draw.polygon([(px0 + 125, hy - 26), (px0 + 70, hy - 80), (px0 + 15, hy - 24), (px0 + 15, hy + 24), (px0 + 70, hy + 80), (px0 + 125, hy + 26)], fill=(255, 97, 0))
-        draw.rectangle([px0 + 125, hy - 26, wall_x, hy + 26], fill=(255, 97, 0))
-        draw.rectangle([px0 + 10, hy - 14, wall_x + 42, hy + 14], fill=(230, 185, 70))
-        draw.rounded_rectangle([540, 540, 990, 645], radius=24, fill=(22, 163, 74))
-        draw.text((585, 572), "MECHA 8MM = TARUGO 8MM", font=_font(FONT_BLACK, 28), fill=(255, 255, 255))
+        anchor = _make_nylon_anchor_sprite(1.0)
+        frame.paste(anchor, (196, hy - anchor.height // 2), anchor)
+        frame.paste(screw_gold, (195, hy - screw_gold.height // 2), screw_gold)
+        draw.rounded_rectangle([530, 540, 1005, 650], radius=24, fill=(22, 163, 74), outline=(187, 247, 208), width=4)
+        draw.text((572, 576), "MECHA 8MM = TARUGO 8MM", font=_font(FONT_BLACK, 28), fill=(255, 255, 255))
 
-    return bg
+    return frame.convert("RGB")
 
 
 def _draw_vfx_layer(frame: Image.Image, vfx_kind: str, t: float, sc_elapsed: float) -> None:
@@ -215,30 +341,29 @@ def _draw_vfx_layer(frame: Image.Image, vfx_kind: str, t: float, sc_elapsed: flo
     ov = Image.new("RGBA", (VIDEO_W, VIDEO_H), (0, 0, 0, 0))
     od = ImageDraw.Draw(ov)
     if kind == "sparks":
-        for i in range(24):
-            ang = (i * 0.49 + t * 2.4) % (2 * math.pi)
-            dist = (sc_elapsed * (180 + (i % 5) * 80) + i * 27) % 420
+        for i in range(26):
+            ang = (i * 0.49 + t * 2.5) % (2 * math.pi)
+            dist = (sc_elapsed * (190 + (i % 5) * 80) + i * 27) % 440
             cx = int(430 + math.cos(ang) * dist)
             cy = int(845 + math.sin(ang) * dist)
-            od.line([(cx, cy), (cx + int(math.cos(ang) * 16), cy + int(math.sin(ang) * 16))], fill=(255, 190, 70, max(30, int(220 * (1.0 - dist / 420.0)))), width=4)
+            od.line([(cx, cy), (cx + int(math.cos(ang) * 16), cy + int(math.sin(ang) * 16))], fill=(255, 195, 75, max(30, int(225 * (1.0 - dist / 440.0)))), width=4)
     elif kind == "impact_glow" and sc_elapsed < 0.7:
         r = int(70 + sc_elapsed * 600)
-        od.ellipse([430 - r, 845 - r, 430 + r, 845 + r], outline=(255, 130, 30, max(0, int(160 * (1.0 - sc_elapsed / 0.7)))), width=8)
+        od.ellipse([430 - r, 845 - r, 430 + r, 845 + r], outline=(255, 130, 30, max(0, int(165 * (1.0 - sc_elapsed / 0.7)))), width=8)
     else:
-        for i in range(18):
+        for i in range(20):
             x = int((i * 137 + t * (28 + (i % 4) * 12)) % VIDEO_W)
             y = int((i * 251 - t * (35 + (i % 3) * 18)) % VIDEO_H)
             r = 3 + (i % 4)
-            od.ellipse([x - r, y - r, x + r, y + r], fill=(255, 195, 110, 90))
+            od.ellipse([x - r, y - r, x + r, y + r], fill=(255, 195, 110, 95))
     frame.paste(Image.alpha_composite(frame.convert("RGBA"), ov).convert("RGB"))
 
 
 def _slide_compose(prev_img: Image.Image, cur_img: Image.Image, prog: float, mode: str) -> Image.Image:
-    p = max(0.0, min(1.0, prog))
-    ease = 1.0 - (1.0 - p) ** 3
+    ease = _ease_out(prog)
     if mode == "flash":
-        base = prev_img if p < 0.45 else cur_img
-        return Image.blend(base, Image.new("RGB", (VIDEO_W, VIDEO_H), (255, 240, 220)), math.sin(p * math.pi) * 0.5)
+        base = prev_img if prog < 0.45 else cur_img
+        return Image.blend(base, Image.new("RGB", (VIDEO_W, VIDEO_H), (255, 240, 220)), math.sin(prog * math.pi) * 0.48)
     if mode == "slide_up":
         out = prev_img.copy()
         out.paste(cur_img, (0, int(round((1.0 - ease) * VIDEO_H))))
@@ -262,7 +387,7 @@ def _draw_story_hud(frame: Image.Image, scene: dict[str, Any], t: float, total_d
     draw.rounded_rectangle([44, 28, 44 + bar_w, 38], radius=5, fill=(75, 82, 98))
     draw.rounded_rectangle([44, 28, 44 + max(12, int(bar_w * min(1.0, t / max(0.1, total_dur)))), 38], radius=5, fill=(255, 97, 0))
 
-    x_off = int(round((1.0 - min(1.0, sc_elapsed / 0.22)) * -40))
+    x_off = int(round((1.0 - _ease_out(min(1.0, sc_elapsed / 0.22))) * -40))
     badge_txt = str(scene.get("sub_badge") or "").upper()
     f_badge = _font(FONT_BOLD, 24)
     bb = draw.textbbox((0, 0), badge_txt, font=f_badge)
@@ -288,6 +413,12 @@ def render_immersive_prueba(output_mp4: Path, platform: str = "instagram") -> di
     if logo_large is not None:
         logo_large.thumbnail((140, 140), Image.Resampling.LANCZOS)
     mascots = _load_mascot_dict()
+
+    base_bg = _build_base_bg()
+    brick_layer = _build_hollow_brick_layer()
+    screw_gold = _make_screw_sprite(gold=True, length=265)
+    screw_steel = _make_screw_sprite(gold=False, length=245)
+    plain_plug = _make_plain_plug_sprite()
 
     with tempfile.TemporaryDirectory(prefix="kalu_prueba_") as tmp:
         tmp_dir = Path(tmp)
@@ -367,7 +498,7 @@ def render_immersive_prueba(output_mp4: Path, platform: str = "instagram") -> di
                         break
                 sc = timeline[active_idx]
                 sc_elapsed = max(0.0, t - sc["start"])
-                cur_bg = _draw_scene_frame(active_idx, t, sc_elapsed, sc["dur"])
+                cur_bg = _draw_scene_frame(active_idx, t, sc_elapsed, sc["dur"], base_bg, brick_layer, screw_gold, screw_steel, plain_plug)
                 if active_idx > 0 and sc_elapsed < 0.22 and prev_frame is not None:
                     cur_bg = _slide_compose(prev_frame, cur_bg, sc_elapsed / 0.22, str(sc.get("transition", "slide_left")))
                 prev_frame = cur_bg.copy()
@@ -399,7 +530,7 @@ def render_immersive_prueba(output_mp4: Path, platform: str = "instagram") -> di
 
 
 def main() -> None:
-    out_mp4 = ROOT_DIR / "out_prueba" / "prueba_tarugo_ladrillo_hueco.mp4"
+    out_mp4 = ROOT_DIR / "out_prueba" / "prueba_tarugo_ladrillo_hueco_v2.mp4"
     res = render_immersive_prueba(out_mp4, platform="instagram")
     print(f"RENDER_OK: {out_mp4} ({res})")
 
@@ -418,13 +549,13 @@ def main() -> None:
         post_discord_bot_message(
             ch,
             {
-                "title": "🎬 Borrador de prueba (sin gastar ElevenLabs) en Drive (`prueba`)",
+                "title": "🎬 Muestra v2 (formas 2.5D suavizadas, sin gastar ElevenLabs) en `prueba`",
                 "url": folder_url,
                 "color": 0xFF6100,
                 "description": (
                     f"**Tema:** {PRUEBA_SCRIPT['title']}\n"
                     f"**Duración:** {res['duration_sec']}s | **Voz borrador:** {', '.join(res['tts_providers'])}\n\n"
-                    f"[▶️ Ver video en Drive]({file_url}) · [📂 Abrir carpeta `prueba`]({folder_url})"
+                    f"[▶️ Ver video v2 en Drive]({file_url}) · [📂 Abrir carpeta `prueba`]({folder_url})"
                 ),
             },
             bot_token=tok,
