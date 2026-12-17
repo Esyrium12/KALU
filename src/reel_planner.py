@@ -619,7 +619,7 @@ def format_reels_plan_documents(reels_plan: dict[str, Any], brand_cfg: dict[str,
             f"{script.get('caption_ig', '')}\n\n{' '.join(script.get('hashtags', []))}".strip()
         )
         narration_full = "\n".join(
-            f"  {i}. [{sc['pose'].upper()}] {sc['narration']}"
+            f"  {i}. [{str(sc.get('pose') or sc.get('headline') or 'escena').upper()}] {sc['narration']}"
             for i, sc in enumerate(script.get("scenes", []), start=1)
         )
         md_lines.extend(
