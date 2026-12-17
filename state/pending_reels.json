@@ -1,13 +1,13 @@
 {
   "status": "PENDING_REVIEW",
-  "created_at": "2026-12-16T22:18:17.828674-03:00",
+  "created_at": "2026-12-16T22:42:36.020016-03:00",
   "confirmed_at": null,
   "week_folder": "Semana_2026-12-14_al_2026-12-18",
   "week_folder_id": "161CdeEmm2EIAYGzuE1hVQS1ZbHwKQqgy",
   "reels_folder_id": "1jGSDr2ciirfXSmMdJdEosb2pS0WyV-za",
   "pending_url": "https://drive.google.com/drive/folders/1jGSDr2ciirfXSmMdJdEosb2pS0WyV-za",
-  "review_message_id": "1582929899839037680",
-  "last_checked_message_id": "1582929899839037680",
+  "review_message_id": "1582936015759482912",
+  "last_checked_message_id": "1582936015759482912",
   "discord_channel_id": "1580676254846156830",
   "plan": {
     "week_folder": "Semana_2026-12-14_al_2026-12-18",
@@ -535,7 +535,7 @@
           ]
         },
         "duration_sec": 39.77,
-        "size_bytes": 2860106,
+        "size_bytes": 2860484,
         "tts_providers": [
           "edge_tts"
         ],
@@ -670,7 +670,7 @@
           "platform": "instagram"
         },
         "duration_sec": 39.8,
-        "size_bytes": 3179447,
+        "size_bytes": 3130801,
         "tts_providers": [
           "edge_tts"
         ],
