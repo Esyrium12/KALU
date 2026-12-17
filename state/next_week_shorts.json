@@ -295,116 +295,49 @@
           "mood": "curious",
           "prompt_focus": "Contá un dato curioso llamativo sobre por qué existe o cómo funciona este elemento de ferretería y sorprendé en los primeros 3 segundos."
         },
-        "product_id": "web_6_47",
+        "product_id": "discos_tigerlion_flap",
         "product": {
-          "id": "web_6_47",
-          "brand": "FERRETERÍA KALU",
-          "title": "TORNILLO TANQUE PUNTA MECHA - 8X1/2",
-          "subtitle": "STOCK DISPONIBLE EN FERRETERIAKALU.COM.AR",
-          "cutout_path": "assets/shorts_cutouts/shorts_fix_vs_drywall.png",
-          "image_url": "https://yctrltmofneubvxbroqw.supabase.co/storage/v1/object/public/productos/9d391b50-7549-4989-bb01-4c7a1175544e/01a19e98-0804-74eb-a4b2-eb1ee0f12cd9/01a217c6-a203-73ba-b1c3-33ec3484c802_m.webp",
+          "id": "discos_tigerlion_flap",
+          "brand": "TIGERLION",
+          "title": "DISCO FLAP CURVO",
+          "subtitle": "4,5\" (115 MM) • MADERA Y ACERO • GRANOS 40 A 120",
           "bullets": [
             {
-              "head": "STOCK EN WEB",
-              "desc": "ENCONTRALO EN FERRETERIAKALU.COM.AR"
+              "head": "MADERA Y ACERO",
+              "desc": "Versátil para desbaste, pulido y terminación de soldaduras"
             },
             {
-              "head": "USO PROFESIONAL",
-              "desc": "IDEAL PARA HOGAR, TALLER Y OBRA"
+              "head": "CENTRO DEPRIMIDO 4,5\"",
+              "desc": "Compatible con amoladoras chicas de 115 mm"
             },
             {
-              "head": "ASESORAMIENTO REAL",
-              "desc": "VISITÁ FERRETERIAKALU.COM.AR"
+              "head": "VARIOS GRANOS DISPONIBLES",
+              "desc": "Granos 40, 60, 80 y 120 según tu nivel de terminación"
+            },
+            {
+              "head": "HASTA 13.300 RPM",
+              "desc": "Láminas abrasivas de larga duración (80 m/seg)"
             }
-          ]
-        },
-        "filename": "short_03_dato_curioso.mp4",
-        "cover_filename": "short_03_dato_curioso_portada.jpg",
-        "script": {
-          "title": "EL SECRETO DE LA PUNTA MECHA",
-          "hook_badge": "DATO CURIOSO",
-          "mood": "curious",
-          "visual_model": "blueprint_curioso",
-          "caption_ig": "Descubrí por qué el tornillo tanque punta mecha revoluciona el trabajo en metal y cómo ahorra tiempo en cada fijación.",
+          ],
+          "caption_ig": "✨ Para dejar las soldaduras y la madera joya, ¡los Discos Flap Curvos TIGERLION son re prácticos!\nVan en tu amoladora de 4,5\" (115 mm) y tenemos granos 40, 60, 80 y 120 para que elijas justo la terminación que necesita tu laburo.\n\n📲 Mandanos un mensajito al WhatsApp 3751-345909, ¡tu consulta no molesta!\n🟠 Conseguilos en Ferretería KALU (Eldorado, Misiones).",
           "hashtags": [
-            "#Shorts",
             "#FerreteriaKALU",
-            "#Herramientas",
-            "#Bricolaje",
-            "#Construccion"
+            "#Tigerlion",
+            "#DiscoFlap",
+            "#Abrasivos",
+            "#Carpinteria",
+            "#Herreria"
           ],
-          "scenes": [
-            {
-              "pose": "sorprendido",
-              "narration": "¿Sabías que este tornillo puede perforar chapa gruesa sin necesidad de hacer una guía previa?",
-              "headline": "PERFORA SIN GUIA PREVIA",
-              "sub_badge": "EL PODER DE LA PUNTA MECHA",
-              "show_product": true,
-              "sfx": "whoosh",
-              "camera": "push_in",
-              "vfx": "sparks",
-              "visual_cue": "wave_hook"
-            },
-            {
-              "pose": "explicando",
-              "narration": "Su secreto está en la punta: funciona exactamente igual que una broca de acero rápido industrial.",
-              "headline": "BROCA INTEGRADA",
-              "sub_badge": "DISENO DE ALTA PRECISION",
-              "show_product": true,
-              "sfx": "clank",
-              "camera": "pan_right",
-              "vfx": "none",
-              "visual_cue": "race_bars"
-            },
-            {
-              "pose": "mostrando",
-              "narration": "Al girar a altas revoluciones, primero perfora el metal y de inmediato crea su propia rosca perfecta.",
-              "headline": "PERFORA Y ROSCA",
-              "sub_badge": "TODO EN UN SOLO PASO",
-              "show_product": true,
-              "sfx": "grinder",
-              "camera": "action_shake",
-              "vfx": "sparks",
-              "visual_cue": "circuit_leak"
-            },
-            {
-              "pose": "explicando",
-              "narration": "Además, su cabeza tipo tanque reparte la presión firmemente sin deformar ni desgarrar las uniones metálicas.",
-              "headline": "CABEZA TANQUE RESISTENTE",
-              "sub_badge": "MAXIMA SUPERFICIE DE APOYO",
-              "show_product": true,
-              "sfx": "ding",
-              "camera": "push_in",
-              "vfx": "impact_glow",
-              "visual_cue": "callout_pin"
-            },
-            {
-              "pose": "mostrando",
-              "narration": "Es la fijación indispensable para estructuras de durlock, carpintería metálica y ensambles en chapa fina.",
-              "headline": "USO PROFESIONAL EN OBRA",
-              "sub_badge": "DURLOCK Y METALICAS",
-              "show_product": true,
-              "sfx": "pop",
-              "camera": "pan_left",
-              "vfx": "motes",
-              "visual_cue": "spec_cards"
-            },
-            {
-              "pose": "cta",
-              "narration": "Con el tornillo adecuado, ahorrás tiempo de trabajo y garantizás un agarre resistente de nivel profesional.",
-              "headline": "FIJACIONES EFICIENTES",
-              "sub_badge": "CALIDAD Y SEGURIDAD TOTAL",
-              "show_product": true,
-              "sfx": "ding",
-              "camera": "pull_back",
-              "vfx": "impact_glow",
-              "visual_cue": "cta_badge"
-            }
-          ],
-          "youtube_title": "¿Cómo funciona el tornillo punta mecha? Dato curioso #Shorts",
-          "youtube_description": "¿Cómo funciona el tornillo punta mecha? Dato curioso #Shorts\n\nTema: TORNILLO TANQUE PUNTA MECHA - 8X1/2\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje #Construccion",
-          "platform": "youtube_shorts"
+          "cutout_path": "assets/cutouts/discos_tigerlion_flap.png",
+          "source_filename": "WhatsApp Image 2026-12-10 at 3.49.19 PM.jpeg",
+          "added_at": "2026-12-10T10:55:00-03:00",
+          "times_used": 2,
+          "last_used_at": "2026-12-15T13:42:24.073240-03:00",
+          "last_variant": "C"
         },
+        "filename": "short_03_dato_curioso_discos_tigerlion_flap.mp4",
+        "cover_filename": "short_03_dato_curioso_portada.jpg",
+        "script": null,
         "duration_sec": 41.17,
         "size_bytes": 2839970,
         "tts_providers": [
@@ -429,115 +362,50 @@
           "mood": "curious",
           "prompt_focus": "Compará dos opciones típicas de ferretería (esto vs esto) explicando cuándo conviene cada una para no dañar materiales ni perder tiempo."
         },
-        "product_id": "web_6_666",
+        "product_id": "lampara_led_candela_a60_sensor_movimiento",
         "product": {
-          "id": "web_6_666",
-          "brand": "FERRETERÍA KALU",
-          "title": "TARUGO UNIVERSAL 8MM",
-          "subtitle": "STOCK DISPONIBLE EN FERRETERIAKALU.COM.AR",
-          "cutout_path": "assets/shorts_cutouts/shorts_tarugo_nylon_8mm.png",
-          "image_url": "https://yctrltmofneubvxbroqw.supabase.co/storage/v1/object/public/productos/9d391b50-7549-4989-bb01-4c7a1175544e/01a19e98-29fe-7525-ace1-042814fbc3b2/01a217c5-6018-77e6-b98e-1ea4fef782f5_m.webp",
+          "id": "lampara_led_candela_a60_sensor_movimiento",
+          "brand": "CANDELA",
+          "title": "LÁMPARA LED A60 CON SENSOR",
+          "subtitle": "12W • ROSCA E27 • LUZ FRÍA",
           "bullets": [
             {
-              "head": "STOCK EN WEB",
-              "desc": "ENCONTRALO EN FERRETERIAKALU.COM.AR"
+              "head": "SENSOR INCORPORADO",
+              "desc": "Detecta movimiento en su área sin requerir cables extras."
             },
             {
-              "head": "USO PROFESIONAL",
-              "desc": "IDEAL PARA HOGAR, TALLER Y OBRA"
+              "head": "FOTOCÉLULA DÍA/NOCHE",
+              "desc": "No se enciende si hay luz natural suficiente."
             },
             {
-              "head": "ASESORAMIENTO REAL",
-              "desc": "VISITÁ FERRETERIAKALU.COM.AR"
+              "head": "ROSCA UNIVERSAL",
+              "desc": "Conector E27 compatible con portalámparas tradicionales."
+            },
+            {
+              "head": "ALTA EFICIENCIA",
+              "desc": "12W de potencia LED con excelente flujo lumínico."
             }
-          ]
-        },
-        "filename": "short_04_que_es_mejor.mp4",
-        "cover_filename": "short_04_que_es_mejor_portada.jpg",
-        "script": {
-          "title": "TARUGO COMUN VS UNIVERSAL",
-          "hook_badge": "ESTO O ESTO",
-          "mood": "curious",
-          "visual_model": "mito_realidad",
-          "caption_ig": "Conocé las diferencias clave entre un tarugo común y uno universal para fijar objetos sin romper la pared ni falsear tornillos.",
+          ],
+          "caption_ig": "💡 Ponela en el portalámparas común y listo: la LED Candela A60 con sensor se enciende sola cuando pasás.\n\n📲 Consultanos al WhatsApp 3751-345909, ¡tu consulta no molesta!\n🟠 Conseguila en Ferretería KALU (Eldorado, Misiones).",
           "hashtags": [
-            "#Shorts",
             "#FerreteriaKALU",
-            "#Herramientas",
-            "#Bricolaje"
+            "#CandelaLED",
+            "#IluminacionLED",
+            "#HogarInteligente",
+            "#Misiones"
           ],
-          "scenes": [
-            {
-              "pose": "sorprendido",
-              "narration": "¿Se falseó un tornillo en la pared? Descubra qué tarugo conviene usar según cada tipo de superficie.",
-              "headline": "SE FALSEO EL TORNILLO",
-              "sub_badge": "DESCUBRI CUAL CONVIENE",
-              "show_product": false,
-              "sfx": "whoosh",
-              "camera": "push_in",
-              "vfx": "impact_glow",
-              "visual_cue": "split_hook"
-            },
-            {
-              "pose": "mostrando",
-              "narration": "El tarugo tradicional funciona perfecto únicamente si perfora ladrillo macizo o una pared de hormigón bien sólida.",
-              "headline": "TARUGO TRADICIONAL",
-              "sub_badge": "SOLO PARA MUROS MACIZOS",
-              "show_product": true,
-              "sfx": "pop",
-              "camera": "pan_right",
-              "vfx": "none",
-              "visual_cue": "myth_stamp"
-            },
-            {
-              "pose": "explicando",
-              "narration": "Pero si encuentra ladrillo hueco o placas de yeso, ese modelo clásico gira en falso inmediatamente.",
-              "headline": "EL ERROR MAS COMUN",
-              "sub_badge": "GIRA EN FALSO EN HUECOS",
-              "show_product": false,
-              "sfx": "clank",
-              "camera": "action_shake",
-              "vfx": "sparks",
-              "visual_cue": "radar_wipe"
-            },
-            {
-              "pose": "mostrando",
-              "narration": "Aquí conviene el tarugo universal de ocho milímetros, diseñado para resolver cualquier fijación de forma segura.",
-              "headline": "TARUGO UNIVERSAL 8MM",
-              "sub_badge": "APTO PARA TODO MATERIAL",
-              "show_product": true,
-              "sfx": "ding",
-              "camera": "push_in",
-              "vfx": "impact_glow",
-              "visual_cue": "savings_bars"
-            },
-            {
-              "pose": "explicando",
-              "narration": "Al colocar el tornillo, este tarugo forma un nudo en cavidades o expande firmemente en macizos.",
-              "headline": "SISTEMA CON NUDO",
-              "sub_badge": "MAXIMA RESISTENCIA Y AGARRE",
-              "show_product": true,
-              "sfx": "whoosh",
-              "camera": "pull_back",
-              "vfx": "motes",
-              "visual_cue": "bulb_spotlight"
-            },
-            {
-              "pose": "cta",
-              "narration": "Elija siempre el tarugo universal para asegurar estantes pesados y evitar roturas indeseadas en sus paredes.",
-              "headline": "TRABAJO LIMPIO Y SEGURO",
-              "sub_badge": "FIJACIONES FIRMES SIEMPRE",
-              "show_product": true,
-              "sfx": "ding",
-              "camera": "pan_left",
-              "vfx": "none",
-              "visual_cue": "cta_myth"
-            }
-          ],
-          "youtube_title": "Tarugo Común vs Tarugo Universal: ¿Cuál Conviene? #Shorts",
-          "youtube_description": "Tarugo Común vs Tarugo Universal: ¿Cuál Conviene? #Shorts\n\nTema: TARUGO UNIVERSAL 8MM\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
-          "platform": "youtube_shorts"
+          "cutout_path": "assets/cutouts/lampara_led_candela_a60_sensor_movimiento.png",
+          "source_drive_file_id": "1qCmIcvY8bIW1yB7HEN-m3uXrsGge3Imt",
+          "source_filename": "WhatsApp Image 2026-12-10 at 5.05.16 PM.jpeg",
+          "added_at": "2026-12-10T17:43:54.891871-03:00",
+          "times_used": 2,
+          "last_used_at": "2026-12-15T13:42:24.073240-03:00",
+          "last_variant": "C",
+          "reel_times_used": 2
         },
+        "filename": "short_04_que_es_mejor_lampara_led_candela_a60_sensor_movimiento.mp4",
+        "cover_filename": "short_04_que_es_mejor_portada.jpg",
+        "script": null,
         "duration_sec": 42.94,
         "size_bytes": 3014657,
         "tts_providers": [

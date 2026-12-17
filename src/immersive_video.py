@@ -30,25 +30,40 @@ def _ease_out(x: float) -> float:
 
 
 def _pick_simulation_family(script: dict[str, Any], product: dict[str, Any] | None) -> str:
+    from scene_animations import SCENE_RENDERERS
+
+    explicit = str(script.get("animation_family") or "").strip()
+    if explicit == "hollow_brick_anchor" or explicit in SCENE_RENDERERS:
+        return explicit
+
     text = " ".join(
         [
             str(script.get("title") or ""),
-            str(script.get("theme_id") or ""),
             str((product or {}).get("title") or ""),
             " ".join(str(s.get("narration") or "") for s in (script.get("scenes") or [])),
         ]
     ).lower()
+    if any(k in text for k in ("tanza", "bordeadora", "carretel", "ojales")):
+        return "trimmer_line_spool"
+    if any(k in text for k in ("flap", "soldadura", "desbaste")):
+        return "flap_disc_grinding"
+    if any(k in text for k in ("sensor", "movimiento", "detector")):
+        return "sensor_lamp_comparison"
+    if any(k in text for k in ("receptaculo", "receptáculo", "portalámpara", "portalampara", "borne")):
+        return "receptacle_wiring"
+    if any(k in text for k in ("tipo 17", "punta aguja", "viga", "madera")):
+        return "wood_type17_screw"
+    if any(k in text for k in ("cabeza tanque", "chapa", "porton", "portón", "punta mecha")):
+        return "tank_screw_sheet_metal"
     if any(k in text for k in ("ladrillo", "tarugo", "nylon", "antirrot")):
         return "hollow_brick_anchor"
-    if any(k in text for k in ("cerámico", "ceramico", "porcelanato", "cuña", "cuna", "arco", "nivel")):
+    if any(k in text for k in ("cerámico", "ceramico", "porcelanato", "cuña", "cuna", "nivel")):
         return "tile_leveling"
-    if any(k in text for k in ("disyuntor", "diferencial", "térmica", "termica", "led", "lámpara", "lampara", "sensor", "eléctric", "electric", "30ma")):
+    if any(k in text for k in ("disyuntor", "diferencial", "térmica", "termica", "eléctric", "electric", "30ma")):
         return "electrical_circuit"
-    if any(k in text for k in ("disco", "amoladora", "corte", "mecha", "taladro", "cobalto", "acero", "flap", "sierra")):
+    if any(k in text for k in ("mecha", "cobalto", "taladro", "acero")):
         return "cutting_action"
-    if any(k in text for k in ("tornillo", "fix", "drywall", "tirafondo", "remache", "madera")):
-        return "wood_vs_drywall"
-    return "tile_leveling"
+    return "wood_type17_screw"
 
 
 def _build_base_bg() -> Image.Image:
@@ -238,7 +253,11 @@ def _render_family_frame(
     p = max(0.0, min(1.0, sc_elapsed / max(0.2, sc_dur)))
     frame = base_bg.copy().convert("RGBA")
 
-    if family == "hollow_brick_anchor":
+    from scene_animations import SCENE_RENDERERS
+
+    if family in SCENE_RENDERERS:
+        SCENE_RENDERERS[family](frame, scene_idx, t, p)
+    elif family == "hollow_brick_anchor":
         _render_hollow_brick(frame, scene_idx, t, p)
     elif family == "tile_leveling":
         _render_tile_leveling(frame, scene_idx, t, p)
