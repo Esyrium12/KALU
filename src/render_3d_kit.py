@@ -162,7 +162,15 @@ def make_3d_cylinder_sprite(
         inside = np.abs(xs) <= half_w
         alpha = np.where(mask_tip & (~inside), 0, 255).astype(np.uint8)
 
-    rgba = np.stack([r.astype(np.uint8), g.astype(np.uint8), b.astype(np.uint8), alpha], axis=-1)
+    rgba = np.stack(
+        [
+            np.broadcast_to(r.astype(np.uint8), (h, w)),
+            np.broadcast_to(g.astype(np.uint8), (h, w)),
+            np.broadcast_to(b.astype(np.uint8), (h, w)),
+            alpha,
+        ],
+        axis=-1,
+    )
     img = Image.fromarray(rgba, mode="RGBA")
     _CACHE_3D[key] = img
     return img
