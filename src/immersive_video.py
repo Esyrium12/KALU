@@ -173,7 +173,7 @@ def _render_electrical(frame: Image.Image, scene_idx: int, t: float, p: float) -
 
 def _render_cutting(frame: Image.Image, scene_idx: int, t: float, p: float) -> None:
     """2.5D steel plate & HSS/cobalt drill bit macro animation."""
-    from render_prueba_video import _draw_vfx_layer, W, H
+    from render_prueba_video import _draw_vfx_layer, VIDEO_W as W, VIDEO_H as H
 
     draw = ImageDraw.Draw(frame)
     # Workshop steel backdrop
