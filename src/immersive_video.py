@@ -204,9 +204,9 @@ def _render_cutting(frame: Image.Image, scene_idx: int, t: float, p: float) -> N
     if scene_idx in (1, 2):
         glow_r = int(55 + 25 * abs(math.sin(t * 10)))
         draw.ellipse([cx - glow_r, plate_top - 25, cx + glow_r, plate_top + 35], fill=(255, 110, 30))
-        _draw_vfx_layer(frame, t, cx, plate_top, mode="smoke")
+        _draw_vfx_layer(frame, "impact_glow", t, p * 4.0)
     elif scene_idx >= 3:
-        _draw_vfx_layer(frame, t, cx, plate_top + 10, mode="sparks")
+        _draw_vfx_layer(frame, "sparks", t, p * 4.0)
 
 
 def _render_hollow_brick(frame: Image.Image, scene_idx: int, t: float, p: float) -> None:
