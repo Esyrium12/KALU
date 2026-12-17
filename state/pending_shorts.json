@@ -1,10 +1,10 @@
 {
   "status": "PENDING_REVIEW",
-  "created_at": "2026-12-16T13:56:42.093021-03:00",
+  "created_at": "2026-12-16T21:24:44.951189-03:00",
   "week_folder": "Shorts_2026-12-14_al_2026-12-18",
-  "shorts_folder_id": "1LSUCl3HEW9w-PHipfcwgX80VmiIGcuZZ",
-  "pending_url": "https://drive.google.com/drive/folders/1LSUCl3HEW9w-PHipfcwgX80VmiIGcuZZ",
-  "review_message_id": "1582803664702275765",
+  "shorts_folder_id": "17B5Ae4MhGskZCa5w99aSMMhKxvYtCWWA",
+  "pending_url": "https://drive.google.com/drive/folders/17B5Ae4MhGskZCa5w99aSMMhKxvYtCWWA",
+  "review_message_id": "1582916423703855318",
   "discord_channel_id": "1580676254846156830",
   "plan": {
     "week_folder": "Shorts_2026-12-14_al_2026-12-18",
@@ -527,15 +527,16 @@
             }
           ],
           "youtube_title": "¿Por qué gira el tarugo en ladrillo hueco? #shorts",
-          "youtube_description": "El error más común al colgar cosas en ladrillo hueco y cómo resolverlo con tarugos de nylon con tope antirrotación.\n\n📍 Ferretería KALU — Eldorado, Misiones\n#ferreteria #bricolaje #consejos #shorts"
+          "youtube_description": "El error más común al colgar cosas en ladrillo hueco y cómo resolverlo con tarugos de nylon con tope antirrotación.\n\n📍 Ferretería KALU — Eldorado, Misiones\n#ferreteria #bricolaje #consejos #shorts",
+          "platform": "youtube_shorts"
         },
-        "duration_sec": 42.53,
-        "size_bytes": 2684054,
+        "duration_sec": 37.49,
+        "size_bytes": 2785422,
         "tts_providers": [
-          "elevenlabs"
+          "edge_tts"
         ],
-        "drive_file_id": "1BBIwebkfD8JE9Ttq086Km2hcVctg2b4e",
-        "drive_file_url": "https://drive.google.com/file/d/1BBIwebkfD8JE9Ttq086Km2hcVctg2b4e/view",
+        "drive_file_id": "1mUmGMpxPP8IEQCUGK1G_z3yAm2JEMUsv",
+        "drive_file_url": "https://drive.google.com/file/d/1mUmGMpxPP8IEQCUGK1G_z3yAm2JEMUsv/view",
         "scheduled_date": "2026-12-17",
         "scheduled_hour": "12:30 hs",
         "deferred_to_next_week": false
@@ -581,14 +582,97 @@
         },
         "filename": "short_05_como_reparar.mp4",
         "cover_filename": "short_05_como_reparar_portada.jpg",
-        "script": null,
-        "duration_sec": 39.42,
-        "size_bytes": 2601183,
+        "script": {
+          "title": "REPARÁ FIJACIONES METÁLICAS",
+          "hook_badge": "CÓMO REPARAR",
+          "mood": "upbeat",
+          "visual_model": "tutorial_cards",
+          "caption_ig": "Descubrí cómo asegurar chapas y estructuras metálicas flojas de forma rápida, firme y sin perforar previamente.",
+          "hashtags": [
+            "#Shorts",
+            "#FerreteriaKALU",
+            "#Herramientas",
+            "#Bricolaje"
+          ],
+          "scenes": [
+            {
+              "pose": "sorprendido",
+              "narration": "¿Tiene chapas o perfiles metálicos flojos en su casa que hacen un ruido insoportable?",
+              "headline": "¿CHAPAS O PERFILES FLOJOS?",
+              "sub_badge": "SOLUCIÓN RÁPIDA EN CASA",
+              "show_product": false,
+              "sfx": "clank",
+              "camera": "action_shake",
+              "vfx": "none",
+              "visual_cue": "intro_product"
+            },
+            {
+              "pose": "explicando",
+              "narration": "Olvídese de usar taladros con mechas previas que agrandan el agujero y debilitan todo.",
+              "headline": "EVITE MECHAS INNECESARIAS",
+              "sub_badge": "CUIDE EL MATERIAL",
+              "show_product": false,
+              "sfx": "whoosh",
+              "camera": "pan_left",
+              "vfx": "none",
+              "visual_cue": "angle_gauge"
+            },
+            {
+              "pose": "mostrando",
+              "narration": "La solución profesional es el tornillo cabeza tanque con punta mecha de ocho por tres cuartos.",
+              "headline": "TORNILLO TANQUE 8X3/4",
+              "sub_badge": "PUNTA MECHA INTEGRADA",
+              "show_product": true,
+              "sfx": "pop",
+              "camera": "push_in",
+              "vfx": "impact_glow",
+              "visual_cue": "wall_pass"
+            },
+            {
+              "pose": "explicando",
+              "narration": "Su punta perfora el metal al instante y su cabeza ancha sujeta con máxima presión.",
+              "headline": "PERFORA Y FIJA DIRECTO",
+              "sub_badge": "MÁXIMO PODER DE AGARRE",
+              "show_product": true,
+              "sfx": "ding",
+              "camera": "pan_right",
+              "vfx": "sparks",
+              "visual_cue": "checklist_3"
+            },
+            {
+              "pose": "mostrando",
+              "narration": "Resulta ideal para reparar canaletas, cercos, portones flojos y estructuras del hogar fácilmente.",
+              "headline": "USO EN PORTONES Y CHAPAS",
+              "sub_badge": "HOGAR, TALLER Y OBRA",
+              "show_product": true,
+              "sfx": "pop",
+              "camera": "pull_back",
+              "vfx": "none",
+              "visual_cue": "product_chips"
+            },
+            {
+              "pose": "cta",
+              "narration": "Con esta técnica logrará una fijación firme, prolija y duradera en cuestión de segundos.",
+              "headline": "REPARACIÓN SEGURA Y FIRME",
+              "sub_badge": "RESULTADO PROFESIONAL",
+              "show_product": true,
+              "sfx": "ding",
+              "camera": "push_in",
+              "vfx": "motes",
+              "visual_cue": "cta_editorial"
+            }
+          ],
+          "youtube_title": "Cómo reparar fijaciones metálicas flojas fácilmente #Shorts",
+          "youtube_description": "Cómo reparar fijaciones metálicas flojas fácilmente #Shorts\n\nTema: TORNILLO TANQUE PUNTA MECHA - 8X3/4\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
+          "platform": "youtube_shorts"
+        },
+        "duration_sec": 37.52,
+        "size_bytes": 3222820,
         "tts_providers": [
-          "elevenlabs"
+          "edge_tts"
         ],
-        "drive_file_id": "1N0rIFim-rd5mkNH_NzZq1hK3FkHSL1UU",
-        "drive_file_url": "https://drive.google.com/file/d/1N0rIFim-rd5mkNH_NzZq1hK3FkHSL1UU/view",
+        "drive_file_id": "1TuofWdPqvWmi0zxOh9lS3ddP8sQvd_6Q",
+        "drive_file_url": "https://drive.google.com/file/d/1TuofWdPqvWmi0zxOh9lS3ddP8sQvd_6Q/view",
         "scheduled_date": "2026-12-18",
         "scheduled_hour": "12:30 hs",
         "deferred_to_next_week": false
