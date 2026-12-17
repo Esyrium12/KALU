@@ -1,13 +1,13 @@
 {
   "status": "PENDING_REVIEW",
-  "created_at": "2026-12-16T22:28:20.395080-03:00",
+  "created_at": "2026-12-16T22:53:54.545130-03:00",
   "confirmed_at": null,
   "week_folder": "Semana_2026-12-21_al_2026-12-25",
   "week_folder_id": "1woC6uvv0bw6fU0YIqWIFzzG1itl_zSZ5",
   "reels_folder_id": "1IzT-j9tbDAle-kzC0_mz-ZWWfaXZNQs7",
   "pending_url": "https://drive.google.com/drive/folders/1IzT-j9tbDAle-kzC0_mz-ZWWfaXZNQs7",
-  "review_message_id": "1582932426076979335",
-  "last_checked_message_id": "1582932426076979335",
+  "review_message_id": "1582938860667674677",
+  "last_checked_message_id": "1582938860667674677",
   "discord_channel_id": "1580676254846156830",
   "plan": {
     "week_folder": "Semana_2026-12-21_al_2026-12-25",
@@ -143,7 +143,7 @@
           "platform": "instagram"
         },
         "duration_sec": 46.33,
-        "size_bytes": 4374584,
+        "size_bytes": 4852351,
         "tts_providers": [
           "edge_tts"
         ],
@@ -278,7 +278,7 @@
           "platform": "instagram"
         },
         "duration_sec": 42.41,
-        "size_bytes": 2918550,
+        "size_bytes": 3070912,
         "tts_providers": [
           "edge_tts"
         ],
@@ -430,7 +430,7 @@
           "platform": "instagram"
         },
         "duration_sec": 44.77,
-        "size_bytes": 4667920,
+        "size_bytes": 5007010,
         "tts_providers": [
           "edge_tts"
         ],
@@ -583,7 +583,7 @@
           "platform": "instagram"
         },
         "duration_sec": 45.22,
-        "size_bytes": 4352361,
+        "size_bytes": 4776177,
         "tts_providers": [
           "edge_tts"
         ],
@@ -718,7 +718,7 @@
           "platform": "instagram"
         },
         "duration_sec": 42.03,
-        "size_bytes": 4583896,
+        "size_bytes": 5502955,
         "tts_providers": [
           "edge_tts"
         ],

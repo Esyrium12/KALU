@@ -1,10 +1,10 @@
 {
   "status": "PENDING_REVIEW",
-  "created_at": "2026-12-16T22:24:26.011883-03:00",
+  "created_at": "2026-12-16T22:48:59.121243-03:00",
   "week_folder": "Shorts_2026-12-21_al_2026-12-25",
   "shorts_folder_id": "1pMM6p6OSV38pkRvsrYM5NKmjtEuO5RTi",
   "pending_url": "https://drive.google.com/drive/folders/1pMM6p6OSV38pkRvsrYM5NKmjtEuO5RTi",
-  "review_message_id": "1582931442697109604",
+  "review_message_id": "1582937622437957775",
   "discord_channel_id": "1580676254846156830",
   "plan": {
     "week_folder": "Shorts_2026-12-21_al_2026-12-25",
@@ -139,7 +139,7 @@
           "platform": "youtube_shorts"
         },
         "duration_sec": 44.05,
-        "size_bytes": 4311994,
+        "size_bytes": 4793218,
         "tts_providers": [
           "edge_tts"
         ],
@@ -272,7 +272,7 @@
           "platform": "youtube_shorts"
         },
         "duration_sec": 40.13,
-        "size_bytes": 2857792,
+        "size_bytes": 3016588,
         "tts_providers": [
           "edge_tts"
         ],
@@ -422,7 +422,7 @@
           "platform": "youtube_shorts"
         },
         "duration_sec": 42.49,
-        "size_bytes": 4622358,
+        "size_bytes": 4961398,
         "tts_providers": [
           "edge_tts"
         ],
@@ -573,7 +573,7 @@
           "platform": "youtube_shorts"
         },
         "duration_sec": 42.94,
-        "size_bytes": 4294506,
+        "size_bytes": 4728114,
         "tts_providers": [
           "edge_tts"
         ],
@@ -706,7 +706,7 @@
           "platform": "youtube_shorts"
         },
         "duration_sec": 39.75,
-        "size_bytes": 4535362,
+        "size_bytes": 5439175,
         "tts_providers": [
           "edge_tts"
         ],
