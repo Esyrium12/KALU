@@ -495,7 +495,10 @@
             "drive_file_id": "12vAa3uZsfsSjb8rbPi7SvLilqeRNkSRV",
             "scheduled_date": "2026-12-17",
             "scheduled_hour": "08:00 hs",
-            "deferred_to_next_week": false
+            "deferred_to_next_week": false,
+            "published_at": "2026-12-17T08:01:48.404498-03:00",
+            "ig_media_id": "18109359188006529",
+            "ig_permalink": "https://www.instagram.com/stories/ferreteria.kalu/4054090723653207218"
           }
         ]
       },
