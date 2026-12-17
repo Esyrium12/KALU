@@ -1,10 +1,10 @@
 {
   "status": "PENDING_REVIEW",
-  "created_at": "2026-12-16T21:38:38.490202-03:00",
+  "created_at": "2026-12-16T22:24:26.011883-03:00",
   "week_folder": "Shorts_2026-12-21_al_2026-12-25",
   "shorts_folder_id": "1pMM6p6OSV38pkRvsrYM5NKmjtEuO5RTi",
   "pending_url": "https://drive.google.com/drive/folders/1pMM6p6OSV38pkRvsrYM5NKmjtEuO5RTi",
-  "review_message_id": "1582919919480348782",
+  "review_message_id": "1582931442697109604",
   "discord_channel_id": "1580676254846156830",
   "plan": {
     "week_folder": "Shorts_2026-12-21_al_2026-12-25",
@@ -139,7 +139,7 @@
           "platform": "youtube_shorts"
         },
         "duration_sec": 44.05,
-        "size_bytes": 3027289,
+        "size_bytes": 4311994,
         "tts_providers": [
           "edge_tts"
         ],
@@ -272,7 +272,7 @@
           "platform": "youtube_shorts"
         },
         "duration_sec": 40.13,
-        "size_bytes": 2500910,
+        "size_bytes": 2857792,
         "tts_providers": [
           "edge_tts"
         ],
@@ -337,14 +337,97 @@
         },
         "filename": "short_03_dato_curioso_discos_tigerlion_flap.mp4",
         "cover_filename": "short_03_dato_curioso_portada.jpg",
-        "script": null,
-        "duration_sec": 41.17,
-        "size_bytes": 2839970,
+        "script": {
+          "title": "EL SECRETO DEL DISCO FLAP",
+          "hook_badge": "DATO CURIOSO",
+          "mood": "curious",
+          "visual_model": "blueprint_curioso",
+          "caption_ig": "Descubrí por qué el disco flap curvo rinde mucho más que una lija común y cómo aprovecharlo al máximo en acero o madera.",
+          "hashtags": [
+            "#Shorts",
+            "#FerreteriaKALU",
+            "#Herramientas",
+            "#Bricolaje"
+          ],
+          "scenes": [
+            {
+              "pose": "sorprendido",
+              "narration": "¿Sabías por qué este disco tiene láminas superpuestas en lugar de ser una pieza completamente sólida?",
+              "headline": "¿POR QUE TIENE HOJAS?",
+              "sub_badge": "EL SECRETO DEL DISCO FLAP",
+              "show_product": true,
+              "sfx": "whoosh",
+              "camera": "push_in",
+              "vfx": "impact_glow",
+              "visual_cue": "wave_hook"
+            },
+            {
+              "pose": "explicando",
+              "narration": "El disco flap Tigerlion se autoregenera: al desgastarse una capa, aparece abrasivo nuevo al instante sin frenar.",
+              "headline": "ABRASIVO AUTOLIMPIANTE",
+              "sub_badge": "CAPAS QUE SE RENUEVAN SOLAS",
+              "show_product": true,
+              "sfx": "ding",
+              "camera": "pan_right",
+              "vfx": "sparks",
+              "visual_cue": "race_bars"
+            },
+            {
+              "pose": "mostrando",
+              "narration": "Además, su diseño curvo evita marcas agresivas y se adapta perfectamente a bordes, curvas y esquinas.",
+              "headline": "FORMA CURVA INTELIGENTE",
+              "sub_badge": "SIN MARCAS NI MUESCAS",
+              "show_product": true,
+              "sfx": "pop",
+              "camera": "pan_left",
+              "vfx": "none",
+              "visual_cue": "circuit_leak"
+            },
+            {
+              "pose": "mostrando",
+              "narration": "Es ultra versátil: desbasta acero, pule cordones de soldadura y también lija madera con total suavidad.",
+              "headline": "ACERO Y MADERA",
+              "sub_badge": "PULIDO Y TERMINACION",
+              "show_product": true,
+              "sfx": "grinder",
+              "camera": "action_shake",
+              "vfx": "sparks",
+              "visual_cue": "callout_pin"
+            },
+            {
+              "pose": "explicando",
+              "narration": "Su centro deprimido encaja en cualquier amoladora chica y viene en granos de cuarenta a ciento veinte.",
+              "headline": "GRANOS DEL 40 AL 120",
+              "sub_badge": "PARA AMOLADORAS DE 115 MM",
+              "show_product": true,
+              "sfx": "ding",
+              "camera": "push_in",
+              "vfx": "motes",
+              "visual_cue": "spec_cards"
+            },
+            {
+              "pose": "explicando",
+              "narration": "Elegir el disco correcto ahorra tiempo y logra terminaciones perfectas con una sola herramienta en tu taller.",
+              "headline": "TERMINACION IMPECABLE",
+              "sub_badge": "RESULTADOS PROFESIONALES",
+              "show_product": true,
+              "sfx": "clank",
+              "camera": "pull_back",
+              "vfx": "none",
+              "visual_cue": "cta_badge"
+            }
+          ],
+          "youtube_title": "¿Por qué el DISCO FLAP tiene láminas? El secreto del desbaste #Shorts",
+          "youtube_description": "¿Por qué el DISCO FLAP tiene láminas? El secreto del desbaste #Shorts\n\nTema: DISCO FLAP CURVO\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
+          "platform": "youtube_shorts"
+        },
+        "duration_sec": 42.49,
+        "size_bytes": 4622358,
         "tts_providers": [
           "edge_tts"
         ],
-        "drive_file_id": "1OpcORUPoKhtV9Qoydtbz8OvPJsFS_RIh",
-        "drive_file_url": "https://drive.google.com/file/d/1OpcORUPoKhtV9Qoydtbz8OvPJsFS_RIh/view"
+        "drive_file_id": "1M6Zf-OYyW9VFPpN_jW_oMgoUaJuZJYqY",
+        "drive_file_url": "https://drive.google.com/file/d/1M6Zf-OYyW9VFPpN_jW_oMgoUaJuZJYqY/view"
       },
       {
         "piece_number": 4,
@@ -405,14 +488,97 @@
         },
         "filename": "short_04_que_es_mejor_lampara_led_candela_a60_sensor_movimiento.mp4",
         "cover_filename": "short_04_que_es_mejor_portada.jpg",
-        "script": null,
+        "script": {
+          "title": "SENSOR EXTERNO O FOCO INTEGRADO",
+          "hook_badge": "ESTO O ESTO",
+          "mood": "curious",
+          "visual_model": "mito_realidad",
+          "caption_ig": "Descubrí cuándo conviene instalar un sensor tradicional y cuándo resolverlo en segundos con la lámpara Candela con sensor incorporado.",
+          "hashtags": [
+            "#Shorts",
+            "#FerreteriaKALU",
+            "#Herramientas",
+            "#Bricolaje"
+          ],
+          "scenes": [
+            {
+              "pose": "sorprendido",
+              "narration": "¿Para iluminar pasillos o entradas conviene instalar un sensor externo o una lámpara con sensor integrado?",
+              "headline": "¿SENSOR EXTERNO O INTEGRADO?",
+              "sub_badge": "ELEGÍ BIEN PARA TU ENTRADA",
+              "show_product": false,
+              "sfx": "whoosh",
+              "camera": "push_in",
+              "vfx": "none",
+              "visual_cue": "split_hook"
+            },
+            {
+              "pose": "explicando",
+              "narration": "El sensor externo tradicional cubre áreas gigantes, pero exige romper paredes, pasar cables y contratar electricista.",
+              "headline": "SENSOR EXTERNO CABLEADO",
+              "sub_badge": "COBERTURA AMPLIA PERO COSTOSA",
+              "show_product": false,
+              "sfx": "clank",
+              "camera": "pan_left",
+              "vfx": "none",
+              "visual_cue": "myth_stamp"
+            },
+            {
+              "pose": "mostrando",
+              "narration": "La lámpara Candela con sensor integrado resuelve todo al instante en cualquier portalámparas con rosca común.",
+              "headline": "CANDELA CON SENSOR",
+              "sub_badge": "ROSCA UNIVERSAL E27",
+              "show_product": true,
+              "sfx": "pop",
+              "camera": "push_in",
+              "vfx": "impact_glow",
+              "visual_cue": "radar_wipe"
+            },
+            {
+              "pose": "explicando",
+              "narration": "Cuenta con fotocélula inteligente día y noche, evitando encendidos innecesarios si todavía entra buena luz natural.",
+              "headline": "FOTOCÉLULA DÍA Y NOCHE",
+              "sub_badge": "AHORRO TOTAL DE ENERGÍA",
+              "show_product": true,
+              "sfx": "ding",
+              "camera": "pan_right",
+              "vfx": "motes",
+              "visual_cue": "savings_bars"
+            },
+            {
+              "pose": "mostrando",
+              "narration": "Brinda doce watts de luz fría potente y detecta movimiento automáticamente cuando alguien se acerca.",
+              "headline": "12W POTENCIA Y DETECCIÓN",
+              "sub_badge": "LUZ FRÍA INSTANTÁNEA",
+              "show_product": true,
+              "sfx": "pop",
+              "camera": "action_shake",
+              "vfx": "impact_glow",
+              "visual_cue": "bulb_spotlight"
+            },
+            {
+              "pose": "cta",
+              "narration": "Para obras nuevas usa sensores externos, pero en reformas rápidas elegí la lámpara Candela sin complicaciones.",
+              "headline": "LA SOLUCIÓN PRÁCTICA",
+              "sub_badge": "INSTALACIÓN EN UN SEGUNDO",
+              "show_product": true,
+              "sfx": "ding",
+              "camera": "pull_back",
+              "vfx": "sparks",
+              "visual_cue": "cta_myth"
+            }
+          ],
+          "youtube_title": "¿Sensor cableado o lámpara Candela con sensor? Cuál conviene #Shorts",
+          "youtube_description": "¿Sensor cableado o lámpara Candela con sensor? Cuál conviene #Shorts\n\nTema: LÁMPARA LED A60 CON SENSOR\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
+          "platform": "youtube_shorts"
+        },
         "duration_sec": 42.94,
-        "size_bytes": 3014657,
+        "size_bytes": 4294506,
         "tts_providers": [
           "edge_tts"
         ],
-        "drive_file_id": "1NKCvinA5II1Et0rca5quRJZSbWPuhyAX",
-        "drive_file_url": "https://drive.google.com/file/d/1NKCvinA5II1Et0rca5quRJZSbWPuhyAX/view"
+        "drive_file_id": "1QBja88n_XsDKJCh5Wg0TTZzP4Fe3aRlA",
+        "drive_file_url": "https://drive.google.com/file/d/1QBja88n_XsDKJCh5Wg0TTZzP4Fe3aRlA/view"
       },
       {
         "piece_number": 5,
@@ -540,7 +706,7 @@
           "platform": "youtube_shorts"
         },
         "duration_sec": 39.75,
-        "size_bytes": 3316004,
+        "size_bytes": 4535362,
         "tts_providers": [
           "edge_tts"
         ],
