@@ -93,17 +93,20 @@ def run_shorts_pipeline(
     sample_index: int = 0,
     both_platforms: bool = False,
     re_render_current: bool = False,
+    target_monday_str: str = "",
+    next_week: bool = False,
 ) -> dict[str, Any]:
-    target_monday = next_monday_arg()
-    target_week_ig = f"Semana_{target_monday.isoformat()}_al_{(target_monday + dt.timedelta(days=4)).isoformat()}"
+    target_monday = dt.date.fromisoformat(target_monday_str.strip()) if target_monday_str.strip() else next_monday_arg()
+    shorts_state_path = (ROOT_DIR / "state" / "next_week_shorts.json") if next_week else PENDING_SHORTS_PATH
+    reels_state_path = (ROOT_DIR / "state" / "next_week_reels.json") if next_week else PENDING_REELS_PATH
     target_week = (
         "Muestras_YouTube_Shorts"
         if samples_only
         else f"Shorts_{target_monday.isoformat()}_al_{(target_monday + dt.timedelta(days=4)).isoformat()}"
     )
 
-    if not samples_only and not dry_run and not force and not re_render_current and PENDING_SHORTS_PATH.exists():
-        existing = _load_json(PENDING_SHORTS_PATH, {})
+    if not samples_only and not dry_run and not force and not re_render_current and shorts_state_path.exists():
+        existing = _load_json(shorts_state_path, {})
         if existing.get("week_folder") == target_week and existing.get("status") in (
             "PENDING_REVIEW",
             "CONFIRMED",
@@ -131,19 +134,23 @@ def run_shorts_pipeline(
             "total_pieces": len(specs),
             "shorts": specs,
         }
-    elif re_render_current and PENDING_SHORTS_PATH.exists() and _load_json(PENDING_SHORTS_PATH, {}).get("plan", {}).get("shorts"):
-        shorts_plan = _load_json(PENDING_SHORTS_PATH, {})["plan"]
+    elif re_render_current and shorts_state_path.exists() and _load_json(shorts_state_path, {}).get("plan", {}).get("shorts"):
+        shorts_plan = _load_json(shorts_state_path, {})["plan"]
     else:
         shorts_plan = pick_weekly_shorts_slots(
             monday=target_monday,
             recent_ids=history.get("recent_product_ids", []),
         )
 
+    target_week_ig = f"Semana_{shorts_plan['monday']}_al_{shorts_plan['friday']}"
     out_root = ROOT_DIR / ("out_dry_run_shorts" if dry_run else "out_shorts") / shorts_plan["week_folder"]
     out_root.mkdir(parents=True, exist_ok=True)
 
     base_scripts: list[dict[str, Any]] = []
     for sh in shorts_plan["shorts"]:
+        if re_render_current and sh.get("published_at"):
+            base_scripts.append(sh.get("script") or {})
+            continue
         raw_sc = (
             sh.get("script")
             if (samples_only or (re_render_current and sh.get("script")))
@@ -180,7 +187,8 @@ def run_shorts_pipeline(
             f"- **Descripción**:\n{sc.get('youtube_description', '')}\n"
         )
     (out_root / "shorts_guiones_semana.md").write_text("\n".join(lines_md), encoding="utf-8")
-    preview_path = build_reels_preview_collage(shorts_plan["shorts"], out_root / "preview_shorts_semana.png")
+    collage_shorts = [s for s in shorts_plan["shorts"] if s.get("cover_path") and Path(s["cover_path"]).exists()]
+    preview_path = build_reels_preview_collage(collage_shorts or shorts_plan["shorts"], out_root / "preview_shorts_semana.png")
 
     folder_url = folders_cfg["folders"]["02_Pendientes"]["url"]
     ig_folder_url = folder_url
@@ -199,8 +207,8 @@ def run_shorts_pipeline(
 
         keep_names = {"shorts_guiones_semana.md", "preview_shorts_semana.png"}
         for sh in shorts_plan["shorts"]:
-            keep_names.add(Path(sh["mp4_path"]).name)
-            keep_names.add(Path(sh["cover_path"]).name)
+            keep_names.add(sh.get("filename") or Path(sh["mp4_path"]).name)
+            keep_names.add(sh.get("cover_filename") or Path(sh["cover_path"]).name)
         if sample_index == 0:
             try:
                 for item in backend.list_files(shorts_folder_id):
@@ -214,10 +222,12 @@ def run_shorts_pipeline(
         backend.upload_file(preview_path, shorts_folder_id)
 
         for sh in shorts_plan["shorts"]:
-            fid = backend.upload_file(Path(sh["mp4_path"]), shorts_folder_id)
-            sh["drive_file_id"] = fid
-            sh["drive_file_url"] = f"https://drive.google.com/file/d/{fid}/view"
-            backend.upload_file(Path(sh["cover_path"]), shorts_folder_id)
+            if sh.get("mp4_path") and Path(sh["mp4_path"]).exists():
+                fid = backend.upload_file(Path(sh["mp4_path"]), shorts_folder_id)
+                sh["drive_file_id"] = fid
+                sh["drive_file_url"] = f"https://drive.google.com/file/d/{fid}/view"
+            if sh.get("cover_path") and Path(sh["cover_path"]).exists():
+                backend.upload_file(Path(sh["cover_path"]), shorts_folder_id)
 
         if not skip_notify:
             title_prefix = "🎬 Muestras YouTube Shorts (5 formatos)" if samples_only else "🎬 YouTube Shorts semanales"
@@ -236,7 +246,7 @@ def run_shorts_pipeline(
                 history.setdefault("generated_weeks", []).append(shorts_plan["week_folder"])
             _save_json(SHORTS_HISTORY_PATH, history)
             _save_json(
-                PENDING_SHORTS_PATH,
+                shorts_state_path,
                 {
                     "status": "PENDING_REVIEW",
                     "created_at": now_iso,
@@ -256,8 +266,16 @@ def run_shorts_pipeline(
 
             ig_out_root = ROOT_DIR / "out_reels" / target_week_ig
             ig_out_root.mkdir(parents=True, exist_ok=True)
+            existing_ig_by_num = {}
+            if re_render_current and reels_state_path.exists():
+                for er in _load_json(reels_state_path, {}).get("plan", {}).get("reels", []):
+                    existing_ig_by_num[int(er.get("piece_number", 0))] = er
             ig_reels: list[dict[str, Any]] = []
             for sh, base_sc in zip(shorts_plan["shorts"], base_scripts):
+                prev_ig = existing_ig_by_num.get(int(sh["piece_number"]))
+                if re_render_current and prev_ig and prev_ig.get("published_at"):
+                    ig_reels.append(prev_ig)
+                    continue
                 ig_sc = adapt_short_script_for_platform(base_sc, sh["product"], "instagram")
                 ig_fname = f"reel_{sh['piece_number']:02d}_{sh['theme_id']}_{sh['product_id']}.mp4"
                 ig_cov = f"reel_{sh['piece_number']:02d}_{sh['theme_id']}_portada.jpg"
@@ -303,7 +321,8 @@ def run_shorts_pipeline(
             md_doc, txt_doc = format_reels_plan_documents(ig_plan, brand_cfg)
             (ig_out_root / "reels_guiones_semana.md").write_text(md_doc, encoding="utf-8")
             (ig_out_root / "reels_guiones_semana.txt").write_text(txt_doc, encoding="utf-8")
-            ig_preview = build_reels_preview_collage(ig_reels, ig_out_root / "preview_reels_semana.png")
+            collage_reels = [r for r in ig_reels if r.get("cover_path") and Path(r["cover_path"]).exists()]
+            ig_preview = build_reels_preview_collage(collage_reels or ig_reels, ig_out_root / "preview_reels_semana.png")
 
             ig_week_fid = backend.ensure_subfolder(pending_parent_id, target_week_ig)
             ig_reels_fid = backend.ensure_subfolder(ig_week_fid, "Reels_Animados")
@@ -329,17 +348,19 @@ def run_shorts_pipeline(
             backend.upload_file(ig_preview, ig_reels_fid)
 
             for r in ig_reels:
-                rfid = backend.upload_file(Path(r["mp4_path"]), ig_reels_fid)
-                r["drive_file_id"] = rfid
-                r["drive_file_url"] = f"https://drive.google.com/file/d/{rfid}/view"
-                backend.upload_file(Path(r["cover_path"]), ig_reels_fid)
+                if r.get("mp4_path") and Path(r["mp4_path"]).exists():
+                    rfid = backend.upload_file(Path(r["mp4_path"]), ig_reels_fid)
+                    r["drive_file_id"] = rfid
+                    r["drive_file_url"] = f"https://drive.google.com/file/d/{rfid}/view"
+                if r.get("cover_path") and Path(r["cover_path"]).exists():
+                    backend.upload_file(Path(r["cover_path"]), ig_reels_fid)
                 ig_summary.append(
                     {
                         "piece_number": r["piece_number"],
                         "day": r["day_label"],
                         "theme": r["theme_label"],
                         "duration_sec": r["duration_sec"],
-                        "drive_file_url": r["drive_file_url"],
+                        "drive_file_url": r.get("drive_file_url"),
                     }
                 )
 
@@ -354,7 +375,7 @@ def run_shorts_pipeline(
             if not samples_only:
                 now_iso = dt.datetime.now(ARG_TZ).isoformat()
                 _save_json(
-                    PENDING_REELS_PATH,
+                    reels_state_path,
                     {
                         "status": "PENDING_REVIEW",
                         "created_at": now_iso,
@@ -401,6 +422,8 @@ def main() -> None:
     parser.add_argument("--sample-index", type=int, default=0)
     parser.add_argument("--both-platforms", action="store_true")
     parser.add_argument("--re-render-current", action="store_true")
+    parser.add_argument("--monday", default="")
+    parser.add_argument("--next-week", action="store_true")
     args = parser.parse_args()
     res = run_shorts_pipeline(
         drive_mode=args.drive_mode,
@@ -411,6 +434,8 @@ def main() -> None:
         sample_index=args.sample_index,
         both_platforms=args.both_platforms,
         re_render_current=args.re_render_current,
+        target_monday_str=args.monday,
+        next_week=args.next_week,
     )
     print(json.dumps(res, indent=2, ensure_ascii=False))
 

@@ -53,10 +53,11 @@ jobs:
           pip install --quiet requests pillow
           python src/discord_review.py --send-captions-review
 
-      - name: Install Drive deps for APPROVE
+      - name: Install Drive & TTS deps for APPROVE
         if: startsWith(steps.gate.outputs.action, 'APPROVE')
         run: |
-          pip install --quiet google-api-python-client google-auth requests
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+          pip install --quiet pillow numpy requests google-api-python-client google-auth edge-tts
 
       - name: Install ffmpeg & TTS deps for MODIFY_REEL
         if: steps.gate.outputs.action == 'MODIFY_REEL'

@@ -297,6 +297,60 @@ def send_captions_review() -> None:
     print("CAPTIONS_REVIEW_SENT")
 
 
+def _upgrade_edge_drafts_to_elevenlabs(
+    items: list[dict[str, Any]],
+    folder_id: str,
+    week_folder: str,
+    backend: Any,
+    is_shorts: bool = False,
+) -> int:
+    """Phase 2: Re-render approved edge_tts drafts with ElevenLabs and upload to Drive."""
+    if not os.environ.get("ELEVENLABS_API_KEY", "").strip():
+        return 0
+    to_upgrade = [
+        it for it in items
+        if not it.get("published_at") and it.get("tts_providers") == ["edge_tts"] and it.get("script")
+    ]
+    if not to_upgrade or not folder_id:
+        return 0
+
+    from immersive_video import render_immersive_video
+
+    prev_force = os.environ.get("TTS_FORCE_FREE")
+    os.environ["TTS_FORCE_FREE"] = "false"
+    out_dir = ROOT_DIR / ("out_shorts" if is_shorts else "out_reels") / (week_folder or "approved")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    upgraded = 0
+    try:
+        for it in to_upgrade:
+            prefix = "short" if is_shorts else "reel"
+            fname = it.get("filename") or f"{prefix}_{it['piece_number']:02d}_{it['theme_id']}_{it['product_id']}.mp4"
+            cov_name = it.get("cover_filename") or fname.replace(".mp4", "_portada.jpg")
+            out_mp4 = out_dir / fname
+            out_cov = out_dir / cov_name
+            res = render_immersive_video(
+                script=it["script"],
+                product=it["product"],
+                output_mp4=out_mp4,
+                cover_jpg=out_cov,
+            )
+            fid = backend.upload_file(out_mp4, folder_id)
+            it["drive_file_id"] = fid
+            it["drive_file_url"] = f"https://drive.google.com/file/d/{fid}/view"
+            it["duration_sec"] = res["duration_sec"]
+            it["size_bytes"] = res["size_bytes"]
+            it["tts_providers"] = res.get("tts_providers", ["elevenlabs"])
+            if out_cov.exists():
+                backend.upload_file(out_cov, folder_id)
+            upgraded += 1
+    finally:
+        if prev_force is None:
+            os.environ.pop("TTS_FORCE_FREE", None)
+        else:
+            os.environ["TTS_FORCE_FREE"] = prev_force
+    return upgraded
+
+
 def _process_reels_review(
     reels_rev: dict[str, Any],
     action: str,
@@ -311,6 +365,13 @@ def _process_reels_review(
         approval_dt = _parse_discord_approval_time(human_msgs)
         conf_arg = approval_dt.astimezone(ARG_TZ)
         reels = reels_rev.get("plan", {}).get("reels", [])
+        _upgrade_edge_drafts_to_elevenlabs(
+            reels,
+            reels_rev.get("reels_folder_id", ""),
+            reels_rev.get("week_folder", ""),
+            backend,
+            is_shorts=False,
+        )
 
         # Wrap reels into weekly_planner-compatible buckets to reuse the exact 12:00 hs ARG rule
         compat_plan = {
@@ -331,6 +392,13 @@ def _process_reels_review(
         if shorts_p.exists():
             shorts_rev = _load_json(shorts_p)
             if shorts_rev.get("status") == "PENDING_REVIEW":
+                _upgrade_edge_drafts_to_elevenlabs(
+                    shorts_rev.get("plan", {}).get("shorts", []),
+                    shorts_rev.get("shorts_folder_id", ""),
+                    shorts_rev.get("week_folder", ""),
+                    backend,
+                    is_shorts=True,
+                )
                 shorts_rev["status"] = "CONFIRMED"
                 shorts_rev["confirmed_at"] = conf_arg.isoformat()
                 shorts_rev["publish_not_before"] = resched["publish_not_before"]
@@ -486,9 +554,18 @@ def _approve_shorts_only(
     newest_id: str | None,
     token: str,
     channel_id: str,
+    drive_mode: str = "api",
 ) -> None:
     conf_arg = approval_dt.astimezone(ARG_TZ)
     shorts = shorts_rev.get("plan", {}).get("shorts", [])
+    backend = get_backend(drive_mode)
+    _upgrade_edge_drafts_to_elevenlabs(
+        shorts,
+        shorts_rev.get("shorts_folder_id", ""),
+        shorts_rev.get("week_folder", ""),
+        backend,
+        is_shorts=True,
+    )
     compat_plan = {
         "monday": shorts_rev["plan"]["monday"],
         "friday": shorts_rev["plan"]["friday"],
@@ -638,7 +715,7 @@ def process_review(check_only: bool = False, drive_mode: str = "api") -> str:
         if "APPROVE_REEL" in explicit_actions and has_reels:
             _process_reels_review(reels_rev, "APPROVE_REEL", all_humans, newest_global_id, token, channel_id, drive_mode)
         if "APPROVE_SHORTS" in explicit_actions and has_shorts:
-            _approve_shorts_only(shorts_rev, approval_dt, newest_global_id, token, channel_id)
+            _approve_shorts_only(shorts_rev, approval_dt, newest_global_id, token, channel_id, drive_mode=drive_mode)
         if ("APPROVE_POSTS" in explicit_actions or "APPROVE_STORIES" in explicit_actions) and has_posts:
             _approve_posts_or_stories(
                 posts_rev,
