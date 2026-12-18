@@ -1,5 +1,5 @@
 {
-  "status": "CONFIRMED",
+  "status": "PUBLISHED",
   "created_at": "2026-12-10T17:45:17.155719-03:00",
   "confirmed_at": "2026-12-12T22:24:29.407000-03:00",
   "week_folder": "Semana_2026-12-14_al_2026-12-18",
@@ -670,7 +670,10 @@
             "drive_file_id": "1xVOOdDduwsfoHIT69SxMVjzuYSyRVA5x",
             "scheduled_date": "2026-12-18",
             "scheduled_hour": "08:00 hs",
-            "deferred_to_next_week": false
+            "deferred_to_next_week": false,
+            "published_at": "2026-12-18T08:31:31.211750-03:00",
+            "ig_media_id": "18084766631397443",
+            "ig_permalink": "https://www.instagram.com/stories/ferreteria.kalu/4054830454503172791"
           }
         ]
       }
@@ -679,5 +682,6 @@
   "publish_not_before": "2026-12-14T08:00:00-03:00",
   "reschedule_summary": "Confirmado a tiempo: arranca el Lunes 2026-12-14 a las 10:30 hs (calendario original).",
   "posts_status": "CONFIRMED",
-  "stories_status": "CONFIRMED"
+  "stories_status": "CONFIRMED",
+  "published_completed_at": "2026-12-18T08:31:33.959066-03:00"
 }
