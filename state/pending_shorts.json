@@ -1,23 +1,23 @@
 {
   "status": "PENDING_REVIEW",
-  "created_at": "2026-12-16T22:40:23.302161-03:00",
-  "week_folder": "Shorts_2026-12-14_al_2026-12-18",
-  "shorts_folder_id": "17B5Ae4MhGskZCa5w99aSMMhKxvYtCWWA",
-  "pending_url": "https://drive.google.com/drive/folders/17B5Ae4MhGskZCa5w99aSMMhKxvYtCWWA",
-  "review_message_id": "1582935457946402907",
+  "created_at": "2026-12-19T08:42:07.899068-03:00",
+  "week_folder": "Shorts_2026-12-28_al_2027-01-01",
+  "shorts_folder_id": "1LSUCl3HEW9w-PHipfcwgX80VmiIGcuZZ",
+  "pending_url": "https://drive.google.com/drive/folders/1LSUCl3HEW9w-PHipfcwgX80VmiIGcuZZ",
+  "review_message_id": "1583811667400065064",
   "discord_channel_id": "1580676254846156830",
   "plan": {
-    "week_folder": "Shorts_2026-12-14_al_2026-12-18",
-    "monday": "2026-12-14",
-    "friday": "2026-12-18",
+    "week_folder": "Shorts_2026-12-28_al_2027-01-01",
+    "monday": "2026-12-28",
+    "friday": "2027-01-01",
     "total_pieces": 5,
     "shorts": [
       {
         "piece_number": 1,
         "short_number": 1,
         "day_label": "Lunes",
-        "date": "2026-12-14",
-        "suggested_hour": "19:00 hs",
+        "date": "2026-12-28",
+        "suggested_hour": "12:30 hs",
         "theme_id": "paso_a_paso",
         "theme_label": "Paso a paso de ferretería",
         "theme": {
@@ -28,14 +28,14 @@
           "mood": "upbeat",
           "prompt_focus": "Explicá en 3 pasos claros, dinámicos y entretenidos cómo usar este elemento de ferretería para lograr un resultado profesional sin errores."
         },
-        "product_id": "web_6_81",
+        "product_id": "web_6_863",
         "product": {
-          "id": "web_6_81",
+          "id": "web_6_863",
           "brand": "FERRETERÍA KALU",
-          "title": "TORNILLO FIX MADERA 5X60",
+          "title": "CABLE COPPER 1.5 MM CELESTE",
           "subtitle": "STOCK DISPONIBLE EN FERRETERIAKALU.COM.AR",
-          "cutout_path": "assets/shorts_cutouts/shorts_fix_vs_drywall.png",
-          "image_url": "https://yctrltmofneubvxbroqw.supabase.co/storage/v1/object/public/productos/9d391b50-7549-4989-bb01-4c7a1175544e/01a19e98-07e7-7634-83b9-cc86757bcbd1/01a217c6-36e2-702d-b158-b84784532cc8_m.webp",
+          "cutout_path": "assets/shorts_cutouts/web_cable_copper_1_5_mm_celeste.png",
+          "image_url": "https://yctrltmofneubvxbroqw.supabase.co/storage/v1/object/public/productos/9d391b50-7549-4989-bb01-4c7a1175544e/01a19e98-136f-77d3-83f0-72983d39dde3/01a217c9-1978-714c-8a4f-c53160ff8250_m.webp",
           "bullets": [
             {
               "head": "STOCK EN WEB",
@@ -54,11 +54,11 @@
         "filename": "short_01_paso_a_paso.mp4",
         "cover_filename": "short_01_paso_a_paso_portada.jpg",
         "script": {
-          "title": "COMO ATORNILLAR EN MADERA",
+          "title": "CONEXION DE CABLE NEUTRO",
           "hook_badge": "PASO A PASO",
           "mood": "upbeat",
           "visual_model": "tutorial_cards",
-          "caption_ig": "Aprendé a colocar tornillos fix en madera de forma correcta para que nunca más se rajen tus piezas de carpintería.",
+          "caption_ig": "Descubra en tres pasos clave cómo utilizar e instalar cable neutro de forma correcta y segura para evitar fallas eléctricas.",
           "hashtags": [
             "#Shorts",
             "#FerreteriaKALU",
@@ -67,43 +67,43 @@
           ],
           "scenes": [
             {
-              "pose": "saludo",
-              "narration": "¿Querés fijaciones perfectas en madera sin rajaduras? Te mostramos cómo usar el tornillo fix cinco por sesenta.",
-              "headline": "TORNILLO FIX PARA MADERA",
-              "sub_badge": "CONSEJOS DE CARPINTERIA",
+              "pose": "sorprendido",
+              "narration": "¿Sabía que un neutro mal conectado arruina toda su instalación eléctrica de inmediato?",
+              "headline": "CONEXION SEGURA",
+              "sub_badge": "EVITE CORTOCIRCUITOS",
               "show_product": true,
               "sfx": "whoosh",
               "camera": "push_in",
-              "vfx": "impact_glow",
+              "vfx": "sparks",
               "visual_cue": "intro_product"
             },
             {
               "pose": "explicando",
-              "narration": "Paso uno: realizá siempre una perforación guía fina para evitar que la madera dura se quiebre.",
-              "headline": "PASO 1 GUIA PREVIA",
-              "sub_badge": "EVITA RAJADURAS MOLESTAS",
-              "show_product": false,
-              "sfx": "clank",
+              "narration": "Paso uno: utilice siempre cable celeste de uno coma cinco milímetros exclusivamente para el circuito neutro.",
+              "headline": "PASO 1 REGLAMENTARIO",
+              "sub_badge": "COLOR CELESTE PARA NEUTRO",
+              "show_product": true,
+              "sfx": "pop",
               "camera": "pan_right",
               "vfx": "none",
               "visual_cue": "angle_gauge"
             },
             {
               "pose": "mostrando",
-              "narration": "Paso dos: hacé un pequeño avellanado superficial para que la cabeza cónica quede totalmente al ras.",
-              "headline": "PASO 2 AVELLANADO",
-              "sub_badge": "CABEZA TOTALMENTE AL RAS",
+              "narration": "Paso dos: pele la aislación con pinza pelacable sin cortar ni mellar los filamentos de cobre.",
+              "headline": "PASO 2 PELADO PRECISO",
+              "sub_badge": "CUIDE EL FILAMENTO",
               "show_product": true,
-              "sfx": "pop",
+              "sfx": "clank",
               "camera": "push_in",
               "vfx": "none",
               "visual_cue": "wall_pass"
             },
             {
               "pose": "explicando",
-              "narration": "Paso tres: utilizá una punta adecuada que encastre firme para no desgastar la ranura de ajuste.",
-              "headline": "PASO 3 PUNTA ADECUADA",
-              "sub_badge": "ENCASTRE JUSTO SIN BARRER",
+              "narration": "Paso tres: ajuste firmemente en la bornera correspondiente para evitar falsos contactos y recalentamientos peligrosos.",
+              "headline": "PASO 3 AJUSTE FIRME",
+              "sub_badge": "CERO FALSOS CONTACTOS",
               "show_product": false,
               "sfx": "ding",
               "camera": "pan_left",
@@ -112,50 +112,44 @@
             },
             {
               "pose": "mostrando",
-              "narration": "Atornillá con velocidad constante y controlá la fuerza para lograr una unión sólida, resistente y limpia.",
-              "headline": "AJUSTE CONTROLADO",
-              "sub_badge": "MAXIMA FUERZA DE AGARRE",
+              "narration": "El cable Copper ofrece cobre electrolítico puro y aislación ignífuga para máxima protección garantizada.",
+              "headline": "CABLE COPPER 1.5 MM",
+              "sub_badge": "COBRE DE MAXIMA PUREZA",
               "show_product": true,
-              "sfx": "clank",
-              "camera": "action_shake",
-              "vfx": "sparks",
+              "sfx": "pop",
+              "camera": "pull_back",
+              "vfx": "impact_glow",
               "visual_cue": "product_chips"
             },
             {
-              "pose": "cta",
-              "narration": "Con estos tres pasos asegurás terminaciones impecables en todos tus proyectos de carpintería y armado.",
-              "headline": "RESULTADO IMPECABLE",
-              "sub_badge": "UNIONES FUERTES Y PROLIJAS",
+              "pose": "saludo",
+              "narration": "Siguiendo estos tres pasos obtendrá un tendido impecable, seguro y duradero para cualquier ambiente.",
+              "headline": "RESULTADO PROFESIONAL",
+              "sub_badge": "TRABAJO LIMPIO Y SEGURO",
               "show_product": true,
               "sfx": "ding",
-              "camera": "pull_back",
+              "camera": "push_in",
               "vfx": "motes",
               "visual_cue": "cta_editorial"
             }
           ],
-          "youtube_title": "Cómo usar tornillos fix para madera como un profesional #Shorts",
-          "youtube_description": "Cómo usar tornillos fix para madera como un profesional #Shorts\n\nTema: TORNILLO FIX MADERA 5X60\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
+          "youtube_title": "Cómo conectar CABLE NEUTRO como un profesional #Shorts",
+          "youtube_description": "Cómo conectar CABLE NEUTRO como un profesional #Shorts\n\nTema: CABLE COPPER 1.5 MM CELESTE\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
           "platform": "youtube_shorts"
         },
-        "duration_sec": 44.9,
-        "size_bytes": 2893994,
+        "duration_sec": 40.9,
+        "size_bytes": 3506501,
         "tts_providers": [
-          "elevenlabs"
+          "edge_tts"
         ],
-        "drive_file_id": "1panD1PxX2o6Tw4lwY3uoXc9TKnqcF3Vh",
-        "drive_file_url": "https://drive.google.com/file/d/1panD1PxX2o6Tw4lwY3uoXc9TKnqcF3Vh/view",
-        "scheduled_date": "2026-12-14",
-        "scheduled_hour": "19:00 hs",
-        "deferred_to_next_week": false,
-        "published_at": "2026-12-14T16:50:54.572808-03:00",
-        "published_youtube_id": "dunrIz6m-LQ",
-        "published_youtube_url": "https://youtube.com/shorts/dunrIz6m-LQ"
+        "drive_file_id": "1z2NpDsIy9rzAbY7tI2kx6mCz9mAFK0FY",
+        "drive_file_url": "https://drive.google.com/file/d/1z2NpDsIy9rzAbY7tI2kx6mCz9mAFK0FY/view"
       },
       {
         "piece_number": 2,
         "short_number": 2,
         "day_label": "Martes",
-        "date": "2026-12-15",
+        "date": "2026-12-29",
         "suggested_hour": "12:30 hs",
         "theme_id": "mito_vs_realidad",
         "theme_label": "Mito vs Realidad",
@@ -167,14 +161,14 @@
           "mood": "curious",
           "prompt_focus": "Derribá un mito muy común de taller o del hogar con un giro entretenido y explicá la realidad técnica con este producto."
         },
-        "product_id": "web_6_1516",
+        "product_id": "web_6_1667",
         "product": {
-          "id": "web_6_1516",
+          "id": "web_6_1667",
           "brand": "FERRETERÍA KALU",
-          "title": "ARCO ELEVADOR PARA CERAMICOS",
+          "title": "CINTA DE PAPEL CANDELA 18X50",
           "subtitle": "STOCK DISPONIBLE EN FERRETERIAKALU.COM.AR",
-          "cutout_path": "assets/shorts_cutouts/shorts_arco_ceramicos.png",
-          "image_url": "https://yctrltmofneubvxbroqw.supabase.co/storage/v1/object/public/productos/9d391b50-7549-4989-bb01-4c7a1175544e/01a19e98-175c-760b-a9e3-d59683836f22/01a217ca-d78b-738a-8e7e-39f7cae69b51_m.webp",
+          "cutout_path": "assets/shorts_cutouts/web_cinta_de_papel_candela_18x50.png",
+          "image_url": "https://yctrltmofneubvxbroqw.supabase.co/storage/v1/object/public/productos/9d391b50-7549-4989-bb01-4c7a1175544e/01a1eb3d-f066-7676-ba01-3e0958c45bed/01a217cf-6111-721c-a2e7-ae41baa40ba4_m.webp",
           "bullets": [
             {
               "head": "STOCK EN WEB",
@@ -193,24 +187,23 @@
         "filename": "short_02_mito_vs_realidad.mp4",
         "cover_filename": "short_02_mito_vs_realidad_portada.jpg",
         "script": {
-          "title": "NIVELAR CERAMICOS SIN ESFUERZO",
+          "title": "MITO DE LA CINTA DE PAPEL",
           "hook_badge": "MITO VS REALIDAD",
           "mood": "curious",
           "visual_model": "mito_realidad",
-          "caption_ig": "Descubrí cómo nivelar y sostener cerámicos en altura con total precisión milimétrica usando el arco elevador adecuado.",
+          "caption_ig": "Descubrí por qué no todas las cintas de papel son iguales para tus trabajos de pintura y cómo lograr líneas impecables.",
           "hashtags": [
             "#Shorts",
             "#FerreteriaKALU",
             "#Herramientas",
-            "#Bricolaje",
-            "#Construccion"
+            "#Bricolaje"
           ],
           "scenes": [
             {
               "pose": "sorprendido",
-              "narration": "¿Pensás que colocar cerámicos en altura siempre exige sostenerlos a mano o usar cuñas de madera?",
-              "headline": "CERAMICOS SOSTENIDOS A MANO",
-              "sub_badge": "UN ERROR MUY COMUN EN OBRA",
+              "narration": "¿Pensás que cualquier cinta de papel sirve igual para pintar los bordes de tus paredes?",
+              "headline": "CUALQUIER CINTA SIRVE",
+              "sub_badge": "MITO COMUN EN EL HOGAR",
               "show_product": false,
               "sfx": "whoosh",
               "camera": "push_in",
@@ -219,83 +212,77 @@
             },
             {
               "pose": "explicando",
-              "narration": "Falso. Ese método tradicional suele desnivelar las piezas, cansa los brazos y provoca roturas innecesarias de material.",
-              "headline": "EL METODO VIEJO FALLA",
-              "sub_badge": "DESNIVELES Y PIEZAS ROTAS",
+              "narration": "El mito dice que usar una cinta común ahorra dinero sin arruinar la superficie pintada.",
+              "headline": "EL MITO POPULAR",
+              "sub_badge": "AHORRAR EN PINTURA",
               "show_product": false,
-              "sfx": "clank",
+              "sfx": "rimshot",
               "camera": "action_shake",
-              "vfx": "impact_glow",
+              "vfx": "none",
               "visual_cue": "myth_stamp"
             },
             {
-              "pose": "mostrando",
-              "narration": "La solución profesional es el arco elevador para cerámicos, diseñado para soportar peso de forma precisa.",
-              "headline": "ARCO ELEVADOR MECANICO",
-              "sub_badge": "PRECISION Y SOPORTE TOTAL",
-              "show_product": true,
-              "sfx": "pop",
+              "pose": "risa",
+              "narration": "La realidad es que las cintas inadecuadas dejan residuos pegajosos o rompen el revoque al sacarlas.",
+              "headline": "LA DURA REALIDAD",
+              "sub_badge": "RESIDUOS Y PAREDES ROTAS",
+              "show_product": false,
+              "sfx": "clank",
               "camera": "pan_right",
-              "vfx": "sparks",
+              "vfx": "none",
               "visual_cue": "radar_wipe"
             },
             {
-              "pose": "explicando",
-              "narration": "Su mecanismo mecánico permite ajustar la altura milímetro a milímetro, manteniendo la pieza firme mientras fragua el adhesivo.",
-              "headline": "AJUSTE MILIMETRICO FACIL",
-              "sub_badge": "ALTURA EXACTA SIN DESLIZAR",
+              "pose": "mostrando",
+              "narration": "Para lograr bordes impecables necesitás la cinta de papel Candela dieciocho por cincuenta de uso profesional.",
+              "headline": "CINTA CANDELA 18X50",
+              "sub_badge": "USO PROFESIONAL GARANTIZADO",
               "show_product": true,
-              "sfx": "ding",
+              "sfx": "pop",
               "camera": "push_in",
-              "vfx": "motes",
+              "vfx": "impact_glow",
               "visual_cue": "savings_bars"
             },
             {
-              "pose": "mostrando",
-              "narration": "Es ideal para obras exigentes y remodelaciones caseras, garantizando juntas parejas sin esfuerzo físico extra.",
-              "headline": "CALIDAD PROFESIONAL",
-              "sub_badge": "JUNTAS PERFECTAS SIEMPRE",
+              "pose": "explicando",
+              "narration": "Su adhesivo especial fija con precisión y se retira fácilmente sin dañar la pintura original.",
+              "headline": "ADHESION PRECISA",
+              "sub_badge": "RETIRO LIMPIO Y FACIL",
               "show_product": true,
-              "sfx": "whoosh",
+              "sfx": "ding",
               "camera": "pan_left",
-              "vfx": "none",
+              "vfx": "sparks",
               "visual_cue": "bulb_spotlight"
             },
             {
               "pose": "cta",
-              "narration": "Trabajar con herramientas correctas ahorra tiempo, evita desperdicios y asegura terminaciones impecables en cada colocación.",
-              "headline": "TERMINACION IMPECABLE",
-              "sub_badge": "RESULTADOS RAPIDOS Y SEGUROS",
+              "narration": "Garantizá acabados perfectos en tu hogar, taller u obra trabajando siempre con la cinta adecuada.",
+              "headline": "ACABADOS PERFECTOS",
+              "sub_badge": "RESULTADOS PROFESIONALES",
               "show_product": true,
               "sfx": "ding",
               "camera": "pull_back",
-              "vfx": "sparks",
+              "vfx": "motes",
               "visual_cue": "cta_myth"
             }
           ],
-          "youtube_title": "El mito de colocar cerámicos pesados a mano #Shorts",
-          "youtube_description": "El mito de colocar cerámicos pesados a mano #Shorts\n\nTema: ARCO ELEVADOR PARA CERAMICOS\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje #Construccion",
+          "youtube_title": "Mito vs Realidad: Cinta de Papel Candela 18x50 para Pintar #Shorts",
+          "youtube_description": "Mito vs Realidad: Cinta de Papel Candela 18x50 para Pintar #Shorts\n\nTema: CINTA DE PAPEL CANDELA 18X50\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
           "platform": "youtube_shorts"
         },
-        "duration_sec": 50.1,
-        "size_bytes": 3561104,
+        "duration_sec": 38.89,
+        "size_bytes": 2988727,
         "tts_providers": [
-          "elevenlabs"
+          "edge_tts"
         ],
-        "drive_file_id": "1MglGWqx1luwdxwYp8hjE28DmVKXN6_rq",
-        "drive_file_url": "https://drive.google.com/file/d/1MglGWqx1luwdxwYp8hjE28DmVKXN6_rq/view",
-        "scheduled_date": "2026-12-15",
-        "scheduled_hour": "12:30 hs",
-        "deferred_to_next_week": false,
-        "published_youtube_id": "e2Xp5Z8JP-A",
-        "published_youtube_url": "https://youtube.com/shorts/e2Xp5Z8JP-A",
-        "published_at": "2026-12-15T14:26:48.168659-03:00"
+        "drive_file_id": "1Seygqiz3p0gJ-2RPREwIAtm9lSvj6wPg",
+        "drive_file_url": "https://drive.google.com/file/d/1Seygqiz3p0gJ-2RPREwIAtm9lSvj6wPg/view"
       },
       {
         "piece_number": 3,
         "short_number": 3,
         "day_label": "Miércoles",
-        "date": "2026-12-16",
+        "date": "2026-12-30",
         "suggested_hour": "12:30 hs",
         "theme_id": "dato_curioso",
         "theme_label": "Dato curioso de ferretería",
@@ -307,138 +294,130 @@
           "mood": "curious",
           "prompt_focus": "Contá un dato curioso llamativo sobre por qué existe o cómo funciona este elemento de ferretería y sorprendé en los primeros 3 segundos."
         },
-        "product_id": "web_6_58",
+        "product_id": "shorts_tarugo_nylon_8mm",
         "product": {
-          "id": "web_6_58",
-          "brand": "FERRETERÍA KALU",
-          "title": "TORNILLO DRYWALL MADERA PUNTA AGUJA - 8X1 1/",
-          "subtitle": "STOCK DISPONIBLE EN FERRETERIAKALU.COM.AR",
-          "cutout_path": "assets/shorts_cutouts/shorts_fix_vs_drywall.png",
-          "image_url": "https://yctrltmofneubvxbroqw.supabase.co/storage/v1/object/public/productos/9d391b50-7549-4989-bb01-4c7a1175544e/01a19e98-0776-76ce-8472-74f9cd799f63/01a217c4-f7f5-70de-89c1-cbb7fa92c6d4_m.webp",
+          "id": "shorts_tarugo_nylon_8mm",
+          "brand": "KALU FIJACIONES",
+          "title": "TARUGO NYLON CON TOPE 8MM Y TORNILLO",
+          "subtitle": "FIJACIÓN SEGURA EN PARED SIN QUE GIRE NI SE SALGA",
+          "cutout_path": "assets/shorts_cutouts/shorts_tarugo_nylon_8mm.png",
           "bullets": [
             {
-              "head": "STOCK EN WEB",
-              "desc": "ENCONTRALO EN FERRETERIAKALU.COM.AR"
+              "head": "TOPE ANTIRROTACIÓN",
+              "desc": "NO SE HUNDE DENTRO DEL LADRILLO HUECO"
             },
             {
-              "head": "USO PROFESIONAL",
-              "desc": "IDEAL PARA HOGAR, TALLER Y OBRA"
+              "head": "NYLON DE ALTA DENSIDAD",
+              "desc": "EXPANSIÓN PAREJA Y FIRME AL AJUSTAR"
             },
             {
-              "head": "ASESORAMIENTO REAL",
-              "desc": "VISITÁ FERRETERIAKALU.COM.AR"
+              "head": "MEDIDA EXACTA 8MM",
+              "desc": "IDEAL PARA MÉNSULAS, ESTANTES Y MUEBLES"
             }
           ]
         },
         "filename": "short_03_dato_curioso.mp4",
         "cover_filename": "short_03_dato_curioso_portada.jpg",
         "script": {
-          "title": "SECRETO DEL TORNILLO DRYWALL",
+          "title": "EL SECRETO DEL TARUGO 8MM",
           "hook_badge": "DATO CURIOSO",
           "mood": "curious",
           "visual_model": "blueprint_curioso",
-          "caption_ig": "Descubra por qué el tornillo drywall punta aguja es la elección ideal para lograr fijaciones limpias, rápidas y seguras en sus proyectos de madera.",
+          "caption_ig": "Descubrí por qué el diseño del tarugo de nylon KALU con tope y tornillo de 8 milímetros garantiza una fijación perfecta en tus paredes sin que gire ni se hunda jamás.",
           "hashtags": [
             "#Shorts",
             "#FerreteriaKALU",
             "#Herramientas",
-            "#Bricolaje",
-            "#Carpinteria"
+            "#Bricolaje"
           ],
           "scenes": [
             {
               "pose": "sorprendido",
-              "narration": "¿Sabía que este tornillo puede atravesar madera maciza sin necesidad de realizar un agujero guía previo?",
-              "headline": "SIN AGUJERO GUIA",
-              "sub_badge": "POTENCIA DE PERFORACION",
-              "show_product": true,
-              "sfx": "whoosh",
+              "narration": "¿Sabías por qué la mayoría de los estantes y ménsulas terminan cediendo y aflojándose de la pared?",
+              "headline": "ESTANTES QUE SE CAEN",
+              "sub_badge": "EL GRAN PROBLEMA",
+              "show_product": false,
+              "sfx": "pop",
               "camera": "push_in",
               "vfx": "impact_glow",
               "visual_cue": "wave_hook"
             },
             {
               "pose": "explicando",
-              "narration": "El secreto está en su punta aguja ultra afilada, diseñada para abrir paso desplazando las fibras.",
-              "headline": "PUNTA AGUJA PRECISA",
-              "sub_badge": "DESPLAZA LAS FIBRAS",
+              "narration": "El secreto para una fijación verdaderamente segura radica en utilizar el tarugo correcto con tope antirrotación.",
+              "headline": "TOPE ANTIRROTACION",
+              "sub_badge": "CERO GIROS",
               "show_product": true,
-              "sfx": "ding",
+              "sfx": "whoosh",
               "camera": "pan_right",
-              "vfx": "sparks",
+              "vfx": "none",
               "visual_cue": "race_bars"
             },
             {
               "pose": "mostrando",
-              "narration": "Además, su rosca espaciada genera un agarre firme y veloz, reduciendo la fricción al atornillar con fuerza.",
-              "headline": "ROSCA DE PASO AMPLIO",
-              "sub_badge": "MAXIMO AGARRE Y VELOCIDAD",
+              "narration": "Este diseño exclusivo de KALU impide por completo que el elemento se hunda dentro del ladrillo hueco.",
+              "headline": "NO SE HUNDE",
+              "sub_badge": "MAXIMA SEGURIDAD",
               "show_product": true,
-              "sfx": "pop",
-              "camera": "pan_left",
+              "sfx": "ding",
+              "camera": "pull_back",
               "vfx": "none",
               "visual_cue": "circuit_leak"
             },
             {
               "pose": "explicando",
-              "narration": "Su característica cabeza trompeta se hunde al ras del material perfectamente, evitando que la madera se quiebre.",
-              "headline": "CABEZA TROMPETA",
-              "sub_badge": "TERMINACION AL RAS",
+              "narration": "Está fabricado con nylon de alta densidad, logrando una expansión pareja y firme al momento de ajustar.",
+              "headline": "NYLON DE ALTA DENSIDAD",
+              "sub_badge": "EXPANSION PAREJA",
               "show_product": true,
-              "sfx": "clank",
+              "sfx": "whoosh",
               "camera": "push_in",
-              "vfx": "motes",
+              "vfx": "none",
               "visual_cue": "callout_pin"
             },
             {
               "pose": "mostrando",
-              "narration": "Su acabado fosfatizado negro no es solo estético, brinda resistencia anticorrosiva y mejora notablemente la adherencia.",
-              "headline": "ACABADO FOSFATIZADO",
-              "sub_badge": "PROTECCION ANTICORROSIVA",
+              "narration": "Su medida exacta de ocho milímetros resulta ideal para sostener cargas pesadas con total tranquilidad en cualquier hogar.",
+              "headline": "MEDIDA EXACTA 8MM",
+              "sub_badge": "IDEAL PARA MUEBLES",
               "show_product": true,
               "sfx": "pop",
-              "camera": "action_shake",
+              "camera": "pan_left",
               "vfx": "none",
               "visual_cue": "spec_cards"
             },
             {
-              "pose": "saludo",
-              "narration": "Una solución inteligente y rápida que asegura fijaciones impecables y profesionales en cada uno de sus proyectos.",
-              "headline": "FIJACIONES PERFECTAS",
+              "pose": "cta",
+              "narration": "Elegir productos KALU garantiza instalaciones profesionales que nunca se salen ni se aflojan con el tiempo.",
+              "headline": "FIJACION SEGURA KALU",
               "sub_badge": "CALIDAD PROFESIONAL",
               "show_product": true,
               "sfx": "ding",
-              "camera": "pull_back",
-              "vfx": "sparks",
+              "camera": "push_in",
+              "vfx": "impact_glow",
               "visual_cue": "cta_badge"
             }
           ],
-          "youtube_title": "El secreto del tornillo punta aguja para madera #Shorts",
-          "youtube_description": "El secreto del tornillo punta aguja para madera #Shorts\n\nTema: TORNILLO DRYWALL MADERA PUNTA AGUJA - 8X1 1/\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje #Carpinteria",
+          "youtube_title": "Por qué tus estantes se caen (El secreto del tarugo 8mm) #Shorts",
+          "youtube_description": "Por qué tus estantes se caen (El secreto del tarugo 8mm) #Shorts\n\nTema: TARUGO NYLON CON TOPE 8MM Y TORNILLO\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
           "platform": "youtube_shorts"
         },
-        "duration_sec": 45.83,
-        "size_bytes": 3314402,
+        "duration_sec": 41.24,
+        "size_bytes": 2606007,
         "tts_providers": [
-          "elevenlabs"
+          "edge_tts"
         ],
-        "drive_file_id": "1IbWAidRvq8b94TjlRvqh9Z9A4HSB8M3_",
-        "drive_file_url": "https://drive.google.com/file/d/1IbWAidRvq8b94TjlRvqh9Z9A4HSB8M3_/view",
-        "scheduled_date": "2026-12-16",
-        "scheduled_hour": "12:30 hs",
-        "deferred_to_next_week": false,
-        "published_youtube_id": "p5qEvGGafq8",
-        "published_youtube_url": "https://youtube.com/shorts/p5qEvGGafq8",
-        "published_at": "2026-12-16T12:31:16.339437-03:00"
+        "drive_file_id": "1tfPYr5YsrnSglbmHaetk5QXwuguas5YT",
+        "drive_file_url": "https://drive.google.com/file/d/1tfPYr5YsrnSglbmHaetk5QXwuguas5YT/view"
       },
       {
         "piece_number": 4,
         "short_number": 4,
         "day_label": "Jueves",
-        "date": "2026-12-17",
+        "date": "2026-12-31",
         "suggested_hour": "12:30 hs",
-        "theme_id": "dato_curioso",
-        "theme_label": "Dato curioso en tiempo real",
+        "theme_id": "que_es_mejor",
+        "theme_label": "¿Qué es mejor para: esto o esto?",
         "theme": {
           "id": "que_es_mejor",
           "label": "¿Qué es mejor para: esto o esto?",
@@ -447,14 +426,14 @@
           "mood": "curious",
           "prompt_focus": "Compará dos opciones típicas de ferretería (esto vs esto) explicando cuándo conviene cada una para no dañar materiales ni perder tiempo."
         },
-        "product_id": "web_6_97",
+        "product_id": "web_6_1668",
         "product": {
-          "id": "web_6_97",
+          "id": "web_6_1668",
           "brand": "FERRETERÍA KALU",
-          "title": "TIRAFONDO 5/16 X 2 1/2",
+          "title": "CINTA DE PAPEL CANELA 12X50",
           "subtitle": "STOCK DISPONIBLE EN FERRETERIAKALU.COM.AR",
-          "cutout_path": "assets/shorts_cutouts/shorts_fix_vs_drywall.png",
-          "image_url": "https://yctrltmofneubvxbroqw.supabase.co/storage/v1/object/public/productos/9d391b50-7549-4989-bb01-4c7a1175544e/01a19e98-2a41-75ff-88ea-3c2cc2e294f3/01a217c4-a953-7393-9f9e-502f061fad50_m.webp",
+          "cutout_path": "assets/shorts_cutouts/web_cinta_de_papel_canela_12x50.png",
+          "image_url": "https://yctrltmofneubvxbroqw.supabase.co/storage/v1/object/public/productos/9d391b50-7549-4989-bb01-4c7a1175544e/01a1eb3d-f07e-779a-858f-3c3ad0bff93b/01a217cf-5aa2-7043-abb8-4f89f6e32c81_m.webp",
           "bullets": [
             {
               "head": "STOCK EN WEB",
@@ -473,79 +452,103 @@
         "filename": "short_04_que_es_mejor.mp4",
         "cover_filename": "short_04_que_es_mejor_portada.jpg",
         "script": {
-          "title": "LADRILLO HUECO VS TARUGO CON TOPE DE NYLON",
-          "hook_badge": "DATO CURIOSO · EN TIEMPO REAL",
-          "mood": "upbeat",
+          "title": "CINTA CANELA VS CINTA PLASTICA",
+          "hook_badge": "ESTO O ESTO",
+          "mood": "curious",
+          "visual_model": "mito_realidad",
+          "caption_ig": "Comparación útil de cintas para embalaje y enmascarado. Descubrí cuál conviene para cuidar superficies y optimizar tiempos.",
+          "hashtags": [
+            "#Shorts",
+            "#FerreteriaKALU",
+            "#Herramientas",
+            "#Bricolaje",
+            "#CintaCanela"
+          ],
           "scenes": [
             {
-              "narration": "¿Alguna vez ajustaste un tornillo en ladrillo hueco y el tarugo se hundió o empezó a girar sin parar?",
-              "headline": "LADRILLO HUECO",
-              "sub_badge": "EL ERROR MÁS COMÚN",
+              "pose": "sorprendido",
+              "narration": "¿Sabía que usar la cinta equivocada al cerrar cajas o pintar puede arruinar todo su trabajo completo?",
+              "headline": "EL ERROR AL PEGAR",
+              "sub_badge": "ELEGIR LA CINTA CORRECTA",
+              "show_product": false,
               "sfx": "whoosh",
-              "transition": "flash",
-              "vfx": "motes"
+              "camera": "push_in",
+              "vfx": "impact_glow",
+              "visual_cue": "split_hook"
             },
             {
-              "narration": "El problema es que un tarugo liso no tiene dónde apoyarse y rompe la fina pared del ladrillo.",
-              "headline": "SE ROMPE EL TABIQUE",
-              "sub_badge": "AGARRE EN 15%",
-              "sfx": "clank",
-              "transition": "slide_left",
-              "vfx": "impact_glow"
-            },
-            {
-              "narration": "Ahora mirá qué pasa cuando usás un tarugo de nylon con tope antirrotación.",
-              "headline": "TOPE ANTIRROTACIÓN",
-              "sub_badge": "NYLON DE ALTA DENSIDAD",
+              "pose": "explicando",
+              "narration": "La cinta plástica común suele despegarse fácilmente del cartón y dejar residuos imposibles de limpiar en superficies.",
+              "headline": "CINTA PLASTICA COMUN",
+              "sub_badge": "SE DESPEGA Y DEJA RESIDUOS",
+              "show_product": false,
               "sfx": "pop",
-              "transition": "slide_up",
-              "vfx": "motes"
+              "camera": "pan_left",
+              "vfx": "none",
+              "visual_cue": "myth_stamp"
             },
             {
-              "narration": "Al entrar el tornillo, el nylon se anuda por detrás del tabique y bloquea las aletas contra el ladrillo.",
-              "headline": "SE ANUDA POR DETRÁS",
-              "sub_badge": "EXPANSIÓN INTERNA",
-              "sfx": "grinder",
-              "transition": "flash",
-              "vfx": "sparks"
-            },
-            {
-              "narration": "Así soporta ménsulas, estantes y muebles pesados sin aflojarse ni salirse jamás.",
-              "headline": "FIJACIÓN FIRME 100%",
-              "sub_badge": "SOPORTA CARGA PESADA",
+              "pose": "mostrando",
+              "narration": "Para evitar estos dolores de cabeza, la cinta de papel canela doce por cincuenta es la solución perfecta.",
+              "headline": "CINTA PAPEL CANELA 12X50",
+              "sub_badge": "LA SOLUCION DEFINITIVA",
+              "show_product": true,
               "sfx": "ding",
-              "transition": "slide_left",
-              "vfx": "motes"
+              "camera": "push_in",
+              "vfx": "motes",
+              "visual_cue": "radar_wipe"
             },
             {
-              "narration": "Elegí siempre mecha y tarugo de la misma medida exacta y tus fijaciones quedan para siempre.",
-              "headline": "MEDIDA EXACTA",
-              "sub_badge": "CONSEJO DE TALLER",
-              "sfx": "rimshot",
-              "transition": "slide_up",
-              "vfx": "impact_glow"
+              "pose": "explicando",
+              "narration": "Posee un adhesivo de gran fuerza que fija perfecto en cartón y soporta el trabajo pesado sin romper.",
+              "headline": "ADHERENCIA SUPERIOR",
+              "sub_badge": "SOPORTA TRABAJO PESADO",
+              "show_product": true,
+              "sfx": "clank",
+              "camera": "pan_right",
+              "vfx": "sparks",
+              "visual_cue": "savings_bars"
+            },
+            {
+              "pose": "mostrando",
+              "narration": "Es ideal para el hogar, el taller y la obra, permitiendo rotular fácilmente escribiendo directo sobre ella.",
+              "headline": "USO MULTIPROPOSITO",
+              "sub_badge": "ESCRIBI DIRECTO SOBRE ELLA",
+              "show_product": true,
+              "sfx": "pop",
+              "camera": "action_shake",
+              "vfx": "none",
+              "visual_cue": "bulb_spotlight"
+            },
+            {
+              "pose": "cta",
+              "narration": "Elija siempre la cinta adecuada para proteger sus materiales, ahorrar tiempo y lograr un acabado totalmente profesional.",
+              "headline": "RESULTADO PROFESIONAL",
+              "sub_badge": "AHORRA TIEMPO Y MATERIALES",
+              "show_product": true,
+              "sfx": "ding",
+              "camera": "pull_back",
+              "vfx": "impact_glow",
+              "visual_cue": "cta_myth"
             }
           ],
-          "youtube_title": "¿Por qué gira el tarugo en ladrillo hueco? #shorts",
-          "youtube_description": "El error más común al colgar cosas en ladrillo hueco y cómo resolverlo con tarugos de nylon con tope antirrotación.\n\n📍 Ferretería KALU — Eldorado, Misiones\n#ferreteria #bricolaje #consejos #shorts",
+          "youtube_title": "¿Cinta Canela o Cinta Plástica? Descubrí cuál usar #Shorts",
+          "youtube_description": "¿Cinta Canela o Cinta Plástica? Descubrí cuál usar #Shorts\n\nTema: CINTA DE PAPEL CANELA 12X50\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje #CintaCanela",
           "platform": "youtube_shorts"
         },
-        "duration_sec": 37.49,
-        "size_bytes": 2802539,
+        "duration_sec": 42.41,
+        "size_bytes": 3260990,
         "tts_providers": [
           "edge_tts"
         ],
-        "drive_file_id": "1mUmGMpxPP8IEQCUGK1G_z3yAm2JEMUsv",
-        "drive_file_url": "https://drive.google.com/file/d/1mUmGMpxPP8IEQCUGK1G_z3yAm2JEMUsv/view",
-        "scheduled_date": "2026-12-17",
-        "scheduled_hour": "12:30 hs",
-        "deferred_to_next_week": false
+        "drive_file_id": "1wWucJvzXHMuAhfqAfJ15c2cZBrK410vb",
+        "drive_file_url": "https://drive.google.com/file/d/1wWucJvzXHMuAhfqAfJ15c2cZBrK410vb/view"
       },
       {
         "piece_number": 5,
         "short_number": 5,
         "day_label": "Viernes",
-        "date": "2026-12-18",
+        "date": "2027-01-01",
         "suggested_hour": "12:30 hs",
         "theme_id": "como_reparar",
         "theme_label": "Cómo reparar cosas cotidianas",
@@ -557,37 +560,36 @@
           "mood": "upbeat",
           "prompt_focus": "Mostrá cómo resolver una reparación cotidiana del hogar (pérdidas de agua, fijaciones flojas, instalaciones) paso a paso de forma práctica."
         },
-        "product_id": "web_6_49",
+        "product_id": "shorts_fix_vs_drywall",
         "product": {
-          "id": "web_6_49",
-          "brand": "FERRETERÍA KALU",
-          "title": "TORNILLO TANQUE PUNTA MECHA - 8X3/4",
-          "subtitle": "STOCK DISPONIBLE EN FERRETERIAKALU.COM.AR",
+          "id": "shorts_fix_vs_drywall",
+          "brand": "KALU TORNILLERÍA",
+          "title": "TORNILLO FIX MADERA VS TORNILLO DRYWALL",
+          "subtitle": "¿CUÁL ELEGIR PARA CADA TRABAJO SIN QUE SE QUIEBRE?",
           "cutout_path": "assets/shorts_cutouts/shorts_fix_vs_drywall.png",
-          "image_url": "https://yctrltmofneubvxbroqw.supabase.co/storage/v1/object/public/productos/9d391b50-7549-4989-bb01-4c7a1175544e/01a19e98-0808-7006-80fe-0f2871869c38/01a217c6-a009-7510-b76b-3d1d6839ad12_m.webp",
           "bullets": [
             {
-              "head": "STOCK EN WEB",
-              "desc": "ENCONTRALO EN FERRETERIAKALU.COM.AR"
+              "head": "FIX DORADO",
+              "desc": "PARA MADERA, MELAMINA Y TARUGOS CON MAYOR TORQUE"
             },
             {
-              "head": "USO PROFESIONAL",
-              "desc": "IDEAL PARA HOGAR, TALLER Y OBRA"
+              "head": "DRYWALL NEGRO",
+              "desc": "PUNTA AGUJA IDEAL PARA PLACAS DE YESO Y PERFILES"
             },
             {
-              "head": "ASESORAMIENTO REAL",
-              "desc": "VISITÁ FERRETERIAKALU.COM.AR"
+              "head": "ELECCIÓN EXACTA",
+              "desc": "EVITA QUEBRAR CABEZAS O BARRER ROSCAS"
             }
           ]
         },
         "filename": "short_05_como_reparar.mp4",
         "cover_filename": "short_05_como_reparar_portada.jpg",
         "script": {
-          "title": "REPARÁ FIJACIONES METÁLICAS",
+          "title": "TORNILLO FIX VS DRYWALL",
           "hook_badge": "CÓMO REPARAR",
           "mood": "upbeat",
           "visual_model": "tutorial_cards",
-          "caption_ig": "Descubrí cómo asegurar chapas y estructuras metálicas flojas de forma rápida, firme y sin perforar previamente.",
+          "caption_ig": "Descubra qué tornillo utilizar en cada material para evitar cabezas rotas o roscas barridas en sus reparaciones.",
           "hashtags": [
             "#Shorts",
             "#FerreteriaKALU",
@@ -597,85 +599,82 @@
           "scenes": [
             {
               "pose": "sorprendido",
-              "narration": "¿Tiene chapas o perfiles metálicos flojos en su casa que hacen un ruido insoportable?",
-              "headline": "¿CHAPAS O PERFILES FLOJOS?",
-              "sub_badge": "SOLUCIÓN RÁPIDA EN CASA",
+              "narration": "¿Se le parten los tornillos al armar muebles o al colgar estantes en su casa?",
+              "headline": "¿SE LE ROMPEN TORNILLOS?",
+              "sub_badge": "EVITE ROTURAS AL INSTALAR",
               "show_product": false,
               "sfx": "clank",
               "camera": "action_shake",
-              "vfx": "none",
+              "vfx": "sparks",
               "visual_cue": "intro_product"
             },
             {
               "pose": "explicando",
-              "narration": "Olvídese de usar taladros con mechas previas que agrandan el agujero y debilitan todo.",
-              "headline": "EVITE MECHAS INNECESARIAS",
-              "sub_badge": "CUIDE EL MATERIAL",
+              "narration": "Usar el modelo equivocado quiebra la cabeza del metal y arruina por completo sus instalaciones.",
+              "headline": "EL ERROR MÁS COMÚN",
+              "sub_badge": "NO TODOS SIRVEN PARA TODO",
               "show_product": false,
-              "sfx": "whoosh",
-              "camera": "pan_left",
+              "sfx": "rimshot",
+              "camera": "push_in",
               "vfx": "none",
               "visual_cue": "angle_gauge"
             },
             {
               "pose": "mostrando",
-              "narration": "La solución profesional es el tornillo cabeza tanque con punta mecha de ocho por tres cuartos.",
-              "headline": "TORNILLO TANQUE 8X3/4",
-              "sub_badge": "PUNTA MECHA INTEGRADA",
+              "narration": "El tornillo Fix dorado resiste alto torque en maderas macizas, placas de melamina y tarugos.",
+              "headline": "FIX DORADO: MÁXIMO TORQUE",
+              "sub_badge": "MADERA MELAMINA Y TARUGOS",
               "show_product": true,
-              "sfx": "pop",
-              "camera": "push_in",
+              "sfx": "ding",
+              "camera": "pan_right",
               "vfx": "impact_glow",
               "visual_cue": "wall_pass"
             },
             {
-              "pose": "explicando",
-              "narration": "Su punta perfora el metal al instante y su cabeza ancha sujeta con máxima presión.",
-              "headline": "PERFORA Y FIJA DIRECTO",
-              "sub_badge": "MÁXIMO PODER DE AGARRE",
+              "pose": "mostrando",
+              "narration": "En cambio, el tornillo Drywall negro posee punta aguja diseñada especialmente para placas de yeso.",
+              "headline": "DRYWALL NEGRO: YESO",
+              "sub_badge": "PUNTA AGUJA Y PERFILES",
               "show_product": true,
-              "sfx": "ding",
-              "camera": "pan_right",
-              "vfx": "sparks",
+              "sfx": "whoosh",
+              "camera": "pan_left",
+              "vfx": "motes",
               "visual_cue": "checklist_3"
             },
             {
-              "pose": "mostrando",
-              "narration": "Resulta ideal para reparar canaletas, cercos, portones flojos y estructuras del hogar fácilmente.",
-              "headline": "USO EN PORTONES Y CHAPAS",
-              "sub_badge": "HOGAR, TALLER Y OBRA",
-              "show_product": true,
+              "pose": "explicando",
+              "narration": "Una rosca correcta evita barrer el material y garantiza fijaciones súper firmes en toda estructura.",
+              "headline": "FIJACIONES FIRMES",
+              "sub_badge": "SIN BARRER LA ROSCA",
+              "show_product": false,
               "sfx": "pop",
-              "camera": "pull_back",
+              "camera": "push_in",
               "vfx": "none",
               "visual_cue": "product_chips"
             },
             {
-              "pose": "cta",
-              "narration": "Con esta técnica logrará una fijación firme, prolija y duradera en cuestión de segundos.",
-              "headline": "REPARACIÓN SEGURA Y FIRME",
-              "sub_badge": "RESULTADO PROFESIONAL",
+              "pose": "saludo",
+              "narration": "Con la línea KALU Tornillería realiza reparaciones perfectas, limpias y resistentes en todo el hogar.",
+              "headline": "REPARACIONES PERFECTAS",
+              "sub_badge": "KALU TORNILLERIA DE CALIDAD",
               "show_product": true,
               "sfx": "ding",
-              "camera": "push_in",
-              "vfx": "motes",
+              "camera": "pull_back",
+              "vfx": "impact_glow",
               "visual_cue": "cta_editorial"
             }
           ],
-          "youtube_title": "Cómo reparar fijaciones metálicas flojas fácilmente #Shorts",
-          "youtube_description": "Cómo reparar fijaciones metálicas flojas fácilmente #Shorts\n\nTema: TORNILLO TANQUE PUNTA MECHA - 8X3/4\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
+          "youtube_title": "Tornillo Fix vs Drywall: ¿Cuál usar para no romper todo? #Shorts",
+          "youtube_description": "Tornillo Fix vs Drywall: ¿Cuál usar para no romper todo? #Shorts\n\nTema: TORNILLO FIX MADERA VS TORNILLO DRYWALL\n\n👍 Dale like, suscribite al canal, compartilo y seguinos para más consejos.\n\n#Shorts # #Herramientas #Bricolaje",
           "platform": "youtube_shorts"
         },
-        "duration_sec": 37.52,
-        "size_bytes": 3058863,
+        "duration_sec": 38.91,
+        "size_bytes": 3045048,
         "tts_providers": [
           "edge_tts"
         ],
-        "drive_file_id": "1TuofWdPqvWmi0zxOh9lS3ddP8sQvd_6Q",
-        "drive_file_url": "https://drive.google.com/file/d/1TuofWdPqvWmi0zxOh9lS3ddP8sQvd_6Q/view",
-        "scheduled_date": "2026-12-18",
-        "scheduled_hour": "12:30 hs",
-        "deferred_to_next_week": false
+        "drive_file_id": "1wUN4aLrcdS9gvSMzAu83eXyoE6u4amDb",
+        "drive_file_url": "https://drive.google.com/file/d/1wUN4aLrcdS9gvSMzAu83eXyoE6u4amDb/view"
       }
     ]
   }
