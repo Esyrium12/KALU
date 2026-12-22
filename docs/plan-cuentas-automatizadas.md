@@ -144,4 +144,12 @@ Leyenda: ✅ hecho · 🟡 parcial · ⬜ falta.
 6. Semana de prueba sin publicar y lanzamiento.
 
 ## 11. Muestra de video de esta sesión
-_(Se completa al terminar el render y la revisión; ver el PR.)_
+Reel "Mito vs Realidad: foco LED con sensor" (modelo `mito_realidad` del motor actual), 46,7 s, 1080x1920.
+- **Comando (local, sin publicar ni tocar Drive):** `TTS_FORCE_FREE=true python src/run_weekly_reels.py --dry-run --skip-notify --showcase-model mito_realidad`, en un venv local (`pillow`, `numpy`, `edge-tts`, `playwright`, `tzdata` en Windows).
+- **Voz:** Edge TTS `es-AR-TomasNeural` (gratis). Sin ElevenLabs.
+- **Ronda 1** (NO APROBADO; creatividad 5, arte 6, movimiento 3, sonido 5, técnica 4): 24 fps, -17,6 LUFS, gancho cortado en el borde y en y 150, foco al ~20 % del ancho, escenas casi quietas (cuadro estático 0 a 12 s, tarjeta final de 9 s), cierre sin "seguinos", subtítulos cortados a media frase.
+- **Correcciones aplicadas con ffmpeg (ronda 2):** `fps=30`, `loudnorm` a -14 (queda -14,3 LUFS, pico -1,4 dBFS), gancho de 2 líneas dibujado encima (0 a 3,5 s), pastilla "SEGUINOS" final.
+- **Ronda 2** (NO APROBADO; creatividad 6, arte 7, movimiento 4, sonido 7, narrativa 7, técnica 6). Quedan: el título superior se corta en el borde derecho desde ~3 s, foco ~10 % del ancho, una escena de ~14 s casi quieta, cierre sin like, compartir ni comentar.
+- **Conclusión:** el motor actual no llega al 70 % de acción real ni a planos de 2 s. Requiere el motor nuevo (Fase 2). Máximo de 2 rondas respetado.
+- Los 30 fps de la muestra son duplicación de cuadros sobre un render a 24 fps; el motor nuevo debe renderizar nativo a 30.
+- Archivos (fuera de git): `C:\Estudio\referencias\muestras\kalu-muestra.mp4`, `kalu-muestra-hoja.jpg`, `revision-kalu-r1/`, `revision-kalu-r2/`. No se subieron a Drive ni a redes.
