@@ -19,7 +19,7 @@ export function Suscribirse() {
       const r = await fetch(`${API_TIENDA}/suscribir`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, enlaceWeb: true }),
       });
       if (!r.ok) {
         const j = (await r.json().catch(() => null)) as {
@@ -41,7 +41,7 @@ export function Suscribirse() {
       <p className="text-sm" role="status">
         ¡Listo! Te mandamos un correo a{" "}
         <strong className="text-white">{email}</strong>: abrilo y tocá
-        «Confirmar».
+        «Tocá acá para confirmar». Si no lo ves, mirá en spam.
       </p>
     );
   }
