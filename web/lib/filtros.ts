@@ -1,4 +1,4 @@
-import type { InsigniaTienda, ProductoTienda } from "./tipos";
+import type { CambioPrecio, InsigniaTienda, ProductoTienda } from "./tipos";
 
 /** Filtros de la tienda. Viven en la URL (`?q=&rubro=&...`) para poder compartir una búsqueda. */
 export interface Filtros {
@@ -13,10 +13,10 @@ export interface Filtros {
   orden: Orden;
 }
 
-export const VISTAS = ["novedades", "reingresos", "ofertas", "destacados", "mas_buscados"] as const;
+export const VISTAS = ["novedades", "reingresos", "ofertas", "destacados", "mas_buscados", "subieron", "bajaron"] as const;
 export type Vista = (typeof VISTAS)[number];
 
-export const ORDENES = ["destacados", "precio_asc", "precio_desc", "nombre", "nuevos"] as const;
+export const ORDENES = ["destacados", "precio_asc", "precio_desc", "nombre", "nuevos", "cambio"] as const;
 export type Orden = (typeof ORDENES)[number];
 
 export const TEXTO_VISTA: Record<Vista, string> = {
@@ -25,6 +25,8 @@ export const TEXTO_VISTA: Record<Vista, string> = {
   ofertas: "Ofertas y descuentos",
   destacados: "Destacados",
   mas_buscados: "Más buscados",
+  subieron: "Subieron de precio",
+  bajaron: "Bajaron de precio",
 };
 
 export const TEXTO_ORDEN: Record<Orden, string> = {
@@ -33,6 +35,7 @@ export const TEXTO_ORDEN: Record<Orden, string> = {
   precio_desc: "Mayor precio",
   nombre: "Nombre (A-Z)",
   nuevos: "Más nuevos",
+  cambio: "Últimos cambios de precio",
 };
 
 export const FILTROS_VACIOS: Filtros = {
@@ -98,6 +101,18 @@ export function precioFinal(p: ProductoTienda): number | null {
   return p.precio;
 }
 
+/** Cambio de precio que se muestra: nunca en agotados ni en productos sin precio. */
+export function cambioVisible(p: ProductoTienda): CambioPrecio | null {
+  return p.nivel === "agotado" || p.precio === null ? null : (p.cambioPrecio ?? null);
+}
+
+/** «8,5 %», sin signo: el sentido lo dan la flecha y el texto. */
+export const porcentaje = (pct: number) => `${Math.abs(pct).toLocaleString("es-AR", { maximumFractionDigits: 1 })} %`;
+
+/** «dd/mm» en hora argentina (igual en el servidor y en el navegador). */
+export const diaMes = (iso: string) =>
+  new Date(iso).toLocaleDateString("es-AR", { day: "2-digit", month: "2-digit", timeZone: "America/Argentina/Buenos_Aires" });
+
 const tiene = (p: ProductoTienda, ...i: InsigniaTienda[]) => i.some((x) => p.insignias.includes(x));
 
 export function cumple(p: ProductoTienda, f: Filtros, texto = indiceTexto(p)): boolean {
@@ -125,6 +140,12 @@ export function cumple(p: ProductoTienda, f: Filtros, texto = indiceTexto(p)): b
       break;
     case "mas_buscados":
       if (!tiene(p, "mas_buscado")) return false;
+      break;
+    case "subieron":
+      if (cambioVisible(p)?.sube !== true) return false;
+      break;
+    case "bajaron":
+      if (cambioVisible(p)?.sube !== false) return false;
       break;
     default:
       break;
@@ -165,6 +186,11 @@ export function ordenar(lista: ProductoTienda[], orden: Orden): ProductoTienda[]
       return copia.sort(porNombre);
     case "nuevos":
       return copia.sort((a, b) => agotadoAlFinal(a, b) || b.creadoAt.localeCompare(a.creadoAt));
+    case "cambio":
+      // Los sin cambio tienen fecha vacía: quedan al final.
+      return copia.sort(
+        (a, b) => (cambioVisible(b)?.at ?? "").localeCompare(cambioVisible(a)?.at ?? "") || agotadoAlFinal(a, b) || porNombre(a, b),
+      );
     default:
       return copia.sort((a, b) => peso(b) - peso(a) || b.popularidad - a.popularidad || porNombre(a, b));
   }
@@ -180,7 +206,7 @@ export function aplicarFiltros(productos: ProductoTienda[], f: Filtros, indice?:
 
 /** Cuántos hay en cada atajo (para mostrar al lado del chip). */
 export function contarVistas(productos: ProductoTienda[]): Record<Vista, number> {
-  const r: Record<Vista, number> = { novedades: 0, reingresos: 0, ofertas: 0, destacados: 0, mas_buscados: 0 };
+  const r = Object.fromEntries(VISTAS.map((v) => [v, 0])) as Record<Vista, number>;
   for (const p of productos) {
     for (const v of VISTAS) if (cumple(p, { ...FILTROS_VACIOS, ver: v }, "")) r[v] += 1;
   }

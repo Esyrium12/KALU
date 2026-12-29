@@ -54,7 +54,7 @@ export function Tarjeta({
       <div className="flex flex-1 flex-col gap-2 p-3">
         <div className="min-h-0 flex-1">
           {producto.marca ? <p className="text-gris text-[11px] font-bold uppercase tracking-wide">{producto.marca}</p> : null}
-          <h3 className="line-clamp-2 text-sm leading-snug font-bold">
+          <h3 className="line-clamp-2 text-sm break-words leading-snug font-bold">
             <button type="button" onClick={() => alAbrir(producto)} className="text-left hover:underline">
               {producto.nombre}
             </button>

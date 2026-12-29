@@ -1,15 +1,20 @@
 import type { MetadataRoute } from "next";
+import { cargarTienda } from "@/lib/datos";
 
 const CANONICAL_URL = "https://ferreteriakalu.com.ar";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+/** Se rearma cada 5 min: `/lista` entra o sale según lo que configure el comercio en SELLARA. */
+export const revalidate = 300;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const lista = (await cargarTienda())?.listaPrecios === true ? ["/lista"] : [];
   return [
-    {
-      url: CANONICAL_URL,
+    ...["", ...lista].map((ruta) => ({
+      url: `${CANONICAL_URL}${ruta}`,
       lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 1,
-    },
+      changeFrequency: "daily" as const,
+      priority: ruta ? 0.8 : 1,
+    })),
     ...["/terminos", "/privacidad", "/cookies"].map((ruta) => ({
       url: `${CANONICAL_URL}${ruta}`,
       lastModified: new Date("2026-12-15"),

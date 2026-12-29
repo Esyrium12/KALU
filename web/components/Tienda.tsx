@@ -15,6 +15,7 @@ import {
 import { ASISTENTE_NOMBRE, enlaceMaps, MARCA } from "@/lib/config";
 import {
   aplicarFiltros,
+  cambioVisible,
   contarVistas,
   enlaceWhatsapp,
   filtrosAURL,
@@ -95,6 +96,8 @@ export function Tienda({
     [productos, filtros, q, indice],
   );
   const vistas = useMemo(() => contarVistas(productos), [productos]);
+  const hayCambios = useMemo(() => productos.some((p) => cambioVisible(p) !== null), [productos]);
+  const ordenes = ORDENES.filter((o) => o !== "cambio" || hayCambios);
   // Búsqueda que encuentra poco: SELLARA sugiere productos parecidos (medidas, sinónimos, IA).
   const sugerencias = useSugerencias(q, resultado.length < 3);
   const idsResultado = useMemo(() => new Set(resultado.map((p) => p.id)), [resultado]);
@@ -126,6 +129,7 @@ export function Tienda({
   }
 
   const visibles = resultado.slice(0, cantidad);
+  const conLista = tienda.listaPrecios === true;
   const filtrosActivos =
     [filtros.rubro, filtros.clasificacion, filtros.min, filtros.max].filter(
       (x) => x !== null,
@@ -133,8 +137,8 @@ export function Tienda({
 
   return (
     <>
-      <Cabecera filtros={filtros} cambiar={cambiar} conectado={conectado} />
-      <Portada whatsapp={whatsapp} total={productos.length} maps={maps} />
+      <Cabecera filtros={filtros} cambiar={cambiar} conectado={conectado} conLista={conLista} />
+      <Portada whatsapp={whatsapp} total={productos.length} maps={maps} conLista={conLista} />
       <Eventos eventos={tienda.eventos} />
 
       <main
@@ -152,7 +156,7 @@ export function Tienda({
           >
             Todo · {productos.length}
           </Chip>
-          {VISTAS.filter((v) => vistas[v] > 0).map((v) => (
+          {VISTAS.filter((v) => vistas[v] > 0 || filtros.ver === v).map((v) => (
             <Chip
               key={v}
               activo={filtros.ver === v}
@@ -196,11 +200,11 @@ export function Tienda({
                 </label>
                 <select
                   id="orden"
-                  value={filtros.orden}
+                  value={ordenes.includes(filtros.orden) ? filtros.orden : "destacados"}
                   onChange={(e) => cambiar({ orden: e.target.value as Orden })}
                   className="rounded-full bg-white px-3.5 py-2 text-sm font-bold ring-1 ring-borde"
                 >
-                  {ORDENES.map((o) => (
+                  {ordenes.map((o) => (
                     <option key={o} value={o}>
                       {TEXTO_ORDEN[o]}
                     </option>
@@ -223,7 +227,13 @@ export function Tienda({
                 ))}
               </div>
             ) : sugerencias?.productos.length ? null : (
-              <SinResultados whatsapp={whatsapp} consulta={filtros.q} />
+              (filtros.ver === "subieron" || filtros.ver === "bajaron") && !filtros.q && !filtrosActivos ? (
+                <p className="text-gris rounded-3xl bg-white px-6 py-12 text-center text-sm font-semibold ring-1 ring-borde">
+                  No hay productos que hayan {filtros.ver === "subieron" ? "subido" : "bajado"} de precio en estos días.
+                </p>
+              ) : (
+                <SinResultados whatsapp={whatsapp} consulta={filtros.q} />
+              )
             )}
 
             {sugerencias ? (
@@ -264,6 +274,7 @@ export function Tienda({
         horario={tienda.horario ?? null}
         redes={tienda.redes ?? {}}
         suscripcion={tienda.suscripcion === true}
+        conLista={conLista}
       />
 
       <dialog
@@ -326,10 +337,12 @@ function Cabecera({
   filtros,
   cambiar,
   conectado,
+  conLista,
 }: {
   filtros: Filtros;
   cambiar: (f: Partial<Filtros>) => void;
   conectado: boolean;
+  conLista: boolean;
 }) {
   return (
     <header className="bg-oscuro sticky top-0 z-20 text-white shadow-md">
@@ -374,6 +387,11 @@ function Cabecera({
             className="text-oscuro w-full rounded-full bg-white py-2.5 pr-4 pl-10 text-sm font-medium outline-none focus-visible:ring-3 focus-visible:ring-naranja"
           />
         </form>
+        {conLista ? (
+          <Link href="/lista" className="hover:text-naranja hidden min-h-11 items-center text-sm font-bold md:flex">
+            Lista de precios
+          </Link>
+        ) : null}
         <span
           className={`hidden items-center gap-1.5 text-xs font-semibold md:flex ${conectado ? "text-white/80" : "text-oro"}`}
           title={conectado ? "Precios y stock al día" : "Reconectando…"}
@@ -393,10 +411,12 @@ function Portada({
   whatsapp,
   total,
   maps,
+  conLista,
 }: {
   whatsapp: string | null;
   total: number;
   maps: string;
+  conLista: boolean;
 }) {
   return (
     <section className="bg-oscuro relative overflow-hidden text-white">
@@ -429,6 +449,11 @@ function Portada({
             >
               Ver productos
             </a>
+            {conLista ? (
+              <Link href="/lista" className="rounded-full px-5 py-3 text-sm font-extrabold ring-2 ring-white/70 ring-inset hover:bg-white/10">
+                Lista de precios
+              </Link>
+            ) : null}
             {whatsapp ? (
               <a
                 href={enlaceWhatsapp(
@@ -596,6 +621,7 @@ function Pie({
   horario,
   redes,
   suscripcion,
+  conLista,
 }: {
   whatsapp: string | null;
   actualizado: string;
@@ -604,6 +630,7 @@ function Pie({
   horario: string | null;
   redes: NonNullable<TiendaDTO["redes"]>;
   suscripcion: boolean;
+  conLista: boolean;
 }) {
   const conRedes = REDES.filter((r) => redes[r.red]?.startsWith("https://"));
   return (
@@ -638,6 +665,11 @@ function Pie({
               <IconoWhatsapp className="text-whatsapp size-4" />{" "}
               {MARCA.whatsapp}
             </a>
+          ) : null}
+          {conLista ? (
+            <Link href="/lista" className="flex min-h-11 items-center text-sm font-bold underline underline-offset-4 hover:text-white">
+              Lista de precios completa
+            </Link>
           ) : null}
           {horario ? <p className="text-sm">Horario: {horario}</p> : null}
           {conRedes.length ? (

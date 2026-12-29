@@ -74,6 +74,16 @@ export const IconoUbicacion = ({ className }: P) => (
     <circle cx="12" cy="9.5" r="2.5" />
   </svg>
 );
+export const IconoSube = ({ className }: P) => (
+  <svg className={className ?? "size-3"} viewBox="0 0 12 12" fill="currentColor" aria-hidden>
+    <path d="M6 1.5 11.5 10.5H.5z" />
+  </svg>
+);
+export const IconoBaja = ({ className }: P) => (
+  <svg className={className ?? "size-3"} viewBox="0 0 12 12" fill="currentColor" aria-hidden>
+    <path d="M6 10.5.5 1.5h11z" />
+  </svg>
+);
 export const IconoWhatsapp = ({ className }: P) => (
   <svg className={className ?? "size-5"} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
     <path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3ZM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8Zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.9L.1 24l6.3-1.7a11.8 11.8 0 0 0 5.6 1.4c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.4-8.3Z" />

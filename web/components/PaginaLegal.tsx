@@ -25,27 +25,34 @@ export function PaginaLegal({ titulo, children }: { titulo: string; children: Re
         <p className="text-gris mt-1 text-sm">Última actualización: {ACTUALIZADO}</p>
         <article className="legal mt-8">{children}</article>
       </main>
-      <footer className="bg-oscuro-profundo text-xs text-white/80">
-        <nav aria-label="Legales" className="mx-auto flex max-w-3xl flex-wrap gap-x-4 gap-y-1 px-4 py-4">
-          <Link href="/terminos" className="hover:text-white hover:underline">
-            Términos y condiciones
-          </Link>
-          <Link href="/privacidad" className="hover:text-white hover:underline">
-            Privacidad
-          </Link>
-          <Link href="/cookies" className="hover:text-white hover:underline">
-            Cookies
-          </Link>
-          <BotonConfigurarCookies className="hover:text-white" />
-          <a href={DEFENSA_CONSUMIDOR_URL} target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline">
-            Defensa de las y los consumidores. Para reclamos ingrese aquí
-          </a>
-        </nav>
-        <p className="mx-auto max-w-3xl px-4 pb-4">
-          {RESPONSABLE.fantasia} · {RESPONSABLE.nombre} · CUIT {RESPONSABLE.cuit}
-        </p>
-      </footer>
+      <PieLegal />
     </div>
+  );
+}
+
+/** Pie con los enlaces legales y el responsable. */
+export function PieLegal({ ancho = "max-w-3xl" }: { ancho?: string }) {
+  return (
+    <footer className="bg-oscuro-profundo text-xs text-white/80">
+      <nav aria-label="Legales" className={`mx-auto flex ${ancho} flex-wrap gap-x-4 gap-y-1 px-4 py-4`}>
+        <Link href="/terminos" className="hover:text-white hover:underline">
+          Términos y condiciones
+        </Link>
+        <Link href="/privacidad" className="hover:text-white hover:underline">
+          Privacidad
+        </Link>
+        <Link href="/cookies" className="hover:text-white hover:underline">
+          Cookies
+        </Link>
+        <BotonConfigurarCookies className="hover:text-white" />
+        <a href={DEFENSA_CONSUMIDOR_URL} target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline">
+          Defensa de las y los consumidores. Para reclamos ingrese aquí
+        </a>
+      </nav>
+      <p className={`mx-auto ${ancho} px-4 pb-4`}>
+        {RESPONSABLE.fantasia} · {RESPONSABLE.nombre} · CUIT {RESPONSABLE.cuit}
+      </p>
+    </footer>
   );
 }
 

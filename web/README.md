@@ -15,6 +15,22 @@ eventos, filtros, WhatsApp y el asistente Dieguito.
 - Asistente: `POST {SELLARA}/api/tienda/{slug}/asistente`. Usa la IA configurada en SELLARA; sin IA, busca productos
   igual y deriva a WhatsApp.
 
+## Cambios de precio y lista completa
+
+Los datos vienen de SELLARA (v0.87.0). Si la API no los manda, la web se ve como siempre.
+
+- `cambioPrecio`: ▲ verde si subió y ▼ roja si bajó, en tarjeta, ficha y lista. Nunca en agotados ni sin precio.
+- Atajos «Subieron de precio» / «Bajaron de precio» y orden «Últimos cambios de precio». Enlaces que usa el correo
+  semanal: `/?ver=subieron`, `/?ver=bajaron`, `/?orden=cambio`.
+- `listaPrecios: true`: aparecen la página `/lista` (planilla con foto, código, producto, rubro, unidad, precio y
+  cambio), sus enlaces y su entrada en el sitemap. Se activa en SELLARA → Tienda web.
+
+## Otro comercio
+
+Los cambios de precio y la lista no dependen de KALU: cambiar `NEXT_PUBLIC_TIENDA_SLUG`, `lib/marca.json`,
+`lib/legal.ts`, las imágenes de `public/img` y la URL canónica de `app/sitemap.ts` y `app/robots.ts`. Los textos de la
+portada y el pie de `components/Tienda.tsx` todavía nombran la ferretería.
+
 ## Nombres
 
 | En la web  | En SELLARA     |

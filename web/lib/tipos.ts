@@ -25,6 +25,16 @@ export interface OfertaTienda {
   llevando: number;
 }
 
+/** Cambio del precio de lista en la ventana que configura el comercio (v0.87.0). Nunca trae costos. */
+export interface CambioPrecio {
+  anterior: number;
+  /** Porcentaje con 1 decimal (positivo o negativo). */
+  pct: number;
+  sube: boolean;
+  /** ISO del último cambio de precio. */
+  at: string;
+}
+
 export interface ProductoTienda {
   id: string;
   codigo: string;
@@ -35,6 +45,8 @@ export interface ProductoTienda {
   rubroId: string | null;
   clasificacionId: string | null;
   precio: number | null;
+  /** v0.87.0: opcional mientras la API no lo mande. */
+  cambioPrecio?: CambioPrecio | null;
   oferta: OfertaTienda | null;
   nivel: NivelStock;
   stock: number | null;
@@ -82,6 +94,10 @@ export interface Tienda {
   redes?: Partial<Record<"instagram" | "facebook" | "tiktok", string>>;
   /** SELLARA ofrece novedades por correo (v0.66.0). */
   suscripcion?: boolean;
+  /** v0.87.0: el comercio publica la lista de precios completa (`/lista`). */
+  listaPrecios?: boolean;
+  /** v0.87.0: días que abarca el cambio de precio; null = el comercio no muestra cambios. */
+  diasCambioPrecio?: number | null;
   version: string;
   actualizado: string;
   rubros: GrupoTienda[];

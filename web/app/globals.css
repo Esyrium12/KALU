@@ -15,6 +15,9 @@
   --color-verde: #1f9d55;
   --color-rojo: #d93025;
   --color-whatsapp: #25d366;
+  /* Cambios de precio: verde sube, rojo baja (pedido del dueño). Contraste AA sobre blanco y fondo. */
+  --color-sube: #157a41;
+  --color-baja: #c5251b;
   --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
 }
 

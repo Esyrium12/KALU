@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   aplicarFiltros,
   contarVistas,
+  diaMes,
+  porcentaje,
   FILTROS_VACIOS,
   filtrosAURL,
   filtrosDesdeURL,
@@ -72,6 +74,45 @@ describe("filtros", () => {
     expect(ids[0]).toBe("d");
     expect(ids.at(-1)).toBe("b");
     expect(aplicarFiltros(lista, { ...FILTROS_VACIOS, orden: "precio_asc" }).map((x) => x.id)).toEqual(["d", "c", "a", "b"]);
+  });
+});
+
+describe("cambios de precio", () => {
+  const cambio = (sube: boolean, at: string) => ({ anterior: 900, pct: sube ? 11.1 : -10, sube, at });
+  const conCambios = [
+    p("sin"),
+    p("sube", { cambioPrecio: cambio(true, "2026-12-20T10:00:00.000Z") }),
+    p("baja", { cambioPrecio: cambio(false, "2026-12-27T10:00:00.000Z") }),
+    p("agotado", { nivel: "agotado", cambioPrecio: cambio(true, "2026-12-28T10:00:00.000Z") }),
+    p("consultar", { precio: null, cambioPrecio: cambio(false, "2026-12-28T10:00:00.000Z") }),
+    p("nulo", { cambioPrecio: null }),
+  ];
+  const ids = (f: Partial<typeof FILTROS_VACIOS>) => aplicarFiltros(conCambios, { ...FILTROS_VACIOS, ...f }).map((x) => x.id);
+
+  it("los enlaces del correo funcionan", () => {
+    expect(filtrosDesdeURL(new URLSearchParams("ver=subieron")).ver).toBe("subieron");
+    expect(filtrosDesdeURL(new URLSearchParams("ver=bajaron")).ver).toBe("bajaron");
+    expect(filtrosDesdeURL(new URLSearchParams("orden=cambio")).orden).toBe("cambio");
+  });
+
+  it("subieron y bajaron, sin agotados ni productos sin precio", () => {
+    expect(ids({ ver: "subieron" })).toEqual(["sube"]);
+    expect(ids({ ver: "bajaron" })).toEqual(["baja"]);
+    expect(contarVistas(conCambios)).toMatchObject({ subieron: 1, bajaron: 1 });
+  });
+
+  it("últimos cambios primero y sin cambio al final", () => {
+    expect(ids({ orden: "cambio" }).slice(0, 2)).toEqual(["baja", "sube"]);
+    expect(ids({ orden: "cambio" }).at(-1)).toBe("agotado");
+  });
+
+  it("sin los campos nuevos no hay cambios", () => {
+    expect(contarVistas(lista)).toMatchObject({ subieron: 0, bajaron: 0 });
+  });
+
+  it("porcentaje sin signo y fecha en hora argentina", () => {
+    expect(porcentaje(-8.5)).toBe("8,5 %");
+    expect(diaMes("2026-12-27T01:00:00.000Z")).toBe("26/12");
   });
 });
 
