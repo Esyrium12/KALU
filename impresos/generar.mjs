@@ -122,8 +122,9 @@ function mes(m) {
 }
 const cal = `
 @page{size:210mm 297mm;margin:0}
-.sheet{width:210mm;height:297mm;padding:7mm}
-header{position:relative;height:75mm;border:1mm solid #000;margin-bottom:2mm;overflow:hidden}
+.sheet{width:210mm;height:297mm;padding:2mm}
+.zoom{width:196mm;zoom:1.051} /* 206 mm de ancho: margen de 2 mm */
+header{position:relative;height:75mm;border:1mm solid #000;margin-bottom:1.4mm;overflow:hidden}
 header>*{position:absolute}
 header .logo{left:2mm;top:2mm;width:59mm}
 header .name{left:63mm;top:2.5mm;width:80mm}
@@ -134,20 +135,20 @@ header .tag{left:63mm;width:80mm;top:55.5mm;text-align:center;font-size:4.4mm}
 .lado p{font-weight:800;font-size:3.35mm;line-height:1.2;margin-top:1.4mm}
 .barra{left:0;right:0;bottom:0;height:10.5mm;background:#000;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 4mm;font-weight:800;font-size:5.6mm}
 .barra span{display:flex;align-items:center;gap:2mm}.barra .wa{width:6.6mm}.barra .f{font-weight:600;font-size:3.35mm}.barra .w{font-size:4.1mm}
-main{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:2mm;height:206mm}
+main{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:1.4mm;height:202.2mm}
 section{border:.6mm solid #000;display:flex;flex-direction:column;overflow:hidden}
 h2{background:${OR};font-weight:800;font-size:4.3mm;height:6.4mm;line-height:6.4mm;text-align:center;text-transform:uppercase;letter-spacing:.2mm;flex:none}
 .g{flex:1;display:grid;grid-template-columns:8mm repeat(7,1fr);grid-template-rows:4.8mm repeat(6,1fr);text-align:center;align-items:stretch}
-.g>*{display:flex;align-items:center;justify-content:center;font-size:3.6mm;font-weight:600}
+.g>*{display:flex;align-items:center;justify-content:center;font-size:3.9mm;font-weight:600}
 .g>b{font-size:2.6mm;font-weight:800}.g>.s{background:#eef0f2;color:#5c6168;font-size:2.7mm;font-weight:500}
 .g>.d{color:#d24c00;font-weight:700}
-em{font-style:normal;font-weight:800;background:${OR};color:#000;width:5.2mm;height:5.2mm;border-radius:50%;display:flex;align-items:center;justify-content:center}
+em{font-style:normal;font-weight:800;font-size:3.5mm;letter-spacing:-.1mm;background:${OR};color:#000;width:5.3mm;height:5.3mm;border-radius:50%;display:flex;align-items:center;justify-content:center}
 section p{flex:none;height:4.6mm;line-height:4.4mm;font-size:2.3mm;text-align:center;white-space:nowrap}section p b{font-weight:800}
 `;
-const calendario = `<style>${base}${cal}</style><div class="sheet"><header>${logo}${name}${tag}
+const calendario = `<style>${base}${cal}</style><div class="sheet"><div class="zoom"><header>${logo}${name}${tag}
 <div class="lado"><div class="ano">${Y}</div><div class="qb">${qr}</div><p>Escaneá y visitá<br>nuestra página</p></div>
 <div class="barra"><span>${wa}${cfg.whatsapp}</span><span class="f">“CADA DÍA ES UNA NUEVA OPORTUNIDAD”</span><span class="w">${WEB}</span></div></header>
-<main>${MES.map((_, i) => mes(i + 1)).join('')}</main></div>`;
+<main>${MES.map((_, i) => mes(i + 1)).join('')}</main></div></div>`;
 
 const browser = await chromium.launch();
 const page = await browser.newPage();
