@@ -13,7 +13,7 @@ export interface Filtros {
   orden: Orden;
 }
 
-export const VISTAS = ["novedades", "reingresos", "ofertas", "destacados", "mas_buscados", "subieron", "bajaron"] as const;
+export const VISTAS = ["mas_buscados", "novedades", "reingresos", "ofertas", "destacados", "subieron", "bajaron"] as const;
 export type Vista = (typeof VISTAS)[number];
 
 export const ORDENES = ["destacados", "precio_asc", "precio_desc", "nombre", "nuevos", "cambio"] as const;
@@ -30,7 +30,7 @@ export const TEXTO_VISTA: Record<Vista, string> = {
 };
 
 export const TEXTO_ORDEN: Record<Orden, string> = {
-  destacados: "Destacados primero",
+  destacados: "Más buscados primero",
   precio_asc: "Menor precio",
   precio_desc: "Mayor precio",
   nombre: "Nombre (A-Z)",
@@ -159,18 +159,25 @@ export function indiceTexto(p: ProductoTienda): string {
   return ` ${normalizar(`${p.nombre} ${p.marca ?? ""} ${p.codigo} ${p.descripcion ?? ""}`)}`;
 }
 
-/** Puntaje para «destacados primero»: manuales y ofertas arriba, agotados al final. */
+/** Puntaje para «destacados primero»: los más buscados de la semana arriba de todo, después ofertas; agotados al final. */
 export function peso(p: ProductoTienda): number {
   if (p.nivel === "agotado") return -1;
   let n = 0;
+  // Más que la suma de todo lo demás: siempre van primero.
+  if (tiene(p, "mas_buscado")) n += 1000;
   if (tiene(p, "oferta")) n += 50;
   if (tiene(p, "destacado")) n += 40;
   if (tiene(p, "descuento", "promo")) n += 30;
   if (tiene(p, "nuevo", "reingreso")) n += 20;
-  if (tiene(p, "mas_buscado")) n += 10;
   if (p.fotos.length > 0) n += 2;
   return n;
 }
+
+/** Entre dos más buscados manda cuánto se buscaron, no sus otras insignias. */
+const entreMasBuscados = (a: ProductoTienda, b: ProductoTienda) =>
+  a.nivel !== "agotado" && b.nivel !== "agotado" && tiene(a, "mas_buscado") && tiene(b, "mas_buscado")
+    ? b.popularidad - a.popularidad
+    : 0;
 
 export function ordenar(lista: ProductoTienda[], orden: Orden): ProductoTienda[] {
   const agotadoAlFinal = (a: ProductoTienda, b: ProductoTienda) =>
@@ -192,7 +199,7 @@ export function ordenar(lista: ProductoTienda[], orden: Orden): ProductoTienda[]
         (a, b) => (cambioVisible(b)?.at ?? "").localeCompare(cambioVisible(a)?.at ?? "") || agotadoAlFinal(a, b) || porNombre(a, b),
       );
     default:
-      return copia.sort((a, b) => peso(b) - peso(a) || b.popularidad - a.popularidad || porNombre(a, b));
+      return copia.sort((a, b) => entreMasBuscados(a, b) || peso(b) - peso(a) || b.popularidad - a.popularidad || porNombre(a, b));
   }
 }
 

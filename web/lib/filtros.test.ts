@@ -69,6 +69,15 @@ describe("filtros", () => {
     expect(contarVistas(lista)).toMatchObject({ novedades: 1, ofertas: 2, mas_buscados: 1, destacados: 1 });
   });
 
+  it("los más buscados van antes que cualquier otra insignia, ordenados por cuánto se buscaron", () => {
+    const l = [
+      p("x", { insignias: ["oferta", "nuevo", "destacado", "descuento"], popularidad: 50 }),
+      p("y", { insignias: ["mas_buscado", "oferta"], popularidad: 3 }),
+      p("z", { insignias: ["mas_buscado"], popularidad: 9 }),
+    ];
+    expect(aplicarFiltros(l, FILTROS_VACIOS).map((x) => x.id)).toEqual(["z", "y", "x"]);
+  });
+
   it("destacados primero y agotados al final", () => {
     const ids = aplicarFiltros(lista, FILTROS_VACIOS).map((x) => x.id);
     expect(ids[0]).toBe("d");

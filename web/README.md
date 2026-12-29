@@ -22,6 +22,7 @@ Los datos vienen de SELLARA (v0.87.0). Si la API no los manda, la web se ve como
 - `cambioPrecio`: ▲ verde si subió y ▼ roja si bajó, en tarjeta, ficha y lista. Nunca en agotados ni sin precio.
 - Atajos «Subieron de precio» / «Bajaron de precio» y orden «Últimos cambios de precio». Enlaces que usa el correo
   semanal: `/?ver=subieron`, `/?ver=bajaron`, `/?orden=cambio`.
+- Orden inicial: primero los más buscados de la semana (ventas y vistas de los últimos 7 días, los calcula SELLARA).
 - `listaPrecios: true`: aparecen la página `/lista` (planilla con foto, código, producto, rubro, unidad, precio y
   cambio), sus enlaces y su entrada en el sitemap. Se activa en SELLARA → Tienda web.
 
