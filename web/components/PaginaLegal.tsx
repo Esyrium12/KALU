@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ACTUALIZADO, DEFENSA_CONSUMIDOR_URL, RESPONSABLE } from "@/lib/legal";
+import { CreditoWeb } from "./CreditoWeb";
 import { BotonConfigurarCookies } from "./AvisoCookies";
 
 /** Estructura común de Términos, Privacidad y Cookies. */
@@ -52,6 +53,7 @@ export function PieLegal({ ancho = "max-w-3xl" }: { ancho?: string }) {
       <p className={`mx-auto ${ancho} px-4 pb-4`}>
         {RESPONSABLE.fantasia} · {RESPONSABLE.nombre} · CUIT {RESPONSABLE.cuit}
       </p>
+      <CreditoWeb ancho={ancho} />
     </footer>
   );
 }

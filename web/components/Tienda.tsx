@@ -35,6 +35,7 @@ import type {
 } from "@/lib/tipos";
 import { useTiendaEnVivo } from "@/lib/useTiendaEnVivo";
 import { Asistente } from "./Asistente";
+import { CreditoWeb } from "./CreditoWeb";
 import { Eventos } from "./Eventos";
 import { Ficha } from "./Ficha";
 import {
@@ -725,6 +726,7 @@ function Pie({
         </div>
       </nav>
       <PromoSellara />
+      <CreditoWeb />
     </footer>
   );
 }

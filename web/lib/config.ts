@@ -20,3 +20,10 @@ export const MAPS_URL = enlaceMaps(MARCA.address);
 
 /** Nombre del asistente si SELLARA no manda uno. */
 export const ASISTENTE_NOMBRE = "Kal";
+
+/** Quien desarrolla la web: crédito y contacto del pie. */
+export const DESARROLLADOR = {
+  nombre: "Obsidian Edge Studio",
+  correo: "contacto@obsidianedgestudio.com",
+  whatsapp: "3751 59-3647",
+} as const;
