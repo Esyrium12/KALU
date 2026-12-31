@@ -14,3 +14,11 @@ out_reels/
 .DS_Store
 client_secret*.json
 gdrive_oauth_token.json
+
+# Remotion y artefactos de audio/build
+remotion/node_modules/
+remotion/.remotion/
+*.m4a
+episodios/*/build/
+!episodios/*/build/primeros3s.png
+!episodios/*/build/hoja_escenas.png

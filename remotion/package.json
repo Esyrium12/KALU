@@ -1,0 +1,20 @@
+{
+  "name": "kalu-remotion",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Generador 2D vectorial en Remotion para Ferreteria KALU (1080x1920, 30 fps)",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Episodio"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.242",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.242"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.7.2"
+  }
+}

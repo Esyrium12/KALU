@@ -1,0 +1,90 @@
+import React from "react";
+import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { EpisodioProps } from "./catalogo";
+import { EscenaVisual } from "./EscenaVisual";
+import { BadgeDato, TarjetaCierre } from "./hud/BadgeYCierre";
+import { BarraProgreso, LogoKalu } from "./hud/BarraYLogo";
+import { FondoPiso } from "./hud/FondoPiso";
+import { Fonts } from "./hud/Fonts";
+import { GanchoOverlay, HeaderEscena } from "./hud/HeaderYGancho";
+import { Subtitulos } from "./hud/Subtitulos";
+
+export const Episodio: React.FC<EpisodioProps> = ({
+  episodio,
+  tiempos,
+  platform,
+}) => {
+  const frame = useCurrentFrame();
+
+  const cierreT = tiempos.cierre;
+  const inCierre = frame >= cierreT.startFrame;
+
+  const activeIndex = tiempos.escenas.findIndex(
+    (e) => frame >= e.startFrame && frame < e.endFrame
+  );
+  const escIdx =
+    activeIndex >= 0
+      ? activeIndex
+      : Math.max(0, tiempos.escenas.length - 1);
+
+  const escTiempo = tiempos.escenas[escIdx];
+  const escSpec = episodio.escenas[escIdx];
+  const sceneFrame = inCierre
+    ? Math.max(0, frame - cierreT.startFrame)
+    : Math.max(0, frame - escTiempo.startFrame);
+  const sceneDurationFrames = Math.max(1, escTiempo.endFrame - escTiempo.startFrame);
+  const disparoRelFrame = frame - escTiempo.disparoFrame;
+
+  const allPalabras = [
+    ...tiempos.escenas.flatMap((e) => e.palabras),
+  ];
+
+  return (
+    <AbsoluteFill style={{ overflow: "hidden" }}>
+      <Fonts />
+      <FondoPiso />
+      <BarraProgreso />
+      <LogoKalu />
+
+      <HeaderEscena
+        etiqueta={inCierre ? episodio.cierre.etiqueta : escSpec.etiqueta}
+        titulo={inCierre ? episodio.cierre.titulo : escSpec.titulo}
+        sceneFrame={sceneFrame}
+      />
+
+      {!inCierre ? (
+        <>
+          <EscenaVisual
+            escena={escSpec}
+            sceneFrame={sceneFrame}
+            sceneDurationFrames={sceneDurationFrames}
+            disparoRelFrame={disparoRelFrame}
+          />
+          <BadgeDato
+            badge={escSpec.badge}
+            sceneFrame={sceneFrame}
+            triggerFrame={Math.min(18, Math.max(6, escTiempo.disparoFrame - escTiempo.startFrame))}
+          />
+        </>
+      ) : (
+        <TarjetaCierre
+          etiqueta={episodio.cierre.etiqueta}
+          titulo={episodio.cierre.titulo}
+          pregunta={episodio.cierre.pregunta}
+          a={episodio.cierre.a}
+          b={episodio.cierre.b}
+          platform={platform}
+          sceneFrame={sceneFrame}
+        />
+      )}
+
+      <GanchoOverlay texto={episodio.gancho_texto} />
+
+      <Subtitulos
+        palabras={allPalabras}
+        resaltar={escSpec.resaltar}
+        ocultar={inCierre}
+      />
+    </AbsoluteFill>
+  );
+};
