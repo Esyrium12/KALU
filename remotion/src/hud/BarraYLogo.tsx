@@ -9,6 +9,7 @@ export const BarraProgreso: React.FC = () => {
 
   return (
     <div
+      data-qa="logo"
       style={{
         position: "absolute",
         left: 0,
@@ -33,6 +34,7 @@ export const BarraProgreso: React.FC = () => {
 export const LogoKalu: React.FC = () => {
   return (
     <div
+      data-qa="logo"
       style={{
         position: "absolute",
         left: SAFE.xMax - 110,

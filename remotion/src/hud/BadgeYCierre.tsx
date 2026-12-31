@@ -38,10 +38,11 @@ export const BadgeDato: React.FC<BadgeDatoProps> = ({
 
   return (
     <div
+      data-qa="badge"
       style={{
         position: "absolute",
         left: SAFE.xMin,
-        top: 1180,
+        top: 1165,
         width: SAFE.width,
         display: "flex",
         justifyContent: "center",
@@ -113,6 +114,7 @@ export const TarjetaCierre: React.FC<TarjetaCierreProps> = ({
 
   return (
     <div
+      data-qa="cierre"
       style={{
         position: "absolute",
         left: SAFE.xMin,

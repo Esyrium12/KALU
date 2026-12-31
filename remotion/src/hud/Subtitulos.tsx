@@ -116,6 +116,7 @@ export const Subtitulos: React.FC<SubtitulosProps> = ({
 
   return (
     <div
+      data-qa="subtitulo"
       style={{
         position: "absolute",
         left: SAFE.xMin,

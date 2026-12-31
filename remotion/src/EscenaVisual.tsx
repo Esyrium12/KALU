@@ -83,12 +83,13 @@ export const EscenaVisual: React.FC<EscenaVisualProps> = ({
 
     return (
       <div
+        data-qa="dibujo"
         style={{
           position: "absolute",
           left: 100,
-          top: 575,
+          top: 568,
           width: 880,
-          height: 640,
+          height: 560,
           transform: `scale(${camScale * transScale}) translateX(${transX}px)`,
         }}
       >
@@ -101,13 +102,7 @@ export const EscenaVisual: React.FC<EscenaVisualProps> = ({
 
   // Escena 2: Composición 2 — Detalle del agujero a pantalla llena (entra más abajo hasta que se va el gancho)
   if (n === 2) {
-    const hookClearOffset =
-      globalFrame <= 98
-        ? interpolate(globalFrame, [82, 98], [130, 0], {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
-          })
-        : 0;
+    const hookClearOffset = globalFrame <= 98 ? 115 : 0;
     const drillIn = interpolate(sceneFrame, [0, 42], [170, 0], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
@@ -117,12 +112,13 @@ export const EscenaVisual: React.FC<EscenaVisualProps> = ({
 
     return (
       <div
+        data-qa="dibujo"
         style={{
           position: "absolute",
           left: 60,
-          top: 470 + hookClearOffset,
+          top: 455 + hookClearOffset,
           width: 960,
-          height: 680,
+          height: 580,
           transform: `scale(${camScale * transScale}) translateX(${transX}px)`,
         }}
       >
@@ -147,12 +143,13 @@ export const EscenaVisual: React.FC<EscenaVisualProps> = ({
 
     return (
       <div
+        data-qa="dibujo"
         style={{
           position: "absolute",
           left: 90,
           top: 475,
           width: 900,
-          height: 670,
+          height: 640,
           transform: `scale(${camScale * transScale}) translateX(${transX}px)`,
         }}
       >
@@ -234,6 +231,7 @@ export const EscenaVisual: React.FC<EscenaVisualProps> = ({
 
     return (
       <div
+        data-qa="dibujo"
         style={{
           position: "absolute",
           left: 110,
@@ -313,12 +311,13 @@ export const EscenaVisual: React.FC<EscenaVisualProps> = ({
 
     return (
       <div
+        data-qa="dibujo"
         style={{
           position: "absolute",
           left: 100,
           top: 475,
           width: 880,
-          height: 670,
+          height: 640,
           transform: `scale(${camScale * transScale}) translateX(${transX}px)`,
         }}
       >
@@ -336,16 +335,16 @@ export const EscenaVisual: React.FC<EscenaVisualProps> = ({
           />
         </svg>
 
-        {/* Mecha centrada abriendo el agujero */}
+        {/* Mecha centrada en el mismo eje (y=340) abriendo el agujero */}
         {sceneFrame < 52 && (
-          <div style={{ position: "absolute", left: 150 + drillAdvance, top: 280 }}>
+          <div style={{ position: "absolute", left: 150 + drillAdvance, top: 275 }}>
             <MechaWidiaSVG spinPhase={sceneFrame * 0.28} thick={false} scale={1.08} />
           </div>
         )}
 
-        {/* Tarugo entrando justo al agujero recién perforado */}
+        {/* Tarugo entrando en ese mismo eje (y=340) al agujero recién perforado */}
         {sceneFrame >= 40 && (
-          <div style={{ position: "absolute", left: 185 + plugInsert, top: 254 }}>
+          <div style={{ position: "absolute", left: 185 + plugInsert, top: 255 }}>
             <TarugoSVG expand={0} slipRatio={0} scale={1.06} />
           </div>
         )}
@@ -391,6 +390,7 @@ export const EscenaVisual: React.FC<EscenaVisualProps> = ({
 
     return (
       <div
+        data-qa="dibujo"
         style={{
           position: "absolute",
           left: 80,
@@ -422,6 +422,7 @@ export const EscenaVisual: React.FC<EscenaVisualProps> = ({
 
     return (
       <div
+        data-qa="dibujo"
         style={{
           position: "absolute",
           left: 90,
@@ -457,6 +458,7 @@ export const EscenaVisual: React.FC<EscenaVisualProps> = ({
 
   return (
     <div
+      data-qa="dibujo"
       style={{
         position: "absolute",
         left: 110,

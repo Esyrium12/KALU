@@ -29,6 +29,7 @@ export const HeaderEscena: React.FC<HeaderEscenaProps> = ({
 
   return (
     <div
+      data-qa="header"
       style={{
         position: "absolute",
         left: SAFE.xMin,
@@ -101,10 +102,11 @@ export const GanchoOverlay: React.FC<GanchoProps> = ({ texto }) => {
 
   return (
     <div
+      data-qa="gancho"
       style={{
         position: "absolute",
         left: SAFE.xMin,
-        top: SAFE.yMin + 135,
+        top: SAFE.yMin + 118,
         width: SAFE.width,
         opacity: fadeOut,
         zIndex: 35,

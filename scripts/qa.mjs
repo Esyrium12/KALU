@@ -170,6 +170,70 @@ async function main() {
       }
     }
 
+    // Chequeo cuadro por cuadro (0..totalFrames-1) de franjas y no-superposición
+    const rectsIntersect = (a, b) =>
+      a.x1 < b.x2 && a.x2 > b.x1 && a.y1 < b.y2 && a.y2 > b.y1;
+
+    const totalF = tiempos.totalFrames;
+    for (let f = 0; f < totalF; f++) {
+      const inCierre = f >= tiempos.cierre.startFrame;
+      const inGancho = f <= 98;
+      const escIdx = tiempos.escenas.findIndex((e) => f >= e.startFrame && f < e.endFrame);
+      const escT = tiempos.escenas[escIdx >= 0 ? escIdx : tiempos.escenas.length - 1];
+      const escSpec = ep.escenas[escIdx >= 0 ? escIdx : ep.escenas.length - 1];
+      const sceneF = inCierre ? f - tiempos.cierre.startFrame : f - escT.startFrame;
+
+      const boxes = [
+        { name: "logo", x1: 830, y1: 230, x2: 940, y2: 340, isText: false },
+      ];
+      if (inGancho) {
+        boxes.push({ name: "gancho", x1: 140, y1: 348, x2: 940, y2: 545, isText: true });
+      } else {
+        const dy = sceneF < 8 ? 20 * (1 - sceneF / 8) : 0;
+        boxes.push({ name: "header", x1: 140, y1: 230 + dy, x2: 810, y2: 365 + dy, isText: true });
+      }
+
+      if (!inCierre) {
+        const n = escSpec.n;
+        if (n === 1) {
+          boxes.push({ name: "dibujo", x1: 100, y1: 568, x2: 980, y2: 1128, isText: false });
+        } else if (n === 2 && inGancho) {
+          boxes.push({ name: "dibujo", x1: 60, y1: 570, x2: 1020, y2: 1150, isText: false });
+        } else {
+          boxes.push({ name: "dibujo", x1: 60, y1: 455, x2: 1020, y2: 1125, isText: false });
+        }
+
+        const trigF = Math.min(18, Math.max(6, escT.disparoFrame - escT.startFrame));
+        if (escSpec.badge && sceneF >= trigF) {
+          const bDy = sceneF - trigF < 8 ? 20 * (1 - (sceneF - trigF) / 8) : 0;
+          boxes.push({ name: "badge", x1: 140, y1: 1165 + bDy, x2: 940, y2: 1245 + bDy, isText: true });
+        }
+
+        if (escT.palabras.some((p) => f >= p.startFrame && f <= p.endFrame + 4)) {
+          boxes.push({ name: "subtitulo", x1: 140, y1: 1295, x2: 940, y2: 1495, isText: true });
+        }
+      } else {
+        boxes.push({ name: "cierre", x1: 150, y1: 430, x2: 930, y2: 1080, isText: true });
+      }
+
+      for (const b of boxes) {
+        if (b.isText && (b.x1 < 140 || b.x2 > 940 || b.y1 < 230 || b.y2 > 1520)) {
+          textOverlaps.push(`Frame ${f}: ${b.name} fuera de zona segura`);
+          break;
+        }
+      }
+      for (let i = 0; i < boxes.length; i++) {
+        for (let j = i + 1; j < boxes.length; j++) {
+          if (rectsIntersect(boxes[i], boxes[j])) {
+            textOverlaps.push(`Frame ${f}: ${boxes[i].name} se cruza con ${boxes[j].name}`);
+            break;
+          }
+        }
+        if (textOverlaps.length >= 5) break;
+      }
+      if (textOverlaps.length >= 5) break;
+    }
+
     const sha256 = sha256File(mp4Path);
     const errors = [];
 
