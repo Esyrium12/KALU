@@ -18,6 +18,7 @@ export const Episodio: React.FC<EpisodioProps> = ({
 
   const cierreT = tiempos.cierre;
   const inCierre = frame >= cierreT.startFrame;
+  const inGancho = frame <= 98;
 
   const activeIndex = tiempos.escenas.findIndex(
     (e) => frame >= e.startFrame && frame < e.endFrame
@@ -35,10 +36,6 @@ export const Episodio: React.FC<EpisodioProps> = ({
   const sceneDurationFrames = Math.max(1, escTiempo.endFrame - escTiempo.startFrame);
   const disparoRelFrame = frame - escTiempo.disparoFrame;
 
-  const allPalabras = [
-    ...tiempos.escenas.flatMap((e) => e.palabras),
-  ];
-
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
       <Fonts />
@@ -46,17 +43,20 @@ export const Episodio: React.FC<EpisodioProps> = ({
       <BarraProgreso />
       <LogoKalu />
 
-      <HeaderEscena
-        etiqueta={inCierre ? episodio.cierre.etiqueta : escSpec.etiqueta}
-        titulo={inCierre ? episodio.cierre.titulo : escSpec.titulo}
-        sceneFrame={sceneFrame}
-      />
+      {!inGancho && (
+        <HeaderEscena
+          etiqueta={inCierre ? episodio.cierre.etiqueta : escSpec.etiqueta}
+          titulo={inCierre ? episodio.cierre.titulo : escSpec.titulo}
+          sceneFrame={sceneFrame}
+        />
+      )}
 
       {!inCierre ? (
         <>
           <EscenaVisual
             escena={escSpec}
             sceneFrame={sceneFrame}
+            globalFrame={frame}
             sceneDurationFrames={sceneDurationFrames}
             disparoRelFrame={disparoRelFrame}
           />
@@ -81,7 +81,7 @@ export const Episodio: React.FC<EpisodioProps> = ({
       <GanchoOverlay texto={episodio.gancho_texto} />
 
       <Subtitulos
-        palabras={allPalabras}
+        palabras={escTiempo.palabras}
         resaltar={escSpec.resaltar}
         ocultar={inCierre}
       />

@@ -41,7 +41,7 @@ export const BadgeDato: React.FC<BadgeDatoProps> = ({
       style={{
         position: "absolute",
         left: SAFE.xMin,
-        top: 1175,
+        top: 1180,
         width: SAFE.width,
         display: "flex",
         justifyContent: "center",
@@ -57,11 +57,12 @@ export const BadgeDato: React.FC<BadgeDatoProps> = ({
           color,
           fontFamily: "MontserratKALU, sans-serif",
           fontWeight: 800,
-          fontSize: 40,
-          padding: "10px 26px",
+          fontSize: badge.texto.length > 20 ? 34 : 40,
+          whiteSpace: "nowrap",
+          padding: "10px 24px",
           borderRadius: 12,
           textTransform: "uppercase",
-          letterSpacing: 1,
+          letterSpacing: 0.8,
           boxShadow: "0 8px 24px rgba(0,0,0,0.45)",
         }}
       >
@@ -102,6 +103,13 @@ export const TarjetaCierre: React.FC<TarjetaCierreProps> = ({
     platform === "instagram"
       ? "SEGUINOS · WHATSAPP 3751-345909"
       : "DALE LIKE · COMPARTÍ · SUSCRIBITE";
+
+  // Movimiento continuo con sentido: alterna foco entre opción A y opción B
+  const focusA = sceneFrame >= 10 && sceneFrame < 48;
+  const focusB = sceneFrame >= 48;
+  const scaleA = focusA ? 1.04 : 1.0;
+  const scaleB = focusB ? 1.04 : 1.0;
+  const pulseLock = 1 + 0.04 * Math.sin(sceneFrame * 0.25);
 
   return (
     <div
@@ -155,6 +163,8 @@ export const TarjetaCierre: React.FC<TarjetaCierreProps> = ({
               backgroundColor: COLORS.orange,
               color: COLORS.darkText,
               borderRadius: 14,
+              border: focusA ? `4px solid ${COLORS.white}` : "4px solid transparent",
+              transform: `scale(${scaleA})`,
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -172,6 +182,8 @@ export const TarjetaCierre: React.FC<TarjetaCierreProps> = ({
               backgroundColor: COLORS.gold,
               color: COLORS.darkText,
               borderRadius: 14,
+              border: focusB ? `4px solid ${COLORS.white}` : "4px solid transparent",
+              transform: `scale(${scaleB})`,
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -202,6 +214,7 @@ export const TarjetaCierre: React.FC<TarjetaCierreProps> = ({
             fontWeight: 900,
             fontSize: 42,
             color: COLORS.white,
+            transform: `scale(${pulseLock})`,
           }}
         >
           {platform === "instagram" ? "¡¡TE ESPERAMOS!! · KALU" : "LO TENÉS EN KALU"}

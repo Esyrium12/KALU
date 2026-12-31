@@ -263,3 +263,97 @@ export const PeraSopladoraSVG: React.FC<PeraSopladoraSVGProps> = ({
     </svg>
   );
 };
+
+/** Pared completa con estante de madera que se inclina cuando falla el tarugo (Escena 1). */
+export const EstanteCompletoSVG: React.FC<{
+  tiltDeg: number;
+  pullOut: number;
+}> = ({ tiltDeg, pullOut }) => {
+  return (
+    <svg width="880" height="640" viewBox="0 0 880 640" style={{ overflow: "visible" }}>
+      {/* Pared completa a la izquierda */}
+      <rect x="0" y="10" width="360" height="610" rx="16" fill="#8C3B2B" />
+      <rect x="0" y="10" width="360" height="190" rx="16" fill="#9E4735" />
+      <rect x="0" y="420" width="360" height="200" rx="16" fill="#783022" />
+      <rect x="0" y="198" width="360" height="12" fill="#686F7A" opacity="0.45" />
+      <rect x="0" y="408" width="360" height="12" fill="#686F7A" opacity="0.45" />
+      {/* Revoque */}
+      <rect x="344" y="10" width="46" height="610" rx="6" fill="#9AA0AA" />
+      {/* Orificio donde sale el tarugo */}
+      <rect x="170" y="255" width="220" height="64" rx="10" fill="#101218" />
+
+      {/* Estante + ménsula + caja inclinándose */}
+      <g transform={`translate(390, 290) rotate(${tiltDeg})`}>
+        {/* Ménsula metálica */}
+        <polygon points="0,0 190,0 190,26 28,26 28,150 0,150" fill="#646C7A" />
+        {/* Tabla de madera del estante */}
+        <rect x="0" y="-34" width="430" height="36" rx="8" fill="#C98A4B" />
+        <rect x="0" y="-34" width="430" height="12" rx="6" fill="#DEA366" />
+        {/* Caja de herramientas encima */}
+        <rect x="115" y="-134" width="180" height="100" rx="12" fill={COLORS.orange} />
+        <rect x="165" y="-154" width="80" height="20" rx="6" fill="#9AA3B2" />
+      </g>
+
+      {/* Tarugo + tornillo deslizándose fuera del revoque */}
+      <g transform={`translate(${215 + pullOut}, 235) rotate(${tiltDeg * 0.7})`}>
+        <TarugoSVG expand={0} slipRatio={0.9} scale={0.78} />
+        <g transform="translate(55, 16)">
+          <TornilloSVG spinPhase={0} scale={0.78} />
+        </g>
+      </g>
+    </svg>
+  );
+};
+
+/** Ladrillo hueco cerámico con 4 cámaras de aire y tabiques delgados (Escena 7). */
+export const LadrilloHuecoSVG: React.FC<{ width?: number; height?: number }> = ({
+  width = 560,
+  height = 540,
+}) => {
+  return (
+    <svg width={width} height={height} viewBox="0 0 560 540">
+      {/* Cuerpo cerámico naranja-terracota */}
+      <rect x="0" y="20" width="490" height="500" rx="18" fill="#C85A32" />
+      {/* Revoque derecho */}
+      <rect x="465" y="20" width="52" height="500" rx="8" fill="#9AA0AA" />
+      {/* 4 cámaras huecas oscuras separadas por tabiques cerámicos */}
+      <rect x="35" y="55" width="175" height="185" rx="14" fill="#101218" />
+      <rect x="255" y="55" width="175" height="185" rx="14" fill="#101218" />
+      <rect x="35" y="295" width="175" height="185" rx="14" fill="#101218" />
+      <rect x="255" y="295" width="175" height="185" rx="14" fill="#101218" />
+      {/* Perforación central atravesando el tabique derecho hacia la cámara */}
+      <rect x="255" y="242" width="265" height="54" fill="#101218" />
+    </svg>
+  );
+};
+
+/** Tarugo universal que se pliega/anuda detrás del tabique (Escena 7). */
+export const TarugoUniversalSVG: React.FC<{ knotProgress: number; scale?: number }> = ({
+  knotProgress,
+  scale = 1,
+}) => {
+  const bulge = knotProgress * 46;
+  return (
+    <svg
+      width={320 * scale}
+      height={200 * scale}
+      viewBox="0 0 320 200"
+      style={{ overflow: "visible" }}
+    >
+      {/* Cuello que entra por el tabique */}
+      <rect x="190" y="82" width="105" height="36" rx="6" fill="#9AA3B2" />
+      {/* Nudo / plegado detrás del tabique */}
+      <path
+        d={`M 190 82 Q 130 ${76 - bulge} 75 88 L 45 100 L 75 112 Q 130 ${124 + bulge} 190 118 Z`}
+        fill={COLORS.orange}
+      />
+      <path
+        d={`M 185 88 Q 132 ${84 - bulge * 0.65} 88 94 L 88 106 Q 132 ${116 + bulge * 0.65} 185 112 Z`}
+        fill="#FFB07A"
+        opacity="0.55"
+      />
+      {/* Tope exterior */}
+      <rect x="288" y="68" width="20" height="64" rx="6" fill={COLORS.orange} />
+    </svg>
+  );
+};

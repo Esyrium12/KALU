@@ -12,10 +12,10 @@
       "titulo": "SE SALE SOLO",
       "texto": "¿Colgaste un estante y el tarugo se salió solo?",
       "resaltar": ["tarugo", "salió"],
-      "layout": "corte",
+      "layout": "centro",
       "objetos": [
-        { "id": "tarugo", "estado": "aflojando" },
-        { "id": "tornillo", "estado": "saliendo" }
+        { "id": "estante", "estado": "cayendo" },
+        { "id": "tarugo", "estado": "aflojando" }
       ],
       "efectos": [
         { "id": "fuerza", "direccion": "afuera", "intensidad": "alta" },
@@ -23,7 +23,7 @@
       ],
       "disparo": "tarugo",
       "transicion": "corte",
-      "fuente": 6
+      "fuente": 5
     },
     {
       "n": 2,
@@ -31,7 +31,7 @@
       "titulo": "MECHA MÁS GRANDE",
       "texto": "Si usás mecha más grande o movés el taladro, queda flojo.",
       "resaltar": ["mecha", "flojo"],
-      "layout": "corte",
+      "layout": "centro",
       "objetos": [
         { "id": "mecha_widia", "estado": "desalineada" }
       ],
@@ -39,10 +39,10 @@
         { "id": "perforar", "profundidad": "irregular" },
         { "id": "circulo_alerta", "anclaje": "borde" }
       ],
-      "badge": { "texto": "TARUGO 8 ≠ MECHA 10 MM", "color": "rojo", "fuente": 3 },
+      "badge": { "texto": "TARUGO 8 ≠ MECHA 10 MM", "color": "rojo", "fuente": 2 },
       "disparo": "grande",
       "transicion": "barrido",
-      "fuente": 2
+      "fuente": 5
     },
     {
       "n": 3,
@@ -50,7 +50,7 @@
       "titulo": "POLVO ADENTRO",
       "texto": "Además, el polvo forma una capa entre el tarugo y la pared.",
       "resaltar": ["polvo", "capa"],
-      "layout": "corte",
+      "layout": "lupa",
       "objetos": [
         { "id": "tarugo", "estado": "con_polvo" }
       ],
@@ -60,7 +60,7 @@
       ],
       "disparo": "polvo",
       "transicion": "zoom",
-      "fuente": 1
+      "fuente": 3
     },
     {
       "n": 4,
@@ -80,7 +80,7 @@
       ],
       "disparo": "cediendo",
       "transicion": "corte",
-      "fuente": 4
+      "fuente": 5
     },
     {
       "n": 5,
@@ -90,25 +90,25 @@
       "resaltar": ["ocho", "milímetros"],
       "layout": "vs",
       "objetos": [
-        { "id": "tarugo", "estado": "normal" },
-        { "id": "mecha_widia", "estado": "recta" }
+        { "id": "mecha_widia", "estado": "recta" },
+        { "id": "tarugo", "estado": "normal" }
       ],
       "efectos": [
         { "id": "perforar", "profundidad": "exacta" },
         { "id": "check" }
       ],
-      "badge": { "texto": "8 MM = MECHA 8 MM", "color": "azul", "fuente": 3 },
+      "badge": { "texto": "8 MM = MECHA 8 MM", "color": "azul", "fuente": 2 },
       "disparo": "ocho",
       "transicion": "barrido",
-      "fuente": 3
+      "fuente": 1
     },
     {
       "n": 6,
       "etiqueta": "PASO CLAVE",
-      "titulo": "LIMPIÁ EL AGUJERO",
-      "texto": "Antes de clavarlo, soplá y cepillá todo el polvo del fondo.",
+      "titulo": "SOPLÁ EL POLVO",
+      "texto": "Antes de clavarlo, soplá bien todo el polvo del fondo.",
       "resaltar": ["soplá", "polvo"],
-      "layout": "corte",
+      "layout": "centro",
       "objetos": [
         { "id": "pera_sopladora", "estado": "soplando" }
       ],
@@ -118,26 +118,26 @@
       ],
       "disparo": "soplá",
       "transicion": "barrido",
-      "fuente": 4
+      "fuente": 3
     },
     {
       "n": 7,
       "etiqueta": "LADRILLO HUECO",
-      "titulo": "SIN PERCUTOR",
-      "texto": "En ladrillo hueco perforá sin percutor para no romper el tabique.",
-      "resaltar": ["sin percutor", "hueco"],
+      "titulo": "TARUGO UNIVERSAL",
+      "texto": "En ladrillo hueco usá un tarugo universal que trabe en el tabique.",
+      "resaltar": ["universal", "tabique"],
       "layout": "corte",
       "objetos": [
-        { "id": "mecha_widia", "estado": "recta" }
+        { "id": "tarugo", "estado": "anudado" }
       ],
       "efectos": [
-        { "id": "perforar", "profundidad": "exacta" },
+        { "id": "fuerza", "direccion": "expansion", "intensidad": "alta" },
         { "id": "check" }
       ],
-      "badge": { "texto": "LADRILLO HUECO: SIN PERCUTOR", "color": "azul", "fuente": 5 },
-      "disparo": "percutor",
+      "badge": { "texto": "HUECO: TARUGO UNIVERSAL", "color": "azul", "fuente": 4 },
+      "disparo": "universal",
       "transicion": "zoom",
-      "fuente": 5
+      "fuente": 4
     },
     {
       "n": 8,
@@ -154,10 +154,10 @@
         { "id": "fuerza", "direccion": "expansion", "intensidad": "alta" },
         { "id": "check" }
       ],
-      "badge": { "texto": "TORNILLO 4,5–6 MM", "color": "verde", "fuente": 3 },
+      "badge": { "texto": "TORNILLO 4,5–6 MM", "color": "verde", "fuente": 2 },
       "disparo": "firme",
       "transicion": "destello",
-      "fuente": 3
+      "fuente": 2
     }
   ],
   "cierre": {

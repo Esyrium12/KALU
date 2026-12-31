@@ -16,6 +16,81 @@ function normalizeWord(w: string): string {
     .replace(/[¿?¡!.,:;]/g, "");
 }
 
+const HANGING_WORDS = new Set([
+  "el",
+  "la",
+  "los",
+  "las",
+  "un",
+  "una",
+  "y",
+  "o",
+  "de",
+  "del",
+  "en",
+  "a",
+  "con",
+  "por",
+  "para",
+  "que",
+  "se",
+  "te",
+  "no",
+  "si",
+]);
+
+const UNITS = new Set(["mm", "milimetros", "cm", "kg", "grados"]);
+
+/**
+ * Agrupa las palabras de UNA sola escena en bloques de 1–3 palabras:
+ * - Corta siempre en signos de puntuación.
+ * - No separa "no" del verbo siguiente.
+ * - No separa un número de su unidad.
+ * - No deja palabras sueltas ("el", "y", "de", etc.) al final de un bloque.
+ */
+function buildSmartChunks(palabras: PalabraTiempo[]): PalabraTiempo[][] {
+  const chunks: PalabraTiempo[][] = [];
+  let cur: PalabraTiempo[] = [];
+
+  for (let i = 0; i < palabras.length; i++) {
+    const w = palabras[i];
+    const norm = normalizeWord(w.word);
+    const hasPunct = /[.,:;?!]$/.test(w.word.trim());
+    const next = palabras[i + 1];
+    const nextNorm = next ? normalizeWord(next.word) : "";
+
+    cur.push(w);
+
+    // ¿Conviene cerrar el bloque acá?
+    const isLast = i === palabras.length - 1;
+    if (isLast || hasPunct) {
+      chunks.push(cur);
+      cur = [];
+      continue;
+    }
+
+    if (cur.length >= 3) {
+      chunks.push(cur);
+      cur = [];
+      continue;
+    }
+
+    // Si estamos en 2 palabras, cerrar salvo que la última sea inseparable de la siguiente
+    if (cur.length === 2) {
+      const keepWithNext =
+        HANGING_WORDS.has(norm) ||
+        (/^\d+([.,]\d+)?$/.test(norm) && UNITS.has(nextNorm)) ||
+        (["ocho", "seis", "cinco", "diez"].includes(norm) && UNITS.has(nextNorm));
+      if (!keepWithNext) {
+        chunks.push(cur);
+        cur = [];
+      }
+    }
+  }
+  if (cur.length > 0) chunks.push(cur);
+  return chunks;
+}
+
 export const Subtitulos: React.FC<SubtitulosProps> = ({
   palabras,
   resaltar,
@@ -24,16 +99,13 @@ export const Subtitulos: React.FC<SubtitulosProps> = ({
   const frame = useCurrentFrame();
   if (ocultar || palabras.length === 0) return null;
 
-  // Agrupar en bloques de máx 3 palabras
-  const chunks: PalabraTiempo[][] = [];
-  for (let i = 0; i < palabras.length; i += 3) {
-    chunks.push(palabras.slice(i, i + 3));
-  }
+  const chunks = buildSmartChunks(palabras);
 
-  const activeChunk = chunks.find((grp) => {
+  const activeChunk = chunks.find((grp, idx) => {
     const startF = grp[0].startFrame;
-    const endF = grp[grp.length - 1].endFrame + 4;
-    return frame >= startF && frame <= endF;
+    const nextStart = chunks[idx + 1]?.[0]?.startFrame ?? grp[grp.length - 1].endFrame + 6;
+    const endF = Math.min(grp[grp.length - 1].endFrame + 4, nextStart - 1);
+    return frame >= startF && frame <= Math.max(startF, endF);
   });
 
   if (!activeChunk) return null;
@@ -47,9 +119,9 @@ export const Subtitulos: React.FC<SubtitulosProps> = ({
       style={{
         position: "absolute",
         left: SAFE.xMin,
-        top: 1290,
+        top: 1295,
         width: SAFE.width,
-        minHeight: 160,
+        minHeight: 170,
         display: "flex",
         flexWrap: "wrap",
         justifyContent: "center",
@@ -79,7 +151,7 @@ export const Subtitulos: React.FC<SubtitulosProps> = ({
               lineHeight: 1.06,
               textTransform: "uppercase",
               color: isHighlight ? COLORS.darkText : COLORS.white,
-              backgroundColor: isHighlight ? COLORS.orange : "rgba(16,18,24,0.72)",
+              backgroundColor: isHighlight ? COLORS.orange : "rgba(16,18,24,0.78)",
               padding: isHighlight ? "6px 16px" : "4px 10px",
               borderRadius: 8,
               transform: `scale(${popScale})`,
