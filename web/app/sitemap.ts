@@ -3,8 +3,8 @@ import { cargarTienda } from "@/lib/datos";
 
 const CANONICAL_URL = "https://ferreteriakalu.com.ar";
 
-/** Se rearma cada 5 min: `/lista` entra o sale según lo que configure el comercio en SELLARA. */
-export const revalidate = 300;
+/** Se arma en cada pedido: `/lista` entra o sale según lo que configure el comercio en SELLARA. */
+export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lista = (await cargarTienda())?.listaPrecios === true ? ["/lista"] : [];

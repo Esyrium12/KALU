@@ -3,6 +3,9 @@ import { ListaPrecios } from "@/components/ListaPrecios";
 import { MARCA } from "@/lib/config";
 import { cargarTienda } from "@/lib/datos";
 
+/** Precios siempre del momento, nunca los del último armado. */
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata(): Promise<Metadata> {
   const activa = (await cargarTienda())?.listaPrecios === true;
   return {
