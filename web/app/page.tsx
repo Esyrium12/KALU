@@ -21,7 +21,7 @@ export default async function Inicio({ searchParams }: { searchParams: Promise<R
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datosEstructurados) }} />
-      <Tienda inicial={tienda} filtrosIniciales={filtrosDesdeURL(p)} productoInicial={p.get("p")} />
+      <Tienda inicial={tienda} filtrosIniciales={filtrosDesdeURL(p)} productoInicial={p.get("p")} tematicaPrevia={p.get("tematica")} />
     </>
   );
 }

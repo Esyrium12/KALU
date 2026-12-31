@@ -5,6 +5,7 @@ import { Suscribirse } from "./Suscribirse";
 import { BotonConfigurarCookies } from "./AvisoCookies";
 import { DEFENSA_CONSUMIDOR_URL } from "@/lib/legal";
 import {
+  Fragment,
   useCallback,
   useDeferredValue,
   useEffect,
@@ -33,6 +34,7 @@ import type {
   ProductoTienda,
   Tienda as TiendaDTO,
 } from "@/lib/tipos";
+import { tematicaVisible, type TematicaVisible } from "@/lib/tematicas";
 import { useTiendaEnVivo } from "@/lib/useTiendaEnVivo";
 import { Asistente } from "./Asistente";
 import { CreditoWeb } from "./CreditoWeb";
@@ -52,6 +54,7 @@ import { PanelFiltros } from "./PanelFiltros";
 import { PromoSellara } from "./PromoSellara";
 import { BloqueSugerencias, useSugerencias } from "./Sugerencias";
 import { Tarjeta } from "./Tarjeta";
+import { EfectoTematica, Guirnalda, SaludoTematica } from "./Tematica";
 
 const POR_TANDA = 48;
 
@@ -59,10 +62,13 @@ export function Tienda({
   inicial,
   filtrosIniciales,
   productoInicial,
+  tematicaPrevia,
 }: {
   inicial: TiendaDTO | null;
   filtrosIniciales: Filtros;
   productoInicial: string | null;
+  /** Vista previa desde SELLARA (`?tematica=`). */
+  tematicaPrevia: string | null;
 }) {
   const { tienda, conectado } = useTiendaEnVivo(inicial);
   const [filtros, setFiltros] = useState(filtrosIniciales);
@@ -139,7 +145,7 @@ export function Tienda({
   return (
     <>
       <Cabecera filtros={filtros} cambiar={cambiar} conectado={conectado} conLista={conLista} />
-      <Portada whatsapp={whatsapp} total={productos.length} maps={maps} conLista={conLista} />
+      <Portada whatsapp={whatsapp} total={productos.length} maps={maps} conLista={conLista} tematica={tematicaVisible(tienda.tematica, tematicaPrevia)} />
       <Eventos eventos={tienda.eventos} />
 
       <main
@@ -413,20 +419,30 @@ function Portada({
   total,
   maps,
   conLista,
+  tematica,
 }: {
   whatsapp: string | null;
   total: number;
   maps: string;
   conLista: boolean;
+  tematica: TematicaVisible | null;
 }) {
+  const colgantes = Boolean(tematica?.motivos.length);
   return (
     <section className="bg-oscuro relative overflow-hidden text-white">
       <div
         className="bg-naranja absolute -right-24 -bottom-32 hidden size-96 rounded-full sm:block"
         aria-hidden
       />
-      <div className="relative mx-auto grid max-w-7xl items-end gap-4 px-4 pt-8 sm:grid-cols-[1fr_auto] sm:pt-10">
+      {tematica ? (
+        <Fragment key={tematica.id}>
+          <EfectoTematica tematica={tematica} />
+          <Guirnalda tematica={tematica} />
+        </Fragment>
+      ) : null}
+      <div className={`relative mx-auto grid max-w-7xl items-end gap-4 px-4 sm:grid-cols-[1fr_auto] ${colgantes ? "pt-20 sm:pt-20" : "pt-8 sm:pt-10"}`}>
         <div className="space-y-4 pb-8">
+          {tematica ? <SaludoTematica tematica={tematica} /> : null}
           <a
             href={maps}
             target="_blank"

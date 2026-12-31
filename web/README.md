@@ -65,3 +65,6 @@ Colores, logo, fuentes (Montserrat) y Dieguito salen de `brand/` y `assets/masco
 - La elección vive en `localStorage` (`kalu-consentimiento`), vence a los 12 meses o al subir `VERSION_CONSENTIMIENTO`
   en `lib/consentimiento.ts` (subila si cambian las categorías o los proveedores).
 - Páginas: `/terminos`, `/privacidad`, `/cookies`. Datos del responsable en `lib/legal.ts`.
+
+## Temáticas por fecha
+SELLARA dice qué temática toca hoy (`tematica` en la API) según el país y lo que el comercio prendió en Tienda web → Configuración. Los dibujos están en `components/MotivosTematica.tsx` y cada temática en `lib/tematicas.ts`. Para ver una sin esperar la fecha: `/?tematica=navidad`.

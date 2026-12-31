@@ -6,10 +6,12 @@ import { MARCA } from "@/lib/config";
 import { indiceTexto } from "@/lib/filtros";
 import { filtrarLista, ordenarLista, siguienteOrden, type CambioLista, type OrdenLista } from "@/lib/lista";
 import type { Tienda } from "@/lib/tipos";
+import { tematicaVisible } from "@/lib/tematicas";
 import { useTiendaEnVivo } from "@/lib/useTiendaEnVivo";
 import { IconoBuscar } from "./Iconos";
 import { PieLegal } from "./PaginaLegal";
 import { TablaPrecios } from "./TablaPrecios";
+import { Guirnalda, SaludoTematica } from "./Tematica";
 
 const CAMBIOS: { valor: CambioLista; texto: string }[] = [
   { valor: "todos", texto: "Todos" },
@@ -32,6 +34,7 @@ const CAMPO = "border-borde h-11 rounded-lg border bg-white px-3 text-base font-
 export function ListaPrecios({ inicial }: { inicial: Tienda | null }) {
   const { tienda } = useTiendaEnVivo(inicial);
   const activa = tienda?.listaPrecios === true;
+  const tematica = tematicaVisible(tienda?.tematica, null);
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="bg-oscuro text-white">
@@ -45,6 +48,12 @@ export function ListaPrecios({ inicial }: { inicial: Tienda | null }) {
             ← Volver a la tienda
           </Link>
         </div>
+        {tematica ? (
+          <div className={`relative flex justify-center px-4 pb-4 ${tematica.motivos.length ? "pt-18" : "pt-1"}`}>
+            <Guirnalda tematica={tematica} />
+            <SaludoTematica tematica={tematica} />
+          </div>
+        ) : null}
       </header>
       <main className="mx-auto w-full max-w-7xl flex-1 px-2 py-6 sm:px-4">
         {activa ? <Planilla tienda={tienda} /> : <NoDisponible />}

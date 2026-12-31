@@ -78,6 +78,12 @@ export interface EventoTienda {
   imagenUrl: string | null;
 }
 
+export interface TematicaTienda {
+  id: string;
+  grupo: string;
+  saludo: string;
+}
+
 export interface Tienda {
   comercio: string;
   slug: string;
@@ -98,6 +104,8 @@ export interface Tienda {
   listaPrecios?: boolean;
   /** v0.87.0: días que abarca el cambio de precio; null = el comercio no muestra cambios. */
   diasCambioPrecio?: number | null;
+  /** v0.94.0: temática de hoy (fiesta, estación, feriado); null o ausente = web normal. */
+  tematica?: TematicaTienda | null;
   version: string;
   actualizado: string;
   rubros: GrupoTienda[];
