@@ -1,0 +1,172 @@
+{
+  "id": "FER-0001",
+  "formato": "ciencia_del_taller",
+  "categoria": "fijar",
+  "titulo_video": "¿Por qué se te afloja el tarugo?",
+  "gancho_texto": "¿SE TE AFLOJA EL TARUGO?",
+  "revision_humana": false,
+  "escenas": [
+    {
+      "n": 1,
+      "etiqueta": "FALLA CLÁSICA",
+      "titulo": "SE SALE SOLO",
+      "texto": "¿Colgaste un estante y el tarugo se salió solo?",
+      "resaltar": ["tarugo", "salió"],
+      "layout": "corte",
+      "objetos": [
+        { "id": "tarugo", "estado": "aflojando" },
+        { "id": "tornillo", "estado": "saliendo" }
+      ],
+      "efectos": [
+        { "id": "fuerza", "direccion": "afuera", "intensidad": "alta" },
+        { "id": "circulo_alerta", "anclaje": "centro" }
+      ],
+      "disparo": "tarugo",
+      "transicion": "corte",
+      "fuente": 6
+    },
+    {
+      "n": 2,
+      "etiqueta": "EL ERROR COMÚN",
+      "titulo": "MECHA MÁS GRANDE",
+      "texto": "Si usás mecha más grande o movés el taladro, queda flojo.",
+      "resaltar": ["mecha", "flojo"],
+      "layout": "corte",
+      "objetos": [
+        { "id": "mecha_widia", "estado": "desalineada" }
+      ],
+      "efectos": [
+        { "id": "perforar", "profundidad": "irregular" },
+        { "id": "circulo_alerta", "anclaje": "borde" }
+      ],
+      "badge": { "texto": "TARUGO 8 ≠ MECHA 10 MM", "color": "rojo", "fuente": 3 },
+      "disparo": "grande",
+      "transicion": "barrido",
+      "fuente": 2
+    },
+    {
+      "n": 3,
+      "etiqueta": "FÍSICA DE FIJACIÓN",
+      "titulo": "POLVO ADENTRO",
+      "texto": "Además, el polvo forma una capa entre el tarugo y la pared.",
+      "resaltar": ["polvo", "capa"],
+      "layout": "corte",
+      "objetos": [
+        { "id": "tarugo", "estado": "con_polvo" }
+      ],
+      "efectos": [
+        { "id": "polvo", "modo": "acumulado" },
+        { "id": "lupa", "anclaje": "pared" }
+      ],
+      "disparo": "polvo",
+      "transicion": "zoom",
+      "fuente": 1
+    },
+    {
+      "n": 4,
+      "etiqueta": "SIN FRICCIÓN",
+      "titulo": "GIRA EN FALSO",
+      "texto": "Sin fricción real, no expande y termina cediendo con el peso.",
+      "resaltar": ["fricción", "cediendo"],
+      "layout": "corte",
+      "objetos": [
+        { "id": "tarugo", "estado": "patinando" },
+        { "id": "tornillo", "estado": "girando_falso" }
+      ],
+      "efectos": [
+        { "id": "fuerza", "direccion": "abajo", "intensidad": "alta" },
+        { "id": "grieta" },
+        { "id": "cruz" }
+      ],
+      "disparo": "cediendo",
+      "transicion": "corte",
+      "fuente": 4
+    },
+    {
+      "n": 5,
+      "etiqueta": "REGLA DE ORO",
+      "titulo": "MISMO NÚMERO",
+      "texto": "Usá mecha del mismo número: tarugo ocho, mecha de ocho milímetros.",
+      "resaltar": ["ocho", "milímetros"],
+      "layout": "vs",
+      "objetos": [
+        { "id": "tarugo", "estado": "normal" },
+        { "id": "mecha_widia", "estado": "recta" }
+      ],
+      "efectos": [
+        { "id": "perforar", "profundidad": "exacta" },
+        { "id": "check" }
+      ],
+      "badge": { "texto": "8 MM = MECHA 8 MM", "color": "azul", "fuente": 3 },
+      "disparo": "ocho",
+      "transicion": "barrido",
+      "fuente": 3
+    },
+    {
+      "n": 6,
+      "etiqueta": "PASO CLAVE",
+      "titulo": "LIMPIÁ EL AGUJERO",
+      "texto": "Antes de clavarlo, soplá y cepillá todo el polvo del fondo.",
+      "resaltar": ["soplá", "polvo"],
+      "layout": "corte",
+      "objetos": [
+        { "id": "pera_sopladora", "estado": "soplando" }
+      ],
+      "efectos": [
+        { "id": "polvo", "modo": "expulsado" },
+        { "id": "check" }
+      ],
+      "disparo": "soplá",
+      "transicion": "barrido",
+      "fuente": 4
+    },
+    {
+      "n": 7,
+      "etiqueta": "LADRILLO HUECO",
+      "titulo": "SIN PERCUTOR",
+      "texto": "En ladrillo hueco perforá sin percutor para no romper el tabique.",
+      "resaltar": ["sin percutor", "hueco"],
+      "layout": "corte",
+      "objetos": [
+        { "id": "mecha_widia", "estado": "recta" }
+      ],
+      "efectos": [
+        { "id": "perforar", "profundidad": "exacta" },
+        { "id": "check" }
+      ],
+      "badge": { "texto": "LADRILLO HUECO: SIN PERCUTOR", "color": "azul", "fuente": 5 },
+      "disparo": "percutor",
+      "transicion": "zoom",
+      "fuente": 5
+    },
+    {
+      "n": 8,
+      "etiqueta": "SECRETO DE TALLER",
+      "titulo": "TORNILLO JUSTO",
+      "texto": "Elegí tornillo de cuatro coma cinco a seis milímetros y apretá firme.",
+      "resaltar": ["tornillo", "firme"],
+      "layout": "corte",
+      "objetos": [
+        { "id": "tarugo", "estado": "expandido" },
+        { "id": "tornillo", "estado": "ajustado" }
+      ],
+      "efectos": [
+        { "id": "fuerza", "direccion": "expansion", "intensidad": "alta" },
+        { "id": "check" }
+      ],
+      "badge": { "texto": "TORNILLO 4,5–6 MM", "color": "verde", "fuente": 3 },
+      "disparo": "firme",
+      "transicion": "destello",
+      "fuente": 3
+    }
+  ],
+  "cierre": {
+    "etiqueta": "TU TURNO",
+    "titulo": "¿VOS QUÉ HACÉS?",
+    "pregunta": "¿Limpiás el agujero antes de poner el tarugo?",
+    "a": "Siempre",
+    "b": "Me olvido",
+    "texto_ig": "¿Limpiás antes? ¡Te esperamos en KALU!",
+    "texto_yt": "¿Limpiás antes? Lo tenés en KALU."
+  }
+}
