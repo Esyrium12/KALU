@@ -1,25 +1,23 @@
 #!/usr/bin/env node
 /**
- * QA automático del MP4 final (Corrección #15 de FASE-2-r1.md).
- * Falla (exit 1) si:
- * - pix_fmt != yuv420p o resolución != 1080x1920 o fps != 30
- * - audio integrado fuera de -14 ± 1 LUFS o True Peak > -1.0 dBTP
- * - alguna escena (o cierre) dura > 4.0 s
- * - hay imagen quieta >= 1.05 s (freezedetect)
- * - hay textos superpuestos en diseño o subtítulos cruzando escenas
- * - alguna URL de fuentes.md no responde HTTP 200
- *
- * Escribe mediciones + SHA256 del MP4 final en episodios/<id>/qa_<platform>.json
+ * QA automático del MP4 final (Corrección #15 de FASE-2-r1.md + Punto 1 de FASE-2-r2.md).
+ * Mide cajas REALES en el DOM renderizado con Chromium (`getBoundingClientRect()`),
+ * verifica audio, formato de píxel, freezedetect, duración de escenas y URLs.
  */
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
+import http from "node:http";
+import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, "..");
+const REMOTION_DIR = path.join(ROOT, "remotion");
+const IS_WIN = process.platform === "win32";
+const require = createRequire(import.meta.url);
 
 function parseArgs(argv) {
   const args = { episodio: "", platform: "both" };
@@ -34,6 +32,21 @@ function parseArgs(argv) {
   return args;
 }
 
+function findBrowserExecutable() {
+  if (process.env.REMOTION_BROWSER_EXECUTABLE) return process.env.REMOTION_BROWSER_EXECUTABLE;
+  if (!IS_WIN) return undefined;
+  const candidates = [
+    "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+  ];
+  const pwRoot = path.join(process.env.LOCALAPPDATA || "", "ms-playwright");
+  if (fs.existsSync(pwRoot)) {
+    const dirs = fs.readdirSync(pwRoot).filter((d) => d.startsWith("chromium-")).sort().reverse();
+    for (const d of dirs) candidates.unshift(path.join(pwRoot, d, "chrome-win64", "chrome.exe"));
+  }
+  return candidates.find((p) => fs.existsSync(p));
+}
+
 function sha256File(filePath) {
   const h = crypto.createHash("sha256");
   h.update(fs.readFileSync(filePath));
@@ -44,38 +57,18 @@ function probeVideo(mp4Path) {
   const out = execFileSync(
     "ffprobe",
     [
-      "-v",
-      "error",
-      "-select_streams",
-      "v:0",
-      "-show_entries",
-      "stream=width,height,r_frame_rate,avg_frame_rate,pix_fmt,color_range,color_space,nb_frames,duration",
-      "-of",
-      "json",
+      "-v", "error",
+      "-select_streams", "v:0",
+      "-show_entries", "stream=width,height,r_frame_rate,avg_frame_rate,pix_fmt,color_range,color_space,nb_frames,duration",
+      "-of", "json",
       mp4Path,
     ],
     { encoding: "utf8" }
   );
-  const parsed = JSON.parse(out);
-  return parsed.streams[0];
+  return JSON.parse(out).streams[0];
 }
 
-function measureAudioEbur128(mp4Path) {
-  let stderr = "";
-  try {
-    execFileSync("ffmpeg", ["-i", mp4Path, "-af", "ebur128=peak=true", "-f", "null", "-"], {
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "pipe"],
-    });
-  } catch (err) {
-    stderr = err.stderr || "";
-  }
-  // ffmpeg escribe stats en stderr aun con exit 0; usar spawnSync-like via execFileSync siempre retorna stdout, pero ebur128 va a stderr:
-  return stderr;
-}
-
-async function runFfmpegStderr(args) {
-  const { spawnSync } = await import("node:child_process");
+function runFfmpegStderr(args) {
   const res = spawnSync("ffmpeg", args, { encoding: "utf8" });
   return res.stderr || "";
 }
@@ -93,6 +86,141 @@ async function checkUrls(fuentesPath) {
     }
   }
   return results;
+}
+
+function startStaticServer(dir) {
+  const mime = {
+    ".html": "text/html",
+    ".js": "application/javascript",
+    ".css": "text/css",
+    ".json": "application/json",
+    ".png": "image/png",
+    ".ttf": "font/ttf",
+    ".wav": "audio/wav",
+  };
+  return new Promise((resolve) => {
+    const server = http.createServer((req, res) => {
+      const cleanUrl = (req.url || "/").split("?")[0];
+      let filePath = path.join(dir, cleanUrl === "/" ? "index.html" : cleanUrl);
+      if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+        res.statusCode = 404;
+        res.end("Not found");
+        return;
+      }
+      const ext = path.extname(filePath);
+      res.setHeader("Content-Type", mime[ext] || "application/octet-stream");
+      fs.createReadStream(filePath).pipe(res);
+    });
+    server.listen(0, "127.0.0.1", () => {
+      const addr = server.address();
+      resolve({ server, port: addr.port });
+    });
+  });
+}
+
+async function measureDomOverlaps(bundleDir, epData, tiemposByPlatform) {
+  const { openBrowser } = require(path.join(REMOTION_DIR, "node_modules/@remotion/renderer"));
+  const { server, port } = await startStaticServer(bundleDir);
+  const browserExecutable = findBrowserExecutable();
+  const browser = await openBrowser("chrome", { browserExecutable });
+
+  const overlapsByPlat = {};
+  try {
+    const page = await browser.newPage();
+    page.sourceMapGetter = () => null;
+    await page.setViewport({ width: 1080, height: 1920, deviceScaleFactor: 1 });
+    await page.goto({
+      url: `http://127.0.0.1:${port}/index.html?qa=1`,
+      timeout: 15000,
+      options: { waitUntil: "load" },
+    });
+    for (let t = 0; t < 40; t++) {
+      const ready = await page.evaluate(() => typeof window.__qaSetState === "function");
+      if (ready) break;
+      await new Promise((r) => setTimeout(r, 150));
+    }
+
+    const rectsIntersect = (a, b) =>
+      a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+
+    for (const [plat, tiempos] of Object.entries(tiemposByPlatform)) {
+      const keyFrames = new Set([0, 9, 45, 84, 95, 98, 99]);
+      for (const esc of [...tiempos.escenas, tiempos.cierre]) {
+        keyFrames.add(esc.startFrame);
+        keyFrames.add(Math.min(esc.endFrame - 1, esc.startFrame + 4));
+        keyFrames.add(Math.round(esc.startFrame + (esc.endFrame - esc.startFrame) * 0.55));
+        keyFrames.add(Math.max(esc.startFrame, esc.endFrame - 2));
+        for (const p of esc.palabras || []) {
+          keyFrames.add(Math.min(esc.endFrame - 1, p.startFrame + 1));
+        }
+      }
+
+      const errors = [];
+      const sortedFrames = [...keyFrames].sort((a, b) => a - b);
+
+      for (const f of sortedFrames) {
+        if (f < 0 || f >= tiempos.totalFrames) continue;
+        const boxes = await page.evaluate(
+          ({ frame, episodio, tiemposArg, platform }) => {
+            window.__qaSetState(frame, { episodio, tiempos: tiemposArg, platform });
+            return new Promise((resolve) => {
+              requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                  const els = [...document.querySelectorAll("[data-qa]")];
+                  const measured = els.map((el) => {
+                    const r = el.getBoundingClientRect();
+                    return {
+                      name: el.getAttribute("data-qa"),
+                      left: Math.round(r.left),
+                      top: Math.round(r.top),
+                      right: Math.round(r.right),
+                      bottom: Math.round(r.bottom),
+                      width: Math.round(r.width),
+                      height: Math.round(r.height),
+                    };
+                  });
+                  resolve(measured);
+                });
+              });
+            });
+          },
+          { frame: f, episodio: epData, tiemposArg: tiempos, platform: plat }
+        );
+
+        const textNames = new Set(["gancho", "header", "badge", "subtitulo", "cierre"]);
+        for (const b of boxes) {
+          if (b.width <= 0 || b.height <= 0) continue;
+          if (textNames.has(b.name)) {
+            if (b.left < 140 || b.right > 940 || b.top < 230 || b.bottom > 1520) {
+              errors.push(
+                `Frame ${f}: [${b.name}] fuera de zona segura (${b.left},${b.top})-(${b.right},${b.bottom})`
+              );
+            }
+          }
+        }
+
+        for (let i = 0; i < boxes.length; i++) {
+          for (let j = i + 1; j < boxes.length; j++) {
+            const a = boxes[i];
+            const b = boxes[j];
+            if (a.width <= 0 || a.height <= 0 || b.width <= 0 || b.height <= 0) continue;
+            if (rectsIntersect(a, b)) {
+              errors.push(
+                `Frame ${f}: [${a.name}] (${a.left},${a.top}-${a.right},${a.bottom}) se cruza con [${b.name}] (${b.left},${b.top}-${b.right},${b.bottom})`
+              );
+            }
+          }
+        }
+        if (errors.length >= 5) break;
+      }
+
+      overlapsByPlat[plat] = { checkedFrames: sortedFrames.length, errors };
+    }
+  } finally {
+    await browser.close();
+    server.close();
+  }
+  return overlapsByPlat;
 }
 
 async function main() {
@@ -115,9 +243,23 @@ async function main() {
     }
   }
 
+  console.log("Compilando bundle Remotion y midiendo getBoundingClientRect() reales en Chromium...");
+  const { bundle } = require(path.join(REMOTION_DIR, "node_modules/@remotion/bundler"));
+  const bundleDir = await bundle({
+    entryPoint: path.join(REMOTION_DIR, "src/index.ts"),
+    webpackOverride: (cfg) => cfg,
+  });
+
+  const tiemposByPlat = {};
+  for (const plat of platforms) {
+    tiemposByPlat[plat] = JSON.parse(
+      fs.readFileSync(path.join(epDir, `tiempos_${plat}.json`), "utf8")
+    );
+  }
+  const domResults = await measureDomOverlaps(bundleDir, ep, tiemposByPlat);
+
   for (const plat of platforms) {
     const mp4Path = path.join(epDir, `final_${plat}.mp4`);
-    const tiemposPath = path.join(epDir, `tiempos_${plat}.json`);
     if (!fs.existsSync(mp4Path)) {
       console.error(`FAIL falta ${mp4Path}`);
       hasError = true;
@@ -125,114 +267,32 @@ async function main() {
     }
 
     const v = probeVideo(mp4Path);
-    const ebuStderr = await runFfmpegStderr([
-      "-i",
-      mp4Path,
-      "-af",
-      "ebur128=peak=true",
-      "-f",
-      "null",
-      "-",
+    const ebuStderr = runFfmpegStderr([
+      "-i", mp4Path,
+      "-af", "ebur128=peak=true",
+      "-f", "null", "-",
     ]);
-
     const iMatches = [...ebuStderr.matchAll(/I:\s*(-?\d+(?:\.\d+)?)\s*LUFS/g)];
     const pMatches = [...ebuStderr.matchAll(/Peak:\s*(-?\d+(?:\.\d+)?)\s*dBFS/g)];
     const lufs = iMatches.length ? Number(iMatches[iMatches.length - 1][1]) : -99;
     const peak = pMatches.length ? Number(pMatches[pMatches.length - 1][1]) : 0;
 
-    // Detectar imagen quieta >= 1.05 s
-    const freezeStderr = await runFfmpegStderr([
-      "-i",
-      mp4Path,
-      "-vf",
-      "freezedetect=n=0.0005:d=1.05",
-      "-f",
-      "null",
-      "-",
+    const freezeStderr = runFfmpegStderr([
+      "-i", mp4Path,
+      "-vf", "freezedetect=n=0.0005:d=1.05",
+      "-f", "null", "-",
     ]);
     const freezeMatches = [...freezeStderr.matchAll(/freeze_duration:\s*(\d+(?:\.\d+)?)/g)];
     const maxFreeze = freezeMatches.length
       ? Math.max(...freezeMatches.map((m) => Number(m[1])))
       : 0;
 
-    const tiempos = JSON.parse(fs.readFileSync(tiemposPath, "utf8"));
+    const tiempos = tiemposByPlat[plat];
     const sceneDurs = [...tiempos.escenas, tiempos.cierre].map((e) => ({
       n: e.n,
       dur: Number((e.endSec - e.startSec).toFixed(2)),
     }));
     const over4s = sceneDurs.filter((s) => s.dur > 4.0);
-
-    // Verificar separación badge vs subtítulo y gancho
-    const textOverlaps = [];
-    for (const esc of ep.escenas) {
-      if (esc.badge && esc.badge.texto.length > 36) {
-        textOverlaps.push(`Escena ${esc.n}: badge demasiado largo (${esc.badge.texto.length})`);
-      }
-    }
-
-    // Chequeo cuadro por cuadro (0..totalFrames-1) de franjas y no-superposición
-    const rectsIntersect = (a, b) =>
-      a.x1 < b.x2 && a.x2 > b.x1 && a.y1 < b.y2 && a.y2 > b.y1;
-
-    const totalF = tiempos.totalFrames;
-    for (let f = 0; f < totalF; f++) {
-      const inCierre = f >= tiempos.cierre.startFrame;
-      const inGancho = f <= 98;
-      const escIdx = tiempos.escenas.findIndex((e) => f >= e.startFrame && f < e.endFrame);
-      const escT = tiempos.escenas[escIdx >= 0 ? escIdx : tiempos.escenas.length - 1];
-      const escSpec = ep.escenas[escIdx >= 0 ? escIdx : ep.escenas.length - 1];
-      const sceneF = inCierre ? f - tiempos.cierre.startFrame : f - escT.startFrame;
-
-      const boxes = [
-        { name: "logo", x1: 830, y1: 230, x2: 940, y2: 340, isText: false },
-      ];
-      if (inGancho) {
-        boxes.push({ name: "gancho", x1: 140, y1: 348, x2: 940, y2: 545, isText: true });
-      } else {
-        const dy = sceneF < 8 ? 20 * (1 - sceneF / 8) : 0;
-        boxes.push({ name: "header", x1: 140, y1: 230 + dy, x2: 810, y2: 365 + dy, isText: true });
-      }
-
-      if (!inCierre) {
-        const n = escSpec.n;
-        if (n === 1) {
-          boxes.push({ name: "dibujo", x1: 100, y1: 568, x2: 980, y2: 1128, isText: false });
-        } else if (n === 2 && inGancho) {
-          boxes.push({ name: "dibujo", x1: 60, y1: 570, x2: 1020, y2: 1150, isText: false });
-        } else {
-          boxes.push({ name: "dibujo", x1: 60, y1: 455, x2: 1020, y2: 1125, isText: false });
-        }
-
-        const trigF = Math.min(18, Math.max(6, escT.disparoFrame - escT.startFrame));
-        if (escSpec.badge && sceneF >= trigF) {
-          const bDy = sceneF - trigF < 8 ? 20 * (1 - (sceneF - trigF) / 8) : 0;
-          boxes.push({ name: "badge", x1: 140, y1: 1165 + bDy, x2: 940, y2: 1245 + bDy, isText: true });
-        }
-
-        if (escT.palabras.some((p) => f >= p.startFrame && f <= p.endFrame + 4)) {
-          boxes.push({ name: "subtitulo", x1: 140, y1: 1295, x2: 940, y2: 1495, isText: true });
-        }
-      } else {
-        boxes.push({ name: "cierre", x1: 150, y1: 430, x2: 930, y2: 1080, isText: true });
-      }
-
-      for (const b of boxes) {
-        if (b.isText && (b.x1 < 140 || b.x2 > 940 || b.y1 < 230 || b.y2 > 1520)) {
-          textOverlaps.push(`Frame ${f}: ${b.name} fuera de zona segura`);
-          break;
-        }
-      }
-      for (let i = 0; i < boxes.length; i++) {
-        for (let j = i + 1; j < boxes.length; j++) {
-          if (rectsIntersect(boxes[i], boxes[j])) {
-            textOverlaps.push(`Frame ${f}: ${boxes[i].name} se cruza con ${boxes[j].name}`);
-            break;
-          }
-        }
-        if (textOverlaps.length >= 5) break;
-      }
-      if (textOverlaps.length >= 5) break;
-    }
 
     const sha256 = sha256File(mp4Path);
     const errors = [];
@@ -247,7 +307,7 @@ async function main() {
       errors.push(`Duración total ${tiempos.totalDurationSec}s fuera de [30, 40]`);
     }
     if (maxFreeze >= 1.05) errors.push(`Imagen quieta detectada (${maxFreeze}s >= 1.05s)`);
-    if (textOverlaps.length > 0) errors.push(...textOverlaps);
+    errors.push(...domResults[plat].errors);
 
     const report = {
       episodio: ep.id,
@@ -266,6 +326,7 @@ async function main() {
       },
       audio: { lufs, truePeakDbfs: peak },
       maxFreezeSec: maxFreeze,
+      domCheckedFrames: domResults[plat].checkedFrames,
       sceneDurations: sceneDurs,
       urls: urlChecks,
       passed: errors.length === 0 && urlChecks.every((u) => u.ok),
@@ -279,7 +340,7 @@ async function main() {
     console.log(`SHA256: ${sha256}`);
     console.log(`Video: ${v.width}x${v.height} @ ${v.r_frame_rate}, ${v.pix_fmt} (${v.color_range}/${v.color_space}), ${v.duration}s`);
     console.log(`Audio: ${lufs} LUFS, Peak ${peak} dBFS`);
-    console.log(`Max freeze: ${maxFreeze}s`);
+    console.log(`Max freeze: ${maxFreeze}s | DOM frames medidos: ${domResults[plat].checkedFrames}`);
     if (errors.length > 0) {
       console.error("FAIL:", errors.join(" | "));
       hasError = true;

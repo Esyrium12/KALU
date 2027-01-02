@@ -1,10 +1,10 @@
 import React from "react";
-import { Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { Img, staticFile } from "remotion";
 import { COLORS, SAFE, VIDEO } from "../catalogo";
+import { useKaluFrame } from "../qaContext";
 
 export const BarraProgreso: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
+  const { frame, durationInFrames } = useKaluFrame();
   const pct = Math.min(100, Math.max(0, (frame / Math.max(1, durationInFrames - 1)) * 100));
 
   return (

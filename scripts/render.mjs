@@ -211,7 +211,41 @@ function main() {
       `xstack=inputs=${nStills}:layout=${layoutCoords.join("|")},scale=1920:-1`,
       path.join(buildDir, "hoja_escenas.png"),
     ]);
-    console.log("Stills generados: build/primeros3s.png y build/hoja_escenas.png");
+    // Hoja de escenas SIN TEXTOS (para verificar que ninguna escena se confunda)
+    const propsNoTextFile = path.join(buildDir, "props_instagram_notext.json");
+    fs.writeFileSync(
+      propsNoTextFile,
+      JSON.stringify({ episodio: epData, tiempos: tiemposIg, platform: "instagram", noText: true })
+    );
+    const noTextFiles = [];
+    for (const esc of tiemposIg.escenas) {
+      const f =
+        esc.n === 5
+          ? Math.min(esc.endFrame - 1, esc.startFrame + 24)
+          : Math.min(esc.endFrame - 1, Math.round(esc.startFrame + (esc.endFrame - esc.startFrame) * 0.55));
+      const outPng = path.join(buildDir, `notext_${esc.n}.png`);
+      remotionCli([
+        "still",
+        "src/index.ts",
+        "Episodio",
+        outPng,
+        `--frame=${f}`,
+        `--props=${propsNoTextFile}`,
+      ]);
+      noTextFiles.push(outPng);
+    }
+    noTextFiles.push(cierrePng);
+    run("ffmpeg", [
+      "-y",
+      "-v",
+      "error",
+      ...noTextFiles.flatMap((p) => ["-i", p]),
+      "-filter_complex",
+      `xstack=inputs=${noTextFiles.length}:layout=${layoutCoords.join("|")},scale=1920:-1`,
+      path.join(buildDir, "hoja_escenas_sin_textos.png"),
+    ]);
+
+    console.log("Stills generados: build/primeros3s.png, build/hoja_escenas.png y build/hoja_escenas_sin_textos.png");
   }
 
   for (const plat of platforms) {

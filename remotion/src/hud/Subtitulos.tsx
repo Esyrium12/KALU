@@ -1,11 +1,13 @@
 import React from "react";
-import { interpolate, useCurrentFrame } from "remotion";
+import { interpolate } from "remotion";
 import { COLORS, PalabraTiempo, SAFE } from "../catalogo";
+import { useKaluFrame } from "../qaContext";
 
 interface SubtitulosProps {
   palabras: PalabraTiempo[];
   resaltar: string[];
   ocultar: boolean;
+  qaFrame?: number;
 }
 
 function normalizeWord(w: string): string {
@@ -39,55 +41,57 @@ const HANGING_WORDS = new Set([
   "si",
 ]);
 
+const NUMBERS = new Set(["cuatro", "cinco", "seis", "ocho", "diez", "coma"]);
 const UNITS = new Set(["mm", "milimetros", "cm", "kg", "grados"]);
 
+function isNumBeforeUnit(norm: string, nextNorm: string): boolean {
+  return (NUMBERS.has(norm) || /^\d+([.,]\d+)?$/.test(norm)) && UNITS.has(nextNorm);
+}
+
 /**
- * Agrupa las palabras de UNA sola escena en bloques de 1–3 palabras:
- * - Corta siempre en signos de puntuación.
- * - No separa "no" del verbo siguiente.
- * - No separa un número de su unidad.
- * - No deja palabras sueltas ("el", "y", "de", etc.) al final de un bloque.
+ * Agrupa palabras de UNA escena en bloques de 1–3 palabras:
+ * - Corta siempre en signos de puntuación (, : . ; ? !).
+ * - Nunca termina un bloque en artículo/preposición/conjunción/"no".
+ * - Nunca separa un número de su unidad.
  */
 function buildSmartChunks(palabras: PalabraTiempo[]): PalabraTiempo[][] {
   const chunks: PalabraTiempo[][] = [];
-  let cur: PalabraTiempo[] = [];
+  let i = 0;
 
-  for (let i = 0; i < palabras.length; i++) {
-    const w = palabras[i];
-    const norm = normalizeWord(w.word);
-    const hasPunct = /[.,:;?!]$/.test(w.word.trim());
-    const next = palabras[i + 1];
-    const nextNorm = next ? normalizeWord(next.word) : "";
-
-    cur.push(w);
-
-    // ¿Conviene cerrar el bloque acá?
-    const isLast = i === palabras.length - 1;
-    if (isLast || hasPunct) {
-      chunks.push(cur);
-      cur = [];
-      continue;
-    }
-
-    if (cur.length >= 3) {
-      chunks.push(cur);
-      cur = [];
-      continue;
-    }
-
-    // Si estamos en 2 palabras, cerrar salvo que la última sea inseparable de la siguiente
-    if (cur.length === 2) {
-      const keepWithNext =
-        HANGING_WORDS.has(norm) ||
-        (/^\d+([.,]\d+)?$/.test(norm) && UNITS.has(nextNorm)) ||
-        (["ocho", "seis", "cinco", "diez"].includes(norm) && UNITS.has(nextNorm));
-      if (!keepWithNext) {
-        chunks.push(cur);
-        cur = [];
+  while (i < palabras.length) {
+    const cur: PalabraTiempo[] = [];
+    while (i < palabras.length && cur.length < 3) {
+      const w = palabras[i];
+      cur.push(w);
+      i++;
+      if (/[.,:;?!]$/.test(w.word.trim())) {
+        break;
+      }
+      if (cur.length === 2 && i < palabras.length) {
+        const norm = normalizeWord(w.word);
+        const nextNorm = normalizeWord(palabras[i].word);
+        if (!HANGING_WORDS.has(norm) && !isNumBeforeUnit(norm, nextNorm)) {
+          break;
+        }
       }
     }
+
+    // Si quedó de 3 palabras y la última es inseparable de la siguiente, retroceder antes de ella
+    if (cur.length === 3 && i < palabras.length && !/[.,:;?!]$/.test(cur[2].word.trim())) {
+      const lastNorm = normalizeWord(cur[2].word);
+      const nextNorm = normalizeWord(palabras[i].word);
+      if (HANGING_WORDS.has(lastNorm) || isNumBeforeUnit(lastNorm, nextNorm)) {
+        cur.pop();
+        i--;
+        while (cur.length > 1 && HANGING_WORDS.has(normalizeWord(cur[cur.length - 1].word))) {
+          cur.pop();
+          i--;
+        }
+      }
+    }
+
+    chunks.push(cur);
   }
-  if (cur.length > 0) chunks.push(cur);
   return chunks;
 }
 
@@ -96,7 +100,7 @@ export const Subtitulos: React.FC<SubtitulosProps> = ({
   resaltar,
   ocultar,
 }) => {
-  const frame = useCurrentFrame();
+  const { frame } = useKaluFrame();
   if (ocultar || palabras.length === 0) return null;
 
   const chunks = buildSmartChunks(palabras);

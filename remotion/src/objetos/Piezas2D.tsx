@@ -264,38 +264,35 @@ export const PeraSopladoraSVG: React.FC<PeraSopladoraSVGProps> = ({
   );
 };
 
-/** Pared completa con estante de madera que se inclina cuando falla el tarugo (Escena 1). */
+/** Pared completa con estante de madera que termina justo en la línea de piso (Escena 1). */
 export const EstanteCompletoSVG: React.FC<{
   tiltDeg: number;
   pullOut: number;
 }> = ({ tiltDeg, pullOut }) => {
   return (
-    <svg width="880" height="640" viewBox="0 0 880 640" style={{ overflow: "visible" }}>
-      {/* Pared completa a la izquierda */}
-      <rect x="0" y="10" width="360" height="610" rx="16" fill="#8C3B2B" />
-      <rect x="0" y="10" width="360" height="190" rx="16" fill="#9E4735" />
-      <rect x="0" y="420" width="360" height="200" rx="16" fill="#783022" />
-      <rect x="0" y="198" width="360" height="12" fill="#686F7A" opacity="0.45" />
-      <rect x="0" y="408" width="360" height="12" fill="#686F7A" opacity="0.45" />
+    <svg width="880" height="576" viewBox="0 0 880 576" style={{ overflow: "visible" }}>
+      {/* Pared completa a la izquierda terminando exacto en y=576 (y=1150 global) */}
+      <rect x="0" y="0" width="360" height="576" rx="14" fill="#8C3B2B" />
+      <rect x="0" y="0" width="360" height="185" rx="14" fill="#9E4735" />
+      <rect x="0" y="390" width="360" height="186" rx="10" fill="#783022" />
+      <rect x="0" y="185" width="360" height="12" fill="#686F7A" opacity="0.45" />
+      <rect x="0" y="382" width="360" height="12" fill="#686F7A" opacity="0.45" />
       {/* Revoque */}
-      <rect x="344" y="10" width="46" height="610" rx="6" fill="#9AA0AA" />
+      <rect x="344" y="0" width="46" height="576" rx="6" fill="#9AA0AA" />
       {/* Orificio donde sale el tarugo */}
-      <rect x="170" y="255" width="220" height="64" rx="10" fill="#101218" />
+      <rect x="170" y="245" width="220" height="64" rx="10" fill="#101218" />
 
       {/* Estante + ménsula + caja inclinándose */}
-      <g transform={`translate(390, 290) rotate(${tiltDeg})`}>
-        {/* Ménsula metálica */}
+      <g transform={`translate(390, 280) rotate(${tiltDeg})`}>
         <polygon points="0,0 190,0 190,26 28,26 28,150 0,150" fill="#646C7A" />
-        {/* Tabla de madera del estante */}
         <rect x="0" y="-34" width="430" height="36" rx="8" fill="#C98A4B" />
         <rect x="0" y="-34" width="430" height="12" rx="6" fill="#DEA366" />
-        {/* Caja de herramientas encima */}
         <rect x="115" y="-134" width="180" height="100" rx="12" fill={COLORS.orange} />
         <rect x="165" y="-154" width="80" height="20" rx="6" fill="#9AA3B2" />
       </g>
 
       {/* Tarugo + tornillo deslizándose fuera del revoque */}
-      <g transform={`translate(${215 + pullOut}, 235) rotate(${tiltDeg * 0.7})`}>
+      <g transform={`translate(${215 + pullOut}, 225) rotate(${tiltDeg * 0.7})`}>
         <TarugoSVG expand={0} slipRatio={0.9} scale={0.78} />
         <g transform="translate(55, 16)">
           <TornilloSVG spinPhase={0} scale={0.78} />
@@ -327,33 +324,38 @@ export const LadrilloHuecoSVG: React.FC<{ width?: number; height?: number }> = (
   );
 };
 
-/** Tarugo universal que se pliega/anuda detrás del tabique (Escena 7). */
+/** Tarugo universal gris con aletas articuladas que se abren y traban detrás del tabique (Escena 7). */
 export const TarugoUniversalSVG: React.FC<{ knotProgress: number; scale?: number }> = ({
   knotProgress,
   scale = 1,
 }) => {
-  const bulge = knotProgress * 46;
+  const wingOpen = knotProgress * 64;
   return (
     <svg
-      width={320 * scale}
-      height={200 * scale}
-      viewBox="0 0 320 200"
+      width={340 * scale}
+      height={240 * scale}
+      viewBox="0 0 340 240"
       style={{ overflow: "visible" }}
     >
-      {/* Cuello que entra por el tabique */}
-      <rect x="190" y="82" width="105" height="36" rx="6" fill="#9AA3B2" />
-      {/* Nudo / plegado detrás del tabique */}
-      <path
-        d={`M 190 82 Q 130 ${76 - bulge} 75 88 L 45 100 L 75 112 Q 130 ${124 + bulge} 190 118 Z`}
-        fill={COLORS.orange}
+      {/* Cuello gris que atraviesa el tabique */}
+      <rect x="195" y="100" width="115" height="40" rx="6" fill="#8B93A1" />
+      <rect x="195" y="100" width="115" height="14" rx="4" fill="#AEB6C4" />
+      {/* Aleta superior gris plegada apretando contra la cara interna del tabique */}
+      <polygon
+        points={`195,100 ${195 - 32},${100 - wingOpen} ${155},${100 - wingOpen} 155,108`}
+        fill="#AEB6C4"
       />
-      <path
-        d={`M 185 88 Q 132 ${84 - bulge * 0.65} 88 94 L 88 106 Q 132 ${116 + bulge * 0.65} 185 112 Z`}
-        fill="#FFB07A"
-        opacity="0.55"
+      {/* Aleta inferior gris plegada apretando contra la cara interna del tabique */}
+      <polygon
+        points={`195,140 ${195 - 32},${140 + wingOpen} ${155},${140 + wingOpen} 155,132`}
+        fill="#646C7A"
       />
-      {/* Tope exterior */}
-      <rect x="288" y="68" width="20" height="64" rx="6" fill={COLORS.orange} />
+      {/* Punta central que tracciona las aletas */}
+      <polygon points="75,120 155,104 155,136" fill="#8B93A1" />
+      {/* Tornillo central */}
+      <rect x="85" y="114" width="225" height="12" rx="4" fill="#DCE2EC" />
+      {/* Tope exterior naranja KALU */}
+      <rect x="302" y="86" width="22" height="68" rx="6" fill={COLORS.orange} />
     </svg>
   );
 };

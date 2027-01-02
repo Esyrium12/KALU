@@ -68,8 +68,12 @@ export const EscenaVisual: React.FC<EscenaVisualProps> = ({
     });
   }
 
-  // Escena 1: Composición 1 — Pared completa + estante inclinándose (>= 60% de pantalla)
+  // Escena 1: Pared completa terminando exacto en la línea de piso (574 + 576 = 1150), >= 24 px debajo del gancho
   if (n === 1) {
+    const camScale1 = interpolate(sceneFrame, [0, Math.min(54, sceneDurationFrames)], [1.0, 1.03], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    });
     const pullOut = interpolate(sceneFrame, [2, 68], [0, 110], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
@@ -87,20 +91,21 @@ export const EscenaVisual: React.FC<EscenaVisualProps> = ({
         style={{
           position: "absolute",
           left: 100,
-          top: 568,
+          top: 574,
           width: 880,
-          height: 560,
-          transform: `scale(${camScale * transScale}) translateX(${transX}px)`,
+          height: 576,
+          transform: `scale(${camScale1 * transScale}) translateX(${transX}px)`,
+          transformOrigin: "center bottom",
         }}
       >
         <EstanteCompletoSVG tiltDeg={tiltDeg} pullOut={pullOut} />
-        <FlechaFuerza x={390 + pullOut * 0.4} y={205} direction="right" frame={sceneFrame} />
-        <CirculoAlerta x={385} y={285} r={72} frame={sceneFrame} />
+        <FlechaFuerza x={390 + pullOut * 0.4} y={195} direction="right" frame={sceneFrame} />
+        <CirculoAlerta x={385} y={275} r={72} frame={sceneFrame} />
       </div>
     );
   }
 
-  // Escena 2: Composición 2 — Detalle del agujero a pantalla llena (entra más abajo hasta que se va el gancho)
+  // Escena 2: Detalle lateral de mecha 10 mm bailando en boca sobredimensionada
   if (n === 2) {
     const hookClearOffset = globalFrame <= 98 ? 115 : 0;
     const drillIn = interpolate(sceneFrame, [0, 42], [170, 0], {
@@ -123,102 +128,59 @@ export const EscenaVisual: React.FC<EscenaVisualProps> = ({
         }}
       >
         <div style={{ position: "absolute", left: 10, top: 20 }}>
-          <ParedCorteSVG holeHeight={145} holeIrregular width={600} height={620} />
+          <ParedCorteSVG holeHeight={145} holeIrregular width={600} height={600} />
         </div>
-        <div style={{ position: "absolute", left: 220 + drillIn, top: 235 + wobbleY }}>
+        <div style={{ position: "absolute", left: 220 + drillIn, top: 225 + wobbleY }}>
           <MechaWidiaSVG spinPhase={sceneFrame * 0.28} thick scale={1.42} />
         </div>
-        <PolvoParticulas x={430} y={245} modo="acumulado" frame={sceneFrame} />
-        <CirculoAlerta x={545} y={325} r={96} frame={sceneFrame} />
+        <PolvoParticulas x={430} y={235} modo="acumulado" frame={sceneFrame} />
+        <CirculoAlerta x={545} y={315} r={96} frame={sceneFrame} />
       </div>
     );
   }
 
-  // Escena 3: Composición 3 — Corte + Lupa con zoom real 2.2x de ladrillo, polvo y tarugo
+  // Escena 3: Agujero a pantalla llena con el polvo en primer plano (macro)
   if (n === 3) {
-    const dustFill = interpolate(sceneFrame, [0, 50], [0.4, 1.0], {
-      extrapolateLeft: "clamp",
-      extrapolateRight: "clamp",
-    });
+    const dustShift = (sceneFrame * 1.4) % 40;
+    const slipX = Math.sin(sceneFrame * 0.22) * 12;
 
     return (
       <div
         data-qa="dibujo"
         style={{
           position: "absolute",
-          left: 90,
-          top: 475,
-          width: 900,
-          height: 640,
+          left: 60,
+          top: 465,
+          width: 960,
+          height: 620,
           transform: `scale(${camScale * transScale}) translateX(${transX}px)`,
         }}
       >
-        <div style={{ position: "absolute", left: 0, top: 30 }}>
-          <ParedCorteSVG holeHeight={106} dustAmount={dustFill} width={500} height={520} />
-        </div>
-        <div style={{ position: "absolute", left: 165, top: 214 }}>
-          <TarugoSVG expand={0} slipRatio={0.4} scale={1.04} />
-        </div>
-        <PolvoParticulas x={130} y={185} modo="acumulado" frame={sceneFrame} />
-
-        {/* Lupa con vista ampliada 2.2x real dentro del lente */}
-        <svg
-          width="360"
-          height="360"
-          viewBox="0 0 360 360"
-          style={{ position: "absolute", left: 500, top: 185, overflow: "visible" }}
-        >
-          <defs>
-            <clipPath id="lupaClip">
-              <circle cx="155" cy="155" r="136" />
-            </clipPath>
-          </defs>
-          <circle cx="155" cy="155" r="140" fill="#101218" />
-          <g clipPath="url(#lupaClip)">
-            {/* Pared de ladrillo ampliada arriba y abajo */}
-            <rect x="0" y="0" width="320" height="82" fill="#8C3B2B" />
-            <rect x="0" y="228" width="320" height="100" fill="#8C3B2B" />
-            {/* Capa gruesa de polvo naranja separando el tarugo */}
-            <rect x="0" y="82" width="320" height="44" fill="#D9A066" />
-            <rect x="0" y="186" width="320" height="42" fill="#D9A066" />
-            {[25, 65, 110, 155, 200, 245, 285].map((gx, i) => (
-              <circle
-                key={gx}
-                cx={gx + ((sceneFrame * 0.6 + i * 7) % 14)}
-                cy={i % 2 === 0 ? 104 : 207}
-                r={7 + (i % 3) * 2}
-                fill="#F0BE86"
-              />
-            ))}
-            {/* Cuerpo del tarugo ampliado flotando sobre el polvo */}
-            <rect x="10" y="128" width="290" height="56" rx="10" fill="#8B93A1" />
-            <polygon points="70,128 92,108 106,128" fill="#AEB6C4" />
-            <polygon points="160,128 182,108 196,128" fill="#AEB6C4" />
-            <polygon points="245,128 267,108 281,128" fill="#AEB6C4" />
-          </g>
-          <circle
-            cx="155"
-            cy="155"
-            r="138"
-            fill="none"
-            stroke={COLORS.gold}
-            strokeWidth="12"
-          />
-          <line
-            x1="255"
-            y1="255"
-            x2="335"
-            y2="335"
-            stroke={COLORS.gold}
-            strokeWidth="22"
-            strokeLinecap="round"
-          />
+        <svg width="960" height="620" viewBox="0 0 960 620">
+          {/* Pared de ladrillo arriba y abajo ocupando todo el ancho */}
+          <rect x="0" y="20" width="960" height="165" rx="16" fill="#8C3B2B" />
+          <rect x="0" y="20" width="960" height="70" rx="16" fill="#9E4735" />
+          <rect x="0" y="435" width="960" height="165" rx="16" fill="#783022" />
+          {/* Fondo oscuro del interior del agujero */}
+          <rect x="0" y="185" width="960" height="250" fill="#101218" />
+          {/* Capa gruesa de polvo naranja separando arriba y abajo */}
+          <rect x="0" y="185" width="960" height="62" fill="#C48B54" />
+          <rect x="0" y="373" width="960" height="62" fill="#D9A066" />
+          {Array.from({ length: 18 }, (_, i) => {
+            const x = ((i * 62 + dustShift) % 940) + 10;
+            const y = i % 2 === 0 ? 216 + (i % 3) * 8 : 398 - (i % 3) * 8;
+            return <circle key={i} cx={x} cy={y} r={9 + (i % 4) * 3} fill="#F2C185" opacity="0.88" />;
+          })}
         </svg>
+        {/* Tarugo gigante en primer plano flotando sobre el polvo sin tocar el ladrillo */}
+        <div style={{ position: "absolute", left: 190 + slipX, top: 195 }}>
+          <TarugoSVG expand={0} slipRatio={0.45} scale={1.75} />
+        </div>
       </div>
     );
   }
 
-  // Escena 4: Consecuencia — Carga vertical tirando hacia abajo + grieta + cruz
+  // Escena 4: Corte transversal con bloque PESO tirando abajo + grieta + cruz
   if (n === 4) {
     const dropY = interpolate(sceneFrame, [10, 72], [0, 44], {
       extrapolateLeft: "clamp",
@@ -237,7 +199,7 @@ export const EscenaVisual: React.FC<EscenaVisualProps> = ({
           left: 110,
           top: 485,
           width: 860,
-          height: 640,
+          height: 620,
           transform: `scale(${camScale * transScale}) translateX(${transX}px)`,
         }}
       >
@@ -263,7 +225,6 @@ export const EscenaVisual: React.FC<EscenaVisualProps> = ({
             <TornilloSVG spinPhase={sceneFrame * 0.35} scale={1.08} />
           </div>
         </div>
-        {/* Bloque de peso colgando */}
         <div
           style={{
             position: "absolute",
@@ -291,130 +252,18 @@ export const EscenaVisual: React.FC<EscenaVisualProps> = ({
     );
   }
 
-  // Escena 5: Composición 4 — Lado a lado 8 MM = 8 MM -> mecha centrada abre agujero -> entra tarugo justo
+  // Escena 5: Mecha y tarugo grandes uno sobre otro con cota de 8 MM que mide a los dos, y después entran en el mismo eje
   if (n === 5) {
-    // Fase A (0..38): mecha centrada abre el agujero desde x=490 hacia la izquierda
-    // Fase B (38..95): mecha sale y tarugo entra justo al ras en el agujero recién abierto
-    const drillAdvance = interpolate(sceneFrame, [0, 36, 52], [320, 0, 380], {
+    const showCompare = sceneFrame < 48;
+    const drillAdvance = interpolate(sceneFrame, [48, 80, 92], [320, 0, 380], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
     });
-    const holeDepth = interpolate(sceneFrame, [4, 36], [10, 365], {
+    const holeDepth = interpolate(sceneFrame, [50, 80], [10, 365], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
     });
-    const plugInsert = interpolate(sceneFrame, [44, 82], [310, 0], {
-      extrapolateLeft: "clamp",
-      extrapolateRight: "clamp",
-      easing: Easing.out(Easing.cubic),
-    });
-
-    return (
-      <div
-        data-qa="dibujo"
-        style={{
-          position: "absolute",
-          left: 100,
-          top: 475,
-          width: 880,
-          height: 640,
-          transform: `scale(${camScale * transScale}) translateX(${transX}px)`,
-        }}
-      >
-        {/* Pared maciza que se va perforando dinámicamente */}
-        <svg width="520" height="540" viewBox="0 0 520 540" style={{ position: "absolute", left: 10, top: 70 }}>
-          <rect x="0" y="20" width="440" height="500" rx="18" fill="#8C3B2B" />
-          <rect x="430" y="20" width="60" height="500" rx="8" fill="#9AA0AA" />
-          <rect
-            x={490 - holeDepth}
-            y="227"
-            width={holeDepth}
-            height="86"
-            rx="8"
-            fill="#101218"
-          />
-        </svg>
-
-        {/* Mecha centrada en el mismo eje (y=340) abriendo el agujero */}
-        {sceneFrame < 52 && (
-          <div style={{ position: "absolute", left: 150 + drillAdvance, top: 275 }}>
-            <MechaWidiaSVG spinPhase={sceneFrame * 0.28} thick={false} scale={1.08} />
-          </div>
-        )}
-
-        {/* Tarugo entrando en ese mismo eje (y=340) al agujero recién perforado */}
-        {sceneFrame >= 40 && (
-          <div style={{ position: "absolute", left: 185 + plugInsert, top: 255 }}>
-            <TarugoSVG expand={0} slipRatio={0} scale={1.06} />
-          </div>
-        )}
-
-        {/* Comparativa de cota arriba a la derecha */}
-        <div
-          style={{
-            position: "absolute",
-            left: 550,
-            top: 85,
-            width: 300,
-            backgroundColor: "#1B1F28",
-            border: `3px solid ${COLORS.blue}`,
-            borderRadius: 16,
-            padding: "16px 20px",
-            textAlign: "center",
-          }}
-        >
-          <div
-            style={{
-              fontFamily: "MontserratKALU, sans-serif",
-              fontWeight: 900,
-              fontSize: 38,
-              color: COLORS.white,
-            }}
-          >
-            8 MM = 8 MM
-          </div>
-        </div>
-
-        <CheckCruzIcon tipo="check" x={760} y={460} relFrame={disparoRelFrame} />
-      </div>
-    );
-  }
-
-  // Escena 6: Composición 2 — Detalle agujero + Pera sopladora expulsando polvo
-  if (n === 6) {
-    const squeeze = Math.max(0, Math.sin(sceneFrame * 0.28));
-    const dustRemain = interpolate(sceneFrame, [0, 60], [0.95, 0.0], {
-      extrapolateLeft: "clamp",
-      extrapolateRight: "clamp",
-    });
-
-    return (
-      <div
-        data-qa="dibujo"
-        style={{
-          position: "absolute",
-          left: 80,
-          top: 485,
-          width: 920,
-          height: 640,
-          transform: `scale(${camScale * transScale}) translateX(${transX}px)`,
-        }}
-      >
-        <div style={{ position: "absolute", left: 0, top: 20 }}>
-          <ParedCorteSVG holeHeight={92} dustAmount={dustRemain} width={540} height={560} />
-        </div>
-        <div style={{ position: "absolute", left: 445, top: 195 }}>
-          <PeraSopladoraSVG squeeze={squeeze} scale={1.28} />
-        </div>
-        <PolvoParticulas x={360} y={190} modo="expulsado" frame={sceneFrame} />
-        <CheckCruzIcon tipo="check" x={780} y={135} relFrame={disparoRelFrame} />
-      </div>
-    );
-  }
-
-  // Escena 7: Composición 5 — Ladrillo hueco con cámaras cerámicas y tarugo universal anudando
-  if (n === 7) {
-    const knot = interpolate(sceneFrame, [10, 64], [0, 1], {
+    const plugInsert = interpolate(sceneFrame, [84, 114], [310, 0], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
       easing: Easing.out(Easing.cubic),
@@ -426,16 +275,140 @@ export const EscenaVisual: React.FC<EscenaVisualProps> = ({
         style={{
           position: "absolute",
           left: 90,
-          top: 480,
+          top: 465,
           width: 900,
           height: 640,
+          transform: `scale(${camScale * transScale}) translateX(${transX}px)`,
+        }}
+      >
+        {showCompare ? (
+          <>
+            {/* Mecha grande arriba */}
+            <div style={{ position: "absolute", left: 170, top: 105 }}>
+              <MechaWidiaSVG spinPhase={sceneFrame * 0.15} thick={false} scale={1.45} />
+            </div>
+            {/* Tarugo grande debajo */}
+            <div style={{ position: "absolute", left: 205, top: 315 }}>
+              <TarugoSVG expand={0} slipRatio={0} scale={1.45} />
+            </div>
+            {/* Cota vertical de 8 MM midiendo a los dos */}
+            <svg width="200" height="440" viewBox="0 0 200 440" style={{ position: "absolute", left: 685, top: 80 }}>
+              <line x1="20" y1="80" x2="90" y2="80" stroke={COLORS.blue} strokeWidth="6" />
+              <line x1="20" y1="340" x2="90" y2="340" stroke={COLORS.blue} strokeWidth="6" />
+              <line x1="60" y1="80" x2="60" y2="340" stroke={COLORS.blue} strokeWidth="6" />
+              <polygon points="60,72 48,96 72,96" fill={COLORS.blue} />
+              <polygon points="60,348 48,324 72,324" fill={COLORS.blue} />
+              <rect x="78" y="178" width="118" height="64" rx="12" fill="#0F2740" stroke={COLORS.blue} strokeWidth="4" />
+              <text
+                x="137"
+                y="222"
+                textAnchor="middle"
+                fill={COLORS.white}
+                fontSize="36"
+                fontWeight="900"
+                fontFamily="MontserratKALU, sans-serif"
+              >
+                8 MM
+              </text>
+            </svg>
+          </>
+        ) : (
+          <>
+            {/* Pared que se perfora en el centro (eje y = 340) */}
+            <svg width="520" height="540" viewBox="0 0 520 540" style={{ position: "absolute", left: 20, top: 70 }}>
+              <rect x="0" y="20" width="440" height="500" rx="18" fill="#8C3B2B" />
+              <rect x="430" y="20" width="60" height="500" rx="8" fill="#9AA0AA" />
+              <rect
+                x={490 - holeDepth}
+                y="227"
+                width={holeDepth}
+                height="86"
+                rx="8"
+                fill="#101218"
+              />
+            </svg>
+            {sceneFrame < 92 && (
+              <div style={{ position: "absolute", left: 160 + drillAdvance, top: 275 }}>
+                <MechaWidiaSVG spinPhase={sceneFrame * 0.28} thick={false} scale={1.08} />
+              </div>
+            )}
+            {sceneFrame >= 82 && (
+              <div style={{ position: "absolute", left: 195 + plugInsert, top: 255 }}>
+                <TarugoSVG expand={0} slipRatio={0} scale={1.06} />
+              </div>
+            )}
+            <CheckCruzIcon tipo="check" x={760} y={295} relFrame={disparoRelFrame} />
+          </>
+        )}
+      </div>
+    );
+  }
+
+  // Escena 6: Vista frontal del agujero (círculo de frente en la pared) mientras sale el polvo
+  if (n === 6) {
+    const squeeze = Math.max(0, Math.sin(sceneFrame * 0.28));
+    const dustOut = interpolate(sceneFrame, [0, 60], [1, 0.1], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    });
+
+    return (
+      <div
+        data-qa="dibujo"
+        style={{
+          position: "absolute",
+          left: 80,
+          top: 470,
+          width: 920,
+          height: 620,
+          transform: `scale(${camScale * transScale}) translateX(${transX}px)`,
+        }}
+      >
+        {/* Pared vista de frente con textura de ladrillo y agujero circular central */}
+        <svg width="560" height="560" viewBox="0 0 560 560" style={{ position: "absolute", left: 20, top: 25 }}>
+          <rect x="0" y="0" width="560" height="560" rx="24" fill="#9AA0AA" />
+          <rect x="20" y="20" width="520" height="520" rx="18" fill="#8C3B2B" opacity="0.28" />
+          {/* Boca circular del agujero visto de frente */}
+          <circle cx="280" cy="280" r="108" fill="#646C7A" />
+          <circle cx="280" cy="280" r="88" fill="#101218" />
+          {/* Polvo residual dentro del círculo */}
+          <circle cx="280" cy="306" r={54 * dustOut} fill="#D9A066" opacity={0.75 * dustOut} />
+        </svg>
+
+        {/* Pera sopladora apuntando desde la derecha a la boca frontal */}
+        <div style={{ position: "absolute", left: 480, top: 210 }}>
+          <PeraSopladoraSVG squeeze={squeeze} scale={1.28} />
+        </div>
+        <PolvoParticulas x={260} y={195} modo="expulsado" frame={sceneFrame} />
+        <CheckCruzIcon tipo="check" x={790} y={135} relFrame={disparoRelFrame} />
+      </div>
+    );
+  }
+
+  // Escena 7: Ladrillo hueco con cámaras cerámicas + tarugo gris con aletas abiertas detrás del tabique
+  if (n === 7) {
+    const knot = interpolate(sceneFrame, [10, 60], [0, 1], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+      easing: Easing.out(Easing.cubic),
+    });
+
+    return (
+      <div
+        data-qa="dibujo"
+        style={{
+          position: "absolute",
+          left: 90,
+          top: 470,
+          width: 900,
+          height: 620,
           transform: `scale(${camScale * transScale}) translateX(${transX}px)`,
         }}
       >
         <div style={{ position: "absolute", left: 0, top: 20 }}>
           <LadrilloHuecoSVG width={560} height={540} />
         </div>
-        <div style={{ position: "absolute", left: 225, top: 175 }}>
+        <div style={{ position: "absolute", left: 215, top: 155 }}>
           <TarugoUniversalSVG knotProgress={knot} scale={1.12} />
         </div>
         <FlechaFuerza x={320} y={290} direction="expand" frame={sceneFrame} />
@@ -444,7 +417,7 @@ export const EscenaVisual: React.FC<EscenaVisualProps> = ({
     );
   }
 
-  // Escena 8: Secreto — Tornillo al fondo y aletas apretando directamente contra el ladrillo
+  // Escena 8: Corte transversal con tornillo al fondo y aletas apretando directo contra el ladrillo
   const screwIn = interpolate(sceneFrame, [0, 48], [130, -10], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -462,16 +435,15 @@ export const EscenaVisual: React.FC<EscenaVisualProps> = ({
       style={{
         position: "absolute",
         left: 110,
-        top: 485,
+        top: 475,
         width: 860,
-        height: 640,
+        height: 620,
         transform: `scale(${camScale * transScale}) translateX(${transX}px)`,
       }}
     >
       <div style={{ position: "absolute", left: 10, top: 20 }}>
         <ParedCorteSVG holeHeight={82} dustAmount={0} width={520} height={540} />
       </div>
-      {/* Scale 1.24 asegura que con expand=1 las aletas toquen y muerdan el ladrillo sin aire */}
       <div style={{ position: "absolute", left: 155, top: 192 }}>
         <TarugoSVG expand={expand} slipRatio={0} scale={1.24} />
         <div style={{ position: "absolute", left: 45 + screwIn, top: 26 }}>

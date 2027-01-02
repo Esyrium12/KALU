@@ -29,8 +29,8 @@
       "n": 2,
       "etiqueta": "EL ERROR COMÚN",
       "titulo": "MECHA MÁS GRANDE",
-      "texto": "Si usás mecha más grande o movés el taladro, queda flojo.",
-      "resaltar": ["mecha", "flojo"],
+      "texto": "Si la mecha es más grande que el tarugo, gira y nunca ajusta.",
+      "resaltar": ["grande", "gira", "ajusta"],
       "layout": "centro",
       "objetos": [
         { "id": "mecha_widia", "estado": "desalineada" }
@@ -97,7 +97,6 @@
         { "id": "perforar", "profundidad": "exacta" },
         { "id": "check" }
       ],
-      "badge": { "texto": "8 MM = MECHA 8 MM", "color": "azul", "fuente": 2 },
       "disparo": "ocho",
       "transicion": "barrido",
       "fuente": 1

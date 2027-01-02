@@ -2,8 +2,8 @@
   "episodioId": "FER-0001",
   "platform": "instagram",
   "fps": 30,
-  "totalDurationSec": 30.434,
-  "totalFrames": 913,
+  "totalDurationSec": 30.6241,
+  "totalFrames": 919,
   "escenas": [
     {
       "n": 1,
@@ -72,7 +72,7 @@
           "endFrame": 59
         },
         {
-          "word": "solo",
+          "word": "solo?",
           "startSec": 2.0004,
           "endSec": 2.3306,
           "startFrame": 60,
@@ -83,692 +83,706 @@
     {
       "n": 2,
       "startSec": 2.7008,
-      "endSec": 6.155,
+      "endSec": 6.3451,
       "startFrame": 81,
-      "endFrame": 185,
+      "endFrame": 190,
       "speechStartSec": 2.7008,
-      "speechEndSec": 5.905,
-      "disparoFrame": 109,
+      "speechEndSec": 6.0951,
+      "disparoFrame": 110,
       "palabras": [
         {
           "word": "Si",
           "startSec": 2.7008,
-          "endSec": 2.8285,
+          "endSec": 2.8287,
           "startFrame": 81,
           "endFrame": 85
         },
         {
-          "word": "usás",
-          "startSec": 2.8521,
-          "endSec": 3.1351,
+          "word": "la",
+          "startSec": 2.8523,
+          "endSec": 2.9348,
           "startFrame": 86,
-          "endFrame": 94
+          "endFrame": 88
         },
         {
           "word": "mecha",
-          "startSec": 3.1705,
-          "endSec": 3.4417,
-          "startFrame": 95,
-          "endFrame": 103
+          "startSec": 2.9703,
+          "endSec": 3.2651,
+          "startFrame": 89,
+          "endFrame": 98
+        },
+        {
+          "word": "es",
+          "startSec": 3.324,
+          "endSec": 3.4655,
+          "startFrame": 100,
+          "endFrame": 104
         },
         {
           "word": "más",
-          "startSec": 3.4771,
-          "endSec": 3.6068,
-          "startFrame": 104,
-          "endFrame": 108
+          "startSec": 3.5009,
+          "endSec": 3.6424,
+          "startFrame": 105,
+          "endFrame": 109
         },
         {
           "word": "grande",
-          "startSec": 3.6422,
-          "endSec": 3.9606,
-          "startFrame": 109,
-          "endFrame": 119
+          "startSec": 3.6778,
+          "endSec": 3.949,
+          "startFrame": 110,
+          "endFrame": 118
         },
         {
-          "word": "o",
-          "startSec": 3.996,
-          "endSec": 4.046,
+          "word": "que",
+          "startSec": 4.008,
+          "endSec": 4.058,
           "startFrame": 120,
-          "endFrame": 121
-        },
-        {
-          "word": "movés",
-          "startSec": 4.0549,
-          "endSec": 4.3851,
-          "startFrame": 122,
-          "endFrame": 132
+          "endFrame": 122
         },
         {
           "word": "el",
-          "startSec": 4.3851,
-          "endSec": 4.4677,
-          "startFrame": 132,
-          "endFrame": 134
+          "startSec": 4.0551,
+          "endSec": 4.1613,
+          "startFrame": 122,
+          "endFrame": 125
         },
         {
-          "word": "taladro",
-          "startSec": 4.5148,
-          "endSec": 4.9158,
-          "startFrame": 135,
-          "endFrame": 147
+          "word": "tarugo,",
+          "startSec": 4.1967,
+          "endSec": 4.5858,
+          "startFrame": 126,
+          "endFrame": 138
         },
         {
-          "word": "queda",
-          "startSec": 5.1752,
-          "endSec": 5.3992,
-          "startFrame": 155,
-          "endFrame": 162
+          "word": "gira",
+          "startSec": 4.8571,
+          "endSec": 5.1755,
+          "startFrame": 146,
+          "endFrame": 155
         },
         {
-          "word": "flojo",
-          "startSec": 5.4229,
-          "endSec": 5.7885,
-          "startFrame": 163,
-          "endFrame": 174
+          "word": "y",
+          "startSec": 5.2108,
+          "endSec": 5.2608,
+          "startFrame": 156,
+          "endFrame": 158
+        },
+        {
+          "word": "nunca",
+          "startSec": 5.2816,
+          "endSec": 5.5292,
+          "startFrame": 158,
+          "endFrame": 166
+        },
+        {
+          "word": "ajusta.",
+          "startSec": 5.5292,
+          "endSec": 5.9773,
+          "startFrame": 166,
+          "endFrame": 179
         }
       ]
     },
     {
       "n": 3,
-      "startSec": 6.155,
-      "endSec": 9.5906,
-      "startFrame": 185,
-      "endFrame": 288,
-      "speechStartSec": 6.155,
-      "speechEndSec": 9.3406,
-      "disparoFrame": 213,
+      "startSec": 6.3451,
+      "endSec": 9.7807,
+      "startFrame": 190,
+      "endFrame": 293,
+      "speechStartSec": 6.3451,
+      "speechEndSec": 9.5307,
+      "disparoFrame": 218,
       "palabras": [
         {
-          "word": "Además",
-          "startSec": 6.155,
-          "endSec": 6.6728,
-          "startFrame": 185,
-          "endFrame": 200
+          "word": "Además,",
+          "startSec": 6.3451,
+          "endSec": 6.8629,
+          "startFrame": 190,
+          "endFrame": 206
         },
         {
           "word": "el",
-          "startSec": 6.8969,
-          "endSec": 7.003,
-          "startFrame": 207,
-          "endFrame": 210
+          "startSec": 7.087,
+          "endSec": 7.1931,
+          "startFrame": 213,
+          "endFrame": 216
         },
         {
           "word": "polvo",
-          "startSec": 7.0856,
-          "endSec": 7.3096,
-          "startFrame": 213,
-          "endFrame": 219
+          "startSec": 7.2757,
+          "endSec": 7.4997,
+          "startFrame": 218,
+          "endFrame": 225
         },
         {
           "word": "forma",
-          "startSec": 7.3332,
-          "endSec": 7.628,
-          "startFrame": 220,
-          "endFrame": 229
+          "startSec": 7.5233,
+          "endSec": 7.8181,
+          "startFrame": 226,
+          "endFrame": 235
         },
         {
           "word": "una",
-          "startSec": 7.6634,
-          "endSec": 7.8049,
-          "startFrame": 230,
-          "endFrame": 234
+          "startSec": 7.8535,
+          "endSec": 7.995,
+          "startFrame": 236,
+          "endFrame": 240
         },
         {
           "word": "capa",
-          "startSec": 7.8639,
-          "endSec": 8.0997,
-          "startFrame": 236,
-          "endFrame": 243
-        },
-        {
-          "word": "entre",
-          "startSec": 8.1233,
-          "endSec": 8.2884,
-          "startFrame": 244,
+          "startSec": 8.054,
+          "endSec": 8.2898,
+          "startFrame": 242,
           "endFrame": 249
         },
         {
-          "word": "el",
-          "startSec": 8.2884,
-          "endSec": 8.3827,
+          "word": "entre",
+          "startSec": 8.3134,
+          "endSec": 8.4785,
           "startFrame": 249,
-          "endFrame": 251
+          "endFrame": 254
+        },
+        {
+          "word": "el",
+          "startSec": 8.4785,
+          "endSec": 8.5728,
+          "startFrame": 254,
+          "endFrame": 257
         },
         {
           "word": "tarugo",
-          "startSec": 8.4181,
-          "endSec": 8.7601,
-          "startFrame": 253,
-          "endFrame": 263
-        },
-        {
-          "word": "y",
-          "startSec": 8.7954,
-          "endSec": 8.8662,
-          "startFrame": 264,
-          "endFrame": 266
-        },
-        {
-          "word": "la",
-          "startSec": 8.8898,
-          "endSec": 8.9606,
-          "startFrame": 267,
+          "startSec": 8.6082,
+          "endSec": 8.9502,
+          "startFrame": 258,
           "endFrame": 269
         },
         {
-          "word": "pared",
-          "startSec": 9.0195,
-          "endSec": 9.2789,
-          "startFrame": 271,
-          "endFrame": 278
+          "word": "y",
+          "startSec": 8.9855,
+          "endSec": 9.0563,
+          "startFrame": 270,
+          "endFrame": 272
+        },
+        {
+          "word": "la",
+          "startSec": 9.0799,
+          "endSec": 9.1507,
+          "startFrame": 272,
+          "endFrame": 275
+        },
+        {
+          "word": "pared.",
+          "startSec": 9.2096,
+          "endSec": 9.469,
+          "startFrame": 276,
+          "endFrame": 284
         }
       ]
     },
     {
       "n": 4,
-      "startSec": 9.5906,
-      "endSec": 13.0252,
-      "startFrame": 288,
-      "endFrame": 391,
-      "speechStartSec": 9.5906,
-      "speechEndSec": 12.7752,
-      "disparoFrame": 350,
+      "startSec": 9.7807,
+      "endSec": 13.2153,
+      "startFrame": 293,
+      "endFrame": 396,
+      "speechStartSec": 9.7807,
+      "speechEndSec": 12.9653,
+      "disparoFrame": 356,
       "palabras": [
         {
           "word": "Sin",
-          "startSec": 9.5906,
-          "endSec": 9.779,
-          "startFrame": 288,
-          "endFrame": 293
+          "startSec": 9.7807,
+          "endSec": 9.9691,
+          "startFrame": 293,
+          "endFrame": 299
         },
         {
           "word": "fricción",
-          "startSec": 9.7908,
-          "endSec": 10.1446,
-          "startFrame": 294,
-          "endFrame": 304
+          "startSec": 9.9809,
+          "endSec": 10.3347,
+          "startFrame": 299,
+          "endFrame": 310
         },
         {
-          "word": "real",
-          "startSec": 10.18,
-          "endSec": 10.522,
-          "startFrame": 305,
-          "endFrame": 316
+          "word": "real,",
+          "startSec": 10.3701,
+          "endSec": 10.7121,
+          "startFrame": 311,
+          "endFrame": 321
         },
         {
           "word": "no",
-          "startSec": 10.6517,
-          "endSec": 10.7814,
-          "startFrame": 320,
-          "endFrame": 323
+          "startSec": 10.8418,
+          "endSec": 10.9715,
+          "startFrame": 325,
+          "endFrame": 329
         },
         {
           "word": "expande",
-          "startSec": 10.7814,
-          "endSec": 11.2177,
-          "startFrame": 323,
-          "endFrame": 337
+          "startSec": 10.9715,
+          "endSec": 11.4078,
+          "startFrame": 329,
+          "endFrame": 342
         },
         {
           "word": "y",
-          "startSec": 11.2295,
-          "endSec": 11.2795,
-          "startFrame": 337,
-          "endFrame": 338
+          "startSec": 11.4196,
+          "endSec": 11.4696,
+          "startFrame": 343,
+          "endFrame": 344
         },
         {
           "word": "termina",
-          "startSec": 11.3121,
-          "endSec": 11.6423,
-          "startFrame": 339,
-          "endFrame": 349
+          "startSec": 11.5022,
+          "endSec": 11.8324,
+          "startFrame": 345,
+          "endFrame": 355
         },
         {
           "word": "cediendo",
-          "startSec": 11.6658,
-          "endSec": 12.0314,
-          "startFrame": 350,
-          "endFrame": 361
+          "startSec": 11.8559,
+          "endSec": 12.2215,
+          "startFrame": 356,
+          "endFrame": 367
         },
         {
           "word": "con",
-          "startSec": 12.0904,
-          "endSec": 12.1965,
-          "startFrame": 363,
-          "endFrame": 366
+          "startSec": 12.2805,
+          "endSec": 12.3866,
+          "startFrame": 368,
+          "endFrame": 372
         },
         {
           "word": "el",
-          "startSec": 12.2083,
-          "endSec": 12.3026,
-          "startFrame": 366,
-          "endFrame": 369
+          "startSec": 12.3984,
+          "endSec": 12.4927,
+          "startFrame": 372,
+          "endFrame": 375
         },
         {
-          "word": "peso",
-          "startSec": 12.3734,
-          "endSec": 12.6564,
-          "startFrame": 371,
-          "endFrame": 380
+          "word": "peso.",
+          "startSec": 12.5635,
+          "endSec": 12.8465,
+          "startFrame": 377,
+          "endFrame": 385
         }
       ]
     },
     {
       "n": 5,
-      "startSec": 13.0252,
-      "endSec": 16.9752,
-      "startFrame": 391,
-      "endFrame": 509,
-      "speechStartSec": 13.0252,
-      "speechEndSec": 16.7846,
-      "disparoFrame": 446,
+      "startSec": 13.2153,
+      "endSec": 17.1653,
+      "startFrame": 396,
+      "endFrame": 515,
+      "speechStartSec": 13.2153,
+      "speechEndSec": 16.9747,
+      "disparoFrame": 452,
       "palabras": [
         {
           "word": "Usá",
-          "startSec": 13.0252,
-          "endSec": 13.246,
-          "startFrame": 391,
-          "endFrame": 397
+          "startSec": 13.2153,
+          "endSec": 13.4361,
+          "startFrame": 396,
+          "endFrame": 403
         },
         {
           "word": "mecha",
-          "startSec": 13.2814,
-          "endSec": 13.5054,
-          "startFrame": 398,
-          "endFrame": 405
+          "startSec": 13.4715,
+          "endSec": 13.6955,
+          "startFrame": 404,
+          "endFrame": 411
         },
         {
           "word": "del",
-          "startSec": 13.5408,
-          "endSec": 13.6469,
-          "startFrame": 406,
-          "endFrame": 409
+          "startSec": 13.7309,
+          "endSec": 13.837,
+          "startFrame": 412,
+          "endFrame": 415
         },
         {
           "word": "mismo",
-          "startSec": 13.6705,
-          "endSec": 13.9063,
-          "startFrame": 410,
-          "endFrame": 417
+          "startSec": 13.8606,
+          "endSec": 14.0964,
+          "startFrame": 416,
+          "endFrame": 423
         },
         {
-          "word": "número",
-          "startSec": 13.9417,
-          "endSec": 14.2955,
-          "startFrame": 418,
-          "endFrame": 429
+          "word": "número:",
+          "startSec": 14.1318,
+          "endSec": 14.4856,
+          "startFrame": 424,
+          "endFrame": 435
         },
         {
           "word": "tarugo",
-          "startSec": 14.5432,
-          "endSec": 14.8497,
-          "startFrame": 436,
-          "endFrame": 445
+          "startSec": 14.7333,
+          "endSec": 15.0398,
+          "startFrame": 442,
+          "endFrame": 451
         },
         {
-          "word": "ocho",
-          "startSec": 14.8733,
-          "endSec": 15.2035,
-          "startFrame": 446,
-          "endFrame": 456
+          "word": "ocho,",
+          "startSec": 15.0634,
+          "endSec": 15.3936,
+          "startFrame": 452,
+          "endFrame": 462
         },
         {
           "word": "mecha",
-          "startSec": 15.3332,
-          "endSec": 15.628,
-          "startFrame": 460,
-          "endFrame": 469
+          "startSec": 15.5233,
+          "endSec": 15.8181,
+          "startFrame": 466,
+          "endFrame": 475
         },
         {
           "word": "de",
-          "startSec": 15.6634,
-          "endSec": 15.746,
-          "startFrame": 470,
-          "endFrame": 472
+          "startSec": 15.8535,
+          "endSec": 15.9361,
+          "startFrame": 476,
+          "endFrame": 478
         },
         {
           "word": "ocho",
-          "startSec": 15.7814,
-          "endSec": 15.9936,
-          "startFrame": 473,
-          "endFrame": 480
+          "startSec": 15.9715,
+          "endSec": 16.1837,
+          "startFrame": 479,
+          "endFrame": 486
         },
         {
-          "word": "milímetros",
-          "startSec": 16.0172,
-          "endSec": 16.6776,
-          "startFrame": 481,
-          "endFrame": 500
+          "word": "milímetros.",
+          "startSec": 16.2073,
+          "endSec": 16.8677,
+          "startFrame": 486,
+          "endFrame": 506
         }
       ]
     },
     {
       "n": 6,
-      "startSec": 16.9752,
-      "endSec": 20.1032,
-      "startFrame": 509,
-      "endFrame": 603,
-      "speechStartSec": 16.9752,
-      "speechEndSec": 19.8532,
-      "disparoFrame": 542,
+      "startSec": 17.1653,
+      "endSec": 20.2933,
+      "startFrame": 515,
+      "endFrame": 609,
+      "speechStartSec": 17.1653,
+      "speechEndSec": 20.0433,
+      "disparoFrame": 548,
       "palabras": [
         {
           "word": "Antes",
-          "startSec": 16.9752,
-          "endSec": 17.2472,
-          "startFrame": 509,
-          "endFrame": 517
+          "startSec": 17.1653,
+          "endSec": 17.4373,
+          "startFrame": 515,
+          "endFrame": 523
         },
         {
           "word": "de",
-          "startSec": 17.2472,
-          "endSec": 17.3179,
-          "startFrame": 517,
-          "endFrame": 520
+          "startSec": 17.4373,
+          "endSec": 17.508,
+          "startFrame": 523,
+          "endFrame": 525
         },
         {
-          "word": "clavarlo",
-          "startSec": 17.3769,
-          "endSec": 17.8604,
-          "startFrame": 521,
-          "endFrame": 536
+          "word": "clavarlo,",
+          "startSec": 17.567,
+          "endSec": 18.0505,
+          "startFrame": 527,
+          "endFrame": 542
         },
         {
           "word": "soplá",
-          "startSec": 18.0608,
-          "endSec": 18.391,
-          "startFrame": 542,
-          "endFrame": 552
+          "startSec": 18.2509,
+          "endSec": 18.5811,
+          "startFrame": 548,
+          "endFrame": 557
         },
         {
           "word": "bien",
-          "startSec": 18.4264,
-          "endSec": 18.6504,
-          "startFrame": 553,
-          "endFrame": 560
+          "startSec": 18.6165,
+          "endSec": 18.8405,
+          "startFrame": 558,
+          "endFrame": 565
         },
         {
           "word": "todo",
-          "startSec": 18.674,
-          "endSec": 18.8509,
-          "startFrame": 560,
-          "endFrame": 566
+          "startSec": 18.8641,
+          "endSec": 19.041,
+          "startFrame": 566,
+          "endFrame": 571
         },
         {
           "word": "el",
-          "startSec": 18.8509,
-          "endSec": 18.9217,
-          "startFrame": 566,
-          "endFrame": 568
+          "startSec": 19.041,
+          "endSec": 19.1118,
+          "startFrame": 571,
+          "endFrame": 573
         },
         {
           "word": "polvo",
-          "startSec": 19.0042,
-          "endSec": 19.2164,
-          "startFrame": 570,
-          "endFrame": 576
+          "startSec": 19.1943,
+          "endSec": 19.4065,
+          "startFrame": 576,
+          "endFrame": 582
         },
         {
           "word": "del",
-          "startSec": 19.2519,
-          "endSec": 19.358,
-          "startFrame": 578,
-          "endFrame": 581
+          "startSec": 19.442,
+          "endSec": 19.5481,
+          "startFrame": 583,
+          "endFrame": 586
         },
         {
-          "word": "fondo",
-          "startSec": 19.3816,
-          "endSec": 19.7354,
-          "startFrame": 581,
-          "endFrame": 592
+          "word": "fondo.",
+          "startSec": 19.5717,
+          "endSec": 19.9255,
+          "startFrame": 587,
+          "endFrame": 598
         }
       ]
     },
     {
       "n": 7,
-      "startSec": 20.1032,
-      "endSec": 23.4308,
-      "startFrame": 603,
-      "endFrame": 703,
-      "speechStartSec": 20.1032,
-      "speechEndSec": 23.1808,
-      "disparoFrame": 647,
+      "startSec": 20.2933,
+      "endSec": 23.6209,
+      "startFrame": 609,
+      "endFrame": 709,
+      "speechStartSec": 20.2933,
+      "speechEndSec": 23.3709,
+      "disparoFrame": 653,
       "palabras": [
         {
           "word": "En",
-          "startSec": 20.1032,
-          "endSec": 20.1776,
-          "startFrame": 603,
-          "endFrame": 605
+          "startSec": 20.2933,
+          "endSec": 20.3677,
+          "startFrame": 609,
+          "endFrame": 611
         },
         {
           "word": "ladrillo",
-          "startSec": 20.1776,
-          "endSec": 20.614,
-          "startFrame": 605,
-          "endFrame": 618
+          "startSec": 20.3677,
+          "endSec": 20.8041,
+          "startFrame": 611,
+          "endFrame": 624
         },
         {
           "word": "hueco",
-          "startSec": 20.6611,
-          "endSec": 20.9088,
-          "startFrame": 620,
-          "endFrame": 627
+          "startSec": 20.8512,
+          "endSec": 21.0989,
+          "startFrame": 626,
+          "endFrame": 633
         },
         {
           "word": "usá",
-          "startSec": 20.9088,
-          "endSec": 21.1682,
-          "startFrame": 627,
-          "endFrame": 635
+          "startSec": 21.0989,
+          "endSec": 21.3583,
+          "startFrame": 633,
+          "endFrame": 641
         },
         {
           "word": "un",
-          "startSec": 21.1918,
-          "endSec": 21.3215,
-          "startFrame": 636,
-          "endFrame": 640
+          "startSec": 21.3819,
+          "endSec": 21.5116,
+          "startFrame": 641,
+          "endFrame": 645
         },
         {
           "word": "tarugo",
-          "startSec": 21.3451,
-          "endSec": 21.5691,
-          "startFrame": 640,
-          "endFrame": 647
+          "startSec": 21.5352,
+          "endSec": 21.7592,
+          "startFrame": 646,
+          "endFrame": 653
         },
         {
           "word": "universal",
-          "startSec": 21.5692,
-          "endSec": 22.0409,
-          "startFrame": 647,
-          "endFrame": 661
+          "startSec": 21.7593,
+          "endSec": 22.231,
+          "startFrame": 653,
+          "endFrame": 667
         },
         {
           "word": "que",
-          "startSec": 22.0998,
-          "endSec": 22.1706,
-          "startFrame": 663,
-          "endFrame": 665
+          "startSec": 22.2899,
+          "endSec": 22.3607,
+          "startFrame": 669,
+          "endFrame": 671
         },
         {
           "word": "trabe",
-          "startSec": 22.2296,
-          "endSec": 22.4418,
-          "startFrame": 667,
-          "endFrame": 673
-        },
-        {
-          "word": "en",
-          "startSec": 22.4418,
-          "endSec": 22.4918,
+          "startSec": 22.4197,
+          "endSec": 22.6319,
           "startFrame": 673,
-          "endFrame": 675
-        },
-        {
-          "word": "el",
-          "startSec": 22.5008,
-          "endSec": 22.6423,
-          "startFrame": 675,
           "endFrame": 679
         },
         {
-          "word": "tabique",
-          "startSec": 22.6659,
-          "endSec": 23.055,
-          "startFrame": 680,
-          "endFrame": 692
+          "word": "en",
+          "startSec": 22.6319,
+          "endSec": 22.6819,
+          "startFrame": 679,
+          "endFrame": 680
+        },
+        {
+          "word": "el",
+          "startSec": 22.6909,
+          "endSec": 22.8324,
+          "startFrame": 681,
+          "endFrame": 685
+        },
+        {
+          "word": "tabique.",
+          "startSec": 22.856,
+          "endSec": 23.2451,
+          "startFrame": 686,
+          "endFrame": 697
         }
       ]
     },
     {
       "n": 8,
-      "startSec": 23.4308,
-      "endSec": 27.2472,
-      "startFrame": 703,
-      "endFrame": 817,
-      "speechStartSec": 23.4308,
-      "speechEndSec": 26.9972,
-      "disparoFrame": 796,
+      "startSec": 23.6209,
+      "endSec": 27.4373,
+      "startFrame": 709,
+      "endFrame": 823,
+      "speechStartSec": 23.6209,
+      "speechEndSec": 27.1873,
+      "disparoFrame": 802,
       "palabras": [
         {
           "word": "Elegí",
-          "startSec": 23.4308,
-          "endSec": 23.727,
-          "startFrame": 703,
-          "endFrame": 712
+          "startSec": 23.6209,
+          "endSec": 23.9171,
+          "startFrame": 709,
+          "endFrame": 718
         },
         {
           "word": "tornillo",
-          "startSec": 23.7859,
-          "endSec": 24.1751,
-          "startFrame": 714,
-          "endFrame": 725
+          "startSec": 23.976,
+          "endSec": 24.3652,
+          "startFrame": 719,
+          "endFrame": 731
         },
         {
           "word": "de",
-          "startSec": 24.2104,
-          "endSec": 24.2812,
-          "startFrame": 726,
-          "endFrame": 728
+          "startSec": 24.4005,
+          "endSec": 24.4713,
+          "startFrame": 732,
+          "endFrame": 734
         },
         {
           "word": "cuatro",
-          "startSec": 24.3402,
-          "endSec": 24.5996,
-          "startFrame": 730,
-          "endFrame": 738
+          "startSec": 24.5303,
+          "endSec": 24.7897,
+          "startFrame": 736,
+          "endFrame": 744
         },
         {
           "word": "coma",
-          "startSec": 24.6586,
-          "endSec": 24.8354,
-          "startFrame": 740,
-          "endFrame": 745
+          "startSec": 24.8487,
+          "endSec": 25.0255,
+          "startFrame": 745,
+          "endFrame": 751
         },
         {
           "word": "cinco",
-          "startSec": 24.8472,
-          "endSec": 25.2128,
-          "startFrame": 745,
-          "endFrame": 756
+          "startSec": 25.0373,
+          "endSec": 25.4029,
+          "startFrame": 751,
+          "endFrame": 762
         },
         {
           "word": "a",
-          "startSec": 25.2128,
-          "endSec": 25.2718,
-          "startFrame": 756,
-          "endFrame": 758
-        },
-        {
-          "word": "seis",
-          "startSec": 25.2836,
-          "endSec": 25.4722,
-          "startFrame": 759,
+          "startSec": 25.4029,
+          "endSec": 25.4619,
+          "startFrame": 762,
           "endFrame": 764
         },
         {
+          "word": "seis",
+          "startSec": 25.4737,
+          "endSec": 25.6623,
+          "startFrame": 764,
+          "endFrame": 770
+        },
+        {
           "word": "milímetros",
-          "startSec": 25.5076,
-          "endSec": 26.0737,
-          "startFrame": 765,
-          "endFrame": 782
+          "startSec": 25.6977,
+          "endSec": 26.2638,
+          "startFrame": 771,
+          "endFrame": 788
         },
         {
           "word": "y",
-          "startSec": 26.1208,
-          "endSec": 26.1798,
-          "startFrame": 784,
-          "endFrame": 785
+          "startSec": 26.3109,
+          "endSec": 26.3699,
+          "startFrame": 789,
+          "endFrame": 791
         },
         {
           "word": "apretá",
-          "startSec": 26.1916,
-          "endSec": 26.5218,
-          "startFrame": 786,
-          "endFrame": 796
+          "startSec": 26.3817,
+          "endSec": 26.7119,
+          "startFrame": 791,
+          "endFrame": 801
         },
         {
-          "word": "firme",
-          "startSec": 26.5453,
-          "endSec": 26.8756,
-          "startFrame": 796,
-          "endFrame": 806
+          "word": "firme.",
+          "startSec": 26.7354,
+          "endSec": 27.0657,
+          "startFrame": 802,
+          "endFrame": 812
         }
       ]
     }
   ],
   "cierre": {
     "n": "cierre",
-    "startSec": 27.2472,
-    "endSec": 30.434,
-    "startFrame": 817,
-    "endFrame": 913,
-    "speechStartSec": 27.2472,
-    "speechEndSec": 30.184,
-    "disparoFrame": 823,
+    "startSec": 27.4373,
+    "endSec": 30.6241,
+    "startFrame": 823,
+    "endFrame": 919,
+    "speechStartSec": 27.4373,
+    "speechEndSec": 30.3741,
+    "disparoFrame": 829,
     "palabras": [
       {
         "word": "Limpiás",
-        "startSec": 27.2472,
-        "endSec": 27.6951,
-        "startFrame": 817,
-        "endFrame": 831
+        "startSec": 27.4373,
+        "endSec": 27.8852,
+        "startFrame": 823,
+        "endFrame": 837
       },
       {
-        "word": "antes",
-        "startSec": 27.6951,
-        "endSec": 28.155,
-        "startFrame": 831,
-        "endFrame": 845
+        "word": "antes?",
+        "startSec": 27.8852,
+        "endSec": 28.3451,
+        "startFrame": 837,
+        "endFrame": 850
       },
       {
         "word": "Te",
-        "startSec": 29.0116,
-        "endSec": 29.1059,
-        "startFrame": 870,
-        "endFrame": 873
+        "startSec": 29.2017,
+        "endSec": 29.296,
+        "startFrame": 876,
+        "endFrame": 879
       },
       {
         "word": "esperamos",
-        "startSec": 29.1059,
-        "endSec": 29.6366,
-        "startFrame": 873,
-        "endFrame": 889
+        "startSec": 29.296,
+        "endSec": 29.8267,
+        "startFrame": 879,
+        "endFrame": 895
       },
       {
         "word": "en",
-        "startSec": 29.6366,
-        "endSec": 29.7309,
-        "startFrame": 889,
-        "endFrame": 892
+        "startSec": 29.8267,
+        "endSec": 29.921,
+        "startFrame": 895,
+        "endFrame": 898
       },
       {
-        "word": "KALU",
-        "startSec": 29.7899,
-        "endSec": 30.0611,
-        "startFrame": 894,
-        "endFrame": 902
+        "word": "KALU!",
+        "startSec": 29.98,
+        "endSec": 30.2512,
+        "startFrame": 899,
+        "endFrame": 908
       }
     ]
   }

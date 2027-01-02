@@ -1,6 +1,7 @@
 import React from "react";
-import { Easing, interpolate, useCurrentFrame } from "remotion";
+import { Easing, interpolate } from "remotion";
 import { COLORS, SAFE } from "../catalogo";
+import { useKaluFrame } from "../qaContext";
 
 interface HeaderEscenaProps {
   etiqueta: string;
@@ -79,10 +80,11 @@ export const HeaderEscena: React.FC<HeaderEscenaProps> = ({
 
 interface GanchoProps {
   texto: string;
+  qaFrame?: number;
 }
 
 export const GanchoOverlay: React.FC<GanchoProps> = ({ texto }) => {
-  const frame = useCurrentFrame();
+  const { frame } = useKaluFrame();
   // Visible desde cuadro 0 hasta pasados los 3.0 s (frame 98 = 3.27 s)
   if (frame > 98) return null;
 
@@ -106,7 +108,7 @@ export const GanchoOverlay: React.FC<GanchoProps> = ({ texto }) => {
       style={{
         position: "absolute",
         left: SAFE.xMin,
-        top: SAFE.yMin + 118,
+        top: SAFE.yMin + 114,
         width: SAFE.width,
         opacity: fadeOut,
         zIndex: 35,
@@ -119,7 +121,7 @@ export const GanchoOverlay: React.FC<GanchoProps> = ({ texto }) => {
           backgroundColor: "rgba(16, 18, 24, 0.94)",
           border: `4px solid ${COLORS.gold}`,
           borderRadius: 16,
-          padding: "12px 16px",
+          padding: "8px 14px",
           textAlign: "center",
           fontFamily: "MontserratKALU, sans-serif",
           fontWeight: 900,

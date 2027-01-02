@@ -22,3 +22,4 @@ remotion/.remotion/
 episodios/*/build/
 !episodios/*/build/primeros3s.png
 !episodios/*/build/hoja_escenas.png
+qa_*.json

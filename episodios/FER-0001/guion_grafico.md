@@ -1,21 +1,24 @@
-# Guion Gráfico — FER-0001: ¿Por qué se te afloja el tarugo? (Ronda 2)
+# Guion Gráfico — FER-0001: ¿Por qué se te afloja el tarugo? (Ronda 3)
 
-> **Composiciones distintas (5 composiciones en 9 escenas, usando todo el alto útil hasta `y: 1520`):**
-> 1. **Pared completa con estante inclinado** (Escena 1 — plano general, sin título de escena mientras está el gancho).
-> 2. **Detalle de agujero a pantalla llena** (Escena 2 y Escena 6 — primerísimo plano de mecha/pera).
-> 3. **Pared en corte + Lupa con zoom real 2,2×** (Escena 3 — partículas de polvo ampliadas dentro del lente).
-> 4. **Tarugo y mecha lado a lado con cota `8 MM`** → mecha abre agujero → tarugo entra justo (Escena 5).
-> 5. **Ladrillo hueco con cámaras cerámicas y tabiques** + tarugo universal anudando (Escena 7).
-> **Cumplimiento Regla B:** 8 de 9 tomas (`88,9 %`) con acción física real; cierre con movimiento activo en botones A/B y tarugo firme (ninguna imagen quieta `> 1,0 s`).
+> **Composiciones distintas (sin textos, ninguna escena se confunde):**
+> 1. **Escena 1:** Pared completa terminando exacto en la línea de piso (`y = 1150`) + estante de madera con caja inclinándose (`24 px` debajo del gancho).
+> 2. **Escena 2:** Detalle lateral de mecha widia 10 mm bailando dentro de un orificio sobredimensionado.
+> 3. **Escena 3:** **Agujero a pantalla llena en primer plano** (`900 px` ancho) con granos de polvo grueso separando ladrillo y tarugo.
+> 4. **Escena 4:** Corte transversal con bloque `PESO` tirando hacia abajo, grieta roja y cruz.
+> 5. **Escena 5:** **Mecha y tarugo grandes uno sobre otro con cota de `8 MM` que mide a los dos**, luego entran en el mismo eje.
+> 6. **Escena 6:** **Vista frontal del agujero (círculo de frente en la pared)** mientras la pera sopladora expulsa el polvo hacia afuera.
+> 7. **Escena 7:** Ladrillo hueco con 4 cámaras cerámicas y **tarugo gris con aletas abiertas apretando detrás del tabique**.
+> 8. **Escena 8:** Corte transversal con tornillo al fondo y aletas del tarugo apretando contra el ladrillo.
+> 9. **Escena 9:** Tarjeta A/B con resalte alternado y pulso continuo (`0 s` congelados).
 
-| Toma | Tiempo | Composición | Acción real (verbo) | Qué cambia en pantalla | Cámara | Transición (30 fps) |
-|---|---|---|---|---|---|---|
-| 1 (Gancho) | `0,0 – 2,7 s` | **Pared completa + estante** (sin título de escena) | **Aflojarse / inclinarse** el estante y salir el tarugo desde `t = 0,1 s` | El estante cae 10° a la derecha mientras el tarugo se desliza fuera de la pared; gancho 2 líneas `90 px` | Zoom `1,04 → 1,00` | Corte seco (`0` cuadros) |
-| 2 (Problema) | `2,7 – 6,1 s` | **Detalle agujero a pantalla llena** (entra más abajo hasta `t = 3,3 s`) | **Perforar** con juego lateral agrandando la boca | Mecha 10 mm golpea bordes del orificio y suelta escombros + badge rojo | Push-in `1,00 → 1,05` | Barrido (`6` cuadros) |
-| 3 (Por qué) | `6,1 – 9,5 s` | **Corte + Lupa ampliada 2,2×** | **Caer y acumularse** capa de polvo entre ladrillo y tarugo | Dentro del lente circular se ve el detalle ampliado 2,2× de ladrillo, capa de polvo y tarugo | Zoom `1,05 → 1,00` | Zoom (`8` cuadros) |
-| 4 (Consecuencia) | `9,5 – 12,9 s` | **Corte con carga vertical** | **Girar en falso y ceder** hacia abajo | El tornillo rota, el tarugo patina, se abre grieta roja y cae la carga | Vibración + zoom `1,00 → 1,04` | Corte seco (`0` cuadros) |
-| 5 (Solución 1) | `12,9 – 16,8 s` | **Lado a lado `8 MM = 8 MM` → perfora y calza** | **Abrir agujero recto** con mecha 8 mm y **entrar** el tarugo 8 mm justo | Primero cota `8 MM = 8 MM`, la mecha abre el túnel recto y luego entra el tarugo al ras | Push-in `1,00 → 1,05` | Barrido (`6` cuadros) |
-| 6 (Solución 2) | `16,8 – 20,2 s` | **Detalle agujero + Pera sopladora** | **Soplar y expulsar** polvo del fondo | Pera naranja se comprime rítmicamente y barre todo el polvo afuera; aparece tilde verde | Zoom `1,05 → 1,00` | Barrido (`6` cuadros) |
-| 7 (Ladrillo hueco) | `20,2 – 24,0 s` | **Ladrillo hueco cerámico con tabiques** | **Plegarse y trabar** detrás del tabique | Ladrillo naranja con 4 cámaras huecas; tarugo universal se pliega haciendo tope detrás del tabique; badge azul 1 línea | Push-in `1,00 → 1,05` | Zoom (`8` cuadros) |
-| 8 (Secreto) | `24,0 – 27,8 s` | **Corte transversal de expansión firme** | **Enroscar y apretar** aletas directamente contra el ladrillo | Tornillo llega al fondo y las aletas del tarugo tocan y muerden la pared del ladrillo | Zoom `1,04 → 1,00` | Destello (`4` cuadros) |
-| 9 (Cierre) | `27,8 – 31,0 s` | **Tarjeta A/B animada + mini-fijación firme** | **Resaltar** opción A y luego opción B + pulso de agarre | Se ocultan subtítulos; tarjeta A/B alterna resalte activo cada `0,8 s` y CTA por plataforma | Entrada `8` cuadros + pulso continuo | Corte final (`≤ 4,0 s`) |
+| Toma | Tiempo | Composición | Acción real (verbo) | Cámara | Transición (30 fps) |
+|---|---|---|---|---|---|
+| 1 | `0,0 – 2,7 s` | Pared completa hasta `y=1150` + estante | **Aflojarse / inclinarse** el estante | Zoom `1,04 → 1,00` | Corte seco (`0` c) |
+| 2 | `2,7 – 6,2 s` | Mecha 10 mm en boca sobredimensionada | **Perforar y girar** sin ajuste | Push-in `1,00 → 1,05` | Barrido (`6` c) |
+| 3 | `6,2 – 9,6 s` | **Primer plano de agujero a pantalla llena** | **Acumularse** capa de polvo separadora | Zoom `1,05 → 1,00` | Zoom (`8` c) |
+| 4 | `9,6 – 13,0 s` | Corte con bloque `PESO` vertical | **Girar en falso y ceder** hacia abajo | Vibración + zoom | Corte seco (`0` c) |
+| 5 | `13,0 – 17,0 s` | **Mecha y tarugo uno sobre otro + cota `8 MM`** | **Medir, perforar y calzar** en el mismo eje | Push-in `1,00 → 1,05` | Barrido (`6` c) |
+| 6 | `17,0 – 20,2 s` | **Agujero visto de frente + pera lateral** | **Soplar y expulsar** polvo hacia afuera | Zoom `1,05 → 1,00` | Barrido (`6` c) |
+| 7 | `20,2 – 23,6 s` | Ladrillo hueco + **tarugo gris con aletas** | **Plegarse y trabar** detrás del tabique | Push-in `1,00 → 1,05` | Zoom (`8` c) |
+| 8 | `23,6 – 27,4 s` | Corte transversal de expansión | **Enroscar y apretar** contra el ladrillo | Zoom `1,04 → 1,00` | Destello (`4` c) |
+| 9 | `27,4 – 30,6 s` | Tarjeta A/B animada | **Alternar foco** A → B + pulso | Entrada `8` c + pulso | Corte final |

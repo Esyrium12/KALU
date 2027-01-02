@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { AbsoluteFill } from "remotion";
 import { EpisodioProps } from "./catalogo";
 import { EscenaVisual } from "./EscenaVisual";
 import { BadgeDato, TarjetaCierre } from "./hud/BadgeYCierre";
@@ -8,13 +8,15 @@ import { FondoPiso } from "./hud/FondoPiso";
 import { Fonts } from "./hud/Fonts";
 import { GanchoOverlay, HeaderEscena } from "./hud/HeaderYGancho";
 import { Subtitulos } from "./hud/Subtitulos";
+import { useKaluFrame } from "./qaContext";
 
-export const Episodio: React.FC<EpisodioProps> = ({
+export const Episodio: React.FC<EpisodioProps & { noText?: boolean }> = ({
   episodio,
   tiempos,
   platform,
+  noText,
 }) => {
-  const frame = useCurrentFrame();
+  const { frame } = useKaluFrame();
 
   const cierreT = tiempos.cierre;
   const inCierre = frame >= cierreT.startFrame;
@@ -43,7 +45,7 @@ export const Episodio: React.FC<EpisodioProps> = ({
       <BarraProgreso />
       <LogoKalu />
 
-      {!inGancho && (
+      {!noText && !inGancho && (
         <HeaderEscena
           etiqueta={inCierre ? episodio.cierre.etiqueta : escSpec.etiqueta}
           titulo={inCierre ? episodio.cierre.titulo : escSpec.titulo}
@@ -60,11 +62,13 @@ export const Episodio: React.FC<EpisodioProps> = ({
             sceneDurationFrames={sceneDurationFrames}
             disparoRelFrame={disparoRelFrame}
           />
-          <BadgeDato
-            badge={escSpec.badge}
-            sceneFrame={sceneFrame}
-            triggerFrame={Math.min(18, Math.max(6, escTiempo.disparoFrame - escTiempo.startFrame))}
-          />
+          {!noText && (
+            <BadgeDato
+              badge={escSpec.badge}
+              sceneFrame={sceneFrame}
+              triggerFrame={Math.min(18, Math.max(6, escTiempo.disparoFrame - escTiempo.startFrame))}
+            />
+          )}
         </>
       ) : (
         <TarjetaCierre
@@ -78,12 +82,12 @@ export const Episodio: React.FC<EpisodioProps> = ({
         />
       )}
 
-      <GanchoOverlay texto={episodio.gancho_texto} />
+      {!noText && <GanchoOverlay texto={episodio.gancho_texto} />}
 
       <Subtitulos
         palabras={escTiempo.palabras}
         resaltar={escSpec.resaltar}
-        ocultar={inCierre}
+        ocultar={Boolean(noText) || inCierre}
       />
     </AbsoluteFill>
   );

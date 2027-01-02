@@ -1,6 +1,7 @@
 import React from "react";
-import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { AbsoluteFill } from "remotion";
 import { COLORS, SAFE, VIDEO } from "../catalogo";
+import { useKaluFrame } from "../qaContext";
 
 const DUST_PARTICLES = Array.from({ length: 24 }, (_, i) => ({
   id: i,
@@ -12,7 +13,7 @@ const DUST_PARTICLES = Array.from({ length: 24 }, (_, i) => ({
 }));
 
 export const FondoPiso: React.FC = () => {
-  const frame = useCurrentFrame();
+  const { frame } = useKaluFrame();
 
   return (
     <AbsoluteFill

@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import re
 import subprocess
 import tempfile
 import wave
@@ -118,16 +119,22 @@ async def build_audio(episodio_dir: Path, platform: str) -> dict[str, Any]:
             pcm, head_trim = _trim_silence(pcm_raw)
             seg_dur = len(pcm) / float(SR)
 
-            # Ajustar palabras al cursor global
+            # Preservar puntuación del texto original en cada WordBoundary para cortes exactos
+            orig_tokens = seg["texto"].split()
             words_adj: list[dict[str, Any]] = []
-            for w in raw_words:
+            for w_idx, w in enumerate(raw_words):
                 ws = max(0.0, w["startSec"] - head_trim)
                 we = max(ws + 0.05, w["endSec"] - head_trim)
                 g_start = round(cursor + ws, 4)
                 g_end = round(cursor + min(seg_dur, we), 4)
+                word_txt = w["word"]
+                if w_idx < len(orig_tokens):
+                    m_trail = re.search(r"[.,:;?!]+$", orig_tokens[w_idx])
+                    if m_trail and not re.search(r"[.,:;?!]+$", word_txt):
+                        word_txt = word_txt + m_trail.group(0)
                 words_adj.append(
                     {
-                        "word": w["word"],
+                        "word": word_txt,
                         "startSec": g_start,
                         "endSec": g_end,
                         "startFrame": int(round(g_start * FPS)),
